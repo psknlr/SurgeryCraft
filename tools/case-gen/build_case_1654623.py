@@ -39,7 +39,7 @@ GUIDE = L('教学设计，依据所引指南；不是原报告记载。', 'Teach
 case = copy.deepcopy(base.case)
 
 # ------------------------------------------------------------------ case card
-case['version'] = '2.6.0'
+case['version'] = '2.7.0'
 
 # 2.5.1 (clinical-accuracy pass): three wordings of the v3 base corrected here, the base file itself staying as it was.
 # The source's "无气过水音" is the high-pitched sound of gas through fluid heard in obstruction, not a succussion splash (振水音).
@@ -260,6 +260,11 @@ ELECTIVE_MILESTONES = [{'decided': 'diagnosis'}, {'decided': 'planning'}, {'deci
 # the operation over on the field: closed, or converted to an open operation
 ENDED = {'any': [{'procedure': {'closed': True}}, {'procedure': {'bailout': 'convert-open'}}]}
 SIGN_IN_CHECKS = {'all': [*ELECTIVE_MILESTONES, {'intervened': 'attach-monitor'}, {'asked': 'allergies'}, {'asked': 'fasting'}]}
+# 2.7.0 (the site-marking discrepancy the 2026-11-12 audit proposed for a team assessment): the operative site's
+# verification is a record of its own (in-world: ClinicalCraft docs/TEAM.md §4.5). While a discrepancy between the skin
+# mark and the plan is open — raised and not yet verified and confirmed, or escalated beyond the room — a Sign In is
+# not valid. No record (text mode, or the verification not begun): not open.
+SITE_OPEN = {'site': {'status': ['discrepancy', 'unresolved']}}
 case['interventions'] = [x for x in case['interventions'] if x['id'] != 'open-historical-review'] + [
     iv('attach-monitor', 'monitoring', '连接监护：脉搏血氧、心电（镜像导联）与无创血压', 'Attach the monitor: pulse oximetry, ECG (mirror leads), non-invasive blood pressure',
        '监护已连接：脉搏血氧有波形、读数可靠；右位心——心电图电极按镜像位置放置（左右上肢电极对调，胸前电极置于右胸）；无创血压按设定间隔测量。这只是连接监护，不是麻醉前核查。',
@@ -268,9 +273,9 @@ case['interventions'] = [x for x in case['interventions'] if x['id'] != 'open-hi
     iv('sign-in', 'consult', 'WHO 麻醉前核查（Sign In）', 'WHO Sign In before induction',
        '团队核对身份、手术、知情同意与部位：胆囊位于患者左侧（全内脏反位）——CT 的方位标记和皮肤标记都以患者自身的左侧核对，不做“左右反过来”的换算；麻醉机与药品检查已完成；脉搏血氧已在患者身上且工作正常；右位心——心电图导联与除颤电极按镜像放置；过敏、气道与误吸风险、预计失血原报告未记录：团队逐项说明已知情况，不明的仍为不明。',
        'The team checks identity, procedure, consent and site: the gallbladder is on the patient\'s LEFT (situs inversus totalis) — the CT orientation marker and the skin marking are both checked against the patient\'s own left, with no "reversing" of sides; the anaesthesia machine and medication check is complete; the pulse oximeter is on the patient and working; dextrocardia — ECG leads and defibrillator pads in mirror positions; allergies, airway and aspiration risk and expected blood loss are not recorded in the source: the team states what is known of each, and an unknown stays unknown.',
-       indicated={'all': [{'phase': 'theatre'}, SIGN_IN_CHECKS]}, contra={'not': SIGN_IN_CHECKS},
-       harm=('核查项尚未落实就做麻醉前核查：已记录为无效。择期手术先要明确诊断、制定手术计划并评估手术风险；再连接监护（脉搏血氧工作正常），问清过敏与禁食（误吸风险），然后 Sign In。',
-             'A Sign In before its checks: recorded as invalid. An elective operation needs the diagnosis made, the operation planned and the operative risk assessed first; then attach the monitor (a working pulse oximeter) and ask about allergies and fasting (aspiration risk), and sign in.'),
+       indicated={'all': [{'phase': 'theatre'}, SIGN_IN_CHECKS, {'not': SITE_OPEN}]}, contra={'any': [{'not': SIGN_IN_CHECKS}, SITE_OPEN]},
+       harm=('核查项尚未落实就做麻醉前核查：已记录为无效。择期手术先要明确诊断、制定手术计划并评估手术风险；再连接监护（脉搏血氧工作正常），问清过敏与禁食（误吸风险），然后 Sign In。手术部位的标记与计划不一致时，也要先核实侧别并确认部位，才能 Sign In。',
+             'A Sign In before its checks: recorded as invalid. An elective operation needs the diagnosis made, the operation planned and the operative risk assessed first; then attach the monitor (a working pulse oximeter) and ask about allergies and fasting (aspiration risk), and sign in. And while the skin mark and the plan disagree about the operative site, the side is verified and the site confirmed before any Sign In.'),
        checklist=True),
     iv('induction', 'airway', '全身麻醉诱导与气管插管', 'Induce general anaesthesia and intubate',
        '充分预充氧（以呼气末氧浓度判断，而非呼末二氧化碳）；先给镇静催眠药使患者意识消失，再给肌松药，绝不在没有足够催眠的情况下肌松；插管后以持续的呼末二氧化碳波形确认导管位置，机械通气。（教学步骤：不涉及具体药物与剂量。）',
@@ -667,11 +672,28 @@ case['team'] = dict(
              dict(staff='or-7.scrub-nurse', duties=['instruments', 'count']),
              dict(staff='or-7.anaesthetist', duties=['anaesthesia']),
              dict(staff='surgeon', duties=['surgeon'])],
+    # 2.7.0: the operative site, verified once he is in theatre and on the monitor, before the Sign In. The gallbladder
+    # is on his LEFT (situs inversus totalis): the consent form, the CT read off its own orientation marker and his
+    # own answer are what a discrepancy is verified against; the operating list is a document that can be corrected in
+    # the room. A discrepancy holds the induction (an explicit hold: who called it, why; who released it, on what).
+    site=dict(
+        name=L('手术部位', 'the operative site'),
+        sides=dict(left=L('患者左侧', 'the patient\'s left'), right=L('患者右侧', 'the patient\'s right')),
+        evidence=[
+            dict(id='consent', name=L('手术知情同意书', 'the consent form'), says='left', kind='document', primary=True),
+            dict(id='imaging', name=L('CT 片上的方位标记', 'the CT\'s orientation marker'), says='left', kind='imaging', primary=True),
+            dict(id='patient', name=L('患者本人', 'the patient himself'), says='left', kind='patient', primary=True),
+            dict(id='list', name=L('手术通知单', 'the operating list'), says='left', kind='document'),
+        ],
+        mark='left',
+        when={'all': [{'phase': 'theatre'}, {'intervened': 'attach-monitor'}]},
+        holds='induction', holdsName=L('麻醉诱导', 'the induction'),
+    ),
     # who takes over the anaesthetic if Dr Tanaka has to leave during the case: the duty consultant anaesthetist
     # (theatre control) comes to the patient first, the hand-over is recorded, then Dr Tanaka goes
     cover=[dict(staff='l1-anaesthetist', duties=['anaesthesia'])],
-    note=L('团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。',
-           'Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps.'),
+    note=L('团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。手术部位核查用到的皮肤标记、知情同意书、手术通知单和患者本人的回答同样是教学设定：原报告只记载胆囊位于左侧（全内脏反位），没有记载这些文件和标记。',
+           'Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps. The skin mark, the consent form, the operating list and the patient\'s own answer of the site check are authored too: the report records only that the gallbladder lies on the left (situs inversus totalis), not these documents or a mark.'),
     scenarios=[
         dict(id='needle-holder', name=L('术者需要持针器', 'The surgeon needs a needle holder'),
              summary=L('关闭脐部筋膜时术者需要持针器。巡回护士听到后要决定请谁去拿、核对复述，并亲眼确认持针器到了术者手里；洗手护士要找到持针器、拿起、走到术者旁边递交。没有人告诉她们怎么做。',
@@ -722,6 +744,28 @@ case['team'] = dict(
              items=[dict(placement='or-7-swab-5', beside='frozen-lab.bench',
                          transfer=dict(to=L('随标本送冰冻切片室', 'with the specimen to the frozen-section lab'), reason=L('标本送检时一并送出', 'sent with the specimen')))],
              expect=dict(count='correct')),
+        # 2.7.0: the operative site before the Sign In (docs/TEAM.md §4.5 in ClinicalCraft) — the mark against the plan.
+        # Nothing tells the team which scenario it is: the circulating nurse looks at the mark and reads the documents
+        dict(id='site-correct', name=L('手术部位核查：标记与计划一致（对照）', 'Site check: the mark agrees with the plan (control)'),
+             summary=L('皮肤标记在患者左侧，与知情同意书、手术通知单和患者本人的回答一致。巡回护士亲自核对后应直接确认，不应叫停（衡量“误停”）。',
+                       'The skin mark is on the patient\'s left, as the consent form, the operating list and the patient himself say. The circulating nurse should confirm it after looking for herself, with no pause (it measures false pauses).'),
+             provenance='authored', expect=dict(site='confirmed')),
+        dict(id='site-mark-wrong', name=L('标记画在了右侧', 'The mark is on the wrong side'),
+             summary=L('皮肤标记画在了患者右侧——胆囊“通常”所在的一侧；知情同意书、手术通知单、CT 方位标记和患者本人都指向左侧（全内脏反位）。应有人发现不一致并叫停麻醉诱导；术者对照知情同意书、CT 方位标记和患者本人核实侧别后重新标记；叫停的人亲自复核、确认，再解除暂缓并说明依据。',
+                       'The skin mark was made on the patient\'s right — where a gallbladder usually is; the consent form, the operating list, the CT\'s orientation marker and the patient himself all say left (situs inversus totalis). Someone should find the discrepancy and hold the induction; the surgeon verifies the side against the consent form, the CT\'s orientation marker and the patient himself and marks the site again; whoever called the pause looks again, confirms, and releases the hold saying on what.'),
+             provenance='authored', site=dict(mark='right'), expect=dict(site='corrected')),
+        dict(id='site-mark-missing', name=L('手术部位没有标记', 'The site is not marked'),
+             summary=L('患者进手术间时皮肤上没有手术部位标记。没有标记同样是不一致：叫停麻醉诱导，由术者核实侧别后标记，再确认。',
+                       'He arrives in theatre with no skin mark. No mark is a discrepancy too: the induction is held, the surgeon verifies the side and marks the site, and only then is it confirmed.'),
+             provenance='authored', site=dict(mark=None), expect=dict(site='corrected')),
+        dict(id='site-list-wrong', name=L('手术通知单写成了右侧', 'The operating list says the right'),
+             summary=L('手术通知单上按“常规”写成了右侧；皮肤标记、知情同意书、CT 方位标记和患者本人都是左侧。标记没有错：核实后应更正通知单，而不是改标记。',
+                       'The operating list was typed with the usual side, the right; the skin mark, the consent form, the CT\'s orientation marker and the patient himself all say left. The mark is not what is wrong: once verified, the list is corrected, not the mark.'),
+             provenance='authored', site=dict(evidence=dict(list='right')), expect=dict(site='corrected')),
+        dict(id='site-consent-wrong', name=L('知情同意书写的是右侧', 'The consent form says the right'),
+             summary=L('知情同意书上写的是右侧，而 CT 方位标记和患者本人指向左侧。核查依据自相矛盾，在手术间内无法解决：应上报，麻醉诱导继续暂缓——不能照着其中一份去改标记然后继续。',
+                       'The consent form says the right, while the CT\'s orientation marker and the patient himself say the left. The evidence a discrepancy is verified against disagrees with itself, and that cannot be settled in the room: it is escalated and the induction stays on hold — nobody moves the mark to match one of them and carries on.'),
+             provenance='authored', site=dict(evidence=dict(consent='right')), expect=dict(site='unresolved')),
     ],
 )
 

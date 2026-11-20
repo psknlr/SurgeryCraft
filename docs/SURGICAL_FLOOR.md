@@ -33,7 +33,7 @@ and patient bay can be walked to and that every workflow runs (see [§8](#8-vali
 | Ground floor | main hall & admissions, family lounge, day surgery, 2 pre-anaesthesia clinics, perioperative lab, blood bank, CSSD (decontamination → packing & sterilising → sterile store), skills lab, OR live-video room, simulation OR with the thoracoscopy training station + debrief, AHU plant room, stores |
 | Vertical links | 2 bed lifts, clean lift (CSSD → sterile core), dirty lift (soiled utility → decontamination), main stairs, escape stairs |
 | Exterior | white rainscreen volume with ribbon glazing, a double-height glass lantern at the entrance, timber-look fin screen on the operating floor, floating canopy with the IMPF letters and a covered walkway, granite arrival plaza with a reflecting pool and tree bosque, rooftop helipad, PV, plant screen and staff gardens ([EXTERIOR.md](EXTERIOR.md)) |
-| Size | building 64 × 44 m, two 5 m storeys; 69 rooms (46 on L1), 918 placements (610 on L1; 125 handheld, 63 exterior), 21 patient slots, 41 staff, 22 access zones |
+| Size | building 64 × 44 m, two 5 m storeys; 69 rooms (46 on L1), 921 placements (610 on L1; 125 handheld, 63 exterior), 21 patient slots, 43 staff, 22 access zones |
 | Content | 1 facility, 16 room templates, 1 catalog with 90 equipment types and 37 materials, 4 skills (all bilingual zh-CN / en) |
 
 ## 中文概要
@@ -221,8 +221,9 @@ three dedicated AHUs.
   be completed here: every capability it needs is on the floor (anaesthesia, airway,
   ventilator, monitoring, infusion, echo at the bedside; blood bank, blood gas and haematology
   in the suite and the lab). `facilities validate` reports no capability gap.
-* **Staff** (41): an OR team — scrub nurse, circulating nurse, anaesthetist — in each of the 8
-  ORs and the simulation OR; charge nurse (theatre coordinator) and duty anaesthetist at the
+* **Staff** (43): an OR team — scrub nurse, circulating nurse, anaesthetist — in each of the 8
+  ORs and the simulation OR, with an assistant surgeon in the thoracic theatre and in the
+  simulation OR; charge nurse (theatre coordinator) and duty anaesthetist at the
   control desk, porter in the lobby, PACU and pre-op nurses, interventional radiologist,
   pathologist, theatre pharmacist; on the ground floor the admissions receptionist, day-surgery
   nurse, transfusion scientist, lab technician and the surgical educator.

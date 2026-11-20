@@ -19,7 +19,13 @@
  *      round goes on, and the pause menu stops it;
  *   6. the round 3 audit: the tower fails and is restored while some 28 older operative frames wait — the dock never
  *      says "Live" (nor draws 12 mmHg) while the record has the abdomen down, frame after frame, until the queue has
- *      drained ("Abdomen down").
+ *      drained ("Abdomen down");
+ *   7. the site-marking discrepancy of 2.7.0 (docs/CASE_126.md "2.7.0"; `site-mark-wrong`): the learner walks into
+ *      theatre and the circulating nurse finds the mark on the wrong side, holds the induction and asks them to
+ *      verify; the Team panel shows the discrepancy and who holds what; with the panel's own buttons the learner reads
+ *      the consent form and the CT's orientation marker, asks the patient, marks the site and reports; the nurse looks
+ *      again, confirms and releases her hold — the record names who detected, who paused, who verified what, who
+ *      marked, and what justified resuming.
  *
  * The page is driven through the app's own session and world (the `?qa` hooks: `__QA__.session`, the world action
  * bus, the save and resume of the web app) and checked against the authoritative state, not pixels; screenshots are
@@ -31,7 +37,7 @@
  *       (`clinicalcraft serve`) and runs the demonstrations in Chromium;
  *   node tools/browser-demos.mjs --url 'https://…/?token=…'
  *       runs them against a deployed build instead (it must serve this pack).
- * Exit status 0 only when all of them hold (`--only 6` runs the sixth alone). Needs `playwright` (with its Chromium) and, locally, a ClinicalCraft checkout
+ * Exit status 0 only when all of them hold (`--only 7` runs the seventh alone). Needs `playwright` (with its Chromium) and, locally, a ClinicalCraft checkout
  * with its dependencies installed.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -465,6 +471,69 @@ async function demoQueued(browser, entry) {
   return { name: "equipment recovery with older frames queued never shows a pneumoperitoneum the record does not have", pass, queued, failedTower, restored, drained, samples: samples.length, lies: lies.slice(0, 3) };
 }
 
+/** 7. The site-marking discrepancy (2.7.0): the learner, as the surgeon, verifies and marks from the Team panel. */
+async function demoSite(browser, entry) {
+  const page = await enter(browser, entry, "site-mark-wrong");
+  await install(page);
+  // the record up to the monitor; the learner only walks to the table — the team finds it on its own
+  const found = await page.evaluate(async () => {
+    const d = window.__demo, s = d.s();
+    d.upTo((a) => a.type === "intervene" && a.interventionId === "sign-in");
+    await d.act("actor:clinician", "navigate", undefined, { kind: "interact", id: d.patient() });
+    for (let i = 0; i < 40 && !(s.state.holds ?? []).length; i++) await s.run({ type: "team", action: "step" });
+    // no valid Sign In while it is open; the induction is refused for everyone
+    const signIn = s.dispatch({ type: "intervene", interventionId: "sign-in", by: "system" });
+    const induction = s.dispatch({ type: "intervene", interventionId: "induction", by: "system" });
+    return {
+      mark: s.state.site?.mark ?? null,
+      raisedBy: s.state.site?.entries.find((e) => e.op === "raise")?.staff ?? null,
+      hold: (s.state.holds ?? []).map((h) => [h.interventionId, h.placedBy, h.reason]),
+      signInInvalid: signIn.state.interventions.at(-1)?.invalid === true,
+      inductionRefused: induction.rejected?.code ?? null,
+      said: d.said(),
+    };
+  });
+  await page.evaluate(() => window.__QA__.route("team"));
+  await page.waitForSelector('#team-site-status[data-status="discrepancy"]', { timeout: 30_000 });
+  const panel = await page.evaluate(() => ({ status: document.querySelector("#team-site-status")?.textContent ?? "", steps: [...document.querySelectorAll(".team-site-step")].map((b) => b.dataset.step) }));
+  await page.screenshot({ path: join(out, "7a-site-discrepancy.png") });
+  // with the panel's own buttons: the consent form, the CT's orientation marker, the patient asked, the site marked
+  const answers = [];
+  for (const step of ["read-consent", "read-imaging", "read-patient", "mark-left"]) {
+    const entries = await page.evaluate(() => window.__QA__.session.state.site.entries.length);
+    // the button's own click (the page renders the hospital in software here: no waiting for a steady frame)
+    await page.evaluate((sel) => document.querySelector(sel).click(), `.team-site-step[data-step="${step}"]`);
+    await page.waitForFunction((n) => window.__QA__.session.state.site.entries.length > n && !!document.querySelector("#team-site-answer"), entries, { timeout: 30_000 });
+    answers.push(await page.evaluate(() => document.querySelector("#team-site-answer")?.textContent ?? ""));
+  }
+  // reported to the nurse who asked: she looks again, confirms, and releases her hold
+  await page.evaluate(() => document.querySelector(".team-site-verified").click());
+  await page.waitForSelector('#team-site-status[data-status="corrected"]', { timeout: 60_000 }).catch(() => {});
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(out, "7b-site-corrected.png") });
+  const end = await page.evaluate(() => {
+    const s = window.__QA__.session, site = s.state.site, hold = (s.state.holds ?? [])[0];
+    const signIn = s.dispatch({ type: "intervene", interventionId: "sign-in", by: "system" });
+    return {
+      panel: document.querySelector("#team-site-status")?.dataset.status ?? null,
+      mark: site?.mark ?? null,
+      markedBy: site?.entries.find((e) => e.op === "mark")?.staff ?? null,
+      verifiedBy: [...new Set(site?.entries.filter((e) => e.op === "read" && ["consent", "imaging", "patient"].includes(e.source) && e.staff === "surgeon").map((e) => e.source))],
+      confirmedBy: site?.entries.findLast((e) => e.op === "confirm")?.staff ?? null,
+      released: hold?.released ? [hold.released.by, hold.released.reassessment] : null,
+      signInValid: signIn.state.interventions.at(-1)?.invalid !== true,
+    };
+  });
+  await page.close();
+  const NURSE = "or-7.circulating-nurse";
+  const pass =
+    found.mark === "right" && found.raisedBy === NURSE && found.hold.length === 1 && found.hold[0][0] === "induction" && found.hold[0][1] === NURSE && found.signInInvalid && found.inductionRefused === "on-hold" &&
+    panel.status.includes("on hold") && ["read-mark", "read-consent", "read-imaging", "read-patient", "mark-left", "mark-right"].every((x) => panel.steps.includes(x)) &&
+    answers.length === 4 && answers[3].includes("marked the site on the patient's left") &&
+    end.panel === "corrected" && end.mark === "left" && end.markedBy === "surgeon" && end.verifiedBy.length === 3 && end.confirmedBy === NURSE && end.released?.[0] === NURSE && /verified against/.test(end.released?.[1] ?? "") && end.signInValid;
+  return { name: "a site-marking discrepancy: found by the nurse, verified and marked by the learner from the Team panel, released on the record", pass, found, panel, answers, end };
+}
+
 /* ------------------------------------------------------------------ */
 
 let failed = false;
@@ -473,7 +542,7 @@ try {
   const entry = deployed ?? (await local());
   browser = await chromium.launch();
   const results = [];
-  const demos = [demoUnresolved, demoBoard, demoReload, demoRelease, demoEquipment, demoQueued].filter((_, i) => !only.length || only.includes(i + 1));
+  const demos = [demoUnresolved, demoBoard, demoReload, demoRelease, demoEquipment, demoQueued, demoSite].filter((_, i) => !only.length || only.includes(i + 1));
   for (const demo of demos) {
     try {
       results.push(await demo(browser, entry));

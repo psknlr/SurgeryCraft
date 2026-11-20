@@ -21,8 +21,12 @@ acceptance run (history to recovery handover, with a reload before the board's T
 WHO board and the score in agreement. **2.6.0** answers the audit of 12 November 2026: the patient speaks only once
 woken and extubated — never because of the Sign Out or a room —; he is taken to a recovery bay, awake or intubated,
 and handed over there, in person, to the recovery nurse, the advance report from theatre a record of its own; and a
-bile leak from the gallbladder bed no longer counts against the clipping of the cystic duct and artery. See
-[docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still owed.
+bile leak from the gallbladder bed no longer counts against the clipping of the cystic duct and artery. **2.7.0** adds
+the team assessment the same audit proposed: before the Sign In the circulating nurse verifies the operative site,
+and in five team scenarios the skin mark or a document disagrees with the plan — the record says who detected it,
+who called the pause on the induction, who verified which evidence, what was put right, and what justified
+resuming. See [docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still
+owed.
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:
@@ -135,8 +139,8 @@ US and Japanese requirements for each topic ([docs/STANDARDS.md](docs/STANDARDS.
   checklist, count board with RF wand, smoke evacuator and generator, control panel,
   laparoscopy tower, lead shield, contrast injector, washer-disinfectors and sterilisers as
   state machines that gate each other ([docs/INTERACTIONS.md](docs/INTERACTIONS.md));
-* **real 3D equipment everywhere**: every piece of equipment in the hospital (919 placements: the
-  pack's 93 types and ClinicalCraft's built-in ones) is drawn as a model built in Blender from
+* **real 3D equipment everywhere**: every piece of equipment in the hospital (921 placements: the
+  pack's 95 types and ClinicalCraft's built-in ones) is drawn as a model built in Blender from
   its voxel parts: the instruments, anaesthesia workstation, pendants and surgical lights,
   robotic system, PACU beds, sterilisers, the exterior. Screens stay live and interactions are
   unchanged ([docs/MODELS.md](docs/MODELS.md)).
@@ -164,10 +168,10 @@ Design specification, room schedule and screenshots:
 
 ```
 content/
-  catalogs/surgerycraft-or.json      93 equipment types (36 with behaviours), 37 materials (bilingual)
+  catalogs/surgerycraft-or.json      95 equipment types (38 with behaviours), 37 materials (bilingual)
   templates/sc-*.json                16 room templates (ORs, scrub, set-up, PACU, pre-op, changing, …)
   facilities/impf-surgery-hospital.json   IMPF Surgery Hospital
-  assets/models/sc-*.glb             91 equipment models (Blender; MIT), served at /local-assets/models/
+  assets/models/sc-*.glb             93 equipment models (Blender; MIT), served at /local-assets/models/
 .clinicalcraft/skills/impf-*.json    4 workflow skills (time-out, closing counts, CSSD cycle, thoracoscopy set-up)
 docs/SURGICAL_FLOOR.md               design specification · docs/img/ figures
 docs/STANDARDS.md                    SG / EU / US / JP standards matrix and the targets chosen

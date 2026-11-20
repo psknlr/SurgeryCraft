@@ -170,6 +170,11 @@ def or_team(scrub, circulating, anaesthetist):
 
 
 OR_TEAM_9 = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90))
+# A thoracoscopic lung resection has a first assistant, who holds the scope and the sucker: across the table from the
+# surgeon, between the tower and the anaesthetic pendant, facing the table.
+VATS_ASSISTANT = {"id": "assistant", "role": "attending", "position": "assistant-surgeon", "name": L("助手医生", "Assistant surgeon"), "x": num(-0.45), "z": num(-1.15), "rot": 0,
+                  "greeting": L("我扶镜、管吸引器：您看哪儿镜头跟到哪儿，出血时我保持视野、不碰您的压迫。",
+                                "I hold the scope and the sucker: the picture follows where you work, and if it bleeds I keep the view and leave your pressure alone.")}
 
 
 def or_skeleton(canopy, light="surgical-light", table="operating-table"):
@@ -282,7 +287,7 @@ template(
         on_w("positioning", "sc-lateral-positioning-set", 1.0, W9, L("侧卧位体位用具车", "Lateral-positioning aids")),
     ],
     slots=[slot("table", "monitor", 0, -0.3, 90)],
-    staff=OR_TEAM_9,
+    staff=[*OR_TEAM_9, VATS_ASSISTANT],
     zones=[zone("sterile", L("手术间（限制区）", "Operating room (restricted)"), W9, D9, OR_ROLES)],
     caps=OR_CAPS + ["ultrasound", "echocardiography"],
     tags=["surgery", "restricted", "integrated-or", "class-ii", "thoracic", "vats"],

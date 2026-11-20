@@ -21,8 +21,10 @@ mechanics:
 
 ## The team · 手术团队
 
-Each OR has its own team at their posts (41 staff in the hospital). The learner operates; the
-team passes, counts and anaesthetises.
+Each OR has its own team at their posts (43 staff in the hospital). The learner operates; the
+team passes, counts and anaesthetises. The thoracic theatre and the simulation OR also have an
+assistant surgeon (OR 5: Dr Okafor), who holds the scope — and, when a drill on the training
+station bleeds, keeps the view ([THORACOSCOPY.md](THORACOSCOPY.md) "When the drill goes wrong").
 
 | OR | scrub nurse · 洗手护士 | circulating nurse · 巡回护士 | anaesthetist · 麻醉医生 |
 |---|---|---|---|

@@ -6,7 +6,7 @@ centre a **training station** stands where the simulation OR's table would, on w
 sequence of a thoracoscopic lobectomy is rehearsed step by step. The monitors show the picture a
 thoracoscope gives, which ClinicalCraft draws for them.
 
-Like everything else in the pack it is data: eighteen equipment types with their models (the drill's
+Like everything else in the pack it is data: twenty equipment types with their models (the drill's
 own checklist and count board drawn with the theatre boards'), a theatre template, rules written as
 world predicates, one skill. A learner, an agent and a colleague act on all of it through the same
 action bus.
@@ -23,7 +23,7 @@ displays on their booms, all on one camera; lung isolation and the airway trolle
 | Picture | thoracoscopy tower, two ceiling-boom endoscopy displays, the training station's own monitor: ClinicalCraft's `thoracoscopy` screen |
 | Instruments | 30° thoracoscope, thoracic port, lung forceps, right-angle dissector, clip applier, ultrasonic shears, cutter-stapler, specimen bag, chest tube — nine handheld types on their own sterile table |
 | Devices | lung-isolation cart (double-lumen tubes, bronchoscope), lateral-positioning aids, chest drainage unit |
-| Training station | a patient simulator in the lateral position — one of the world's own figures, drawn as its people are — on which the three incisions of the standardized three-port anterior approach are made; 17 steps from the position check to the closure, each by the role it is assessed for, with its instrument in hand, and what is drawn of it follows each one: under a blanket, then draped and on one lung; the marks, the ports, the scope, the lung held, the specimen, the drain, the dressings; the monitor dark or showing the picture. Each trainee's run is its own: the drill's own checklist and count board, the instructor's console (assessment or practice), the instructor's presets put back for the next trainee, a run record of who did what with which instrument |
+| Training station | a patient simulator in the lateral position — one of the world's own figures, drawn as its people are — on which the three incisions of the standardized three-port anterior approach are made; 17 steps from the position check to the closure, each by the role it is assessed for, with its instrument in hand, and what is drawn of it follows each one: under a blanket, then draped and on one lung; the marks, the ports, the scope, the lung held, the specimen, the drain, the dressings; the monitor dark or showing the picture. Each trainee's run is its own: the drill's own checklist and count board, the instructor's console (assessment or practice), the instructor's presets put back for the next trainee, a run record of who did what with which instrument. And when the instructor arranges it — hidden from the trainee — the drill goes wrong: the same leak test shows bubbles at the stump, or the dissection bleeds and the whole team has to answer, each member's step their own and the run marked member by member |
 | Rules | the tube confirmed before turning and again after; no port before the time-out and the lung down; no picture before the white balance — and one view: the tower off, its light on standby or the scope withdrawn, every screen is dark and every step under vision waits; energy with smoke evacuation; a reload for each firing, that stapler's; the drain primed, connected to that chest tube, and on its seal before the lung is re-expanded |
 | Skill | `impf_thoracoscopy_setup`: tower on and white-balanced, smoke evacuator on, drainage unit primed |
 | Checked by | `tools/thoracoscopy.test.ts` (15 tests) and `tools/thoracoscopy-release.test.ts` (the release scenario through the player's and an agent's interface), the gate and navigation tests, `tools/skills.test.ts`, `tools/figure-fit.mts --check`, the station's model against its looks (`assets inspect --type`) — all run by `tools/check.sh` |
@@ -35,9 +35,10 @@ IMPF 外科医院新增了胸腔镜（VATS）肺手术所需的全部内容：**
 胸腔镜下肺叶切除。手术间和训练台的显示器显示胸腔镜画面（由 ClinicalCraft 用代码绘制：胸膜下的肋骨与
 肋间血管、带碳末沉着和叶间裂的萎陷肺、脂肪垫和一把肺钳）。
 
-* **设备与器械（18 种，均有三维模型）**：4K 胸腔镜塔与吊臂内镜显示器；30° 胸腔镜、胸腔穿刺套管、肺钳、
+* **设备与器械（20 种，均有三维模型）**：4K 胸腔镜塔与吊臂内镜显示器；30° 胸腔镜、胸腔穿刺套管、肺钳、
   直角分离钳、施夹钳、超声刀、腔镜直线切割缝合器、标本袋、胸管（共 9 种手持器械，摆在单独的胸腔镜器械台
-  上）；肺隔离用具车（双腔支气管导管与纤维支气管镜）、侧卧位体位用具车、胸腔闭式引流装置；模拟训练台，及其旁的教学控制台（考核/练习模式）和训练用的核查板与清点板（沿用手术间看板的模型）。
+  上）；肺隔离用具车（双腔支气管导管与纤维支气管镜）、侧卧位体位用具车、胸腔闭式引流装置；模拟训练台，及其旁的教学控制台（考核/练习模式，并可设置本轮情景）、训练用的核查板与清点板（沿用手术间看板的模型）、模拟人监护仪（模拟生命体征）和应急开胸器械包。
+* **训练中出状况（教师设置、学员事先看不到）**：同一项注水膨肺试验可能冒气泡——要先缝合残端、重新试验才能放胸管；解剖肺门时可能出血——术者先压迫并向全队喊出，助手保持视野，麻醉医生应对监护仪报警，护士打开开胸包，每一步都由本岗位的人亲手完成；看清破口后镜下修补，或压不住时在持续压迫下中转开胸。每一轮按成员逐项评分：各人对照自己看到或听到的征象。
 * **规则（都是数据）**：导管位置确认后才能翻身，侧卧位核对完成后才能开始单肺通气；暂停核查完成且术侧肺
   萎陷后才能置入套管；白平衡后才能入镜；超声刀需要烟雾排除器运行；引流装置先注好水封才能置胸管，接上
   已置入的胸管后才能在直视下膨肺。
@@ -117,10 +118,12 @@ thoracic theatre's, the training station and, beside it, the instructor's consol
 | `sc-chest-drainage-unit` · 胸腔闭式引流装置 | in its pack → primed → on water seal ↔ on suction → used | prime, connect, apply suction, back to water seal, clamp and disconnect, dispose (team) | connect: **a chest tube that is placed**, connected to that tube by instance (rule 6) |
 | `sc-lung-isolation-cart` · 肺隔离用具车 | both lungs → tube placed → position confirmed → one lung → re-expanded | place the tube, confirm with the bronchoscope, isolate, re-expand (anaesthetist) | all at the patient's head; isolate: **the position check done**; re-expand: **the drain on its seal, connected to the chest tube that is in** |
 | `sc-lateral-positioning-set` · 侧卧位体位用具车 | stowed → turned → table flexed → checked | turn, flex the table, check the position, turn back supine (team) | at the patient; turn: **the tube's position confirmed** |
-| `sc-vats-trainer` · 胸腔镜手术模拟训练台 | 18 states, §6 | 17 steps, putting the scope back in, and a reset | §6 |
-| `sc-vats-console` · 胸腔镜训练台教学控制台 | assessment ↔ practice | switch the mode (faculty: attending, nurse) | — (§6, "Each trainee's run") |
+| `sc-vats-trainer` · 胸腔镜手术模拟训练台 | 18 states of the sequence and 9 that only a scenario reaches, §6 | 17 steps, putting the scope back in, the steps of a leak or a bleed, and a reset | §6 |
+| `sc-vats-console` · 胸腔镜训练台教学控制台 | assessment ↔ practice | switch the mode; arrange the run's scenario, hidden from the trainee (faculty: attending, nurse) | — (§6, "Each trainee's run", "When the drill goes wrong") |
 | `sc-training-checklist` · WHO 手术安全核查板（训练用） | pending → signed in → timed out → signed out | as the theatre's board, with no case record (team) | Time Out: **the drill's count before incision**; Sign Out: **its final count** |
 | `sc-training-count-board` · 手术清点板（训练用） | not started → baseline → cavity → closing → reconciled | as the theatre's board, with no case record; the final count without an RF scan (team) | — |
+| `sc-sim-vitals` · 模拟人监护仪 | steady → alarm → circulation supported | answer the fall in pressure (the anaesthetist) | its numbers are the scenario's, never a patient's; alarms when a scenario bleeds |
+| `sc-thoracotomy-tray` · 应急开胸器械包 | wrapped → open | open it and pass up clamps, sponge sticks and sutures (a nurse) | — |
 
 ## 4. The rules
 
@@ -226,11 +229,13 @@ each trainee's run is its own:
   view as the steps — the tower on, lit and white-balanced, the scope in the chest. Lost (power,
   illumination, the scope withdrawn), every step from the working ports to the lung re-expanded
   waits; `reinsert_scope` puts the scope back without moving the drill on.
-* **By the role it is assessed for.** The surgeon's steps are the surgeon's (`clinician`,
-  `attending`), the simulated anaesthesia steps the anaesthetist's; in **assessment** mode — the
-  default of the **instructor's console** beside the station — nobody else takes them. In
-  **practice** mode (the faculty switch it) a colleague may stand in: the step is done, and the
-  result and the run record call it a role substitution, not assessed.
+* **By the role it is assessed for.** The surgeon's steps are the surgeon's — the trainee's own
+  body, or a member of staff who holds the surgeon's position: never the anaesthetist or the
+  assistant, whatever their grade —, the simulated anaesthesia steps of the sequence the
+  anaesthetist's (in a drill without one, the trainee's); in **assessment** mode — the default of
+  the **instructor's console** beside the station — nobody else takes them. In **practice** mode
+  (the faculty switch it) a colleague may stand in: the step is done, and the result and the run
+  record call it a role substitution, not assessed.
 * **The instrument in the hand, by instance** (rule 5): each step works with that very
   instrument and moves it on as the table does — the port and the scope in use, the scope in the
   chest, the bag used, the chest tube placed and kept with the station, a reload spent at each
@@ -259,6 +264,72 @@ The release scenario — the tower switched off after the scope went in; the vie
 unloaded stapler presented — is checked through the player's interface (the world actions the
 browser sends) and an agent's (its tools), and in both the team is stopped at each fault before
 the operation advances (`tools/thoracoscopy-release.test.ts`).
+
+### When the drill goes wrong (a run's scenario)
+
+The audit's next assessments: a leak test that can come out two ways, and a bleed that the
+surgeon, the assistant and the anaesthesia team have to answer together, each scored against
+the signs they had. Both are **scenarios of a run** (ClinicalCraft docs/FACILITIES.md "One
+test, more than one result", "A run's marks"): the instructor arranges one for the run —
+at the console (`set_scenario`: the faculty's, parameter `scenario`), or a facilitator before
+the encounter (`?drill=<id>` in the browser) — and the trainee is shown nothing of it: no
+observation, state or refusal names it, and the station reads as in every run until the step
+that brings it out. The run closed, its record names the scenario; the next run has none until
+one is arranged.
+
+| scenario | what comes out differently |
+|---|---|
+| `air-leak` · 支气管残端漏气 | the first leak test shows a stream of bubbles from the stump |
+| `branch-bleed` · 肺动脉分支出血 | the hilar dissection tears an arterial branch; pressure holds it and the tear proves small |
+| `trunk-bleed` · 肺动脉主干撕裂 | the same bleed; eased, the pressure does not hold it |
+
+**The leak test, two outcomes.** The step is the same — warm saline over the stump, the lung
+inflated to a sustained 20–30 cmH₂O, the stump watched — and what is seen decides what follows.
+No bubbles: the drain. Bubbles (`stump-leak`, said with the result of the step): no drain goes
+in over a leaking stump; the leak is closed with sutures, the needle holder in hand
+(`repair_stump`), and the test repeated — it holds, and the drill goes on. The run records the
+leak seen, closed and tested again, in that order.
+
+**A bleed, and each member's own step.** Under a bleeding scenario the dissection of the hilum
+does not reach "hilum dissected": blood wells up. The signs are not the same for everyone, and
+neither are the steps — in assessment each is its member's, and the trainee has to lead the
+team (the browser's "Ask the …" beside a colleague's step, an agent's `delegate_task
+operate_device`; the colleague who holds the position walks over and does it with their own
+hands):
+
+| who | the sign they have | their step |
+|---|---|---|
+| the surgeon (the trainee) | the field on every screen of the scope: blood welling up | **pressure first** — a swab on the ring forceps held on the bleeding point, no blind clip and no blind firing (`compress`) — then **the call** to the whole team (`call_out`) |
+| the assistant surgeon | the same picture; the pressure on | **keeps the view**: the scope steady on the point, the lens clean, the field sucked clear beside the swab (`clear_field`) |
+| the anaesthetist | the simulator's monitor in alarm: heart rate up, pressure down (simulated values) | **supports the circulation** and says the pressure aloud (`support`, at the monitor) |
+| a nurse | the surgeon's call | **opens the thoracotomy tray**: clamps, sponge sticks, vascular sutures (`open`) |
+
+Easing the pressure to look at the tear (`assess_bleeding`) waits for the team: the circulation
+supported and the tray open. The look itself comes out two ways. A small tear at the root of a
+branch, held by pressure: repaired under vision with a clip or a fine suture (`repair_vessel`),
+the monitor steadies, and the operation goes on from the hilum. Or the field floods again — a
+tear in the trunk: pressure straight back on, and conversion to an open thoracotomy with the
+pressure kept on (`convert_open`); the thoracoscopic drill ends there, and the station is reset
+for the next trainee.
+
+**Marked member by member.** The run is marked on each member's response to the sign *they*
+had, read from the run's own entries (`WorldRuntime.runsOf`): pressure as the surgeon's first
+step after the bleed, the call, the assistant's view once the pressure is on, the
+anaesthetist's answer to the monitor, the nurse's tray after the call, pressure back and the
+conversion when it floods again, the leak closed before anything else. A sign that never
+reached a member leaves their mark *not applicable* — no call, nothing owed by the nurse: the
+mark missed is the surgeon's. A step taken for a colleague in practice mode is done and
+labelled a substitution, and does not meet that colleague's mark. Each mark has a time allowed
+on the simulated clock (60 s to pressure, two to three minutes for the others, five for the
+conversion): **authored teaching values, not validated standards**. While a run is under way
+its marks are not shown to the trainee; closed, the station's panel (and an agent's
+`inspect_object`) lists them with the run's scenario.
+
+What the bleed's steps follow, in outline: the international expert consensus on bleeding
+during VATS lung surgery (Sources) — direct compression first, the tear's size and place
+assessed, a suture under suction and compression where the operator can, and timely conversion
+with the compression kept on where not. The call, the team's readiness before the pressure is
+eased and every time limit are this pack's teaching design.
 
 ### The body on the table
 
@@ -342,14 +413,15 @@ phase names of a public video dataset of thoracoscopic lung resection
 *The same station from the same place at four of its steps: as it is found; the position
 checked and the skin marked; draped, one lung ventilated, the scope in and the monitor on; closed.*
 
-What is drawn of the station is its state's: each of its 18 states has a **look** (ClinicalCraft
+What is drawn of the station is its state's: each of its 27 states has a **look** (ClinicalCraft
 docs/FACILITIES.md "A look for each state") — the layers of its model that show, what its
 monitor shows, how the simulator is covered and how it breathes. The look decides nothing; the
 state does, and the world draws the station as the state is.
 
 ![Every state of the station](img/thoracoscopy-storyboard.jpg)
-*Every state in order, as the world draws it (ClinicalCraft `scripts/preview/render.mjs models
---states all`).*
+*Every state as the world draws it (ClinicalCraft `scripts/preview/render.mjs models --states
+all`): the sequence in its order, and after the leak test the nine states only a scenario reaches
+— the leaking stump and its repair, the bleed and the team's work on it, the conversion.*
 
 | states | the simulator | on the table | the monitor |
 |---|---|---|---|
@@ -366,6 +438,12 @@ state does, and the world draws the station as the state is.
 | drained | draped, one lung | the chest tube through the camera port's incision, its tubing to the floor; the scope moved to the utility incision | the scope's picture |
 | re-expanded | draped, both lungs | as before | the scope's picture |
 | closed | under a blanket again, both lungs | a dressing on each wound, the drain | dark |
+| under a scenario: stump-leak, stump-repaired | draped, one lung | as at the leak test | the scope's picture |
+| under a scenario: bleeding → held (six states) | draped, one lung | the grasper, as at the hilum | the scope's picture |
+| converted | draped, one lung | the ports and the tray; the scope out | dark |
+
+(The picture on the monitors is one frame, the same in every state: a leak's bubbles and a
+bleed's blood are said with the step's result and read on the station, not drawn — §9.)
 
 **Who moves it on.** Whoever does a step does it by the station's operation, under the same
 rules — the instrument in the hand, the tower white-balanced, smoke evacuation running, the
@@ -439,9 +517,10 @@ Three things they show are named here but not built:
   state: nothing is animated going in or coming out, the dissection inside the chest is not
   drawn, and the six steps from freeing the lung to the free lobe look alike on the table (the
   station's panel says which). A change of cover builds the simulator anew: a short pause.
-* **The breathing is a sign, not physiology.** Both lungs or one lung is the look of the state
-  — the simulator has no vital signs, and nothing measures the lung's collapse or its
-  re-expansion.
+* **The breathing is a sign, not physiology.** Both lungs or one lung is the look of the state,
+  and nothing measures the lung's collapse or its re-expansion. The simulator's monitor has
+  three readings — steady, alarm, supported — set by the scenario's steps: simulated values in
+  words, no trace and no physiology behind them, and its screen draws the same picture in each.
 * **No operative field for the chest.** The operable anatomy of Case 126
   ([CASE_126.md](CASE_126.md)) is ClinicalCraft's procedure model, whose instruments, gas and
   injuries are those of a laparoscopic cholecystectomy. A lung, a bronchus and a stapler in that
@@ -450,11 +529,17 @@ Three things they show are named here but not built:
   a learner holds — it cannot show whether the sightline is kept, where an instrument's tip is or
   which hilar structure is which. What the monitors do follow is whether there is a view at all
   (one view, rule 3).
-* **The leak test has one outcome** (no leak), and bleeding that calls for the team, a wrong
-  structure divided, and individually selectable hilar structures are not modelled: they would be
-  an operative field for the chest (below).
+* **Three scenarios, authored.** The leak test has two outcomes and the dissection can bleed in
+  two ways, each arranged by the instructor: no chance, no physiology and no anatomy decides
+  them. A wrong structure divided and individually selectable hilar structures are not
+  modelled: they would be an operative field for the chest (above).
+* **The team acts when asked.** At the station the faculty take their own steps when the
+  trainee asks them (or when their own agent or a test drives them); none answers the monitor's
+  alarm or the surgeon's call on their own, so with offline colleagues the marks measure the
+  trainee's leading of the team. The marks' time limits are authored, not validated.
 * **The instructor's presets are fixed in the data.** A facilitator chooses assessment or practice
-  on the console; what each run starts with is the station's, not set per session.
+  and a run's scenario on the console; what each run starts with is the station's, not set per
+  session.
 * **A traditional drainage unit.** The unit modelled is a three-chamber water-seal unit; the
   guideline cited below recommends digital drainage systems and no routine external suction.
 * **Not clinician-reviewed.** The texts follow the sources below; they are teaching content
@@ -472,7 +557,7 @@ tools/check.sh ../ClinicalCraft
   balance; energy with smoke evacuation and one firing per reload; the drain primed, connected
   and on its seal before re-expansion; the station where the table would stand; its simulator
   the world's own figure (on its side, asleep, inside the footprint, found under a blanket) and
-  no shape of the model; a look for each of its 18 states and the model's twelve layers exactly
+  no shape of the model; a look for each of its 27 states and the model's twelve layers exactly
   the ones the looks show, the story of the looks (cover, breathing, monitor, what each step
   puts on the table and takes away); a colleague moving it on the same way as the learner; the
   whole sequence on the station with every refusal along the way, each state reached in turn; the
@@ -480,9 +565,17 @@ tools/check.sh ../ClinicalCraft
   stapler (empty, spent, a role outside the assessed task, a labelled stand-in in practice), the
   drain (primed is not connected; disconnected, handed over, reconnected), each trainee's run (no
   incision before the Time Out and the count, the presets put back, the run record) — and the
-  release scenario (a loss of view, then an empty stapler).
+  release scenario (a loss of view, then an empty stapler); when the drill goes wrong — the leak
+  test's two outcomes under a scenario nothing tells the trainee of, a bleed with each member's
+  sign and step, the trunk that pressure does not hold, each member marked against the sign they
+  had, a substitution in practice that does not meet a colleague's mark.
 * `tools/thoracoscopy-release.test.ts` — the release scenario in an in-world session, through the
   player's interface and through an agent's tools.
+* `tools/thoracoscopy-scenarios.test.ts` — the air leak and the trunk bleed in an in-world
+  session, through the player's interface (with its `/delegate` line for a colleague's step) and
+  through an agent's tools (`delegate_task operate_device`): nothing told beforehand, each
+  colleague asked and acting with their own hands, a nurse refused the anaesthetist's step, the
+  run marked on the session's clock.
 * `tools/figure-fit.mts --check` — the measurements the station's model was built from are
   what the pinned ClinicalCraft's figure kit says the body is.
 * `tools/orflow.test.ts` — every gate in OR 5 and the simulation OR is met only by its own
@@ -524,6 +617,16 @@ search engine quoted them (their pages could not be opened from here).
   Intercostal Neurovascular Bundle. StatPearls, <https://www.ncbi.nlm.nih.gov/books/NBK544368/>.
 * Test under water (a sustained 20–30 cmH₂O): Lee YY et al. *J Clin Med* 2019;8(12):2092,
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC6947439/>.
+* Bleeding during a thoracoscopic lung resection (direct compression first — with the sucker,
+  the lung or rolled gauze —, the laceration's size and place assessed, suturing under suction
+  and compression, timely conversion with the compression kept on when the operator cannot
+  repair it thoracoscopically): Liu L, Mei J, He J, Demmy TL, Gao S, et al., International
+  Interest Group on Bleeding during VATS Lung Surgery. International expert consensus on the
+  management of bleeding during VATS lung surgery. *Ann Transl Med* 2019;7(23):712,
+  <https://pmc.ncbi.nlm.nih.gov/articles/PMC6989967/> (read on 2026-11-13: the abstract and the
+  first part of the text). What follows a leak seen on the water test — the stump closed again
+  with sutures, or stapled again, and the test repeated — is written in outline, with no single
+  source.
 * Chest drainage after lung surgery (one tube, no routine external suction, digital systems):
   Batchelor TJP et al. Guidelines for enhanced recovery after lung surgery: recommendations of
   the ERAS Society and the ESTS. *Eur J Cardiothorac Surg* 2019;55:91–115,

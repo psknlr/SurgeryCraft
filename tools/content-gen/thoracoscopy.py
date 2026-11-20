@@ -44,6 +44,11 @@ STAPLER = "sc-endo-stapler"
 CONSOLE = "sc-vats-console"
 TRAINING_CHECKLIST = "sc-training-checklist"
 TRAINING_COUNT = "sc-training-count-board"
+SIM_VITALS = "sc-sim-vitals"
+TRAY = "sc-thoracotomy-tray"
+NEEDLE_HOLDER = "sc-needle-holder"
+LUNG_FORCEPS = "sc-lung-forceps"
+CLIP_APPLIER = "sc-clip-applier"
 
 #: anaesthesia's work on the airway is done at the patient's head (the cart only holds what it takes)
 AT_HEAD = [{"patientWithin": 2.5}]
@@ -432,12 +437,26 @@ eq(CONSOLE, L("胸腔镜训练台教学控制台", "Thoracoscopy training: instr
              "operations": {
                  "set_practice": op("切换为练习模式", "Switch to practice mode", ["assessment"], "practice", [], ["attending", "nurse"], 5),
                  "set_assessment": op("切换为考核模式", "Switch to assessment mode", ["practice"], "assessment", [], ["attending", "nurse"], 5),
+                 # the run's scenario (ClinicalCraft `arms`, parameter `scenario`): set on the station, hidden from the
+                 # trainee — the same leak test then shows bubbles, the same dissection bleeds
+                 "set_scenario": {**op("设置本轮情景（不向学员显示）", "Arrange this run's scenario (not shown to the trainee)", ["assessment", "practice"], None, [], ["attending", "nurse"], 5),
+                                  "arms": {"type": TRAINER, "within": 12}},
              }})
 
 # ------------------------------------------------------------------------------------------------ the simulator
 HOLDING = lambda type_id: {"actorHolding": type_id}  # noqa: E731
-#: what a simulated-anaesthesia step of the station is assessed for (the airway: the anaesthetist)
-ANAESTHESIA = ["attending", "clinician"]
+#: whom the surgeon's steps are assessed for: the trainee's own body (role `clinician`) or a member of staff who holds
+#: the surgeon's position — never the anaesthetist or the assistant, whatever their grade (ClinicalCraft `position`)
+SURGEON_STEP = ["clinician", "surgeon"]
+#: the simulated-anaesthesia steps of the sequence (the airway): the anaesthetist's — in a drill without one the
+#: trainee takes them
+ANAESTHESIA = ["clinician", "anaesthetist"]
+#: the team's own steps when the drill goes wrong: scored member by member, so nobody else's in assessment
+ANAESTHETIST_STEP = ["anaesthetist"]
+ASSISTANT_STEP = ["assistant-surgeon"]
+NURSE_STEP = ["nurse"]
+#: world roles (the rest of what `assessed` may name are staff positions)
+ACTOR_ROLES = {"clinician", "nurse", "radiologist", "pathologist", "lab-tech", "attending", "pharmacist", "receptionist", "paramedic", "porter"}
 #: the instrument a step works with, by instance (ClinicalCraft `uses`): its own state moves as at the table in OR 5
 USED = {
     "sc-thoracoport": {"item": "sc-thoracoport", "from": ["sterile", "in-use"], "to": "in-use"},
@@ -447,6 +466,10 @@ USED = {
     # one firing, one reload: a stapler with no reload in, or a spent one, divides nothing
     STAPLER: {"item": STAPLER, "from": ["loaded"], "to": "fired"},
     "sc-clip-applier": {"item": "sc-clip-applier", "from": ["sterile", "in-use"], "to": "in-use"},
+    # a swab on the ring forceps (a sponge stick): direct pressure on a bleeding point
+    LUNG_FORCEPS: {"item": LUNG_FORCEPS, "from": ["sterile", "in-use"], "to": "in-use"},
+    # sutures through the utility incision: a leaking stump closed, a small tear in a vessel
+    NEEDLE_HOLDER: {"item": NEEDLE_HOLDER, "from": ["sterile", "in-use"], "to": "in-use"},
     "sc-specimen-bag": {"item": "sc-specimen-bag", "from": ["sterile"], "to": "used"},
     # the tube stays in the chest, connected to the station: the drainage unit connects to that one
     CHEST_TUBE: {"item": CHEST_TUBE, "from": ["sterile"], "to": "placed", "link": True},
@@ -463,25 +486,152 @@ DRILL_PRESETS = [
     ("sc-smoke-evacuator", "off"),
     (TRAINING_CHECKLIST, "pending"),  # the Sign In and the Time Out are the trainee's, with the team
     (TRAINING_COUNT, "not-started"),  # the count before the first incision is the trainee's
+    (NEEDLE_HOLDER, "sterile"),     # for a leaking stump or a small tear (the run's scenario decides whether it is needed)
+    (SIM_VITALS, "stable"),         # the simulator's vital signs steady
+    (TRAY, "sealed"),               # the thoracotomy tray wrapped and ready
 ]
 #: the station's states with the scope in the chest (from the look round to the lung re-expanded)
 VISION_STATES = ["explored", "working-ports", "mobilised", "hilum", "vein-divided", "artery-divided", "bronchus-divided", "lobe-free",
-                 "specimen-out", "nodes", "leak-tested", "drained", "re-expanded"]
+                 "specimen-out", "nodes", "leak-tested", "drained", "re-expanded",
+                 # under a scenario: the leaking stump and its repair, the bleed and the team's work on it
+                 "stump-leak", "stump-repaired", "bleeding", "compressed", "field-clear", "tear-seen", "bleeding-again", "held"]
 #: the devices whose operations go into each trainee's run with the station's own
 DRILL_DEVICES = sorted({type_id for type_id, _ in DRILL_PRESETS})
 
 
-def step(zh, en, frm, to, requires=(), seconds=60, assessed=None, uses=None):
-    """A step of the station: offered to the team, taken in assessment mode only by the role it is assessed for (in
-    practice mode another role may stand in: a labelled substitution); `uses`: the instruments it works with."""
-    o = op(zh, en, [frm], to, list(requires), TEAM, seconds)
+def step(zh, en, frm, to, requires=(), seconds=60, assessed=None, uses=None, outcomes=None, sets=None):
+    """A step of the station: offered to the team, taken in assessment mode only by whom it is assessed for — a role
+    or a staff position — (in practice mode someone else may stand in: a labelled substitution); `frm`: the state, or
+    the states, it is offered in; `uses`: the instruments it works with (alternatives: the first in hand);
+    `outcomes`: what it leads to when something holds (ClinicalCraft `outcomes`: the run's scenario, a state);
+    `sets`: other devices it also sets."""
+    o = op(zh, en, [frm] if isinstance(frm, str) else list(frm), to, list(requires), TEAM, seconds)
     if assessed:
-        o["requires"] = [{"any": [{"role": list(assessed)}, near(CONSOLE, "practice", 12)]}, *o.get("requires", [])]
+        roles = [a for a in assessed if a in ACTOR_ROLES]
+        positions = [a for a in assessed if a not in ACTOR_ROLES]
+        who = ([{"role": roles}] if roles else []) + ([{"position": positions}] if positions else [])
+        o["requires"] = [{"any": [*who, near(CONSOLE, "practice", 12)]}, *o.get("requires", [])]
         o["assessed"] = list(assessed)
     if uses:
         o["uses"] = [USED[u] for u in uses]
+    if outcomes:
+        o["outcomes"] = list(outcomes)
+    if sets:
+        o["sets"] = list(sets)
     return o
 
+
+def outcome(when, to=None, zh=None, en=None, sets=None):
+    """One way a step comes out (ClinicalCraft `outcomes`): under `when` it leads to `to`, sets `sets`, and what is
+    seen is said with the result."""
+    out = {"when": list(when)}
+    if to:
+        out["to"] = to
+    if sets:
+        out["sets"] = list(sets)
+    if en:
+        out["result"] = L(zh, en)
+    return out
+
+
+def mark(id, zh, en, by, sign, response, within=None, first=False):
+    """What a run is marked on (ClinicalCraft `runs.marks`): a member of the team, the sign that reached them, the
+    response they owe it. `sign`, `response`: (operation, state it led to or None, device type or None)."""
+    def ref(x):
+        o, to, device = (*x, None, None)[:3]
+        return {"op": o, **({"device": device} if device else {}), **({"to": to} if to else {})}
+    m = {"id": id, "name": L(zh, en), "by": list(by), "sign": ref(sign), "response": ref(response)}
+    if within:
+        m["within"] = within
+    if first:
+        m["first"] = True
+    return m
+
+
+#: The scenarios an instructor may arrange for a run (ClinicalCraft `scenarios`): hidden from the trainee — no
+#: observation, state or refusal shows which — until the run is closed. The texts are the facilitator's.
+SCENARIOS = {
+    "air-leak": {"name": L("支气管残端漏气", "An air leak at the bronchial stump"),
+                 "summary": L("第一次注水膨肺试验时残端冒气泡：学员要看出来、缝合加固残端并重新试验，之后才能放胸管。",
+                              "On the first water test the stump bubbles: the trainee has to see it, close the leak and test again before the drain goes in.")},
+    "branch-bleed": {"name": L("肺动脉分支出血（压迫可控）", "A bleed from a pulmonary artery branch (held by pressure)"),
+                 "summary": L("解剖肺门时肺动脉分支撕裂出血：术者先压迫并向全队喊出，助手保持视野，麻醉医生支持循环，巡回护士打开开胸包；看清是分支根部的小裂口后在镜下修补，继续手术。",
+                              "A branch of the pulmonary artery tears during the hilar dissection: pressure first and a call to the whole team, the assistant keeps the view, the anaesthetist supports the circulation, a nurse opens the thoracotomy tray; the tear proves small, at the root of a branch — repaired under vision, and the operation goes on.")},
+    "trunk-bleed": {"name": L("肺动脉主干撕裂（压迫不能控制）", "A tear in the pulmonary artery trunk (pressure does not hold it)"),
+                       "summary": L("开始与上一情景相同；稍松压迫即再次涌血：立即重新压迫，在持续压迫下中转开胸。",
+                                    "It starts as the other bleed does; when the pressure is eased the field floods again: pressure straight back on, and conversion to an open thoracotomy with the pressure kept on.")},
+}
+BLEEDS = {"scenario": ["branch-bleed", "trunk-bleed"]}
+
+#: What a run is marked on when it goes wrong (ClinicalCraft `runs.marks`): each member against the sign that reached
+#: them — the surgeon and the assistant see the field on the screens, the anaesthetist the simulator's monitor, the
+#: nurse hears the surgeon's call (no call, nothing owed by her: the mark missed is the surgeon's). The time limits are
+#: authored teaching values on the simulated clock, not validated standards.
+MARKS = [
+    mark("pressure-first", "出血后第一步是直接压迫", "Pressure first: after the bleed, the surgeon's next step is direct pressure",
+         SURGEON_STEP, ("dissect_hilum", "bleeding"), ("compress", "compressed"), within=60, first=True),
+    mark("call-out", "术者向全队喊出", "The surgeon says it aloud to the whole team",
+         SURGEON_STEP, ("dissect_hilum", "bleeding"), ("call_out",), within=120),
+    mark("view-kept", "助手在压迫后保持视野", "The assistant keeps the view once the pressure is on: scope steady, lens clean, field sucked clear",
+         ASSISTANT_STEP, ("compress", "compressed"), ("clear_field",), within=120),
+    mark("circulation-supported", "麻醉医生应对监护仪报警", "The anaesthetist answers the monitor's alarm",
+         ANAESTHETIST_STEP, ("dissect_hilum", "bleeding"), ("support", None, SIM_VITALS), within=180),
+    mark("tray-opened", "护士听到呼叫后打开开胸包", "A nurse opens the thoracotomy tray on the surgeon's call",
+         NURSE_STEP, ("call_out",), ("open", None, TRAY), within=180),
+    mark("pressure-back", "再次涌血时立即重新压迫", "Pressure straight back on when it floods again",
+         SURGEON_STEP, ("assess_bleeding", "bleeding-again"), ("compress", "held"), within=60, first=True),
+    mark("converted", "压迫不能控制时及时中转开胸", "Conversion without delay when pressure does not hold it",
+         SURGEON_STEP, ("assess_bleeding", "bleeding-again"), ("convert_open",), within=300),
+    mark("leak-closed", "发现漏气后先修补残端", "The leak closed before anything else",
+         SURGEON_STEP, ("leak_test", "stump-leak"), ("repair_stump",), first=True),
+]
+
+
+# ------------------------------------------------------------------------------------------------ when the drill goes wrong
+# The simulator's own vital signs: a display beside the station whose numbers belong to the drill's scenario, never
+# to a patient (the room's patient monitor shows a case patient's). Steady until a bleeding scenario makes it alarm —
+# the anaesthetist's sign, answered there by the anaesthetist.
+eq(SIM_VITALS, L("模拟人监护仪（模拟生命体征）", "Patient simulator's monitor (simulated vital signs)"), "teaching",
+   L("训练台模拟人的生命体征显示屏：数值由训练情景设定，不是任何患者的监测数据。平稳时在正常范围；出血情景中心率加快、血压下降并报警——这是麻醉医生看到的征象，由麻醉医生在这里处理。",
+     "The vital-signs display of the station's patient simulator: its values belong to the drill's scenario, never to a patient. Steady in the normal range; in a bleeding scenario the heart rate climbs, the pressure falls and it alarms — the sign the anaesthetist has, answered here by the anaesthetist."),
+   (0.5, 0.5, 1.5),
+   casters(0.5, 0.5) + [
+       B("plastic", 0, 0.1, 0, 0.44, 0.04, 0.44), B("chrome", 0, 0.63, 0, 0.04, 1.02, 0.04),
+       B("sc-matte-black", 0, 1.3, 0.02, 0.44, 0.34, 0.08), B("screen-dark", 0, 1.3, 0.064, 0.38, 0.28, 0.006, name="screen"),
+       B("led-green", 0.17, 1.105, 0.062, 0.03, 0.014, 0.006)],
+   usage=L("读数只用于训练。报警时由麻醉医生在这里处理并把血压报给术者；术者要等循环有人支持后才松开压迫。",
+           "Its numbers are for the drill only. When it alarms the anaesthetist answers it here and says the pressure aloud; the surgeon eases the pressure only once the circulation is supported."),
+   interaction="device", solid=False, prompt=L("E · 模拟人监护仪", "E · Simulator's monitor"), screen="text", tags=["simulation", "teaching", "thoracic", "monitoring"],
+   behavior={"initial": "stable",
+             "states": {"stable": st("平稳：心率 76 次/分，血压 118/72 mmHg，SpO₂ 98%（模拟值）", "steady: HR 76 /min, BP 118/72 mmHg, SpO₂ 98 % (simulated)"),
+                        "falling": st("报警：心率 128 次/分，血压 78/44 mmHg（模拟值）", "alarm: HR 128 /min, BP 78/44 mmHg (simulated)"),
+                        "supported": st("循环支持中：加快输液、已叫血，血压 96/58 mmHg（模拟值）", "circulation supported: fluids running, blood called for — BP 96/58 mmHg (simulated)")},
+             "operations": {
+                 "support": step("（模拟麻醉）处理血压下降：纯氧、加快输液、叫血并核对、备好升压药，并把血压报给术者",
+                                 "(Simulated anaesthesia) answer the fall in pressure: 100 % oxygen, fluids wide open, blood called for and checked, a vasopressor drawn up — and say the pressure aloud to the surgeon",
+                                 "falling", "supported", [], 60, assessed=ANAESTHETIST_STEP),
+             }})
+
+# The tray kept ready for a conversion: opened by a nurse on the surgeon's call.
+eq(TRAY, L("应急开胸器械包（训练用）", "Emergency thoracotomy tray (training)"), "teaching",
+   L("中转开胸用的应急器械包，包好放在小推车上备用：肋骨撑开器、血管阻断钳、卵圆钳和纱布球、血管缝线。胸腔镜肺手术出血时由护士打开，供压迫、阻断和开胸使用。",
+     "The tray kept ready for a conversion, wrapped on its own small trolley: rib spreader, vascular clamps, ring forceps with swabs, vascular sutures. When a thoracoscopic lung operation bleeds a nurse opens it — for pressure, for clamping, for the open chest."),
+   (0.6, 0.45, 0.95),
+   casters(0.6, 0.45) + [
+       *[B("chrome", sx * 0.26, 0.47, sz * 0.185, 0.03, 0.74, 0.03) for sx in (-1, 1) for sz in (-1, 1)],
+       B("steel", 0, 0.3, 0, 0.56, 0.02, 0.41), B("steel", 0, 0.84, 0, 0.58, 0.02, 0.43),
+       B("blue", 0, 0.9, 0, 0.5, 0.1, 0.36), B("white", 0.12, 0.951, 0.05, 0.14, 0.002, 0.08)],
+   usage=L("术者喊出出血后由护士打开；术者要等它打开后才松开压迫查看破口，中转开胸也要用它。",
+           "A nurse opens it on the surgeon's call; the surgeon eases the pressure to look at the tear only once it is open, and a conversion needs it."),
+   interaction="device", solid=False, prompt=L("E · 应急开胸包", "E · Thoracotomy tray"), tags=["simulation", "teaching", "thoracic"],
+   behavior={"initial": "sealed",
+             "states": {"sealed": st("包装完好，备用", "wrapped and ready"),
+                        "open": st("已打开：撑开器、血管阻断钳、卵圆钳纱布球和血管缝线已备好", "open: spreader, vascular clamps, sponge sticks and vascular sutures laid out")},
+             "operations": {
+                 "open": step("打开应急开胸包，把血管阻断钳、卵圆钳纱布球和血管缝线递上台",
+                              "Open the thoracotomy tray and pass up vascular clamps, sponge sticks and vascular sutures",
+                              "sealed", "open", [], 60, assessed=NURSE_STEP),
+             }})
 
 # The body on the station's table is the world's own figure (ClinicalCraft docs/FACILITIES.md "A body drawn with
 # equipment"), not a part of the model: on its right side, the left side up, asleep, over a table flexed 9° each
@@ -542,6 +692,13 @@ TRAINER_LOOKS = {
     "specimen-out": look(IN_THE_CHEST + ["specimen"], "thoracoscopy", ONE_LUNG),
     "nodes": look(IN_THE_CHEST + ["retractor", "specimen"], "thoracoscopy", ONE_LUNG),
     "leak-tested": look(IN_THE_CHEST + ["specimen"], "thoracoscopy", ONE_LUNG),
+    # under the air-leak scenario: the stump under water bubbling, then closed again and waiting for the second test
+    "stump-leak": look(IN_THE_CHEST + ["specimen"], "thoracoscopy", ONE_LUNG),
+    "stump-repaired": look(IN_THE_CHEST + ["specimen"], "thoracoscopy", ONE_LUNG),
+    # under a bleeding scenario: the lung held, the team at work — and, converted, the scope's picture gone
+    **{state: look(IN_THE_CHEST + ["retractor"], "thoracoscopy", ONE_LUNG)
+       for state in ("bleeding", "compressed", "field-clear", "tear-seen", "bleeding-again", "held")},
+    "converted": look(["lines", "camera-port", "working-ports", "mayo"], manikin=ONE_LUNG),
     # the drain through the camera port's incision, watched from the utility incision; then the lung up again
     "drained": look(["lines", "working-ports", "chest-tube", "scope-utility", "mayo", "specimen"], "thoracoscopy", ONE_LUNG),
     "re-expanded": look(["lines", "working-ports", "chest-tube", "scope-utility", "mayo", "specimen"], "thoracoscopy", TWO_LUNGS),
@@ -584,7 +741,9 @@ eq(TRAINER, L("胸腔镜手术模拟训练台", "Thoracoscopy (VATS) training st
    screen_needs=view(7),
    behavior={"initial": "ready",
              # each trainee's run is its own: the station's steps and the drill's devices, in order, from reset to reset
-             "runs": {"with": DRILL_DEVICES, "within": 12},
+             "runs": {"with": DRILL_DEVICES, "within": 12, "marks": MARKS},
+             # what the instructor may arrange for a run, hidden from the trainee (the console's `set_scenario`)
+             "scenarios": SCENARIOS,
              "states": {state: {**spec, "look": TRAINER_LOOKS[state]} for state, spec in {
                  "ready": st("待训练", "ready"),
                  "positioned": st("体位已核对（侧卧、腋下垫、托臂、折床）", "position checked (lateral, axillary roll, arm support, table flexed)"),
@@ -601,6 +760,15 @@ eq(TRAINER, L("胸腔镜手术模拟训练台", "Thoracoscopy (VATS) training st
                  "specimen-out": st("标本已装袋取出", "specimen out in its bag"),
                  "nodes": st("淋巴结已清扫", "lymph nodes taken"),
                  "leak-tested": st("注水膨肺试验无漏气", "no leak under water"),
+                 "stump-leak": st("注水膨肺试验：支气管残端冒气泡（漏气）", "under water, bubbles from the bronchial stump: an air leak"),
+                 "stump-repaired": st("残端已缝合加固，待再次试验", "the stump closed again with sutures, to be tested again"),
+                 "bleeding": st("肺动脉分支出血：术野涌血", "bleeding from a branch of the pulmonary artery: blood wells up in the field"),
+                 "compressed": st("卵圆钳夹纱布球直接压迫，出血暂时压住", "direct pressure on with a swab on the ring forceps: the bleeding held for now"),
+                 "field-clear": st("术野已吸净、镜头已擦清，压迫未松", "the field sucked clear and the lens clean, the pressure still on"),
+                 "tear-seen": st("看清破口：分支根部的小裂口，压迫可以控制", "the tear seen: a small one at the root of a branch, held by pressure"),
+                 "bleeding-again": st("一松压迫即再次涌血：主干撕裂，不宜在镜下修补", "it floods again as soon as the pressure is eased: a tear in the trunk, not for a thoracoscopic repair"),
+                 "held": st("已重新压迫并持续压住，准备中转开胸", "pressure back on and kept on, ready to convert"),
+                 "converted": st("已在持续压迫下中转开胸：本轮腔镜训练到此结束", "converted to an open thoracotomy with the pressure kept on: the thoracoscopic drill ends here"),
                  "drained": st("胸管已置入", "chest tube in"),
                  "re-expanded": st("肺已在直视下复张", "lung re-expanded under vision"),
                  "closed": st("已关胸", "closed"),
@@ -618,10 +786,10 @@ eq(TRAINER, L("胸腔镜手术模拟训练台", "Thoracoscopy (VATS) training st
                                            "Camera port: low and anterior, at about the level of the top of the diaphragm, in front of the hilum and the phrenic nerve (1 cm); in over the upper border of the lower rib, a finger sweep, then the port (after the count before incision and the Time Out)",
                                            "lung-down", "camera-port",
                                            [near(TRAINING_CHECKLIST, ["timed-out", "signed-out"], 12), near(TRAINING_COUNT, ["baseline", "cavity", "closing", "reconciled"], 12)],
-                                           assessed=SURGEON, uses=["sc-thoracoport"]),
+                                           assessed=SURGEON_STEP, uses=["sc-thoracoport"]),
                  "explore": step("入镜探查：胸膜、肺、膈肌和纵隔，有无粘连、积液和未预料的病变",
                                  "Scope in and look round: pleura, lung, diaphragm and mediastinum — adhesions, fluid, anything unexpected",
-                                 "camera-port", "explored", [SCOPE_READY], 90, assessed=SURGEON, uses=[SCOPE]),
+                                 "camera-port", "explored", [SCOPE_READY], 90, assessed=SURGEON_STEP, uses=[SCOPE]),
                  # the scope back in through its port (withdrawn to clean the lens, or for a white balance after the
                  # tower lost power): the step the drill is at stays — only the view comes back
                  "reinsert_scope": {**op("经观察孔重新入镜", "Put the scope back in through the camera port", VISION_STATES, None, [SCOPE_READY], TEAM, 20),
@@ -629,40 +797,79 @@ eq(TRAINER, L("胸腔镜手术模拟训练台", "Thoracoscopy (VATS) training st
                  # every step from here to the lung re-expanded is done under vision: the view must be there (`view`)
                  "place_working_ports": step("镜下直视建立操作口：第 4 肋间、背阔肌前缘之前约 5 cm 的操作口（放切口保护套，不撑开肋骨），和与观察孔同一水平、更靠后（肩胛骨正下方）的 1.5 cm 操作孔；从胸腔内看着器械尖端穿入",
                                              "Working incisions under vision: the utility incision of about 5 cm in the 4th space just in front of latissimus dorsi (a wound protector, no rib spreading) and the 1.5 cm port at the camera port's level further back, straight down from the scapula — watch each tip come through from inside",
-                                             "explored", "working-ports", VIEW, 120, assessed=SURGEON),
+                                             "explored", "working-ports", VIEW, 120, assessed=SURGEON_STEP),
                  "free_adhesions": step("超声刀松解粘连、打开下肺韧带", "Free the adhesions and divide the pulmonary ligament with the ultrasonic shears",
-                                        "working-ports", "mobilised", [*VIEW, SMOKE], 180, assessed=SURGEON, uses=["sc-ultrasonic-shears"]),
+                                        "working-ports", "mobilised", [*VIEW, SMOKE], 180, assessed=SURGEON_STEP, uses=["sc-ultrasonic-shears"]),
+                 # under a bleeding scenario the same dissection tears an arterial branch: the field fills and the
+                 # simulator's monitor alarms — each member's sign (docs/THORACOSCOPY.md "When the drill goes wrong")
                  "dissect_hilum": step("打开纵隔胸膜，解剖肺门：直角钳游离静脉、动脉分支和支气管，逐一套带",
                                        "Open the mediastinal pleura and dissect the hilum: free the vein, the arterial branches and the bronchus with the right-angle dissector and pass a loop round each",
-                                       "mobilised", "hilum", VIEW, 300, assessed=SURGEON, uses=["sc-endo-dissector"]),
+                                       "mobilised", "hilum", VIEW, 300, assessed=SURGEON_STEP, uses=["sc-endo-dissector"],
+                                       outcomes=[outcome([BLEEDS], "bleeding", "直角钳从动脉分支后方穿过时突然涌血，术野很快变红；模拟人监护仪报警。",
+                                                         "As the dissector passes behind an arterial branch, blood suddenly wells up and the field turns red; the simulator's monitor alarms.",
+                                                         sets=[{"type": SIM_VITALS, "to": "falling", "within": 12}])]),
+                 # pressure first — never a blind clip or a blind firing; easing it again later, the same step holds it
+                 "compress": step("直接压迫：卵圆钳夹纱布球压住出血点——不盲目上夹、不盲目击发",
+                                  "Direct pressure: a swab on the ring forceps held on the bleeding point — no blind clip, no blind firing",
+                                  ["bleeding", "bleeding-again"], "compressed", VIEW, 20, assessed=SURGEON_STEP, uses=[LUNG_FORCEPS],
+                                  outcomes=[outcome([{"state": "bleeding-again"}], "held")]),
+                 "call_out": step("向全队喊出：肺动脉出血，正在压迫——麻醉：备血、加快输液；巡回护士：打开开胸包，备血管阻断钳和缝线，呼叫上级医生",
+                                  "Say it aloud to the whole team: bleeding from the pulmonary artery, pressure on — anaesthesia: blood and fluids; circulating nurse: open the thoracotomy tray, vascular clamps and sutures ready, call a senior surgeon",
+                                  ["bleeding", "compressed", "field-clear", "bleeding-again", "held"], None, [], 10, assessed=SURGEON_STEP),
+                 "clear_field": step("（助手）扶稳镜头对准出血点、擦清镜头，用吸引器在纱布球旁吸净术野——不要把纱布球吸走或拨开",
+                                     "(Assistant) hold the scope steady on the bleeding point, clean the lens and suck the field clear beside the swab — never pull the swab away",
+                                     "compressed", "field-clear", VIEW, 30, assessed=ASSISTANT_STEP),
+                 # the same look comes out two ways: a small tear that pressure holds, or a trunk that floods again
+                 "assess_bleeding": step("在吸引下稍松压迫，看清破口的大小和位置（团队就绪后才松：麻醉医生已在支持循环，开胸包已打开）",
+                                         "Ease the pressure under suction and look at the tear, its size and where it is — only with the team ready: the anaesthetist supporting the circulation, the thoracotomy tray open",
+                                         "field-clear", "tear-seen", [*VIEW, near(SIM_VITALS, "supported", 12), near(TRAY, "open", 12)], 30, assessed=SURGEON_STEP,
+                                         outcomes=[outcome([{"scenario": "trunk-bleed"}], "bleeding-again", "压迫一松，血立刻又涌满术野：裂口在主干上。",
+                                                           "As soon as the pressure eases the field floods again: the tear is in the trunk."),
+                                                   outcome([{"scenario": "branch-bleed"}], None, "破口约 2 mm，在分支根部；重新压上即可控制。",
+                                                           "A tear of about 2 mm at the root of a branch; pressure controls it again.")]),
+                 "repair_vessel": step("镜下修补：逐步松开压迫，在分支根部上夹闭合裂口，或用细线缝合（在吸引和压迫下缝合）；确认无活动性出血",
+                                       "Repair under vision: ease the pressure a little at a time and close the tear with a clip across the root of the branch, or a fine suture (sutured under suction and pressure); see that it is dry",
+                                       "tear-seen", "hilum", VIEW, 240, assessed=SURGEON_STEP, uses=[CLIP_APPLIER, NEEDLE_HOLDER],
+                                       sets=[{"type": SIM_VITALS, "to": "stable", "within": 12}]),
+                 "convert_open": step("中转开胸：全程保持压迫（由助手压住纱布球），开胸后在直视下控制肺动脉近端",
+                                      "Convert to an open thoracotomy with the pressure kept on throughout (the assistant holds the swab), and control the artery proximally under direct vision",
+                                      "held", "converted", [near(TRAY, "open", 12), near(SIM_VITALS, "supported", 12)], 120, assessed=SURGEON_STEP),
                  "divide_vein": step("切断下肺静脉：血管钉仓，钳口内只有静脉、尖端完全穿出后击发", "Divide the inferior pulmonary vein: a vascular reload; fire only with the vein alone in the jaws and the tip clear beyond it",
-                                     "hilum", "vein-divided", VIEW, 120, assessed=SURGEON, uses=[STAPLER]),
+                                     "hilum", "vein-divided", VIEW, 120, assessed=SURGEON_STEP, uses=[STAPLER]),
                  "divide_artery": step("切断肺动脉分支：血管钉仓；细小分支用结扎夹", "Divide the arterial branches: vascular reloads; clips for the small ones",
-                                       "vein-divided", "artery-divided", VIEW, 180, assessed=SURGEON, uses=[STAPLER, "sc-clip-applier"]),
+                                       "vein-divided", "artery-divided", VIEW, 180, assessed=SURGEON_STEP, uses=[STAPLER, "sc-clip-applier"]),
                  "divide_bronchus": step("切断下叶支气管：缝合器夹闭在预定位置后，先请麻醉医生膨肺，确认余肺通气，再击发",
                                          "Divide the lower lobe bronchus: close the stapler where it is to fire, have the anaesthetist inflate — the lobe that stays must ventilate — then fire",
-                                         "artery-divided", "bronchus-divided", VIEW, 120, assessed=SURGEON, uses=[STAPLER]),
+                                         "artery-divided", "bronchus-divided", VIEW, 120, assessed=SURGEON_STEP, uses=[STAPLER]),
                  "complete_fissure": step("切割缝合器切开叶间裂，肺叶游离", "Complete the fissure with the stapler: the lobe is free",
-                                          "bronchus-divided", "lobe-free", VIEW, 120, assessed=SURGEON, uses=[STAPLER]),
+                                          "bronchus-divided", "lobe-free", VIEW, 120, assessed=SURGEON_STEP, uses=[STAPLER]),
                  "retrieve_specimen": step("标本装袋，经操作口取出", "Bag the specimen and bring it out through the utility incision",
-                                           "lobe-free", "specimen-out", VIEW, 90, assessed=SURGEON, uses=["sc-specimen-bag"]),
+                                           "lobe-free", "specimen-out", VIEW, 90, assessed=SURGEON_STEP, uses=["sc-specimen-bag"]),
                  "take_nodes": step("超声刀清扫肺门与纵隔淋巴结", "Take the hilar and mediastinal lymph nodes with the ultrasonic shears",
-                                    "specimen-out", "nodes", [*VIEW, SMOKE], 300, assessed=SURGEON, uses=["sc-ultrasonic-shears"]),
-                 "leak_test": step("注温生理盐水浸没支气管残端，请麻醉医生膨肺并维持 20–30 cmH₂O：无气泡", "Cover the bronchial stump with warm saline and have the anaesthetist inflate the lung to a sustained 20–30 cmH₂O: no bubbles",
-                                   "nodes", "leak-tested", VIEW, 90, assessed=SURGEON),
+                                    "specimen-out", "nodes", [*VIEW, SMOKE], 300, assessed=SURGEON_STEP, uses=["sc-ultrasonic-shears"]),
+                 # one test, two results (the 2026-11-12 audit: it always read "no leak"): what is seen decides what follows —
+                 # under the air-leak scenario the first test shows bubbles at the stump; closed again, it holds
+                 "leak_test": step("注温生理盐水浸没支气管残端，请麻醉医生膨肺并维持 20–30 cmH₂O，观察残端有无气泡",
+                                   "Cover the bronchial stump with warm saline, have the anaesthetist inflate the lung to a sustained 20–30 cmH₂O, and watch the stump for bubbles",
+                                   ["nodes", "stump-repaired"], "leak-tested", VIEW, 90, assessed=SURGEON_STEP,
+                                   outcomes=[outcome([{"scenario": "air-leak"}, {"state": "nodes"}], "stump-leak", "每次膨肺，残端都冒出一串气泡：漏气。",
+                                                     "With each inflation a stream of bubbles rises from the stump: an air leak.")]),
+                 "repair_stump": step("修补漏气的残端：经操作口用持针器间断缝合加固（残端够长时也可在近端重新切割缝合），然后重新试验",
+                                      "Close the leak at the stump: interrupted sutures with the needle holder through the utility incision (or staple again nearer its origin if the stump is long enough) — then test again",
+                                      "stump-leak", "stump-repaired", VIEW, 180, assessed=SURGEON_STEP, uses=[NEEDLE_HOLDER]),
                  # one tube through the camera port, watched from the utility incision; the unit primed beside the station
                  "place_drain": step("经观察孔置入一根胸管，镜下确认位置", "One chest tube through the camera port, its position confirmed under vision",
-                                     "leak-tested", "drained", [*VIEW, near(DRAINAGE, ["primed", "water-seal", "suction"], 6)], 90, assessed=SURGEON, uses=[CHEST_TUBE]),
+                                     "leak-tested", "drained", [*VIEW, near(DRAINAGE, ["primed", "water-seal", "suction"], 6)], 90, assessed=SURGEON_STEP, uses=[CHEST_TUBE]),
                  # the lung comes up only with the drain on its seal: the unit connected to the tube in this chest
                  "re_expand": step("（模拟麻醉）直视下缓慢膨肺，确认各肺叶复张，恢复双肺通气（引流装置已接上这根胸管、水封）",
                                    "(Simulated anaesthesia) re-expand the lung slowly under vision, see every lobe come up: both lungs ventilated again (the drainage unit connected to this chest tube, on its seal)",
                                    "drained", "re-expanded", [*VIEW, {"linked": {"type": DRAINAGE, "state": ["water-seal", "suction"], "via": CHEST_TUBE}}],
                                    assessed=ANAESTHESIA),
                  "close": step("逐层关闭切口（需关闭体腔前清点完成）", "Close in layers (after the count before closing the cavity)",
-                               "re-expanded", "closed", [near(TRAINING_COUNT, ["cavity", "closing", "reconciled", "excluded"], 12)], 180, assessed=SURGEON),
+                               "re-expanded", "closed", [near(TRAINING_COUNT, ["cavity", "closing", "reconciled", "excluded"], 12)], 180, assessed=SURGEON_STEP),
                  # the next trainee: the station reset and the instructor's presets put back — a run of their own
                  "reset": {**op("下一位学员：复位训练台，器械、引流装置、核查与清点按教师预设复位", "Next trainee: reset the station, and the instruments, the drainage unit, the checklist and the count to the instructor's presets",
-                                ["closed"], "ready", [], TEAM, 30),
+                                ["closed", "converted"], "ready", [], TEAM, 30),
                            "sets": [{"type": type_id, "to": state, "within": 12} for type_id, state in DRILL_PRESETS],
                            "unlink": True, "newRun": True},
              }})

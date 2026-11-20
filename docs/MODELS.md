@@ -1,7 +1,7 @@
 # Equipment models · 设备模型
 
 All equipment in the IMPF Surgery Hospital is drawn as 3D models instead of voxel boxes:
-919 placements. That is the pack's 93 types (510 placements) and the 63 ClinicalCraft built-in types
+921 placements. That is the pack's 95 types (512 placements) and the 63 ClinicalCraft built-in types
 the hospital places (409), whose models ship with ClinicalCraft. Every model was built in
 Blender with ClinicalCraft's Blender bridge (ClinicalCraft
 [docs/BLENDER.md](https://github.com/psknlr/ClinicalCraft/blob/main/docs/BLENDER.md)), in its
@@ -9,14 +9,14 @@ type's own frame, from the type's voxel parts. Working heights, screens and the 
 things are put on stay where the world expects them, so every interaction works as before.
 The voxel parts remain the fallback, and the collider and aim box are still the footprint.
 
-> IMPF 外科医院中的全部设备（919 处摆放）都改用三维模型绘制：本内容包的 93 种设备（510 处）
+> IMPF 外科医院中的全部设备（921 处摆放）都改用三维模型绘制：本内容包的 95 种设备（512 处）
 > 和医院用到的 63 种 ClinicalCraft 内置设备（409 处，模型随 ClinicalCraft 提供）。每个模型都用
 > ClinicalCraft 的 Blender 桥接，在该设备类型自身的坐标系中、依据其体素部件在 Blender 中制作，
 > 工作高度、屏幕位置和放置物品的台面都与原来一致，所有交互不变；体素部件仍是后备，碰撞体与
 > 瞄准框仍是占地范围。
 
-![The pack's 91 models](img/models-sheet.jpg)
-*The pack's 91 models as the world draws them (ClinicalCraft `scripts/preview/render.mjs models`); the green quads
+![The pack's 93 models](img/models-sheet.jpg)
+*The pack's 93 models as the world draws them (ClinicalCraft `scripts/preview/render.mjs models`); the green quads
 are where the world draws its live screens.*
 
 In the hospital, in `clinicalcraft serve`: the first three figures put the voxel parts (left) beside the models
@@ -65,7 +65,8 @@ ultrasonic shears, cutter-stapler, specimen bag and chest tube, the drainage uni
 cart, the positioning aids, the training station (the table and everything that holds a body on
 its side — the body itself is the world's own figure) and the instructor's console beside it. The
 drill's own checklist and count board are the theatre boards with no case record, and they are drawn
-with those boards' models: 93 types, 91 models. The other 48 are refined from
+with those boards' models: 95 types, 93 models. The other 50 — the simulator's monitor and the
+thoracotomy tray of the drill's scenarios among them — are refined from
 their voxel parts by ClinicalCraft's `clinicalcraft_refine`:
 - boxes get rounded edges, and thin bars and poles become cylinders;
 - small floor cubes become casters or glides;
@@ -73,7 +74,7 @@ their voxel parts by ClinicalCraft's `clinicalcraft_refine`:
 - each screen gets a dark housing for the live display;
 - foliage becomes rounded blobs.
 
-The pack's models total 187,440 triangles in 10.0 MB; none draws more than 9,000 triangles at a
+The pack's models total 190,252 triangles in 10.2 MB; none draws more than 9,000 triangles at a
 time and the newer builders stay under 5,000 (ClinicalCraft docs/BLENDER.md "Triangles") — but for
 three of the thoracoscopy models, which carry more: the tower (7,348), the lung-isolation cart
 (5,420) and the training station, whose model is in layers drawn step by step — 4,184 triangles

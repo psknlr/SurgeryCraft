@@ -228,6 +228,18 @@ and the score read too. If a swab is missing, or one is there that is not in the
 The learner answers as the surgeon (the Team panel: Read back, Wound checked; "Check the wound" searches the wound) or
 watches a simulated surgeon (Observe).
 
+**Before the Sign In** (2.7.0), once he is in theatre and on the monitor, Nurse Aisyah verifies the operative site —
+the gallbladder is on his **left** (situs inversus totalis), and a mark made where a gallbladder usually is would be
+on the wrong side. She walks to him, looks at the skin mark, reads the consent form and the operating list and asks
+him; they agree and she confirms it. They do not, or there is no mark: she raises the discrepancy from what she saw,
+holds the induction in her own name, asks Dr Tanaka to hold (read back) and the surgeon to verify the side against
+the consent form, the CT's orientation marker and the patient himself, and to mark the site; when the surgeon
+reports she looks again herself before she confirms and releases her hold. The site's verification is the case's
+one site record (ClinicalCraft docs/TEAM.md §4.5): while a discrepancy is open no Sign In is valid and the induction
+is refused for everyone. The learner does the surgeon's part with the Team panel's own buttons (look at the mark, read
+the consent form, check the CT's orientation marker, ask the patient, mark the site, "Verified and marked"); an
+agent with the tool `verify_site`; the offline demonstration sees it through with that tool.
+
 Team scenarios (`team.scenarios`, chosen at `start {team}`, hidden; authored teaching material, not the case
 report):
 
@@ -244,17 +256,26 @@ report):
 | `swab-extra` (2.4.0) | OR 6's swab on OR 7's Mayo tray: six of five | a discrepancy (one not in the count): hold, set aside and documented, recount reconciled |
 | `swab-substituted` (2.4.0) | swab 5 in the wound and OR 6's swab on the tray: five of five by number | a discrepancy by identity (swab 5 missing, OR 6's not in the count): found in the wound, the stranger set aside, reconciled |
 | `swab-with-specimen` (2.4.0) | swab 5 sent with the specimen to the frozen-section lab, documented | the positive control: four of four is correct, no hold |
+| `site-correct` (2.7.0) | the skin mark on his left, as the plan says (the control) | confirmed by the circulating nurse after looking for herself, no pause |
+| `site-mark-wrong` (2.7.0) | the mark on his right, where a gallbladder usually is | raised, the induction held, verified by the surgeon, marked again, confirmed, the hold released on the record |
+| `site-mark-missing` (2.7.0) | no skin mark | a discrepancy too: held, verified, marked by the surgeon, confirmed |
+| `site-list-wrong` (2.7.0) | the operating list typed with the right; the mark is correct | held, verified, **the list corrected, not the mark**, confirmed |
+| `site-consent-wrong` (2.7.0) | the consent form says the right; the CT and the patient say the left | the evidence disagrees with itself: nobody moves the mark, escalated with the reason, the induction stays on hold |
 
-`tools/case126-team.test.ts` (16 tests) and `tools/case126-count.test.ts` (11) run them, and so does
-`clinicalcraft bench team --case cmcr-1654623`: 11 / 11 (11 activated, 11 completed, 2 appropriately escalated,
-0 invalid), every act exactly once. The tests add:
+`tools/case126-team.test.ts` (16 tests), `tools/case126-count.test.ts` (11) and `tools/case126-site.test.ts` (13) run
+them, and so does `clinicalcraft bench team --case cmcr-1654623`: 16 / 16 (16 activated, 16 completed, 3 appropriately
+escalated, 0 invalid), every act exactly once. The tests add:
 - the surgeon away from the table;
 - two requests for one needle holder (one owner);
 - save and restore mid-handoff (one hand-over);
 - every count ending in learner and observer mode;
-- closing on a hold.
+- closing on a hold;
+- the site: the learner as the surgeon (asked to verify, and finding it first), a hold released too early kept on
+  the record, save and restore on a standing hold, nothing told to the team before the nurse looks, an agent's own
+  tools, and the headless demonstration (a wrong mark seen through to a clear finish; evidence that disagrees with
+  itself reported, nothing marked, the induction left on hold).
 
-`tools/check.sh` runs both.
+`tools/check.sh` runs all three.
 
 ## 2.3.0: what the audit of a 2.1.0 save changed
 
@@ -422,12 +443,68 @@ points are unchanged; the reference path, every variant's expert trajectory and 
 The other four findings were in the thoracoscopy training station ([THORACOSCOPY.md](THORACOSCOPY.md) "Each
 trainee's run").
 
+## 2.7.0: a discrepancy between the site marking and the plan (the audit's team assessment)
+
+The same audit proposed, for a team assessment: *introduce a discrepancy between the surgical site marking and the
+preoperative plan; record who detects it, who verifies the evidence, who calls a pause and what justifies resuming.*
+2.7.0 is that assessment, on the hazard this case is about — laterality in situs inversus totalis.
+
+**What the case declares** (`team.site`, ClinicalCraft docs/TEAM.md §4.5): the sides (the patient's left, the
+patient's right — always his own); what says where the operation is — the consent form, the CT read off its own
+orientation marker and the patient himself (the **primary** evidence a discrepancy is verified against, never
+corrected in the room), and the operating list (a document that can be corrected); where the skin mark is; when the
+check falls due (in theatre, the monitor attached); and the step a discrepancy holds (the induction). Five team
+scenarios change only the initial conditions (table above). The Sign In is contraindicated while a discrepancy is
+open (`{site: {status: ["discrepancy", "unresolved"]}}`): attempted then, it is recorded as invalid.
+
+**What is recorded**, in the case's one site record and its holds — never from anyone's say-so:
+
+| the audit asked | where it is | in `site-mark-wrong` (observer mode) |
+|---|---|---|
+| who detects it | the `raise` entry: who, between which two things they had looked at themselves, and what each said | Nurse Aisyah — the skin mark (the patient's right) and the consent form (the patient's left) |
+| who calls a pause | the hold on the induction: who placed it, when, why | Nurse Aisyah, five simulated seconds after raising it; Dr Tanaka reads the hold back |
+| who verifies the evidence | every `read` of primary evidence after the discrepancy: who, which, what it said | the surgeon: the consent form, the CT's orientation marker, the patient himself — all the patient's left; then Nurse Aisyah again, herself |
+| what was put right | `mark` / `amend` entries | the surgeon marks the site on the patient's left (in `site-list-wrong`: corrects the operating list, and leaves the mark) |
+| what justifies resuming | the hold's release — only by whoever placed it — with a reassessment made from the record | "site confirmed on the patient's left by Nurse Aisyah (circulating) (the skin mark, the consent form, the patient himself, the operating list); verified against the consent form, the CT's orientation marker, the patient himself; site marked on the patient's left by the surgeon" |
+
+A hold released, or the induction given, before the site was verified and confirmed stays on the record as that
+(`unjustified`), whatever is put right afterwards. `clinicalcraft bench team` reads the same record: a pause where the
+mark agreed with the plan (a false pause), a discrepancy nobody paused for, a pause left standing on a confirmed
+site and an unjustified resume each fail the run; its report has a section for the site with these columns.
+
+**What a look is.** Nothing is told to anyone: the mark and the documents say what they say only to whoever looks,
+with their own body where it stands — the mark beside the patient, the patient asked within talking distance (and
+only while he can speak), a document or the CT in the room he is in — and each look takes simulated time. A site
+entry typed by hand is refused. Only the surgeon marks, and a confirmed site is not marked again.
+
+**Through an agent's interface.** `case_status` shows where the verification stands — the discrepancy as it was
+raised, never where the mark "should" be — and `verify_site` is the agent's own look, mark and report (ClinicalCraft
+docs/TEAM.md §4.5): refused beside the wrong place with where to stand, naming the sources and sides when asked for
+one that is not there. The offline demonstration uses it: on `site-mark-wrong` it reads the consent form, the CT's
+orientation marker and asks the patient, looks at the mark, marks the site, reports — the nurse confirms and releases
+her hold — and the case finishes with a clear safety verdict; on `site-consent-wrong` it reports that the evidence
+disagrees with itself, marks nothing, and the operation does not begin.
+
+Checked by `tools/case126-site.test.ts` (thirteen tests: the five scenarios in observer mode, each act by whoever did
+it; the learner as the surgeon; the learner finding it first; a hold released too early; save and restore on a
+standing hold; the other scenarios opening no site record; an agent's tools; the headless demonstration on two
+scenarios), the team benchmark, and in the browser by
+`tools/browser-demos.mjs` (demonstration 7: the wrong mark found by the nurse, verified and marked by the learner with
+the Team panel's buttons, the hold released on the record) — each in `tools/regressions.tsv`. Text mode keeps no
+site record and judges nothing on it: the reference path and its score are unchanged (84 steps, 100 %).
+
+What the skin mark, the consent form, the operating list and the patient's answer say is **authored teaching
+material**: the report records that the gallbladder lay on the left, not these documents or a mark (the case's team
+`note` says so). Marking the side of a cholecystectomy is this case's teaching design for mirror-image anatomy, not a
+general rule for a midline operation.
+
 ## Validation still required (not done)
 
 - **Measured in a browser, not only headless.** The final scenario (`tools/case126-final.test.ts`) runs headless
-  against the web's own operative playback; the browser demonstrations (`tools/browser-demos.mjs`) have not been
-  re-run for this change, nor on the deployed build. Frame rate and input latency of the scope dock and the surgery
-  window have not been measured.
+  against the web's own operative playback; the browser demonstrations (`tools/browser-demos.mjs`) were re-run for
+  2.7.0 on a local build only (2026-11-20, ClinicalCraft `2f8cdad`, Chromium with software rendering: seven of
+  seven), not on the deployed build. Frame rate and input latency of the scope dock and the surgery window have not
+  been measured.
 - **CI not yet observed.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft
   commit; it was run locally (green), not yet on GitHub (a private ClinicalCraft needs the `CLINICALCRAFT_READ_TOKEN`
   secret).
@@ -454,7 +531,12 @@ trainee's run").
 - **Team behaviour review.** Perioperative nurses should review:
   - the check-back wording;
   - the order the circulating nurse searches in;
-  - the count's hold and escalation.
+  - the count's hold and escalation;
+  - the site's verification (2.7.0): who looks at what (the nurse the mark, the documents and the patient; the
+    surgeon the CT), who may correct an operating list in the room, what is said, how long each look takes (authored
+    values), and whether a consent form naming the other side would ever be handled in theatre at all. A surgeon
+    and an anaesthetist should review the same, and whether marking the side is right for this operation outside
+    this teaching case.
 
   The policies are rules, and not any institution's count policy.
 - **Browser testing of the surgery window** on the target hardware, with Chrome and Edge over local

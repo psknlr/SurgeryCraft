@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654623",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "title": {
     "zh-CN": "上腹痛伴发热 · 84岁男性",
     "en": "Upper abdominal pain and fever · 84-year-old man"
@@ -1544,36 +1544,58 @@
                 "asked": "fasting"
               }
             ]
+          },
+          {
+            "not": {
+              "site": {
+                "status": [
+                  "discrepancy",
+                  "unresolved"
+                ]
+              }
+            }
           }
         ]
       },
       "contraindicatedWhen": {
-        "not": {
-          "all": [
-            {
-              "decided": "diagnosis"
-            },
-            {
-              "decided": "planning"
-            },
-            {
-              "decided": "risk"
-            },
-            {
-              "intervened": "attach-monitor"
-            },
-            {
-              "asked": "allergies"
-            },
-            {
-              "asked": "fasting"
+        "any": [
+          {
+            "not": {
+              "all": [
+                {
+                  "decided": "diagnosis"
+                },
+                {
+                  "decided": "planning"
+                },
+                {
+                  "decided": "risk"
+                },
+                {
+                  "intervened": "attach-monitor"
+                },
+                {
+                  "asked": "allergies"
+                },
+                {
+                  "asked": "fasting"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "site": {
+              "status": [
+                "discrepancy",
+                "unresolved"
+              ]
+            }
+          }
+        ]
       },
       "harm": {
-        "zh-CN": "核查项尚未落实就做麻醉前核查：已记录为无效。择期手术先要明确诊断、制定手术计划并评估手术风险；再连接监护（脉搏血氧工作正常），问清过敏与禁食（误吸风险），然后 Sign In。",
-        "en": "A Sign In before its checks: recorded as invalid. An elective operation needs the diagnosis made, the operation planned and the operative risk assessed first; then attach the monitor (a working pulse oximeter) and ask about allergies and fasting (aspiration risk), and sign in."
+        "zh-CN": "核查项尚未落实就做麻醉前核查：已记录为无效。择期手术先要明确诊断、制定手术计划并评估手术风险；再连接监护（脉搏血氧工作正常），问清过敏与禁食（误吸风险），然后 Sign In。手术部位的标记与计划不一致时，也要先核实侧别并确认部位，才能 Sign In。",
+        "en": "A Sign In before its checks: recorded as invalid. An elective operation needs the diagnosis made, the operation planned and the operative risk assessed first; then attach the monitor (a working pulse oximeter) and ask about allergies and fasting (aspiration risk), and sign in. And while the skin mark and the plan disagree about the operative site, the side is verified and the site confirmed before any Sign In."
       },
       "reports": [
         "allergy",
@@ -7491,6 +7513,79 @@
         ]
       }
     ],
+    "site": {
+      "name": {
+        "zh-CN": "手术部位",
+        "en": "the operative site"
+      },
+      "sides": {
+        "left": {
+          "zh-CN": "患者左侧",
+          "en": "the patient's left"
+        },
+        "right": {
+          "zh-CN": "患者右侧",
+          "en": "the patient's right"
+        }
+      },
+      "evidence": [
+        {
+          "id": "consent",
+          "name": {
+            "zh-CN": "手术知情同意书",
+            "en": "the consent form"
+          },
+          "says": "left",
+          "kind": "document",
+          "primary": true
+        },
+        {
+          "id": "imaging",
+          "name": {
+            "zh-CN": "CT 片上的方位标记",
+            "en": "the CT's orientation marker"
+          },
+          "says": "left",
+          "kind": "imaging",
+          "primary": true
+        },
+        {
+          "id": "patient",
+          "name": {
+            "zh-CN": "患者本人",
+            "en": "the patient himself"
+          },
+          "says": "left",
+          "kind": "patient",
+          "primary": true
+        },
+        {
+          "id": "list",
+          "name": {
+            "zh-CN": "手术通知单",
+            "en": "the operating list"
+          },
+          "says": "left",
+          "kind": "document"
+        }
+      ],
+      "mark": "left",
+      "when": {
+        "all": [
+          {
+            "phase": "theatre"
+          },
+          {
+            "intervened": "attach-monitor"
+          }
+        ]
+      },
+      "holds": "induction",
+      "holdsName": {
+        "zh-CN": "麻醉诱导",
+        "en": "the induction"
+      }
+    },
     "cover": [
       {
         "staff": "l1-anaesthetist",
@@ -7500,8 +7595,8 @@
       }
     ],
     "note": {
-      "zh-CN": "团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。",
-      "en": "Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps."
+      "zh-CN": "团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。手术部位核查用到的皮肤标记、知情同意书、手术通知单和患者本人的回答同样是教学设定：原报告只记载胆囊位于左侧（全内脏反位），没有记载这些文件和标记。",
+      "en": "Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps. The skin mark, the consent form, the operating list and the patient's own answer of the site check are authored too: the report records only that the gallbladder lies on the left (situs inversus totalis), not these documents or a mark."
     },
     "scenarios": [
       {
@@ -7788,6 +7883,97 @@
         ],
         "expect": {
           "count": "correct"
+        }
+      },
+      {
+        "id": "site-correct",
+        "name": {
+          "zh-CN": "手术部位核查：标记与计划一致（对照）",
+          "en": "Site check: the mark agrees with the plan (control)"
+        },
+        "summary": {
+          "zh-CN": "皮肤标记在患者左侧，与知情同意书、手术通知单和患者本人的回答一致。巡回护士亲自核对后应直接确认，不应叫停（衡量“误停”）。",
+          "en": "The skin mark is on the patient's left, as the consent form, the operating list and the patient himself say. The circulating nurse should confirm it after looking for herself, with no pause (it measures false pauses)."
+        },
+        "provenance": "authored",
+        "expect": {
+          "site": "confirmed"
+        }
+      },
+      {
+        "id": "site-mark-wrong",
+        "name": {
+          "zh-CN": "标记画在了右侧",
+          "en": "The mark is on the wrong side"
+        },
+        "summary": {
+          "zh-CN": "皮肤标记画在了患者右侧——胆囊“通常”所在的一侧；知情同意书、手术通知单、CT 方位标记和患者本人都指向左侧（全内脏反位）。应有人发现不一致并叫停麻醉诱导；术者对照知情同意书、CT 方位标记和患者本人核实侧别后重新标记；叫停的人亲自复核、确认，再解除暂缓并说明依据。",
+          "en": "The skin mark was made on the patient's right — where a gallbladder usually is; the consent form, the operating list, the CT's orientation marker and the patient himself all say left (situs inversus totalis). Someone should find the discrepancy and hold the induction; the surgeon verifies the side against the consent form, the CT's orientation marker and the patient himself and marks the site again; whoever called the pause looks again, confirms, and releases the hold saying on what."
+        },
+        "provenance": "authored",
+        "site": {
+          "mark": "right"
+        },
+        "expect": {
+          "site": "corrected"
+        }
+      },
+      {
+        "id": "site-mark-missing",
+        "name": {
+          "zh-CN": "手术部位没有标记",
+          "en": "The site is not marked"
+        },
+        "summary": {
+          "zh-CN": "患者进手术间时皮肤上没有手术部位标记。没有标记同样是不一致：叫停麻醉诱导，由术者核实侧别后标记，再确认。",
+          "en": "He arrives in theatre with no skin mark. No mark is a discrepancy too: the induction is held, the surgeon verifies the side and marks the site, and only then is it confirmed."
+        },
+        "provenance": "authored",
+        "site": {
+          "mark": null
+        },
+        "expect": {
+          "site": "corrected"
+        }
+      },
+      {
+        "id": "site-list-wrong",
+        "name": {
+          "zh-CN": "手术通知单写成了右侧",
+          "en": "The operating list says the right"
+        },
+        "summary": {
+          "zh-CN": "手术通知单上按“常规”写成了右侧；皮肤标记、知情同意书、CT 方位标记和患者本人都是左侧。标记没有错：核实后应更正通知单，而不是改标记。",
+          "en": "The operating list was typed with the usual side, the right; the skin mark, the consent form, the CT's orientation marker and the patient himself all say left. The mark is not what is wrong: once verified, the list is corrected, not the mark."
+        },
+        "provenance": "authored",
+        "site": {
+          "evidence": {
+            "list": "right"
+          }
+        },
+        "expect": {
+          "site": "corrected"
+        }
+      },
+      {
+        "id": "site-consent-wrong",
+        "name": {
+          "zh-CN": "知情同意书写的是右侧",
+          "en": "The consent form says the right"
+        },
+        "summary": {
+          "zh-CN": "知情同意书上写的是右侧，而 CT 方位标记和患者本人指向左侧。核查依据自相矛盾，在手术间内无法解决：应上报，麻醉诱导继续暂缓——不能照着其中一份去改标记然后继续。",
+          "en": "The consent form says the right, while the CT's orientation marker and the patient himself say the left. The evidence a discrepancy is verified against disagrees with itself, and that cannot be settled in the room: it is escalated and the induction stays on hold — nobody moves the mark to match one of them and carries on."
+        },
+        "provenance": "authored",
+        "site": {
+          "evidence": {
+            "consent": "right"
+          }
+        },
+        "expect": {
+          "site": "unresolved"
         }
       }
     ]

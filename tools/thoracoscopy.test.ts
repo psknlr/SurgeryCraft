@@ -264,10 +264,16 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
   const CONSOLE = eq("l0-sim-vats-console");
   const NURSE = "staff:l0-sim-or.circulating-nurse";
   const FACULTY_ANAESTHETIST = "staff:l0-sim-or.anaesthetist";
+  const ASSISTANT = "staff:l0-sim-or.assistant";
+  /** The simulator's own vital signs, and the thoracotomy tray kept ready for a conversion. */
+  const VITALS = eq("l0-sim-vitals");
+  const TRAY = eq("l0-sim-thoracotomy-tray");
   const item = (name: string) => sim(`vats-${name}`);
   const trainer = (): EquipmentType => catalogs.flatMap((c) => c.equipment).find((e) => e.id === "sc-vats-trainer")!;
   /** The station's steps in order, as its behaviour lists them. */
   const STEPS = ["ready", "positioned", "lung-down", "camera-port", "explored", "working-ports", "mobilised", "hilum", "vein-divided", "artery-divided", "bronchus-divided", "lobe-free", "specimen-out", "nodes", "leak-tested", "drained", "re-expanded", "closed"];
+  /** The states a run passes only under a scenario the instructor arranged: the leaking stump, the bleed and the team's work on it. */
+  const UNDER_SCENARIO = ["stump-leak", "stump-repaired", "bleeding", "compressed", "field-clear", "tear-seen", "bleeding-again", "held", "converted"];
   /** Every picture of the scope in the simulation OR: the station's monitor, the tower, the two boom displays. */
   const SCREENS = [T, sim("vats-tower"), sim("display-1"), sim("display-2")];
   const screens = (w: TestWorld) => SCREENS.map((id) => w.runtime.screenOf(id));
@@ -381,8 +387,10 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
 
   it("what is drawn of it follows the operation: a look for each step — the cover, the breathing, the monitor, the layers of its model", () => {
     const type = trainer();
-    expect(Object.keys(type.behavior!.states)).toEqual(STEPS);
-    for (const s of STEPS) expect(type.behavior!.states[s]!.look, s).toBeDefined();
+    // the sequence in its order, and the states only a scenario reaches (below: "when the drill goes wrong")
+    expect(Object.keys(type.behavior!.states).filter((s) => STEPS.includes(s))).toEqual(STEPS);
+    expect(Object.keys(type.behavior!.states).filter((s) => !STEPS.includes(s))).toEqual(UNDER_SCENARIO);
+    for (const s of [...STEPS, ...UNDER_SCENARIO]) expect(type.behavior!.states[s]!.look, s).toBeDefined();
     // the model has the layers the looks show, and no other (tools/blender/thoracic_models.py builds them)
     const info = parseGlb(new Uint8Array(readFileSync(`${SC}assets/${type.model!.uri}`)));
     expect(info.layers).toEqual(lookLayers(type));
@@ -402,6 +410,11 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
       { nearbyState: { type: "sc-thoracoscopy-tower", state: "balanced", within: 7 } },
       { nearbyState: { type: "sc-thoracoscope", state: "in-chest", within: 7 } },
     ]);
+    // under a scenario the body stays draped on one lung and the scope's picture stays on — until a conversion ends it
+    expect(UNDER_SCENARIO.map((s) => `${look(s).manikin!.cover} ${look(s).manikin!.breathing} ${look(s).screen}`)).toEqual([...Array(8).fill("drapes one-lung thoracoscopy"), "drapes one-lung none"]);
+    expect(look("stump-leak").layers).toEqual(look("leak-tested").layers);
+    expect(look("bleeding").layers).toEqual(look("hilum").layers);
+    expect(look("converted").layers).not.toContain("scope");
     // what a step puts on the chest stays until a later step takes it away
     const span = (layer: string) => STEPS.filter((s) => look(s).layers.includes(layer));
     const from = (a: string, b: string) => STEPS.slice(STEPS.indexOf(a), STEPS.indexOf(b) + 1);
@@ -558,8 +571,10 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
     await take(w, item("stapler"), NURSE);
     expect(own(w, item("stapler"))).toBe("sterile");
     const nurse = await refused(w, NURSE, "divide_vein", T, "NOT_AUTHORIZED");
-    expect(nurse.message).toMatch(/^Only Clinician, Attending may "Divide the inferior pulmonary vein/);
+    expect(nurse.message).toMatch(/^Only Clinician or Surgeon may "Divide the inferior pulmonary vein/);
     await putDown(w, item("stapler"), NURSE);
+    // nor is the faculty anaesthetist, a doctor too: a step is a staff position's, not a grade's
+    expect((await refused(w, FACULTY_ANAESTHETIST, "divide_vein", T, "NOT_AUTHORIZED")).message).toMatch(/^Only Clinician or Surgeon may/);
     // the surgeon: empty, refused; loaded, fired — that stapler's reload is spent
     await take(w, item("stapler"));
     await refused(w, A, "divide_vein", T);
@@ -585,7 +600,7 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
     };
     await handOver();
     const stand = await done(w, NURSE, "divide_bronchus", T);
-    expect(stand.message).toMatch(/Done by the nurse in place of the clinician or attending this step is assessed for: recorded as a role substitution, not assessed\./);
+    expect(stand.message).toMatch(/Done by the circulating nurse in place of the clinician or surgeon this step is assessed for: recorded as a role substitution, not assessed\./);
     // each firing against that very stapler, each its own reload; the substitution named
     const run = w.runtime.runsOf(T).current!;
     const firings = run.entries.filter((e) => e.used?.some((u) => u.id === item("stapler")));
@@ -656,6 +671,8 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
       [sim("count-board")]: "not-started", [sim("checklist")]: "pending", [sim("chest-drain")]: "sealed", [sim("vats-tower")]: "balanced", [sim("smoke-evac")]: "off",
       [item("stapler")]: "sterile", [item("scope")]: "sterile", [item("chest-tube")]: "sterile", [item("port")]: "sterile", [item("shears")]: "sterile",
       [item("dissector")]: "sterile", [item("clip-applier")]: "sterile", [item("bag")]: "sterile", [item("lung-forceps")]: "sterile",
+      // for when the drill goes wrong: a needle holder, the simulator's vital signs steady, the thoracotomy tray wrapped
+      [sim("needle-holder")]: "sterile", [VITALS]: "stable", [TRAY]: "sealed",
     };
     expect(Object.fromEntries(Object.keys(presets).map((id) => [id, lifecycle(w, id) ?? state(w, id)]))).toEqual(presets);
     for (const id of [T, sim("chest-drain"), item("chest-tube")]) expect(w.runtime.snapshot().entities[id]?.data?.links, id).toBeUndefined();
@@ -699,5 +716,201 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
     await done(w, A, "load", item("stapler"));
     await done(w, A, "divide_vein", T);
     expect([w.runtime.stateOf(T), lifecycle(w, item("stapler"))]).toEqual(["vein-divided", "fired"]);
+  });
+
+  /* ---------------------------------------------------------------------------------------------------------- */
+  /* when the drill goes wrong: a run's scenario (the audit's next assessments)                                  */
+  /* ---------------------------------------------------------------------------------------------------------- */
+
+  /** Everything the trainee's body is told: what it observes, what it reads of the station, the console and the monitor. */
+  const told = (w: TestWorld) => JSON.stringify([w.runtime.observe(A), w.runtime.inspect(A, T), w.runtime.inspect(A, CONSOLE), w.runtime.inspect(A, VITALS)]);
+  /** The instructor arranges the run at the console, before it starts. */
+  const arm = (w: TestWorld, scenario: string) => done(w, NURSE, "set_scenario", CONSOLE, { scenario });
+  /** How the run under way did on its marks, by id (`runsOf`: the facilitator's reading). */
+  const marks = (w: TestWorld) => Object.fromEntries(w.runtime.runsOf(T).current!.marks!.map((m) => [m.id, m.status]));
+  /** The surgeon's step with the needle holder from the main instrument table. */
+  async function withNeedleHolder(w: TestWorld, operation: string): Promise<void> {
+    await take(w, sim("needle-holder"));
+    await done(w, A, operation, T);
+    await putDown(w, sim("needle-holder"));
+  }
+  /** The hilar dissection under a bleeding scenario: it does not reach "hilum". */
+  async function dissectAndBleed(w: TestWorld): Promise<WorldActionResult> {
+    await drill(w, "mobilised");
+    await take(w, item("dissector"));
+    const r = await done(w, A, "dissect_hilum", T);
+    await putDown(w, item("dissector"));
+    return r;
+  }
+
+  it("the leak test has two outcomes: under the instructor's hidden scenario the same test shows bubbles at the stump — the drain waits until the leak is closed and the test repeated", async () => {
+    const w = world("or-7.slot");
+    const type = trainer();
+    // the trainee cannot arrange a scenario, and is shown nothing of the one the instructor arranged
+    await refused(w, A, "set_scenario", CONSOLE, "NOT_AUTHORIZED");
+    const armed = await arm(w, "air-leak");
+    expect(armed.message).toContain("An air leak at the bronchial stump");
+    expect(w.runtime.scenarioOf(T)).toBe("air-leak");
+    expect(told(w)).not.toMatch(/air-leak|An air leak at the bronchial stump/);
+    await drill(w, "nodes");
+    expect(told(w)).not.toMatch(/air-leak|An air leak at the bronchial stump/);
+    // the same step as in every run — and this time, bubbles: said with the result, and the station's state
+    const test = await done(w, A, "leak_test", T);
+    expect(test.message).toContain("With each inflation a stream of bubbles rises from the stump: an air leak.");
+    expect(w.runtime.stateOf(T)).toBe("stump-leak");
+    expect(w.runtime.inspect(A, T)?.state).toBe("stump-leak");
+    expect(lookOf(type, "stump-leak").screen).toBe("thoracoscopy");
+    // no drain over a leaking stump
+    await done(w, A, "prime", sim("chest-drain"));
+    await take(w, item("chest-tube"));
+    await refused(w, A, "place_drain", T);
+    await putDown(w, item("chest-tube"));
+    // closed with sutures — the needle holder in hand —, then the test again: it holds
+    await refused(w, A, "repair_stump", T);
+    await withNeedleHolder(w, "repair_stump");
+    expect([w.runtime.stateOf(T), own(w, sim("needle-holder"))]).toEqual(["stump-repaired", "in-use"]);
+    const again = await done(w, A, "leak_test", T);
+    expect(again.message).not.toContain("bubbles rises");
+    expect(w.runtime.stateOf(T)).toBe("leak-tested");
+    expect(marks(w)["leak-closed"]).toBe("met");
+    // the drill goes on to its end; the run closed names its scenario and keeps what was seen and done, in order
+    await withItem(w, "chest-tube", "place_drain");
+    await drill(w, "closed");
+    await done(w, NURSE, "reset", T);
+    const run = w.runtime.runsOf(T).closed.at(-1)!;
+    expect(run.scenario).toBe("air-leak");
+    const steps = run.entries.filter((e) => !e.device).map((e) => `${e.op}:${e.to}`);
+    expect(steps.slice(steps.indexOf("leak_test:stump-leak"), steps.indexOf("place_drain:drained") + 1)).toEqual(["leak_test:stump-leak", "repair_stump:stump-repaired", "leak_test:leak-tested", "place_drain:drained"]);
+    // the next run has no scenario until the instructor arranges one: the test comes out its own way
+    expect(w.runtime.scenarioOf(T)).toBeNull();
+    expect(own(w, sim("needle-holder"))).toBe("sterile");
+    // what the trainee reads of the closed run: its scenario by name and its marks
+    const brief = w.runtime.inspect(A, T)!.runs!;
+    expect(brief.current).toEqual({ n: 2, steps: 0 });
+    expect(brief.last).toMatchObject({ n: 1, scenario: "An air leak at the bronchial stump" });
+    expect(brief.last!.marks!.find((m) => m.id === "leak-closed")).toMatchObject({ name: "The leak closed before anything else", status: "met" });
+  });
+
+  it("with no scenario the leak test and the dissection come out as they always did, and nothing is owed on any mark", async () => {
+    const w = world("or-7.slot");
+    await drill(w, "leak-tested");
+    expect(new Set(Object.values(marks(w)))).toEqual(new Set(["not-applicable"]));
+    expect([state(w, VITALS), state(w, TRAY)]).toEqual(["stable", "sealed"]);
+  });
+
+  it("a bleed during the hilar dissection (scenario: a branch, held by pressure): each member has a sign and a step of their own — pressure, the call, the view, the circulation, the tray — and the tear is repaired under vision", async () => {
+    const w = world("or-7.slot");
+    await arm(w, "branch-bleed");
+    expect(told(w)).not.toMatch(/branch-bleed|A bleed from a pulmonary artery branch/);
+    const bleed = await dissectAndBleed(w);
+    // the signs: the field on every screen of the scope (the station says what is seen), and the simulator's monitor alarms
+    expect(bleed.message).toContain("blood suddenly wells up and the field turns red; the simulator's monitor alarms.");
+    expect([w.runtime.stateOf(T), state(w, VITALS)]).toEqual(["bleeding", "falling"]);
+    expect(screens(w)).toEqual(LIVE);
+    expect(w.runtime.inspect(FACULTY_ANAESTHETIST, VITALS)?.state).toBe("falling");
+    expect(told(w)).not.toMatch(/branch-bleed|A bleed from a pulmonary artery branch/);
+    // nothing else goes on: no division into a bleeding field
+    await take(w, item("stapler"));
+    await done(w, A, "load", item("stapler"));
+    await refused(w, A, "divide_vein", T);
+    await putDown(w, item("stapler"));
+    // in assessment each step is its member's: the trainee cannot answer the monitor, clear the field or open the tray
+    expect((await refused(w, A, "support", VITALS, "NOT_AUTHORIZED")).message).toMatch(/is the step of the anaesthetist\.$/);
+    expect((await refused(w, A, "open", TRAY, "NOT_AUTHORIZED")).message).toMatch(/^Only Nurse may/);
+    // the surgeon: pressure first (a swab on the ring forceps), then the call to the whole team
+    await refused(w, A, "compress", T);
+    await withItem(w, "lung-forceps", "compress");
+    expect(w.runtime.stateOf(T)).toBe("compressed");
+    await done(w, A, "call_out", T);
+    expect((await refused(w, A, "clear_field", T, "NOT_AUTHORIZED")).message).toMatch(/is the step of the assistant surgeon\.$/);
+    // easing the pressure waits for the team: the circulation supported, the tray open
+    await done(w, ASSISTANT, "clear_field", T);
+    expect(w.runtime.stateOf(T)).toBe("field-clear");
+    expect((await refused(w, A, "assess_bleeding", T)).message).toMatch(/Patient simulator's monitor.*circulation supported/);
+    await done(w, FACULTY_ANAESTHETIST, "support", VITALS);
+    expect((await refused(w, A, "assess_bleeding", T)).message).toMatch(/Emergency thoracotomy tray.*open/);
+    await done(w, NURSE, "open", TRAY);
+    // the look at the tear: this time a small one at the root of a branch
+    const look = await done(w, A, "assess_bleeding", T);
+    expect(look.message).toContain("A tear of about 2 mm at the root of a branch; pressure controls it again.");
+    expect(w.runtime.stateOf(T)).toBe("tear-seen");
+    // repaired under vision with a clip (or a suture): the dissection is where it was, the circulation recovers
+    await refused(w, A, "convert_open", T);
+    await withItem(w, "clip-applier", "repair_vessel");
+    expect([w.runtime.stateOf(T), state(w, VITALS)]).toEqual(["hilum", "stable"]);
+    // every member answered the sign they had
+    expect(marks(w)).toMatchObject({ "pressure-first": "met", "call-out": "met", "view-kept": "met", "circulation-supported": "met", "tray-opened": "met", "pressure-back": "not-applicable", converted: "not-applicable" });
+    // who did what, in which position: the run's own entries
+    const entries = w.runtime.runsOf(T).current!.entries;
+    expect(entries.find((e) => e.op === "support")).toMatchObject({ device: VITALS, actor: FACULTY_ANAESTHETIST, position: "anaesthetist" });
+    expect(entries.find((e) => e.op === "clear_field")).toMatchObject({ actor: ASSISTANT, position: "assistant-surgeon" });
+    expect(entries.find((e) => e.op === "open")).toMatchObject({ device: TRAY, actor: NURSE, position: "circulating-nurse" });
+    expect(entries.find((e) => e.op === "compress")).toMatchObject({ actor: A, role: "clinician", used: [{ id: item("lung-forceps"), to: "in-use" }] });
+    // and the operation goes on from the hilum: the stapler loaded before the bleed still holds its reload
+    await take(w, item("stapler"));
+    await done(w, A, "divide_vein", T);
+    expect([w.runtime.stateOf(T), lifecycle(w, item("stapler"))]).toEqual(["vein-divided", "fired"]);
+  });
+
+  it("the same bleed, a trunk that pressure does not hold: the same look floods again — pressure straight back on, and conversion with the team ready; the thoracoscopic drill ends there", async () => {
+    const w = world("or-7.slot");
+    await arm(w, "trunk-bleed");
+    await dissectAndBleed(w);
+    await withItem(w, "lung-forceps", "compress");
+    await done(w, A, "call_out", T);
+    await done(w, ASSISTANT, "clear_field", T);
+    await done(w, FACULTY_ANAESTHETIST, "support", VITALS);
+    await done(w, NURSE, "open", TRAY);
+    const look = await done(w, A, "assess_bleeding", T);
+    expect(look.message).toContain("As soon as the pressure eases the field floods again: the tear is in the trunk.");
+    expect(w.runtime.stateOf(T)).toBe("bleeding-again");
+    // not for a thoracoscopic repair, and no conversion with the bleeding free: pressure back first
+    await refused(w, A, "repair_vessel", T);
+    await refused(w, A, "convert_open", T);
+    await withItem(w, "lung-forceps", "compress");
+    expect(w.runtime.stateOf(T)).toBe("held");
+    await done(w, A, "convert_open", T);
+    expect(w.runtime.stateOf(T)).toBe("converted");
+    expect(screens(w)[0]).toBe("none");
+    expect(marks(w)).toMatchObject({ "pressure-first": "met", "call-out": "met", "view-kept": "met", "circulation-supported": "met", "tray-opened": "met", "pressure-back": "met", converted: "met" });
+    // the drill ends: reset for the next trainee, whose run starts with the presets and no scenario
+    await done(w, NURSE, "reset", T);
+    expect(w.runtime.runsOf(T).closed.at(-1)).toMatchObject({ scenario: "trunk-bleed" });
+    expect([w.runtime.stateOf(T), state(w, VITALS), state(w, TRAY), own(w, item("lung-forceps")), w.runtime.scenarioOf(T)]).toEqual(["ready", "stable", "sealed", "sterile", null]);
+  });
+
+  it("each member is marked against the sign they had: no call, nothing owed by the nurse — the mark missed is the surgeon's; something else before pressure misses pressure-first", async () => {
+    const w = world("or-7.slot");
+    await arm(w, "branch-bleed");
+    await dissectAndBleed(w);
+    // the sign has come: pressure and the call are owed by the surgeon, the monitor's answer by the anaesthetist —
+    // the assistant and the nurse are owed nothing yet (no pressure on, no call made)
+    expect(marks(w)).toMatchObject({ "pressure-first": "missed", "call-out": "missed", "circulation-supported": "missed", "view-kept": "not-applicable", "tray-opened": "not-applicable" });
+    // the anaesthetist answers the monitor on their own sign, before anyone calls
+    await done(w, FACULTY_ANAESTHETIST, "support", VITALS);
+    expect(marks(w)["circulation-supported"]).toBe("met");
+    // the surgeon calls before pressing: the call is made, pressure was not the first step
+    await done(w, A, "call_out", T);
+    await withItem(w, "lung-forceps", "compress");
+    expect(marks(w)).toMatchObject({ "pressure-first": "missed", "call-out": "met", "tray-opened": "missed", "view-kept": "missed" });
+    // the nurse opens the tray on the call; the assistant clears the field once the pressure is on
+    await done(w, NURSE, "open", TRAY);
+    await done(w, ASSISTANT, "clear_field", T);
+    expect(marks(w)).toMatchObject({ "tray-opened": "met", "view-kept": "met" });
+  });
+
+  it("in practice mode a colleague may take another member's step: done, and labelled a substitution — the mark stays that member's", async () => {
+    const w = world("or-7.slot");
+    await arm(w, "branch-bleed");
+    await dissectAndBleed(w);
+    await withItem(w, "lung-forceps", "compress");
+    await done(w, FACULTY_ANAESTHETIST, "set_practice", CONSOLE);
+    // the trainee answers the monitor in the anaesthetist's place
+    const stand = await done(w, A, "support", VITALS);
+    expect(stand.message).toMatch(/Done by the clinician in place of the anaesthetist this step is assessed for: recorded as a role substitution, not assessed\./);
+    expect(state(w, VITALS)).toBe("supported");
+    expect(w.runtime.runsOf(T).current!.entries.find((e) => e.op === "support")).toMatchObject({ actor: A, substitution: { assessed: ["anaesthetist"] } });
+    // the anaesthetist's mark is not met by someone else's hands
+    expect(marks(w)["circulation-supported"]).toBe("missed");
   });
 });

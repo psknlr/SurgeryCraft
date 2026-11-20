@@ -311,9 +311,16 @@ OR_TEAMS = {
 }
 
 
+# The thoracic theatre has a first assistant as well (templates.py VATS_ASSISTANT): the one who holds the scope.
+OR_ASSISTANTS = {"or-5": ("奥卡福医生（助手）", "Dr Okafor (assistant surgeon)")}
+
+
 def or_team_names(or_id):
     scrub, circ, anaes = OR_TEAMS[or_id]
-    return {"staff": {"scrub-nurse": {"name": L(*scrub)}, "circulating-nurse": {"name": L(*circ)}, "anaesthetist": {"name": L(*anaes)}}}
+    staff = {"scrub-nurse": {"name": L(*scrub)}, "circulating-nurse": {"name": L(*circ)}, "anaesthetist": {"name": L(*anaes)}}
+    if or_id in OR_ASSISTANTS:
+        staff["assistant"] = {"name": L(*OR_ASSISTANTS[or_id])}
+    return {"staff": staff}
 
 
 # OR 7 first: the first slot accepting the operating-room setting is where a case starts
@@ -552,7 +559,8 @@ inst("l0-sim-or", "sc-or-thoracic", -16.5, -8.5, 90, L0, {
     "name": L("高仿真模拟手术室（胸腔镜模拟训练）", "High-fidelity simulation OR (thoracoscopy training)"),
     "staff": {"scrub-nurse": {"name": L("模拟教学护士（洗手）", "Sim faculty nurse (scrub)")},
               "circulating-nurse": {"name": L("模拟教学护士（巡回）", "Sim faculty nurse (circulating)")},
-              "anaesthetist": {"name": L("模拟教学麻醉医生", "Sim faculty anaesthetist")}},
+              "anaesthetist": {"name": L("模拟教学麻醉医生", "Sim faculty anaesthetist")},
+              "assistant": {"name": L("模拟教学助手医生", "Sim faculty assistant surgeon")}},
     "sign": {"text": L("模拟手术室 · 胸腔镜训练", "Simulation OR · thoracoscopy training"), "color": "#a397bc"},
     "omit": ["slot", "sterile", "table"],
     # a skills drill writes no patient's record: the checklist and the count board are the drill's own (thoracoscopy.py)
@@ -564,6 +572,11 @@ P("l0-sim-vats-trainer", "sc-vats-trainer", -16.5 + 0.2, -8.5 - 0.5, 90, "l0-sim
 # the instructor's console: assessment or practice — in the corner on the anaesthetic side, clear of every door
 # (template-local (−3.1, −2.9))
 P("l0-sim-vats-console", thoracoscopy.CONSOLE, -16.5 - 2.9, -8.5 + 3.1, 90, "l0-sim-or", L("胸腔镜训练教学控制台", "Thoracoscopy training: instructor's console"))
+# when the drill goes wrong: the simulator's own vital signs beside the anaesthetist's post, within reach from where
+# the anaesthetist stands and turned to the station (template-local (−3.0, 1.2), facing local +x), and the thoracotomy
+# tray on its trolley beyond the instrument tables (local (3.6, 0.2))
+P("l0-sim-vitals", thoracoscopy.SIM_VITALS, -16.5 + 1.2, -8.5 + 3.0, 180, "l0-sim-or", L("模拟人监护仪", "Patient simulator's monitor"))
+P("l0-sim-thoracotomy-tray", thoracoscopy.TRAY, -16.5 + 0.2, -8.5 - 3.6, 90, "l0-sim-or", L("应急开胸器械包", "Emergency thoracotomy tray"))
 inst("l0-consult-1", "outpatient-consult", -18, 12, 180, L0, {"name": L("麻醉术前评估门诊 1", "Pre-anaesthesia assessment clinic 1"), "omit": ["slot"]})
 inst("l0-consult-2", "outpatient-consult", -12, 12, 180, L0, {"name": L("麻醉术前评估门诊 2", "Pre-anaesthesia assessment clinic 2"), "omit": ["slot"]})
 inst("l0-lab", "clinical-lab", 21, 12, 180, L0, {

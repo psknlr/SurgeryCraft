@@ -32,8 +32,11 @@
 #      — and from the operating table to the recovery bed (the 2026-11-12 audit): speech that follows waking and
 #      extubation, never a checklist step or a room; the handover given at a recovery bed, in person, to the recovery
 #      nurse; an awake and an intubated transfer through an agent's tools and the learner's own actions
-#      (tools/case126-recovery.test.ts) — and the thoracoscopy station's release scenario, a loss of view then an empty
-#      stapler, through the player's and an agent's interface (tools/thoracoscopy-release.test.ts);
+#      (tools/case126-recovery.test.ts) — and the operative site verified before the Sign In (2.7.0, the audit's team
+#      assessment): the mark against the plan, a discrepancy detected, the induction held, the evidence verified, the
+#      site marked or the list corrected, the hold released on the record — in observer mode and with the learner as
+#      the surgeon (tools/case126-site.test.ts) — and the thoracoscopy station's release scenario, a loss of view then
+#      an empty stapler, through the player's and an agent's interface (tools/thoracoscopy-release.test.ts);
 #   6. the operative benchmark suite of Case 126 (content/operative/case126-v1): generated files up to date
 #      (tools/operative/build_suite_case126.py --check), then `clinicalcraft bench operative` with the reference and
 #      scripted-llm agents, both at 100 % with no hidden-state leak.
@@ -61,10 +64,12 @@ STAFF="$CC/packages/agent/src/zz-surgerycraft-case126-staff.test.ts"
 FINAL="$CC/packages/agent/src/zz-surgerycraft-case126-final.test.ts"
 CHARS="$CC/packages/agent/src/zz-surgerycraft-case126-characters.test.ts"
 RECOVERY="$CC/packages/agent/src/zz-surgerycraft-case126-recovery.test.ts"
+SITE="$CC/packages/agent/src/zz-surgerycraft-case126-site.test.ts"
 VATSREL="$CC/packages/agent/src/zz-surgerycraft-thoracoscopy-release.test.ts"
+VATSSCN="$CC/packages/agent/src/zz-surgerycraft-thoracoscopy-scenarios.test.ts"
 ROOT="$(cd "$HERE/.." && pwd)"
 SETTINGS_HOME="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$RECOVERY" "$VATSREL"' EXIT
+trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$RECOVERY" "$SITE" "$VATSREL" "$VATSSCN"' EXIT
 printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 
 echo "== regression list (tools/regressions.tsv): every listed test present"
@@ -154,14 +159,24 @@ cp "$HERE/case126-characters.test.ts" "$CHARS"
 # handover at a recovery bed, in person; the release scenario, awake and intubated (tools/case126-recovery.test.ts)
 cp "$HERE/case126-recovery.test.ts" "$RECOVERY"
 (cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-recovery.test.ts")
+# the operative site before the Sign In (2.7.0; ClinicalCraft docs/TEAM.md §4.5): the mark against the plan, and a
+# discrepancy seen through by the team — who detected, who paused, who verified, what justified resuming
+# (tools/case126-site.test.ts)
+cp "$HERE/case126-site.test.ts" "$SITE"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-site.test.ts")
 # the thoracoscopy station's release scenario through the player's and an agent's interface (tools/thoracoscopy-release.test.ts)
 cp "$HERE/thoracoscopy-release.test.ts" "$VATSREL"
 (cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-thoracoscopy-release.test.ts")
+# when the drill goes wrong (the audit's next assessments): a run's hidden scenario — a leak test with two outcomes, a
+# bleed with the team's response, each member's own step asked of them and marked — through the player's and an
+# agent's interface (tools/thoracoscopy-scenarios.test.ts)
+cp "$HERE/thoracoscopy-scenarios.test.ts" "$VATSSCN"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-thoracoscopy-scenarios.test.ts")
 
 echo "== Case 126: operative benchmark suite (reference and scripted-llm must be 100 %)"
 python3 "$HERE/operative/build_suite_case126.py" --check
 OUT="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$RECOVERY" "$VATSREL"' EXIT
+trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$RECOVERY" "$SITE" "$VATSREL" "$VATSSCN"' EXIT
 for agent in reference scripted-llm; do
   (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench operative --suite case126-v1 --agent "$agent" --seeds 1-8 --out "$OUT/$agent" --lang en 2>/dev/null)
 done
