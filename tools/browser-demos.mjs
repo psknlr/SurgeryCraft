@@ -272,15 +272,31 @@ async function demoReload(browser, entry) {
   return { name: "a preoperative reload activates the same team obligations as an uninterrupted run", pass, saved, uninterrupted, reloaded };
 }
 
-/** The dock as the learner sees it: shown, not covered by the open window, its step and caption. */
-const dockSeen = (page) =>
-  page.evaluate(() => {
-    const dock = document.querySelector("#scope-dock");
-    if (!dock || dock.hidden) return { visible: false };
-    const r = dock.getBoundingClientRect();
-    const top = document.elementFromPoint(r.left + r.width / 2, r.top + 10);
-    return { visible: true, onTop: !!top && dock.contains(top), step: Number(dock.dataset.step), chip: document.querySelector("#scope-chip")?.textContent ?? "", caption: document.querySelector("#scope-caption")?.textContent ?? "", panel: window.__QA__.panel ?? null };
-  });
+/**
+ * The dock as the learner sees it (run in the page): shown, not covered by the open window, its step, chip and caption,
+ * and the operation its caption is about. Given `op`, null until the caption is about that operation — as a
+ * `waitForFunction` predicate it reads the frame in the same poll that finds it: a frame shown for a moment (the
+ * release, ~1.8 s) may be gone by a second round trip.
+ */
+function readDock(op) {
+  const about = document.querySelector("#scope-caption [data-op]")?.getAttribute("data-op") ?? null;
+  if (op && about !== op) return null;
+  const dock = document.querySelector("#scope-dock");
+  if (!dock || dock.hidden) return { visible: false, op: about };
+  const r = dock.getBoundingClientRect();
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + 10);
+  return { visible: true, onTop: !!top && dock.contains(top), step: Number(dock.dataset.step), chip: document.querySelector("#scope-chip")?.textContent ?? "", caption: document.querySelector("#scope-caption")?.textContent ?? "", panel: window.__QA__.panel ?? null, op: about };
+}
+/**
+ * How long the dock may take to play the frames queued before a wait (ms). It plays every frame of the operative playback
+ * in order — 650 ms a step, 1.8 s a step with a signal, each a laparoscope picture rendered in software here — so ten
+ * or more queued frames on a loaded machine can take longer than 30 s. Only the waiting is longer: what each demonstration
+ * asserts of the frame it reads is unchanged.
+ */
+const PLAYBACK_MS = 120_000;
+const dockSeen = (page) => page.evaluate(readDock, null);
+/** The first frame whose caption is about `op`, read when it is found. */
+const dockFrame = async (page, op, timeout) => (await page.waitForFunction(readDock, op, { timeout })).jsonValue();
 
 async function demoRelease(browser, entry) {
   const page = await enter(browser, entry, "");
@@ -320,7 +336,7 @@ async function demoRelease(browser, entry) {
   });
   // the learner watches the team's window: the scope stays in view beside it
   await page.evaluate(() => window.__QA__.route("team"));
-  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, held.steps, { timeout: 30_000 });
+  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, held.steps, { timeout: PLAYBACK_MS });
   const withTeam = await dockSeen(page);
   await page.screenshot({ path: join(out, "4b-team-and-scope.png") });
   // the assistant leaves the table: the release (traction gone) is shown before the operator's next step
@@ -330,16 +346,16 @@ async function demoRelease(browser, entry) {
     const ops = s.snapshot().actions.filter((a) => a.type === "operate").slice(-2).map((a) => [a.op.op, a.actor ?? null]);
     return { ops, steps: s.state.procedure.counters.steps, retractions: Object.keys(s.state.procedure.retractions) };
   });
-  await page.waitForFunction(() => document.querySelector("#scope-caption [data-op]")?.getAttribute("data-op") === "release", null, { timeout: 30_000 });
-  const releaseFrame = await dockSeen(page);
+  // the release frame, read in the poll that finds it (it is on screen for a moment only)
+  const releaseFrame = await dockFrame(page, "release", PLAYBACK_MS);
   await page.screenshot({ path: join(out, "4c-traction-released.png") });
-  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, away.steps, { timeout: 30_000 });
+  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, away.steps, { timeout: PLAYBACK_MS });
   // saved, reloaded and resumed: the same field on the dock
   await page.evaluate(() => window.__QA__.closePanel());
   await page.evaluate(() => window.__QA__.save());
   await page.reload();
   await enter(browser, null, "", true, page);
-  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, away.steps, { timeout: 60_000 });
+  await page.waitForFunction((n) => Number(document.querySelector("#scope-dock")?.dataset.step) === n, away.steps, { timeout: PLAYBACK_MS });
   const resumed = await dockSeen(page);
   const after = await page.evaluate(() => ({ steps: window.__QA__.session.state.procedure.counters.steps, holder: window.__QA__.session.state.procedure.ports.find((p) => p.site === "B")?.holder ?? null, ecgRoom: window.__QA__.session.world().roomOf("eq:anaes-workroom-ecg"), reports: window.__QA__.session.state.studies?.reports.length ?? 0 }));
   await page.screenshot({ path: join(out, "4d-resumed.png") });
@@ -421,7 +437,7 @@ async function demoQueued(browser, entry) {
     return s.state.procedure.counters.steps;
   });
   await page.evaluate(() => window.__QA__.route("team"));
-  await page.waitForFunction((n) => document.querySelector("#scope-chip")?.dataset.state === "live" && Number(document.querySelector("#scope-dock").dataset.step) === n && window.__QA__.app.playback.pending() === 0, step, { timeout: 60_000 });
+  await page.waitForFunction((n) => document.querySelector("#scope-chip")?.dataset.state === "live" && Number(document.querySelector("#scope-dock").dataset.step) === n && window.__QA__.app.playback.pending() === 0, step, { timeout: PLAYBACK_MS });
   // a backlog: accepted inspections, each a frame of its own, faster than they can be shown
   await page.evaluate(() => {
     const s = window.__QA__.session;

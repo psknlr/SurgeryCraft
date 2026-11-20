@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Validate the SurgeryCraft content pack with a ClinicalCraft checkout:
-#   1. `clinicalcraft facilities validate --all` with the pack in contentDirs (schemas, compiled facility,
-#      room templates, catalogs, overlaps, levels/connectors/zones, case capability gaps);
+#   1. the generated content up to date (tools/content-gen/build.py --check: the catalog, room templates and facility
+#      are what the generator writes, with this ClinicalCraft's built-in catalogs), then `clinicalcraft facilities
+#      validate --all` with the pack in contentDirs (schemas, compiled facility, room templates, catalogs, overlaps,
+#      levels/connectors/zones, case capability gaps);
 #   2. the navigation & zoning test (tools/navcheck.test.ts), the operating-room interaction test
 #      (tools/orflow.test.ts) and the thoracoscopy test — the thoracic theatre's rules on a patient in OR 5, the whole
 #      sequence on the training station in the simulation OR (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on
@@ -12,7 +14,8 @@
 #      and the training station's layers against the looks of its steps; docs/MODELS.md); the training station's model
 #      was built round the body the world draws on its table (tools/figure-fit.mts --check: the measurements on file
 #      are the pinned figure kit's);
-#   5. Case 126 (content/cases/cmcr-1654623): `cases validate --strict`, `cases verify` (reference path, utterance corpus),
+#   5. Case 126 (content/cases/cmcr-1654623): case.json and evidence.json up to date (tools/case-gen/build_case_1654623.py
+#      --check), `cases validate --strict`, `cases verify` (reference path, utterance corpus),
 #      the anatomy asset (tools/blender/verify_anatomy_1654623.py), the case's fidelity, safety and variant scenarios
 #      (tools/case126.test.ts; docs/CASE_126.md) and, embodied in OR 7, the operating-site check and the WHO board
 #      as a view of the case record, holds, the way into the operation, navigation, carts, roles and teaching corrections
@@ -63,6 +66,10 @@ printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 echo "== regression list (tools/regressions.tsv): every listed test present"
 python3 -I "$HERE/check-regressions.py"
 
+echo "== generated content up to date (tools/content-gen/build.py --check)"
+# every content file is generated: a hand edit of the catalog, a room template or the facility fails here
+CLINICALCRAFT_DIR="$CC" python3 "$HERE/content-gen/build.py" --check
+
 echo "== facilities validate (ClinicalCraft at $CC)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- facilities validate --all)
 
@@ -101,7 +108,8 @@ for i in r["issues"]:
         print("    %s %s: %s" % (i["severity"], i["code"], i["message"]))'
 done
 
-echo "== Case 126: validate, verify, anatomy, fidelity and safety scenarios"
+echo "== Case 126: generated files up to date, validate, verify, anatomy, fidelity and safety scenarios"
+python3 "$HERE/case-gen/build_case_1654623.py" --check
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases validate "$PACK/cases/cmcr-1654623/case.json" --strict)
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases verify cmcr-1654623)
 python3 "$HERE/blender/verify_anatomy_1654623.py"

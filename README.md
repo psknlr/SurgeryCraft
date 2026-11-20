@@ -18,7 +18,10 @@ the monitor is its own task and the WHO Sign In waits for its checks; an anaesth
 who released it); the agent is told what is still needed and that the operation is done on the field, never with
 a count or a device; colleagues correct unsafe induction, extubation and laterality teaching; and one end-to-end
 acceptance run (history to recovery handover, with a reload before the board's Time Out) keeps the record, the
-WHO board and the score in agreement. See [docs/CASE_126.md](docs/CASE_126.md) for
+WHO board and the score in agreement. **2.6.0** meets ClinicalCraft's content standard (`cases validate --strict`
+with no warning): no key is cued by its length, the patient answers in character (what the report does not record he
+is not sure of), no decision waits on a question the report cannot answer, and the utterance corpus is paraphrases a
+learner would type. See [docs/CASE_126.md](docs/CASE_126.md) for
 what is implemented, its sources and the validation still owed.
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
@@ -60,7 +63,13 @@ operative suite also need procedure variants and `bench operative` (the variants
 2.3.0 needs ClinicalCraft's audit round (explicit holds, `clock.worldTime`, `npcs[].corrections`, the
 requirements in `case_status`, the board's prerequisites on `intervene`). The ISO 32 gas colours and the rebuilt
 models (the robot, the angiography C-arm, the heart-lung machine…) need the ClinicalCraft pinned in
-`tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`.
+`tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`. The pin is
+ClinicalCraft's main at `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
+[#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
+it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`
+names a decision by its number, never its id), critical interventions in the safety outcome, and the believed state
+of the audit of 2026-11-12 — a thing an actor does not perceive is reported where it believes it is, as it last saw
+it — so the pack's tests read a device's own state with `stateOf` where they mean the device, not the learner's view.
 Thoracoscopy needs the `thoracoscopy` screen ([psknlr/ClinicalCraft#25](https://github.com/psknlr/ClinicalCraft/pull/25))
 and, for the training station's patient simulator, an equipment type's `manikin` — a body the world draws
 with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/ClinicalCraft/pull/26)); for the
@@ -168,7 +177,8 @@ tools/navcheck.test.ts               navigation & zoning (run by check.sh)
 tools/orflow.test.ts                 the OR workflows on the world runtime (run by check.sh)
 tools/thoracoscopy.test.ts           thoracoscopy in OR 5 and on the training station (run by check.sh)
 tools/skills.test.ts                 the skills and "pass me" in a session (run by check.sh)
-tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py)
+tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py; check.sh: --check)
+tools/case-gen/                      Case 126's generator: build_case_1654623.py on the v3 base case_1654623_base.py (check.sh: --check)
 tools/blender/                       Blender builds of the models (build.py, models.py, thoracic_models.py, models.json, preview.py)
 tools/figure-fit.mts                 where the training station's body is, from the pinned ClinicalCraft's figure kit → tools/blender/fit/ (check.sh: --check)
 .mcp.json                            blender-mcp for Claude Code (telemetry off)
@@ -225,7 +235,11 @@ python3 tools/content-gen/build.py
 
 The generator reads ClinicalCraft's built-in catalogs from `../ClinicalCraft` (or
 `$CLINICALCRAFT_DIR`) for footprint checks and rewrites `content/` byte-for-byte, with the
-model references from `tools/blender/models.json`. To rebuild the models first (Blender 4.1+,
+model references from `tools/blender/models.json`. Case 126 is written by
+`python3 tools/case-gen/build_case_1654623.py`, its operative suite by
+`python3 tools/operative/build_suite_case126.py`. Each of the three takes `--check`: it writes
+nothing and fails when a file differs from what it would write, and `tools/check.sh` runs all
+three, so a hand edit of generated JSON fails the check. To rebuild the models first (Blender 4.1+,
 or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
 
 ```bash

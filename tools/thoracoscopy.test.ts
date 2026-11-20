@@ -86,7 +86,11 @@ async function refused(w: TestWorld, actorId: string, operation: string, targetI
   return r;
 }
 
+/** What the learner's inspection says of a device: its state now when they perceive it (or it never moves); a cart they
+ * have not seen is believed where it is kept, its state unknown (ClinicalCraft's believed state, audit 2026-11-12 W1). */
 const state = (w: TestWorld, id: string) => w.runtime.inspect(A, id)?.state;
+/** The state a device is in now, whoever sees it: the world's own (`stateOf`, what the scene draws). */
+const truth = (w: TestWorld, id: string) => w.runtime.stateOf(id);
 const lifecycle = (w: TestWorld, id: string) => w.runtime.snapshot().entities[id]?.state;
 
 async function take(w: TestWorld, id: string, actor = A): Promise<void> {
@@ -120,10 +124,11 @@ async function lungDown(w: TestWorld): Promise<void> {
 describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)", () => {
   it("the theatre is set up for it: the tower white-balanced, the instruments laid out, the drain and the carts in place", () => {
     const w = world();
-    expect(state(w, or5("vats-tower"))).toBe("balanced");
-    expect(state(w, or5("lung-isolation"))).toBe("two-lung");
-    expect(state(w, or5("positioning"))).toBe("stowed");
-    expect(state(w, or5("chest-drain"))).toBe("sealed");
+    // how the theatre was set up, before anyone has looked at it: the devices' own states
+    expect(truth(w, or5("vats-tower"))).toBe("balanced");
+    expect(truth(w, or5("lung-isolation"))).toBe("two-lung");
+    expect(truth(w, or5("positioning"))).toBe("stowed");
+    expect(truth(w, or5("chest-drain"))).toBe("sealed");
     const laid = F.placements.filter((p) => p.room === "or-5" && p.id.startsWith("or-5.vats-")).map((p) => p.type).sort();
     expect(laid).toEqual(["sc-chest-tube", "sc-clip-applier", "sc-endo-dissector", "sc-endo-stapler", "sc-lung-forceps", "sc-specimen-bag", "sc-sterile-setup-table",
       "sc-thoracoport", "sc-thoracoscope", "sc-thoracoscopy-tower", "sc-ultrasonic-shears"]);
@@ -155,8 +160,9 @@ describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)",
     await refused(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
     await done(w, CIRCULATOR, "check_position", or5("positioning"));
     await done(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
-    expect(state(w, or5("lung-isolation"))).toBe("one-lung");
-    expect(state(w, or5("positioning"))).toBe("checked");
+    // the colleagues' acts, where the learner is not: the devices' own states
+    expect(truth(w, or5("lung-isolation"))).toBe("one-lung");
+    expect(truth(w, or5("positioning"))).toBe("checked");
   });
 
   it("no port before the time-out and the lung down; no picture before the white balance", async () => {

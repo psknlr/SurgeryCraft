@@ -5,7 +5,7 @@
 | Setting / facility | Operating department, IMPF Surgery Hospital (OR 7) |
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | General surgery / zh-CN + en |
-| Review | AI-assisted editorial review, 2026-11-10 (2.5.1: a clinical-accuracy pass over the authored texts, the source report re-read; 2.4.0: the 2.3.0 interaction audit's repairs). **Not clinician-reviewed.** |
+| Review | AI-assisted editorial review, 2026-11-20 (2.6.0: ClinicalCraft's content standard, the source report re-read; 2.5.1: a clinical-accuracy pass over the authored texts; 2.4.0: the 2.3.0 interaction audit's repairs). **Not clinician-reviewed.** |
 | Scope | Whole encounter: presentation, records, diagnosis, perioperative risk, WHO checklist, the operation itself, recovery, then review of the reported course |
 | Source | Dataset item 126; published case report, pp. 180–181 (citation below) |
 
@@ -60,7 +60,7 @@ laboratory tests on day 4, discharge on day 5, well at one month.
 | phase | opens when | what happens |
 |---|---|---|
 | `assessment` | start | history, examination, records; decisions `diagnosis`, `anatomy`, `planning` and `safety` |
-| `preop` | objective `plan` | perioperative history; the unrecorded items answer that they are unrecorded: antithrombotics, COPD status, stroke deficits; records not in the source: ECG, lung function, chest X-ray; decision `risk` |
+| `preop` | objective `plan` | perioperative history; the patient is not sure of what is unrecorded: antithrombotics, COPD status, stroke deficits; records not in the source: ECG, lung function, chest X-ray; decision `risk` |
 | `theatre` | decision `risk` | attach the monitor (its own task; dextrocardia: mirror ECG leads and defibrillator pads); Sign In, valid only after its checks (monitor on, allergies and fasting asked); induction, contraindicated before the Sign In and refused while an anaesthesia hold stands; Time Out, valid only after a valid Sign In and induction |
 | `operation` | the Time Out | the operation (`operate`): ports, pneumoperitoneum, instruments, traction, dissection, identification, safety pause, clips, division, bed dissection, inspection, bag, extraction, closure; or a bail-out; then decision `emergence` (extubation apart from oral intake) |
 | `recovery` | the Sign Out | recovery handover; decision `postop` |
@@ -226,9 +226,15 @@ The learner answers as the surgeon on the **Team** panel, or chooses **Observe**
 
 ## Matcher notes
 
-38 bilingual utterance fixtures (36 positive, 2 negative). Unrecorded items answer that they are
-not recorded. The generator is `tools/case-gen/build_case_1654623.py` (on top of
-`case_1654623_base.py`, the v3 base); change those and rebuild, never the JSON.
+76 bilingual utterance fixtures (70 positive, 6 negative), each a paraphrase a learner would type — none an item's
+keyword or question (2.6.0); 32 of them guard look-alike questions (an allergy named in a medicines question, an
+illness named in a family question, a pain question about meals, chit-chat about the family). The patient answers in
+character: what the report does not record, he is not sure of ("I'm not sure, doctor"); he never says it is
+unrecorded, and the recorded facts' own short questions (a fever, where it hurts, how long, COPD, the stroke) reach
+the items that state them. The family's recorded fact (no situs inversus found) answers a question about the
+condition; other illnesses in the family are `family-other` (unknown). The generator is
+`tools/case-gen/build_case_1654623.py` (on top of `case_1654623_base.py`, the v3 base); change those and rebuild,
+never the JSON (`--check`, run by `tools/check.sh`, fails on a hand edit).
 
 ## References
 
@@ -244,6 +250,25 @@ not recorded. The generator is `tools/case-gen/build_case_1654623.py` (on top of
 
 ## Changelog
 
+- 2026-11-20, 2.6.0 (ClinicalCraft's content standard, `cases validate --strict` with no warning; facts, objectives,
+  scores, gates, the reference path, the port plans, the team scenarios and the operative suite unchanged; the tables
+  are in docs/CASE_126.md "2.6.0"):
+  - no length cue: in four of the five single-best decisions the key is no longer the longest option (it stays so in
+    the diagnosis only), nor does a semicolon mark the keys; each distractor gives the reason a learner would choose
+    it, and its feedback answers it;
+  - the patient speaks in character: what the report records he says himself, what it does not he is not sure of — no
+    answer, no fallback names the report any more, and no fact is added (none implies a finding the report lacks: he
+    is not sure whether he uses an inhaler or takes a regular medicine, never which); the family's one recorded fact
+    is named ("organs the other way round") and answers questions about the condition, other illnesses in the family
+    are a new unknown item `family-other`;
+  - decision `planning` is gated on the laboratory record instead of the allergy question, which the report cannot
+    answer;
+  - the utterance corpus is paraphrases a learner would type, none a keyword; the items get the short phrases
+    learners use — the recorded facts' own questions too (a fever, the pain, COPD, the stroke) — and look-alike
+    questions are kept apart by `excludeKeywords`, with 32 guard utterances (76/76);
+  - the outcome's key says "well a month after discharge" (出院后1个月复查), as the report does; the feedback on acting
+    by mirrored position says nothing is clipped or divided before the critical view of safety;
+  - induction is `critical`: before a valid Sign In it is a critical safety failure in the safety outcome.
 - 2026-11-10, 2.5.1 (a clinical-accuracy pass over the authored texts; scores, gates and the operative suite unchanged;
   the table is in docs/CASE_126.md "2.5.1"):
   - bowel sounds in English: "no high-pitched tinkling (gas-through-fluid) sounds", not a succussion splash;
@@ -318,5 +343,7 @@ agents at 100 %) and the team benchmark (every scenario passes).
 2.3.0 根据一次 2.1.0 存档的审查做了修订：连接监护仪是单独的任务，不再等于完成麻醉前核查；麻醉前核查要在监护、过敏和禁食都落实后才有效，切皮前暂停核查要在有效的麻醉前核查和诱导之后；上级医师或麻醉医生不同意诱导时会记录“暂缓”及理由，只有本人重新评估并记录后才能解除；新增拔管与经口进食分开决定的决策；术中结果（取出标本、关腹）只按术野计分，清点和气腹机不能代替手术；上级医师、麻醉医生和护士会纠正快速顺序诱导、预充氧判断、拔管前吞咽试验、“把左右再反过来”以及把教学假设当成家属陈述等错误。另有一条从问诊到恢复室交接的端到端验收测试。
 
 2.4.0 根据对 2.3.0 的交互审查做了修订：纱布清点成为按纱布身份逐件核对的唯一记录，清点板、RF 检测棒、离室前核查（Sign Out）、团队和评分都读取同一记录；6 块对 5 块、或用 6 号手术间的纱布凑足 5 块都算清点不符；清点未相符时关闭会被记为“不安全推进”，计入复盘且不会被之后的操作抹去；麻醉前核查需要先明确诊断、制定计划并评估风险；原报告回看只能在术后讨论和离室前核查之后有效打开；诱导后到苏醒前患者不能说话，也不计问诊分；只有患者所在手术间的核查板记录本病例。新增 3 个清点情境。
+
+2.6.0 按 ClinicalCraft 的病例内容标准修订（`cases validate --strict` 无警告），事实、目标、评分、参考路径和手术基准不变：单选题的正确选项不再总是最长的一项，每个干扰项写出学员可能选它的理由，反馈逐一回应；患者按人物身份回答，原报告未记录的事项他说“说不上来”，不再提“原报告”，也不补写任何事实（只说“用不用”“吃不吃”，不暗示他在用吸入药或长期服药）；家族史里唯一有记录的事实（家里没发现内脏反位的人）只回答关于这种情况的提问，家里人的其他疾病单列为未记录的问诊项；发烧、哪里疼、多久了、慢阻肺、脑梗这些问法都能找到他已说过的事实；易混的问法（问用药时提到过敏、问家族时提到具体疾病等）用排除词分开，并有 32 条防误配问句；“术前计划”决策改为在查阅化验记录后开放，不再以无法回答的过敏问题为前提；问句语料改为学员会说的问法；未完成麻醉前核查即诱导记为严重安全失误；结局题的正确项写明“出院后1个月复查时恢复良好”。
 
 三维解剖不是患者CT重建，术中生命体征为模拟值，本病例尚未经临床专家审核。

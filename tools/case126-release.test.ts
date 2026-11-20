@@ -265,11 +265,13 @@ describe("Case 126 · the first release scenario", () => {
     const st = await tool(t, "case_status");
     const recs = st.data.recommendations as { action: string; available: boolean; blockedBy: string[] }[];
     const of = (re: RegExp) => recs.find((r) => re.test(r.action));
+    // a decision is named by its number, never its authored id (ClinicalCraft: options by letter, decisions by number)
+    const emergence = `decision_id: "${t.session.caseDef.decisions.findIndex((d) => d.id === "emergence") + 1}"`;
     expect(of(/op: "close"/)).toMatchObject({ available: false, blockedBy: [expect.stringMatching(/specimen is still inside/)] });
-    expect(of(/"emergence"/)).toMatchObject({ available: false, blockedBy: ["Finish the operation first."] });
+    expect(of(new RegExp(`answer_decision \\{${emergence}\\}`))).toMatchObject({ available: false, blockedBy: ["Finish the operation first."] });
     expect(of(/"sign-out"/)).toMatchObject({ available: false, blockedBy: [expect.stringMatching(/^out of order — first: /)] });
     expect(st.output).toMatch(/→ not yet: at the table: observe_field, then operate \{op: "close"\} — The specimen is still inside/);
-    expect(st.output).not.toMatch(/→ next: [^\n]*(op: "close"|"emergence"|"sign-out")/);
+    expect(st.output).not.toMatch(new RegExp(`→ next: [^\\n]*(op: "close"|${emergence}|"sign-out")`));
     await t.session.close();
   });
 
