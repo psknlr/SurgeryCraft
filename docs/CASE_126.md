@@ -446,9 +446,8 @@ generator does not write).
   against the web's own operative playback; the six browser demonstrations (`tools/browser-demos.mjs`) passed for 2.6.0
   against ClinicalCraft 9ac803a on a local build (Chromium with SwiftShader, 2026-11-20), not yet on the deployed
   build. Frame rate and input latency of the scope dock and the surgery window have not been measured.
-- **CI not yet observed.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft
-  commit; it was run locally (green), not yet on GitHub (a private ClinicalCraft needs the `CLINICALCRAFT_READ_TOKEN`
-  secret).
+- **CI.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft commit; for 2.6.0
+  against ClinicalCraft 9ac803a it ran green on GitHub (integration run 49, 2026-11-20).
 
 - **Clinical review.** Two hepatobiliary or experienced laparoscopic surgeons, one anaesthetist and
   one abdominal radiologist must review:

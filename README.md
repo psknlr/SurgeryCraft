@@ -64,7 +64,10 @@ operative suite also need procedure variants and `bench operative` (the variants
 requirements in `case_status`, the board's prerequisites on `intervene`). The ISO 32 gas colours and the rebuilt
 models (the robot, the angiography C-arm, the heart-lung machine…) need the ClinicalCraft pinned in
 `tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`. The pin is
-ClinicalCraft's main at `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
+ClinicalCraft's surgical positions branch at `79bed5c`: positions (surgeon, first assistant, second assistant, scrub
+nurse) with the controls each holds, places a learner can take in the care team and the stand-in surgeon, with
+ClinicalCraft's main `9ac803a` merged in. Nothing in this pack uses the positions yet, and its content is unchanged by
+the move. Before it, the pin was ClinicalCraft's main at `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
 [#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
 it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`
 names a decision by its number, never its id), critical interventions in the safety outcome, and the believed state
