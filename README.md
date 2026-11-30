@@ -19,7 +19,8 @@ who released it); the agent is told what is still needed and that the operation 
 a count or a device; colleagues correct unsafe induction, extubation and laterality teaching; and one end-to-end
 acceptance run (history to recovery handover, with a reload before the board's Time Out) keeps the record, the
 WHO board and the score in agreement. See [docs/CASE_126.md](docs/CASE_126.md) for
-what is implemented, its sources and the validation still owed.
+what is implemented, its sources and the validation still owed, and
+[docs/figures](docs/figures/README.md) for the whole case as one flowchart (IEEE style; PDF, SVG, PNG).
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:

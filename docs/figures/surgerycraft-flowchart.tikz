@@ -1,0 +1,233 @@
+% SurgeryCraft -- Case 126 (cmcr-1654623) as an executable perioperative flowchart.
+% IEEE double-column width (18.2 cm). Every step, rule and threshold is taken from
+% content/cases/cmcr-1654623/case.json (phases, objectives, checklist interventions,
+% procedure, team, safetyGates) and docs/CASE_126.md; if the case changes, change this.
+% Input by surgerycraft-flowchart.tex (standalone) and surgerycraft-flowchart-ieee.tex.
+\definecolor{sfink}{RGB}{33,37,41}
+\definecolor{sfengine}{RGB}{0,84,147}
+\definecolor{sfteam}{RGB}{0,112,100}
+\definecolor{sffail}{RGB}{176,58,46}
+\definecolor{sfband}{RGB}{243,245,248}
+\providecommand{\sfmain}{\fontsize{7}{8.2}\selectfont}
+\providecommand{\sfside}{\fontsize{6.5}{7.6}\selectfont}
+\providecommand{\sfnote}{\fontsize{6}{7}\selectfont}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\sfmain,
+  >={Stealth[length=1.6mm,width=1.25mm]},
+  base/.style={draw=sfink, line width=0.55pt, fill=white, align=center, inner sep=1.5pt},
+  proc/.style={base, rectangle, minimum width=4.75cm, minimum height=0.40cm},
+  term/.style={base, rounded rectangle, minimum width=2.9cm, minimum height=0.42cm, font=\sffamily\sfmain\bfseries},
+  predef/.style={base, rectangle, minimum width=3.3cm, minimum height=0.44cm, fill=sfink!4, font=\sffamily\sfmain\bfseries,
+    path picture={\draw[sfink, line width=0.5pt]
+      ([xshift=3.2pt]path picture bounding box.north west) -- ([xshift=3.2pt]path picture bounding box.south west)
+      ([xshift=-3.2pt]path picture bounding box.north east) -- ([xshift=-3.2pt]path picture bounding box.south east);}},
+  dec/.style={base, diamond, aspect=2.1, inner sep=0.3pt, minimum width=1.45cm, minimum height=0.72cm},
+  dec2/.style={dec, minimum width=1.78cm, minimum height=0.92cm},
+  side/.style={base, rectangle, minimum width=1.8cm, font=\sffamily\sfnote},
+  fail/.style={side, draw=sffail, fill=sffail!5, text=sffail!85!black},
+  eng/.style={draw=sfengine, line width=0.5pt, fill=sfengine!5, rectangle, minimum width=3.95cm,
+              align=center, font=\sffamily\sfside, inner sep=1.5pt},
+  gate/.style={draw=sfengine, line width=0.5pt, fill=sfengine!10, signal, signal to=west and east,
+               signal pointer angle=128, minimum width=3.95cm, align=center, font=\sffamily\sfside,
+               inner xsep=0pt, inner ysep=1.5pt},
+  hidden/.style={draw=sfengine, line width=0.5pt, fill=white, trapezium, trapezium left angle=72,
+                 trapezium right angle=108, trapezium stretches=true, minimum width=3.8cm,
+                 align=center, font=\sffamily\sfside, inner sep=1.5pt},
+  team/.style={draw=sfteam, line width=0.5pt, fill=sfteam!7, rectangle, rounded corners=1.2pt,
+               minimum width=3.95cm, align=center, font=\sffamily\sfside, inner sep=1.5pt},
+  flow/.style={->, line width=0.6pt, draw=sfink},
+  failflow/.style={->, line width=0.6pt, draw=sffail},
+  req/.style={<->, densely dashed, line width=0.55pt, draw=sfteam},
+  reqone/.style={->, densely dashed, line width=0.55pt, draw=sfteam},
+  check/.style={densely dotted, line width=0.8pt, draw=sfengine, -{Circle[length=1.0mm]}},
+  lbl/.style={font=\sffamily\sfnote\itshape, inner sep=0.8pt, text=sfink!85},
+  guard/.style={font=\sffamily\sfnote\itshape, fill=white, inner sep=1pt, text=sfink!80, anchor=west},
+]
+% ---------------------------------------------------------------- geometry
+\def\W{18.2}
+\def\xm{5.225}   % main column (operating surgeon)
+\def\xl{1.75}    % left column of lane A
+\def\xr{8.60}    % right column of lane A
+\def\xb{11.75}   % simulation engine
+\def\xc{16.05}   % care team
+\def\top{22.15}
+\def\hdr{21.45}
+\def\bot{0.65}
+% ---------------------------------------------------------------- phase bands
+\foreach \t/\b/\name/\shade in {\hdr/19.0/Assessment/0, 19.0/18.0/Pre-op/1, 18.0/13.0/Theatre/0,
+                                13.0/3.75/Operation/1, 3.75/2.5/Recovery/0, 2.5/\bot/Review/1}{
+  \ifnum\shade=1 \fill[sfband] (0,\b) rectangle (\W,\t); \fi
+  \draw[sfink!22, line width=0.4pt] (0,\b) -- (\W,\b);
+  \node[rotate=90, font=\sffamily\sfmain\bfseries, text=sfink!85] at (0.375,{(\t+\b)/2}) {\name};
+}
+% lanes and frame
+\foreach \x in {0.75, 9.6, 13.9}{\draw[sfink!30, line width=0.4pt] (\x,\bot) -- (\x,\top);}
+\draw[sfink!55, line width=0.6pt] (0,\bot) rectangle (\W,\top);
+\draw[sfink!55, line width=0.6pt] (0,\hdr) -- (\W,\hdr);
+% lane headers
+\node[font=\sffamily\sfnote\bfseries, text=sfink!85] at (0.375,21.8) {Phase};
+\fill[sfink] (0.75,22.08) rectangle (9.6,\top);
+\fill[sfengine] (9.6,22.08) rectangle (13.9,\top);
+\fill[sfteam] (13.9,22.08) rectangle (\W,\top);
+\node[align=center] at (\xm+0.0,21.74) {\textbf{Operating surgeon}\\[-1pt]{\sfnote learner or AI agent (LLM, script, MCP client)}};
+\node[align=center] at (\xb,21.74) {\textbf{Simulation engine and world}\\[-1pt]{\sfnote rules, field truth and the record}};
+\node[align=center] at (\xc,21.74) {\textbf{Care team, OR 7}\\[-1pt]{\sfnote act on their own, in their roles}};
+
+% ================================================================ lane A: the operating surgeon
+% assessment, pre-op
+\node[term] (T0) at (\xm,20.95) {Start: Case 126 in OR 7};
+\node[proc] (A1) at (\xm,20.30) {History, examination and records};
+\node[proc] (A2) at (\xm,19.62) {Decide diagnosis, anatomy, plan, safety};
+\node[proc] (P1) at (\xm,18.50) {Assess perioperative risk; decide risk};
+% theatre
+\node[proc]   (H1) at (\xm,17.55) {Attach the monitor (mirrored ECG leads)};
+\node[predef] (H2) at (\xm,16.88) {WHO Sign In};
+\node[dec]    (D1) at (\xm,16.06) {Valid?};
+\node[proc]   (H3) at (\xm,15.14) {Induce anesthesia and intubate};
+\node[predef] (H4) at (\xm,14.45) {WHO Time Out};
+\node[dec]    (D2) at (\xm,13.64) {Valid?};
+% operation
+\node[proc, minimum height=0.66cm] (O1) at (\xm,12.46) {Choose a port plan; insufflate;\\insert instruments; retract};
+\node[proc] (O2) at (\xm,11.62) {Dissect hepatocystic triangle and plate};
+\node[proc] (O3) at (\xm,10.94) {Isolate and identify the structures};
+\node[proc] (O4) at (\xm,10.28) {Safety pause: claim the CVS};
+\node[dec2] (D4) at (\xm,9.36)  {CVS true\\on field?};
+\node[proc, minimum height=0.66cm] (O5) at (\xm,8.30) {Clip and divide duct and artery; free the\\gallbladder; bag and extract it};
+\coordinate (J) at (\xm,7.45);
+\node[dec2] (D5) at (\xm,6.78)  {Count\\settled?};
+\node[proc] (O6) at (\xm,5.87)  {Close (or converted); decide emergence};
+\node[predef] (H5) at (\xm,5.20) {WHO Sign Out};
+\node[dec]    (D6) at (\xm,4.39) {Valid?};
+% recovery, review
+\node[proc, minimum height=0.66cm] (R1) at (\xm,3.125) {PACU handover; decide what to watch;\\end the simulation, open the course};
+\node[proc, minimum height=0.66cm] (V1) at (\xm,2.0) {Read the operation note, histology and\\follow-up; decide a bounded outcome};
+\node[term] (TE) at (\xm,1.15) {Finish};
+% left column: when the view is not true
+\node[dec2] (D3) at (\xl,9.36) {View\\reachable?};
+\node[side] (N4) at (\xl,10.62) {Dissect more,\\or image\\(IOC, LUS)};
+\node[side] (N3) at (\xl,8.15) {Bail out: help,\\then subtotal\\or conversion};
+% right column: logged failures
+\node[fail] (N1) at (\xr,16.06) {Logged invalid;\\repeat in order};
+\node[fail] (N2) at (\xr,13.64) {Logged invalid;\\stays locked};
+\node[fail] (N5) at (\xr,6.78)  {Hold closure;\\check the wound};
+\node[fail] (N6) at (\xr,4.39)  {Logged invalid;\\repeat when due};
+
+% main control flow
+\draw[flow] (T0) -- (A1);
+\draw[flow] (A1) -- (A2);
+\draw[flow] (A2) -- (P1);
+\draw[flow] (P1) -- (H1);
+\draw[flow] (H1) -- (H2);
+\draw[flow] (H2) -- (D1);
+\draw[flow] (D1) -- node[lbl, left, xshift=-1.2pt, pos=0.45] {Yes} (H3);
+\draw[flow] (H3) -- (H4);
+\draw[flow] (H4) -- (D2);
+\draw[flow] (D2) -- node[lbl, left, xshift=-1.2pt, pos=0.4] {Yes} (O1);
+\draw[flow] (O1) -- (O2);
+\draw[flow] (O2) -- (O3);
+\draw[flow] (O3) -- (O4);
+\draw[flow] (O4) -- (D4);
+\draw[flow] (D4) -- node[lbl, left, xshift=-1.2pt, pos=0.45] {Yes} (O5);
+\draw[flow] (O5) -- (D5);
+\draw[flow] (D5) -- node[lbl, left, xshift=-1.2pt, pos=0.45] {Yes} (O6);
+\draw[flow] (O6) -- (H5);
+\draw[flow] (H5) -- (D6);
+\draw[flow] (D6) -- node[lbl, left, xshift=-1.2pt, pos=0.3] {Yes} (R1);
+\draw[flow] (R1) -- (V1);
+\draw[flow] (V1) -- (TE);
+% failures and retries
+\draw[failflow] (D1.east) -- node[lbl, above, text=sffail] {No} (N1.west);
+\draw[failflow] (N1.north) |- (\xm,17.225);
+\draw[failflow] (D2.east) -- node[lbl, above, text=sffail] {No} (N2.west);
+\draw[failflow] (N2.north) |- (\xm,14.805);
+\draw[failflow] (D5.east) -- node[lbl, above, text=sffail] {No} (N5.west);
+\draw[failflow] (N5.north) |- (J);
+\draw[failflow] (D6.east) -- node[lbl, above, text=sffail] {No} (N6.west);
+\draw[failflow] (N6.north) |- (\xm,5.545);
+\draw[flow] (D4.west) -- node[lbl, above] {No} (D3.east);
+\draw[flow] (D3.north) -- node[lbl, right, pos=0.4] {Yes} (N4.south);
+\draw[flow] (N4.north) |- (O2.west);
+\draw[flow] (D3.south) -- node[lbl, right, pos=0.4] {No} (N3.north);
+\draw[flow] (N3.south) |- (J);
+\fill[sfink] (J) circle (0.6pt);
+% phase guards (entry conditions of the next phase)
+\node[guard] at (\xm+0.12,19.0)  {[plan objective: four decisions made]};
+\node[guard] at (\xm+0.12,18.0)  {[risk decided]};
+\node[guard] at (\xm+0.12,13.0)  {[valid Time Out + diagnosis, plan, risk]};
+\node[guard] at (\xm+0.12,3.75)  {[valid Sign Out]};
+\node[guard] at (\xm+0.12,2.5)   {[postop decided; course opened]};
+
+% ================================================================ lane B: simulation engine and world
+\node[hidden] (B0) at (\xb,20.95) {Anatomy fixed at start: reference\\or one of 5 hidden variants};
+\node[eng]    (B1) at (\xb,19.96) {Facts come only from the case\\record; no implicit normals};
+\node[gate]   (G1) at (\xb,16.06) {Valid only after diagnosis, plan\\and risk decided, monitor on,\\allergies and fasting asked};
+\node[gate]   (G2) at (\xb,15.14) {Refused while a hold stands;\\before Sign In: unsafe (cap 70\%)};
+\node[gate]   (G3) at (\xb,13.64) {Valid only after a valid Sign In,\\induction and the baseline count;\\the wall board is the record};
+\node[eng]    (B2) at (\xb,10.94) {Field truth on the hidden anatomy;\\the view shows handles, not names};
+\node[gate]   (G4) at (\xb,9.36)  {CVS judged on the field: triangle\\cleared, plate, what enters;\\clipping without it is recorded};
+\node[eng]    (B3) at (\xb,8.30)  {Unsafe acts are done and recorded;\\injuries follow from the anatomy};
+\node[gate]   (G5) at (\xb,4.39)  {Valid only after closure (or\\conversion) and a settled count};
+\node[eng, minimum height=0.62cm] (B5) at (\xb,1.15) {Score: 33 items in 7 domains;\\safety gates set the verdict};
+\node[draw=sfengine!70, line width=0.4pt, fill=white, align=left, font=\sffamily\sfnote, inner sep=2pt,
+      text width=3.75cm, anchor=north] (GL) at (\xb,3.62) {%
+  \textbf{Safety gates cap the score}\\
+  40\%\enspace bile duct or vascular injury;\\
+  \phantom{40\%}\enspace misidentified structure\\
+  50\%\enspace unverified irreversible step;\\
+  \phantom{50\%}\enspace missed or continued injury;\\
+  \phantom{50\%}\enspace thermal injury; open count\\
+  70\%\enspace induction before Sign In};
+% engine checks
+\draw[check] (T0.east) -- node[lbl, above, pos=0.55] {fixed at start} (B0.west);
+\draw[sfengine, line width=0.5pt] (7.72,20.48) -- (7.82,20.48) -- (7.82,19.44) -- (7.72,19.44);
+\draw[check] (7.82,19.96) -- (B1.west);
+\draw[check] (N1.east) -- (G1.west);
+\draw[check] (H3.east) -- (G2.west);
+\draw[check] (N2.east) -- (G3.west);
+\draw[check] (O3.east) -- (B2.west);
+\draw[check] (D4.east) -- (G4.west);
+\draw[check] (O5.east) -- (B3.west);
+\draw[check] (N6.east) -- (G5.west);
+\draw[densely dotted, line width=0.8pt, draw=sfengine, ->] (B2) -- (G4);
+\draw[densely dotted, line width=0.8pt, draw=sfengine, ->] (G4) -- (B3);
+\draw[flow] (TE.east) -- node[lbl, above] {record} (B5.west);
+\draw[densely dotted, line width=0.8pt, draw=sfengine] (GL.south) -- (B5.north);
+
+% ================================================================ lane C: the care team
+\node[team] (C1) at (\xc,17.55) {Circulating nurse attaches the\\monitor when asked};
+\node[team] (C2) at (\xc,15.14) {Anesthetist or attending places a\\hold; lifts it after reassessment};
+\node[team] (C3) at (\xc,13.64) {Baseline count of five swabs, by\\identity; tower on, white-balanced};
+\node[team] (C4) at (\xc,12.46) {Scrub nurse passes instruments on\\request, with read-back; the\\circulating nurse verifies};
+\node[team] (C5) at (\xc,10.55) {Anesthetist answers alarms;\\a relief takes over in person};
+\node[lbl, text=sfteam] at (\xc,11.06) {on the staff's own clock};
+\node[team] (C6) at (\xc,6.78)  {Swabs counted one by one after\\extraction; if short: hold,\\search, recount, X-ray or RF scan};
+\node[team, minimum height=0.62cm] (C7) at (\xc,1.15) {Attending debriefs (PEARLS)\\with the learning outcomes};
+\draw[reqone] (H1.east) -- node[lbl, above, pos=0.5, text=sfteam] {asks} (C1.west);
+\draw[reqone] (C2.west) -- (G2.east);
+\draw[reqone] (C3.west) -- (G3.east);
+\draw[req] (O1.east) -- node[lbl, above, pos=0.5, text=sfteam] {``Pass me \dots'' / hand-over with read-back} (C4.west);
+\draw[req] (N5.east) -- node[lbl, above, pos=0.5, text=sfteam] {hold, read back} (C6.west);
+\draw[flow] (B5.east) -- (C7.west);
+
+% ================================================================ legend
+\begin{scope}[shift={(0,0)}]
+  \def\ly{0.36}\def\lyy{-0.08}
+  \node[term, minimum width=0.9cm, minimum height=0.28cm, font=\sffamily\sfnote] at (1.25,\ly) {};
+  \node[lbl, anchor=west] at (1.78,\ly) {start, end};
+  \node[base, minimum width=0.8cm, minimum height=0.28cm] at (4.05,\ly) {};
+  \node[lbl, anchor=west] at (4.53,\ly) {act};
+  \node[predef, minimum width=0.8cm, minimum height=0.28cm] at (6.05,\ly) {};
+  \node[lbl, anchor=west] at (6.53,\ly) {WHO checklist step};
+  \node[dec, minimum width=0.7cm, minimum height=0.36cm] at (9.15,\ly) {};
+  \node[lbl, anchor=west] at (9.58,\ly) {decision};
+  \node[gate, minimum width=0.9cm, minimum height=0.28cm] at (11.9,\ly) {};
+  \node[lbl, anchor=west] at (12.42,\ly) {engine rule};
+  \node[hidden, minimum width=0.9cm, minimum height=0.28cm] at (14.7,\ly) {};
+  \node[lbl, anchor=west] at (15.22,\ly) {hidden state};
+  \draw[flow] (0.85,\lyy) -- (1.65,\lyy); \node[lbl, anchor=west] at (1.78,\lyy) {control flow};
+  \draw[failflow] (3.65,\lyy) -- (4.45,\lyy); \node[lbl, anchor=west] at (4.53,\lyy) {exception: logged, then retried};
+  \draw[reqone] (7.95,\lyy) -- (8.75,\lyy); \node[lbl, anchor=west] at (8.88,\lyy) {request or hand-over};
+  \draw[check] (11.5,\lyy) -- (12.3,\lyy); \node[lbl, anchor=west] at (12.42,\lyy) {checked or recorded by the engine};
+\end{scope}
+\end{tikzpicture}

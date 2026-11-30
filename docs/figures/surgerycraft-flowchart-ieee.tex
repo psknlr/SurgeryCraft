@@ -1,0 +1,19 @@
+% The SurgeryCraft flowchart as it would stand in an IEEE journal: a full-width
+% figure* in IEEEtran (two-column, letter), Helvetica in the figure, Times in the
+% caption. `make` writes surgerycraft-flowchart-ieee.pdf.
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,shapes.misc,shapes.symbols}
+\markboth{SurgeryCraft: Case 126 flowchart}{SurgeryCraft: Case 126 flowchart}
+\begin{document}
+\begin{figure*}[p]
+\centering
+\resizebox{\textwidth}{!}{\input{surgerycraft-flowchart.tikz}}
+\caption{SurgeryCraft Case~126 (laparoscopic cholecystectomy in situs inversus totalis, operated in OR~7 of the IMPF Surgery Hospital) as an executable perioperative flowchart. Bands are the case's six phases; bracketed guards are their entry conditions. The operating surgeon, a learner or an AI agent, acts in the left lane. The simulation engine (center) checks every act: it logs an out-of-order WHO checklist step as invalid and asks for it again in order (red), judges the critical view of safety (CVS) on the hidden anatomy rather than on the operator's claim, and lets unsafe acts happen but records them against safety gates that cap the score. The care team (right) works on its own clock and exchanges requests and hand-overs with read-back. When the view cannot be reached, subtotal cholecystectomy or conversion is the credited safe course. IOC: intraoperative cholangiography; LUS: laparoscopic ultrasound; RF: radio-frequency; PACU: post-anesthesia care unit; PEARLS: Promoting Excellence and Reflective Learning in Simulation. Source: \texttt{content/cases/cmcr-1654623/case.json}, version 2.5.1.}
+\label{fig:surgerycraft-flowchart}
+\end{figure*}
+\end{document}
