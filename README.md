@@ -67,6 +67,32 @@ with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/Clinic
 station to follow the operation, a look for each state — a model's layers, a screen's picture, the manikin's
 cover and breathing ([psknlr/ClinicalCraft#27](https://github.com/psknlr/ClinicalCraft/pull/27)).
 
+## SOP cases 061–150 · 围术期 SOP 病例
+
+**Dataset items 061 to 150 (all but 126) are cases played by the IMPF perioperative standard operating
+procedure.** Each one is a published surgical case report turned into a bilingual case in the content pack
+(`content/cases/cmcr-<articleId>`). The patient starts in a pre-op holding bay, goes to OR 7 for the
+operation and on to the PACU. The learner works through the SOP:
+
+- history, examination and the report's records, then the diagnosis and the operative plan;
+- perioperative risk, informed consent, site marking where there is a side or level, and VTE assessment;
+- in theatre: monitoring, the WHO Sign In, IV access, the anaesthetic, positioning, prep and draping,
+  prophylaxis when indicated, and the Time Out;
+- the operation's own steps, in order, each with its entry criteria; the closing count; specimen labelling;
+- the Sign Out, the recovery handover, then a review of what the report actually describes.
+
+A step done out of order is recorded as invalid and scored. An anaesthetic before the Sign In, or one of the
+case's hazards, caps the score. Each case uses one of 27 specialty modules, which add their own checks and the
+guidance behind them: arthroplasty, spine, cardiac surgery on bypass, laparoscopy, dental microsurgery,
+ophthalmic surgery and others.
+
+Facts come from the reports. What a report does not record stays unknown in the case, and every piece of
+teaching design is labelled. No case is clinician-reviewed.
+
+- The protocol: **[docs/SOP.md](docs/SOP.md)**.
+- Every case, with its module and anaesthetic: **[docs/SOP_CASES.md](docs/SOP_CASES.md)**.
+- Each case's facilitator guide is its `README.md`.
+
 ## Thoracoscopy · 胸腔镜手术
 
 **OR 5 is the thoracic theatre**, set up for thoracoscopic (VATS) lung surgery, and the
@@ -151,6 +177,7 @@ Design specification, room schedule and screenshots:
 
 ```
 content/
+  cases/cmcr-*/                      Case 126 and the SOP cases (case.json + facilitator README.md)
   catalogs/surgerycraft-or.json      90 equipment types (33 with behaviours), 37 materials (bilingual)
   templates/sc-*.json                16 room templates (ORs, scrub, set-up, PACU, pre-op, changing, …)
   facilities/impf-surgery-hospital.json   IMPF Surgery Hospital
@@ -163,11 +190,14 @@ docs/EXTERIOR.md                     the exterior: envelope, arrival, landscape,
 docs/MODELS.md                       the equipment models: how they are built, licensed and checked
 docs/THORACOSCOPY.md                 thoracoscopy: the thoracic theatre, its instruments and rules, the training station
 docs/DATASETS.md                     public surgical video datasets: what they are, their licences, what the pack uses
+docs/SOP.md · docs/SOP_CASES.md      the perioperative SOP cases (dataset items 061–150): the protocol; the list (generated)
 tools/check.sh                       validate the pack and run the tests below against ClinicalCraft
 tools/navcheck.test.ts               navigation & zoning (run by check.sh)
 tools/orflow.test.ts                 the OR workflows on the world runtime (run by check.sh)
 tools/thoracoscopy.test.ts           thoracoscopy in OR 5 and on the training station (run by check.sh)
 tools/skills.test.ts                 the skills and "pass me" in a session (run by check.sh)
+tools/sop-cases.test.ts              the SOP cases: protocol, route, grounding; each run in the world (run by check.sh)
+tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases
 tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py)
 tools/blender/                       Blender builds of the models (build.py, models.py, thoracic_models.py, models.json, preview.py)
 tools/figure-fit.mts                 where the training station's body is, from the pinned ClinicalCraft's figure kit → tools/blender/fit/ (check.sh: --check)
@@ -211,7 +241,8 @@ npm run cc -- serve
 ```
 
 `serve` offers the pack to the web world (choose *IMPF Surgery Hospital*). An
-operating-room case such as `cmcr-1653406` starts in OR 7.
+operating-room case such as `cmcr-1653406` starts in OR 7. An SOP case (`cmcr-1657430`, item 061) starts in a
+pre-op holding bay and is taken to OR 7, then to the PACU.
 
 ## Check and regenerate
 
@@ -230,4 +261,11 @@ or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
 
 ```bash
 blender -b -P tools/blender/build.py
+```
+
+The SOP cases are written from their briefs; `tools/check.sh` fails when one is out of date
+([docs/SOP.md](docs/SOP.md)):
+
+```bash
+python3 tools/case-gen/sop/build_sop_cases.py
 ```
