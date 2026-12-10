@@ -1,0 +1,676 @@
+"""The IMPF perioperative SOP library: the standard operating procedure every SOP case runs, and its specialty modules.
+
+The core protocol is the same for every operation (docs/SOP.md):
+
+  pre-operative evaluation -> plan -> consent (and site marking where there is a side or level) -> VTE risk
+  -> theatre: monitoring (ASA standard) -> WHO Sign In -> IV access -> anaesthesia -> positioning
+  -> antibiotic prophylaxis (when indicated) -> WHO Time Out
+  -> the operation's own steps, in order, each with its entry criteria -> closing count -> closure
+  -> specimen labelling -> WHO Sign Out -> recovery handover -> the reported course.
+
+A specialty module adds what its specialty's own standards ask of the same checkpoints (implant verification at
+the Time Out, radiographic level confirmation in spine surgery, rapid-pacing tests in TAVI, lung-isolation checks in
+thoracic surgery...), names the guidance it rests on and the misconceptions its colleagues correct. Only real,
+published guidance is named, with its year; no DOI or page number is given for any of it (none was verified).
+
+Every text here is bilingual ({"zh-CN", "en"}); `L(zh, en)` builds one.
+"""
+
+def L(zh, en):
+    return {"zh-CN": zh, "en": en}
+
+
+# ---------------------------------------------------------------------------------------------------- core guidance
+# The guidance the core protocol rests on (provenance.review.guidelines) and its references (debrief.references,
+# Vancouver style, no DOI: none was verified for these).
+CORE_GUIDELINES = [
+    "WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist)",
+    "The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery",
+    "ASA Standards for Basic Anesthetic Monitoring (2020 amendment)",
+    "ASA Practice Guidelines for Preoperative Fasting (2023)",
+    "ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013)",
+    "WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018)",
+    "NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019)",
+    "ASA Physical Status Classification System (2020)",
+    "AORN Guideline for prevention of unintentionally retained surgical items",
+    "ASA Practice Guidelines for Postanesthetic Care (2013)",
+]
+CORE_REFERENCES = [
+    "World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.",
+    "The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.",
+    "Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.",
+    "Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.",
+    "National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).",
+    "World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.",
+]
+
+# ---------------------------------------------------------------------------------------------------- anaesthesia modes
+# What the theatre's anaesthesia step is, by mode. GA silences the patient (patient.nonVerbalWhen) and ventilates.
+ANAESTHESIA = {
+    "general": {
+        "kind": "airway", "risk": "high", "nonVerbal": True,
+        "name": L("全身麻醉诱导与气道建立", "Induce general anaesthesia and secure the airway"),
+        "aliases": L(["全麻诱导", "麻醉诱导", "气管插管", "全身麻醉"], ["induction", "general anaesthesia", "intubate", "GA"]),
+        "response": L(
+            "按标准监测下诱导：充分预充氧（以呼气末氧浓度判断）；先给催眠药使意识消失，再给肌松药，绝不在催眠不足时肌松；"
+            "气道建立后以持续的呼末二氧化碳波形确认位置并机械通气。（教学步骤：不涉及具体药物与剂量。）",
+            "Induced under standard monitoring: preoxygenated (judged by end-tidal oxygen); the hypnotic first, to loss of "
+            "consciousness, then the neuromuscular blocker — never paralysis without adequate hypnosis; the airway is "
+            "confirmed by sustained capnography and the patient ventilated. (Teaching step: no drug or dose is modelled.)"),
+    },
+    "neuraxial": {
+        "kind": "procedure", "risk": "high", "nonVerbal": False,
+        "name": L("椎管内麻醉（腰麻/硬膜外）", "Neuraxial anaesthesia (spinal or epidural)"),
+        "aliases": L(["腰麻", "椎管内麻醉", "硬膜外麻醉", "蛛网膜下腔阻滞"], ["spinal", "neuraxial", "epidural", "spinal anaesthetic"]),
+        "response": L(
+            "核对抗凝与凝血情况后，在无菌操作下完成椎管内阻滞；测定阻滞平面，监测血压与心率。患者清醒，可交流。（教学步骤：不涉及具体药物与剂量。）",
+            "After the anticoagulation and coagulation status is checked, the neuraxial block is placed aseptically; the "
+            "block height is tested and blood pressure and heart rate watched. The patient is awake and can talk. "
+            "(Teaching step: no drug or dose is modelled.)"),
+    },
+    "regional": {
+        "kind": "procedure", "risk": "moderate", "nonVerbal": False,
+        "name": L("超声引导下区域神经阻滞", "Ultrasound-guided regional nerve block"),
+        "aliases": L(["神经阻滞", "臂丛阻滞", "区域阻滞"], ["nerve block", "regional block", "plexus block"]),
+        "response": L(
+            "阻滞前再次“停-看-阻滞”核对侧别（Stop Before You Block）；超声引导、回抽后分次注药；脂肪乳剂与抢救药品在场，持续监测局麻药全身毒性征象。（教学步骤：不涉及具体药物与剂量。）",
+            "Stop Before You Block: the side is checked again immediately before the needle; ultrasound-guided, "
+            "aspirated, incremental injection; lipid emulsion and resuscitation drugs at hand and the patient watched "
+            "for local anaesthetic systemic toxicity. (Teaching step: no drug or dose is modelled.)"),
+    },
+    "sedation": {
+        "kind": "procedure", "risk": "moderate", "nonVerbal": False,
+        "name": L("监护麻醉（镇静镇痛）准备与实施", "Monitored anaesthesia care (sedation and analgesia)"),
+        "aliases": L(["镇静", "监护麻醉", "MAC"], ["sedation", "monitored anaesthesia care", "MAC"]),
+        "response": L(
+            "由麻醉医生实施并持续监护的镇静镇痛：吸氧、脉搏血氧与呼末二氧化碳监测，随时可转为全身麻醉；患者可唤醒、可交流。（教学步骤：不涉及具体药物与剂量。）",
+            "Sedation and analgesia given and watched continuously by the anaesthetist: supplemental oxygen, pulse "
+            "oximetry and capnography, ready to convert to general anaesthesia; the patient is rousable and can talk. "
+            "(Teaching step: no drug or dose is modelled.)"),
+    },
+    "local": {
+        "kind": "procedure", "risk": "low", "nonVerbal": False,
+        "name": L("局部麻醉准备：静脉通路、监护与局麻药中毒抢救准备", "Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready"),
+        "aliases": L(["局麻准备", "局部麻醉准备"], ["local anaesthesia preparation", "prepare for local"]),
+        "response": L(
+            "局部麻醉由术者在切皮前施行（见手术步骤）；此前确认监护在位、静脉通路通畅、脂肪乳剂与抢救车可及，告知患者术中随时可以说话。",
+            "The local anaesthetic is given by the surgeon before incision (an operative step); before that the "
+            "monitoring is on, the IV line runs, lipid emulsion and the resuscitation trolley are at hand and the "
+            "patient knows they can speak at any time."),
+    },
+}
+
+# ---------------------------------------------------------------------------------------------------- core misconceptions
+# Corrections every colleague in the theatre makes (CASE_AUTHORING §7.3); a module adds its own.
+CORE_CORRECTIONS = [
+    {
+        "id": "skip-time-out",
+        "misconception": L("小手术或熟悉的手术可以省略切皮前暂停核查", "A Time Out can be skipped for a short or familiar operation"),
+        "match": [["time out", "time-out", "暂停核查", "切皮前核查"], ["skip", "omit", "not needed", "unnecessary", "省略", "不用做", "不需要", "跳过"]],
+        "say": L("纠正：切皮前暂停核查对每一台手术都适用，与手术大小和熟悉程度无关——全体暂停，确认患者、术式、部位和关键事项后才切皮。",
+                 "Correction: the Time Out applies to every operation, however short or familiar — the whole team stops and confirms the patient, procedure, site and critical events before the incision."),
+        "marks": ["every operation", "每一台手术"],
+    },
+    {
+        "id": "antibiotic-after-incision",
+        "misconception": L("预防性抗菌药切皮后再给也一样", "Prophylactic antibiotic works just as well after the incision"),
+        "match": [["antibiotic", "prophylaxis", "cefazolin", "抗菌药", "抗生素", "头孢唑林"], ["after incision", "after the incision", "later", "切皮后", "之后再给", "术后再给"]],
+        "say": L("纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
+                 "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."),
+        "marks": ["60 minutes", "60分钟"],
+    },
+    {
+        "id": "count-not-needed",
+        "misconception": L("切口小、时间短就不用清点", "A small or quick operation needs no count"),
+        "match": [["count", "清点"], ["not needed", "skip", "small", "quick", "不用", "不需要", "省略", "小手术"]],
+        "say": L("纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
+                 "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."),
+        "marks": ["before closure", "关闭前"],
+    },
+    {
+        "id": "unknown-as-negative",
+        "misconception": L("病历里没写过敏就等于没有过敏", "No allergy recorded means no allergy"),
+        "match": [["allerg", "过敏"], ["not recorded", "no record", "assume", "none", "没记录", "没写", "当作没有", "默认"]],
+        "say": L("纠正：未记录不等于阴性。麻醉前核查时如实说明“过敏史未记录/未核实”，由团队确认并采取相应预防措施，不能写成“无过敏”。",
+                 "Correction: unrecorded is not negative. At the Sign In the team states that the allergy status is unrecorded and unverified and acts on that — it is never written as 'no allergies'."),
+        "marks": ["not negative", "不等于阴性"],
+    },
+]
+
+# ---------------------------------------------------------------------------------------------------- modules
+# Each module: name; the theatre it runs in (a phase location; docs/SOP.md "Where it happens"); what the WHO checks
+# add; the counted items; the specialty's guidance and references; a teaching point; corrections.
+MODULES = {}
+
+
+def module(id, **kw):
+    MODULES[id] = dict(id=id, **kw)
+
+
+# Where the theatre phase takes the patient in the IMPF Surgery Hospital: from the pre-operative holding bay to the first
+# operating room by room kind (OR 7), for every module. Routing by capability was tried and is not used: a capability
+# destination is a place at equipment that holds a patient (the hybrid theatre's C-arm table), not a room with an
+# insufflator or a camera; and on that table the theatre's RF wand is out of range of the final count, so the Sign Out
+# could not be reached. The specialty theatre named in `theatre` is the teaching setting the facilitator guide states.
+ROOM_OR = {"roomKind": "operating-room"}
+ROOM_FLUORO = ROOM_OR
+ROOM_LAP = ROOM_OR
+# What OR 7 offers (catalog capabilities of its equipment): a step may only require these.
+OR7_CAPABILITIES = {"airway", "anesthesia", "capnography", "cardiac-monitor", "infusion-pump", "iv-access", "medications", "oxygen", "records",
+                    "suction", "surgery", "ventilator", "echocardiography", "endoscopic-camera", "insufflator", "light-source", "ultrasound"}
+
+COUNT_FULL = L("纱布、缝针、锐器与器械", "swabs, needles, sharps and instruments")
+COUNT_SMALL = L("缝针、锐器、棉球/纱布与器械", "needles, sharps, cotton pellets or swabs and instruments")
+COUNT_ENDO = L("导丝、鞘管、球囊/支架输送系统、锐器与纱布", "guidewires, sheaths, balloon or stent delivery systems, sharps and swabs")
+
+module(
+    "arthroplasty",
+    name=L("关节置换术", "Joint arthroplasty"),
+    location=ROOM_OR,
+    theatre=L("超净层流手术室（骨科与神经外科）", "ultra-clean laminar-flow theatre (orthopaedics and neurosurgery)"),
+    signIn=L("确认假体及备用型号到位、止血带与骨水泥准备；评估骨水泥植入综合征风险。", "implants and back-up sizes on site, tourniquet and cement ready; bone cement implantation syndrome risk assessed."),
+    timeOut=L("核对假体型号与侧别、影像（含下肢全长片）已展示；告知团队止血带充气时间与骨水泥植入时点（麻醉医生届时提高警惕）。", "implant sizes and side checked against the plan and the full-length films displayed; the team told when the tourniquet goes up and when cement goes in (the anaesthetist watches closely then)."),
+    signOut=L("记录止血带总时间、植入假体批号；检查肢体远端血运与神经功能。", "total tourniquet time and implant lot numbers recorded; distal circulation and nerve function of the limb checked."),
+    count=COUNT_FULL,
+    guidelines=["AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022)",
+                "AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018)",
+                "Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015)"],
+    references=["Griffiths R, White SM, Moppett IK, Parker MJ, Chesser TJS, Costa ML, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623-626.",
+                "Fillingham YA, Ramkumar DB, Jevsevar DS, Yates AJ, Bini SA, Clarke HD, et al. Tranexamic acid use in total joint arthroplasty: the clinical practice guidelines endorsed by the American Association of Hip and Knee Surgeons, American Society of Regional Anesthesia and Pain Medicine, American Academy of Orthopaedic Surgeons, Hip Society, and Knee Society. J Arthroplasty. 2018;33(10):3065-3069."],
+    teaching=L("关节置换SOP：切皮前核对假体与侧别；骨水泥植入前告知麻醉医生并保持血容量与氧合（骨水泥植入综合征）；止血带时间全程记录；术后检查肢体血运与神经并启动血栓预防。",
+               "Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started."),
+    corrections=[{
+        "id": "cement-silent",
+        "misconception": L("骨水泥植入时不必通知麻醉医生", "No need to tell the anaesthetist before cementing"),
+        "match": [["cement", "骨水泥"], ["no need", "don't tell", "without telling", "不必", "不用通知", "不需要告诉"]],
+        "say": L("纠正：骨水泥植入前术者必须口头告知麻醉医生，麻醉医生确认已准备好（容量、氧合、升压药），以识别和处理骨水泥植入综合征。",
+                 "Correction: the surgeon tells the anaesthetist before cement goes in and the anaesthetist confirms readiness (volume, oxygen, vasopressor) — bone cement implantation syndrome is watched for from that moment."),
+        "marks": ["bone cement implantation", "骨水泥植入综合征"],
+    }],
+)
+
+module(
+    "ortho-trauma",
+    name=L("骨折与骨重建手术", "Fracture and bone reconstruction surgery"),
+    location=ROOM_FLUORO,
+    theatre=L("具备C形臂透视的骨科手术室", "an orthopaedic theatre with a C-arm"),
+    signIn=L("确认内固定器械与植骨材料到位、透视设备可用、铅防护到位。", "fixation sets and graft material on site, fluoroscopy available and lead protection in place."),
+    timeOut=L("核对侧别与部位、影像已展示、内植物与植骨材料；放射防护（铅衣、甲状腺护领）到位。", "side and site checked, imaging displayed, implants and graft material confirmed; radiation protection (lead aprons, thyroid shields) on."),
+    signOut=L("记录透视时间/剂量、内植物批号；检查远端血运、感觉和运动，必要时警惕骨筋膜室综合征。", "fluoroscopy time and dose, implant lot numbers recorded; distal circulation, sensation and movement checked, with compartment syndrome in mind."),
+    count=COUNT_FULL,
+    guidelines=["ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010)"],
+    references=["International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6)."],
+    teaching=L("骨科透视手术SOP：切皮前透视确认部位与侧别，按“合理可行尽量低”原则使用透视；内植物核对与批号记录；术后检查神经血管功能。",
+               "Fluoroscopic orthopaedic SOP: site and side confirmed (by fluoroscopy where it applies) before the incision, fluoroscopy used as low as reasonably achievable; implants checked and lot numbers recorded; neurovascular status checked afterwards."),
+    corrections=[],
+)
+
+module(
+    "arthroscopy",
+    name=L("关节镜手术", "Arthroscopic surgery"),
+    location=ROOM_OR,
+    theatre=L("骨科/运动医学手术室", "an orthopaedic theatre"),
+    signIn=L("关节镜系统、灌注泵与刨削器检查完毕；确认侧别标记清晰可见。", "arthroscopy stack, irrigation pump and shaver checked; the side marking clearly visible."),
+    timeOut=L("核对侧别（标记在消毒铺巾后仍可见）、入路与计划操作；灌注压力设定已知。", "side confirmed (the mark visible after prep and drape), portals and planned procedure stated; irrigation pressure known."),
+    signOut=L("记录灌注液出入量；检查肢体肿胀与远端血运，警惕液体外渗。", "irrigation fluid in and out recorded; limb swelling and distal circulation checked for fluid extravasation."),
+    count=COUNT_SMALL,
+    guidelines=["AAOS 'Sign Your Site' initiative and Advisory Statement on wrong-site surgery"],
+    references=[],
+    teaching=L("关节镜SOP：错侧手术在关节镜中最常见，标记必须由术者完成且铺巾后可见；控制灌注压力并记录出入量，警惕液体外渗与筋膜室综合征。",
+               "Arthroscopy SOP: wrong-side surgery is commonest in arthroscopy — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind."),
+    corrections=[],
+)
+
+module(
+    "spine",
+    name=L("脊柱手术", "Spine surgery"),
+    location=ROOM_FLUORO,
+    theatre=L("具备C形臂透视的超净手术室（骨科与神经外科）", "an ultra-clean theatre with a C-arm (orthopaedics and neurosurgery)"),
+    signIn=L("俯卧位/头架等体位设备、神经电生理监测（如计划）、透视设备与内固定器械到位；预计失血与备血已沟通。", "prone or head-fixation equipment, neuromonitoring (if planned), fluoroscopy and instrumentation ready; expected blood loss and cross-matched blood discussed."),
+    timeOut=L("核对节段与侧别：术前影像已展示，切皮前透视定位节段（“签名-标记-透视”）；神经监测基线已获取（如适用）。", "level and side: imaging displayed, the level localised by fluoroscopy before incision ('sign, mark and X-ray'); neuromonitoring baselines obtained where used."),
+    signOut=L("确认手术节段与记录一致、内植物位置透视确认；术后立即检查四肢神经功能。", "the operated level matches the record and implant position is confirmed by fluoroscopy; limb neurology checked as soon as the patient wakes."),
+    count=COUNT_FULL,
+    guidelines=["NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention",
+                "ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010)"],
+    references=["International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6)."],
+    teaching=L("脊柱手术SOP：错误节段是脊柱外科最典型的“错部位手术”，切皮前和减压/置钉前都应透视确认节段；俯卧位注意眼、面部和腹部受压；术后尽早评估神经功能。",
+               "Spine SOP: the wrong level is spine surgery's typical wrong-site error — the level is confirmed by fluoroscopy before the incision and again before decompression or instrumentation; prone positioning protects the eyes, face and abdomen; neurology is assessed as soon as possible after the operation."),
+    corrections=[{
+        "id": "level-by-palpation",
+        "misconception": L("凭体表触摸就能确定脊柱节段，不必透视", "The spinal level can be found by palpation alone, without imaging"),
+        "match": [["level", "节段"], ["palpat", "count the spinous", "without x-ray", "no need for fluoro", "摸", "触摸", "不用透视", "不必透视"]],
+        "say": L("纠正：体表标志常有偏差，节段必须在切皮前和关键步骤前用术中透视确认并记录。", "Correction: surface landmarks mislead; the level is confirmed with intraoperative imaging before the incision and before each irreversible step, and the image recorded."),
+        "marks": ["fluoroscop", "透视"],
+    }],
+)
+
+module(
+    "cranial",
+    name=L("颅脑手术", "Cranial neurosurgery"),
+    location=ROOM_OR,
+    theatre=L("神经外科手术室（显微镜、导航）", "a neurosurgical theatre (microscope, navigation)"),
+    signIn=L("头架、显微镜与导航（如计划）检查；预计失血与备血、癫痫及颅内压风险已沟通。", "head clamp, microscope and navigation (if planned) checked; expected blood loss and blood, seizure and intracranial pressure risks discussed."),
+    timeOut=L("核对病变侧别（以术前影像与导航注册双重确认）、体位与头钉固定、关键结构与预计困难。", "side of the lesion confirmed twice (imaging and navigation registration), position and pin fixation, critical structures and expected difficulties stated."),
+    signOut=L("确认切除范围与记录、标本；术后神经功能检查、颅内压与癫痫观察计划。", "extent of resection recorded and specimens labelled; post-operative neurological checks, intracranial pressure and seizure watch planned."),
+    count=COUNT_FULL,
+    guidelines=["EANO guidelines on the diagnosis and management of meningiomas (2021)",
+                "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021)"],
+    references=[],
+    teaching=L("颅脑手术SOP：侧别靠影像与导航双重确认，头钉固定前后检查血流动力学；关颅前止血确认并清点；术后定时神经功能评估。",
+               "Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards."),
+    corrections=[],
+)
+
+module(
+    "cardiac-device",
+    name=L("心脏植入型电子器械手术", "Cardiac implantable electronic device procedures"),
+    location=ROOM_FLUORO,
+    theatre=L("复合手术室（血管造影C形臂）", "the hybrid theatre (angiography C-arm)"),
+    signIn=L("体外除颤/起搏电极片已贴并连接；器械程控仪、导管与器械型号到位；铅防护。", "external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead protection."),
+    timeOut=L("核对器械型号与植入路径、抗凝/抗血小板情况、预防性抗菌药；放射防护到位。", "device model and route confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on."),
+    signOut=L("记录起搏阈值、感知与阻抗，器械程控参数与透视剂量；术后心电监护与穿刺点观察。", "pacing threshold, sensing and impedance recorded, device programming and fluoroscopy dose noted; post-procedure ECG monitoring and access-site checks."),
+    count=COUNT_ENDO,
+    guidelines=["2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy",
+                "ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010)"],
+    references=["Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520."],
+    teaching=L("心脏器械植入SOP：开始前贴好体外除颤/起搏电极片；预防性抗菌药在切皮前给予（ESC 2021推荐）；植入后测试阈值、感知和阻抗并在离室前记录。",
+               "Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving."),
+    corrections=[],
+)
+
+module(
+    "structural-heart",
+    name=L("经导管结构性心脏病介入", "Transcatheter structural heart intervention"),
+    location=ROOM_FLUORO,
+    theatre=L("复合手术室（血管造影C形臂、体外循环备用）", "the hybrid theatre (angiography C-arm, bypass on standby)"),
+    signIn=L("心脏团队决策已记录；体外除颤电极片、临时起搏、体外循环/ECMO备用；备血；经食管超声（如计划）。", "heart team decision documented; defibrillation pads, temporary pacing, bypass/ECMO on standby; blood cross-matched; TOE if planned."),
+    timeOut=L("核对瓣膜型号与CT测量、入路与备用入路、快速起搏测试计划；外科转开胸预案与人员到位。", "valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; bail-out to open surgery planned and staffed."),
+    signOut=L("记录瓣膜位置与功能（跨瓣压差、瓣周漏）、入路止血与远端血运、传导阻滞情况；术后监护计划。", "valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned."),
+    count=COUNT_ENDO,
+    guidelines=["2021 ESC/EACTS Guidelines for the management of valvular heart disease",
+                "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease"],
+    references=["Vahanian A, Beyersdorf F, Praz F, Milojevic M, Baldus S, Bauersachs J, et al. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2022;43(7):561-632.",
+                "Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143(5):e72-e227."],
+    teaching=L("TAVI SOP：心脏团队决策先行；释放瓣膜前先做快速起搏测试并确认有效；释放后立即评估瓣膜功能、瓣周漏、冠脉与传导；入路闭合后检查远端血运。",
+               "TAVI SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure."),
+    corrections=[{
+        "id": "deploy-without-pacing-test",
+        "misconception": L("释放瓣膜前不必先测试快速起搏", "No need to test rapid pacing before deploying the valve"),
+        "match": [["pacing", "起搏"], ["no need", "skip", "without testing", "不用测试", "不必测试", "跳过"]],
+        "say": L("纠正：释放前必须先测试快速起搏确认有效夺获和血压下降，否则释放时瓣膜可能移位或栓塞。", "Correction: rapid pacing is tested before deployment to confirm capture and a fall in pressure; without it the valve may migrate or embolise as it is released."),
+        "marks": ["capture", "夺获"],
+    }],
+)
+
+module(
+    "cardiac-cpb",
+    name=L("体外循环心脏手术", "Cardiac surgery on cardiopulmonary bypass"),
+    location=ROOM_OR,
+    theatre=L("超净心脏手术室（心脏与移植）", "the ultra-clean cardiac theatre (cardiac and transplant)"),
+    signIn=L("体外循环机与灌注师就位、经食管超声、备血与血液回收；体外除颤电极片。", "heart-lung machine and perfusionist ready, TOE, blood and cell salvage; external defibrillation pads."),
+    timeOut=L("核对术式与人工材料（瓣膜/补片）、肝素化与ACT目标、插管与心肌保护方案。", "procedure and prosthetic material (valve or patch), heparinisation and ACT target, cannulation and myocardial protection plan confirmed."),
+    signOut=L("经食管超声评估修复/瓣膜功能、鱼精蛋白中和、引流与起搏导线、清点；转入ICU交接。", "repair or valve checked by TOE, heparin reversed with protamine, drains and pacing wires, counts; handover to intensive care."),
+    count=COUNT_FULL,
+    guidelines=["2019 EACTS/EACTA/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery"],
+    references=["Wahba A, Milojevic M, Boer C, De Somer FMJJ, Gudbjartsson T, van den Goor J, et al. 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery. Eur J Cardiothorac Surg. 2020;57(2):210-251."],
+    teaching=L("体外循环SOP：肝素化并确认ACT达标后才插管、转机；阻断前确认心肌保护；开放前充分排气；停机后经食管超声评估，再用鱼精蛋白中和。",
+               "Bypass SOP: cannulation and bypass only after heparin with a confirmed ACT; myocardial protection confirmed before cross-clamping; thorough de-airing before release; TOE assessment after weaning, then protamine."),
+    corrections=[{
+        "id": "cannulate-before-act",
+        "misconception": L("给了肝素就可以插管，不必等ACT", "Once heparin is given you can cannulate without waiting for the ACT"),
+        "match": [["heparin", "肝素", "cannulat", "插管"], ["act", "without waiting", "不用等", "不必等"]],
+        "say": L("纠正：插管和转机前必须测ACT并达到目标值（通常≥480秒，以单位方案为准），否则有体外循环管路血栓的风险。", "Correction: the ACT is measured and must reach its target (commonly ≥ 480 s, per the unit's protocol) before cannulation and bypass, or the circuit may clot."),
+        "marks": ["ACT", "激活凝血时间"],
+    }],
+)
+
+module(
+    "vascular",
+    name=L("血管外科开放/杂交手术", "Open and hybrid vascular surgery"),
+    location=ROOM_FLUORO,
+    theatre=L("复合手术室（血管造影C形臂）", "the hybrid theatre (angiography C-arm)"),
+    signIn=L("备血、血液回收、动脉测压；脑/脊髓保护监测（如适用）；血管器械与支架型号到位。", "blood and cell salvage, arterial line; cerebral or spinal protection monitoring where it applies; vascular sets and stent sizes on site."),
+    timeOut=L("核对侧别与血管段、影像已展示、阻断前肝素化计划、转流/保护措施与备用方案。", "side and arterial segment, imaging displayed, heparin before clamping, shunt or protection plan and the alternative confirmed."),
+    signOut=L("记录阻断时间、远端血运与神经功能、造影结果；术后血压目标与观察重点。", "clamp time, distal perfusion and neurology, completion imaging recorded; post-operative blood pressure targets and watch-points stated."),
+    count=COUNT_FULL,
+    guidelines=["ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+                "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease"],
+    references=["Naylor R, Rantner B, Ancetti S, de Borst GJ, De Carlo M, Halliday A, et al. European Society for Vascular Surgery (ESVS) 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease. Eur J Vasc Endovasc Surg. 2023;65(1):7-111.",
+                "Isselbacher EM, Preventza O, Hamilton Black J 3rd, Augoustides JG, Beck AW, Bolen MA, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482."],
+    teaching=L("血管手术SOP：阻断前全身肝素化；阻断期间监测远端器官（脑、脊髓、肢体）灌注；开放前排气冲洗；结束前完成影像确认并记录阻断时间。",
+               "Vascular SOP: systemic heparin before clamping; distal organ perfusion (brain, spinal cord, limb) monitored while clamped; flushing and de-airing before release; completion imaging and the clamp time recorded before the end."),
+    corrections=[],
+)
+
+module(
+    "endovascular",
+    name=L("血管腔内介入", "Endovascular intervention"),
+    location=ROOM_FLUORO,
+    theatre=L("复合手术室（血管造影C形臂）", "the hybrid theatre (angiography C-arm)"),
+    signIn=L("造影剂过敏与肾功能已核对、抗凝方案、导管/支架/栓塞材料到位、铅防护。", "contrast allergy and renal function checked, anticoagulation plan, catheters, stents or embolic material on site, lead protection."),
+    timeOut=L("核对穿刺入路与靶血管、器材型号、肝素化与ACT监测计划；放射防护到位。", "access and target vessel, device sizes, heparin and ACT monitoring plan confirmed; radiation protection on."),
+    signOut=L("记录造影结果、透视时间与剂量、造影剂用量；穿刺点止血与远端血运检查。", "final angiographic result, fluoroscopy time and dose, contrast volume recorded; access haemostasis and distal perfusion checked."),
+    count=COUNT_ENDO,
+    guidelines=["ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010)",
+                "ACR Manual on Contrast Media (2023)"],
+    references=["International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6)."],
+    teaching=L("血管腔内介入SOP：术前核对造影剂过敏与肾功能；导丝导管操作全程在透视下、器械出入有清点；结束前完成造影确认并记录剂量与造影剂用量。",
+               "Endovascular SOP: contrast allergy and renal function checked beforehand; wires and catheters moved under fluoroscopy and every device in and out counted; completion angiography with dose and contrast volume recorded before the end."),
+    corrections=[],
+)
+
+module(
+    "thoracic",
+    name=L("胸外科手术（胸腔镜/开胸）", "Thoracic surgery (thoracoscopic or open)"),
+    location=ROOM_OR,
+    theatre=L("胸外科手术室（胸腔镜）", "the thoracic theatre (thoracoscopy)"),
+    signIn=L("肺隔离方案（双腔管/支气管封堵器）与纤维支气管镜到位；预计失血与备血；侧卧位用具。", "lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids."),
+    timeOut=L("核对侧别与肺叶/肺段、影像已展示；翻身侧卧后再次用支气管镜确认导管位置，确认单肺通气后才置入第一个穿刺器。", "side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and the lung down before the first port."),
+    signOut=L("胸腔引流已预充并连接、肺复张与漏气检查、标本；术后镇痛与呼吸物理治疗计划。", "chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned."),
+    count=COUNT_FULL,
+    guidelines=["ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019)"],
+    references=["Batchelor TJP, Rasburn NJ, Abdelnour-Berchtold E, Brunelli A, Cerfolio RJ, Gonzalez M, et al. Guidelines for enhanced recovery after lung surgery: recommendations of the Enhanced Recovery After Surgery (ERAS) Society and the European Society of Thoracic Surgeons (ESTS). Eur J Cardiothorac Surg. 2019;55(1):91-115."],
+    teaching=L("胸外科SOP：侧卧位翻身前后都用支气管镜确认双腔管位置；肺萎陷后才置入第一个穿刺器；复张前胸腔引流已预充并连接；术后早期活动与呼吸训练（ERAS肺手术）。",
+               "Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery)."),
+    corrections=[{
+        "id": "port-before-isolation",
+        "misconception": L("肺还没萎陷也可以先打穿刺器", "The first port can go in before the lung is down"),
+        "match": [["port", "trocar", "穿刺器", "戳卡"], ["before", "lung up", "not collapsed", "先打", "还没萎陷"]],
+        "say": L("纠正：确认单肺通气、术侧肺萎陷后才置入第一个穿刺器，否则可能刺伤膨胀的肺。", "Correction: the first port goes in only once one-lung ventilation is confirmed and the lung on that side is down, or the inflated lung can be punctured."),
+        "marks": ["one-lung", "单肺通气"],
+    }],
+)
+
+module(
+    "laparoscopic",
+    name=L("腹腔镜腹部手术", "Laparoscopic abdominal surgery"),
+    location=ROOM_LAP,
+    theatre=L("综合腔镜手术室（腹腔镜系统、气腹机）", "an integrated MIS theatre (laparoscopy tower, insufflator)"),
+    signIn=L("腹腔镜系统、气腹机、二氧化碳供气与能量平台检查；中转开腹器械备用。", "laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby."),
+    timeOut=L("核对部位与侧别、影像已展示、气腹压力上限、关键步骤与中转开腹的条件。", "site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open."),
+    signOut=L("放尽气腹、穿刺孔止血与筋膜关闭、标本取出与标识、清点；术后观察出血、肠功能与肩部牵涉痛。", "pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; watch for bleeding, bowel function and shoulder-tip pain."),
+    count=COUNT_FULL,
+    guidelines=["EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002)"],
+    references=["Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143."],
+    teaching=L("腹腔镜SOP：建立气腹后第一个穿刺器在直视下置入，其余穿刺器在镜下直视置入；维持能完成手术的最低气腹压；解剖不清时暂停、求助或中转，中转不是失败。",
+               "Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure."),
+    corrections=[{
+        "id": "blind-ports",
+        "misconception": L("后续穿刺器可以不在镜下直视置入", "Secondary ports can be inserted without looking"),
+        "match": [["port", "trocar", "穿刺器", "戳卡"], ["blind", "without looking", "不看", "盲插"]],
+        "say": L("纠正：第二个及以后的穿刺器都必须在腹腔镜直视下置入，以免损伤肠管和血管。", "Correction: every secondary port goes in under laparoscopic vision, to avoid bowel and vessel injury."),
+        "marks": ["direct vision", "直视"],
+    }],
+)
+
+module(
+    "robotic",
+    name=L("机器人辅助手术", "Robot-assisted surgery"),
+    location=ROOM_OR,
+    theatre=L("机器人手术室", "the robotic theatre"),
+    signIn=L("机器人系统自检完成、器械寿命与能量连接；紧急撤离（undocking）流程与分工已明确；中转器械备用。", "robot self-test passed, instrument lives and energy connections checked; the emergency undocking drill and roles agreed; conversion set on standby."),
+    timeOut=L("核对部位与侧别、影像已展示、对接方位、床旁助手职责与紧急撤机/中转预案。", "site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed."),
+    signOut=L("撤机后检查穿刺孔与体位相关损伤（受压部位、眼部）；标本、清点；记录对接与控制台时间。", "after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded."),
+    count=COUNT_FULL,
+    guidelines=["SAGES-MIRA consensus document on robotic surgery (2008)"],
+    references=["Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325."],
+    teaching=L("机器人手术SOP：对接后患者体位不能再改变（除非先撤机）；器械在镜下直视移动；任何出血或心肺骤停时按预演的紧急撤机流程撤机并中转。",
+               "Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion."),
+    corrections=[],
+)
+
+module(
+    "open-abdominal",
+    name=L("开放腹部与肝胆胰手术", "Open abdominal and hepatopancreatobiliary surgery"),
+    location=ROOM_OR,
+    theatre=L("综合手术室", "an integrated general theatre"),
+    signIn=L("预计失血与备血、血液回收、有创监测；ERAS路径（血糖、保温、液体）已落实。", "expected blood loss and blood, cell salvage, invasive monitoring; ERAS measures (glucose, warming, fluids) in place."),
+    timeOut=L("核对术式与切除范围、影像已展示、关键血管与吻合计划、出血预案。", "procedure and extent of resection, imaging displayed, key vessels and anastomotic plan, bleeding plan confirmed."),
+    signOut=L("止血与吻合检查、引流位置、标本（含切缘标记）、清点；术后镇痛、营养与早期活动计划（ERAS）。", "haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; post-operative analgesia, nutrition and early mobilisation planned (ERAS)."),
+    count=COUNT_FULL,
+    guidelines=["ERAS Society guidelines for perioperative care in elective colorectal surgery (2018)",
+                "ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019)",
+                "ERAS Society guidelines for perioperative care in liver surgery (2022)"],
+    references=["Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.",
+                "Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084."],
+    teaching=L("开放腹部手术SOP（ERAS）：术前评估营养与贫血；术中保温、目标导向补液、血糖控制；关腹前止血、吻合检查和清点；术后早期进食与活动。",
+               "Open abdominal SOP (ERAS): nutrition and anaemia assessed beforehand; warming, goal-directed fluids and glucose control during the operation; haemostasis, anastomoses and counts checked before closure; early feeding and mobilisation afterwards."),
+    corrections=[],
+)
+
+module(
+    "urology",
+    name=L("泌尿外科手术", "Urological surgery"),
+    location=ROOM_OR,
+    theatre=L("综合腔镜手术室（泌尿外科）", "an integrated MIS theatre (urology)"),
+    signIn=L("侧别与肾功能（含孤立肾）已核对、备血、热/冷缺血方案与器械。", "side and renal function (including a solitary kidney) checked, blood cross-matched, warm or cold ischaemia plan and equipment ready."),
+    timeOut=L("核对侧别（影像已展示）、肾门处理与缺血时间目标、集合系统修补与中转预案。", "side (imaging displayed), hilar control and ischaemia time target, collecting-system repair and conversion plan confirmed."),
+    signOut=L("记录缺血时间、出血量、引流与导尿管；标本（含切缘）；术后肾功能与尿量监测。", "ischaemia time, blood loss, drains and catheter recorded; specimen with margins; renal function and urine output monitored afterwards."),
+    count=COUNT_FULL,
+    guidelines=["EAU Guidelines on Renal Cell Carcinoma (2024)"],
+    references=["European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024."],
+    teaching=L("泌尿外科SOP：肾脏手术先核侧别与对侧肾功能；记录热缺血时间并尽量缩短（保肾手术）；修补集合系统并检查止血后才关闭。",
+               "Urology SOP: kidney surgery starts with the side and the other kidney's function; warm ischaemia time recorded and kept short (nephron-sparing surgery); the collecting system repaired and haemostasis checked before closing."),
+    corrections=[],
+)
+
+module(
+    "gi-endoscopy",
+    name=L("消化内镜治疗（ESD/EMR）", "Therapeutic GI endoscopy (ESD/EMR)"),
+    location=ROOM_OR,
+    theatre=L("综合手术室（内镜系统）", "an integrated theatre with an endoscopy stack"),
+    signIn=L("内镜系统、二氧化碳注气、电切设备与止血器械（止血夹、热活检钳）检查；抗栓药停用情况核对。", "endoscope, CO₂ insufflation, electrosurgical unit and haemostasis tools (clips, coagulation forceps) checked; antithrombotic interruption verified."),
+    timeOut=L("核对病变部位与范围、标记计划、穿孔与出血预案（止血夹、外科后援）。", "lesion site and extent, marking plan, perforation and bleeding plan (clips, surgical back-up) confirmed."),
+    signOut=L("创面检查与处理、标本展平固定并标记方向；术后禁食、出血与穿孔观察。", "resection bed inspected and treated, specimen pinned flat with orientation marked; fasting, bleeding and perforation watch afterwards."),
+    count=COUNT_SMALL,
+    guidelines=["ESGE Guideline: Endoscopic submucosal dissection for superficial gastrointestinal lesions (2022 update)",
+                "BSG/ESGE guideline on endoscopy in patients on antiplatelet or anticoagulant therapy (2021 update)"],
+    references=["Pimentel-Nunes P, Libânio D, Bastiaansen BAJ, Bhandari P, Bisschops R, Bourke MJ, et al. Endoscopic submucosal dissection for superficial gastrointestinal lesions: European Society of Gastrointestinal Endoscopy (ESGE) Guideline - Update 2022. Endoscopy. 2022;54(6):591-622."],
+    teaching=L("ESD SOP：使用二氧化碳注气；先标记再黏膜下注射、环切、剥离；整块切除后检查创面并处理可见血管；标本展平并标明方向送病理。",
+               "ESD SOP: CO₂ insufflation; mark, then lift, incise and dissect; after en-bloc resection the bed is inspected and visible vessels treated; the specimen is pinned flat with its orientation for pathology."),
+    corrections=[],
+)
+
+module(
+    "airway-endoscopy",
+    name=L("气道内镜介入", "Interventional airway endoscopy"),
+    location=ROOM_OR,
+    theatre=L("综合手术室（支气管镜系统）", "an integrated theatre with a bronchoscopy stack"),
+    signIn=L("共享气道计划（麻醉医生与操作者）、硬质/软质支气管镜、吸引、止血药物与器械；气道火灾风险评估。", "shared-airway plan (anaesthetist and operator), rigid and flexible bronchoscopes, suction, haemostatic drugs and tools; airway fire risk assessed."),
+    timeOut=L("核对病变部位（气管/支气管段）、通气方式、吸入氧浓度与能量设备使用规则（火灾预防）、出血与气道梗阻预案。", "lesion site (tracheal or bronchial segment), ventilation mode, inspired oxygen and energy-device rules (fire prevention), bleeding and airway-obstruction plans confirmed."),
+    signOut=L("气道通畅与出血检查、标本、通气情况；术后气道观察与血氧监测。", "airway patency and bleeding checked, specimens, ventilation; airway watch and oximetry afterwards."),
+    count=COUNT_SMALL,
+    guidelines=["ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013)",
+                "British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013)"],
+    references=["Apfelbaum JL, Caplan RA, Barker SJ, Connis RT, Cowles C, Ehrenwerth J, et al. Practice advisory for the prevention and management of operating room fires: an updated report by the American Society of Anesthesiologists Task Force on Operating Room Fires. Anesthesiology. 2013;118(2):271-290."],
+    teaching=L("气道介入SOP：共享气道需事先分工；使用电凝/激光/氩气时将吸入氧浓度降至可耐受的最低（通常≤30%）以防气道火灾；出血时有预案（吸引、冰盐水、止血、单肺隔离）。",
+               "Airway intervention SOP: the shared airway is planned beforehand; with diathermy, laser or argon the inspired oxygen is reduced to the lowest tolerated (usually ≤ 30 %) to prevent airway fire; bleeding has a plan (suction, cold saline, haemostasis, isolation)."),
+    corrections=[{
+        "id": "fire-high-fio2",
+        "misconception": L("气道内电凝时保持高浓度氧更安全", "High inspired oxygen is safer during airway diathermy"),
+        "match": [["oxygen", "fio2", "吸氧", "氧浓度"], ["diathermy", "electrocaut", "laser", "argon", "电凝", "激光", "氩"]],
+        "say": L("纠正：气道内使用能量器械时，吸入氧浓度应降至患者可耐受的最低（通常≤30%），高氧会引发气道火灾。", "Correction: with an energy device in the airway the inspired oxygen is lowered to the minimum the patient tolerates (usually ≤ 30 %); high oxygen causes airway fire."),
+        "marks": ["30%", "30 %", "airway fire", "气道火灾"],
+    }],
+)
+
+module(
+    "dental",
+    name=L("口腔显微外科与牙周手术", "Oral microsurgery and periodontal surgery"),
+    location=ROOM_OR,
+    theatre=L("头颈与口腔综合手术室（显微镜）", "a head-and-neck theatre with an operating microscope"),
+    signIn=L("核对患牙牙位（FDI编号）与影像（CBCT）、局麻药中毒抢救准备、显微镜与超声骨刀检查。", "tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked."),
+    timeOut=L("核对牙位与侧别（以影像为准）、术式与材料（倒充填材料、植骨/膜材料、导板）、邻近重要结构（神经管、上颌窦）。", "tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), nearby critical structures (mandibular canal, maxillary sinus) confirmed."),
+    signOut=L("核对处理牙位与记录一致、缝合与止血、清点小器械与缝针；术后医嘱（冷敷、口腔卫生、复诊）。", "treated tooth matches the record, sutures and haemostasis, small instruments and needles counted; post-operative instructions (cold packs, oral hygiene, review)."),
+    count=COUNT_SMALL,
+    guidelines=["ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023)",
+                "AAE Guide to Clinical Endodontics (6th edition)"],
+    references=["Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295."],
+    teaching=L("口腔手术SOP：“错牙”是口腔科的错部位手术，牙位以影像和FDI编号双重核对；局麻药按体重控制总量并备好抢救；显微镜下操作，小器械与缝针严格清点。",
+               "Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly."),
+    corrections=[{
+        "id": "tooth-by-memory",
+        "misconception": L("牙位凭记忆或口头描述即可，不必对照影像", "The tooth can be identified from memory or description, without the imaging"),
+        "match": [["tooth", "牙位", "患牙"], ["memory", "without", "no need", "凭记忆", "不用看片", "不必对照"]],
+        "say": L("纠正：牙位必须以FDI编号并对照术前影像（CBCT/根尖片）核对，在切开前由团队共同确认。", "Correction: the tooth is confirmed by its FDI number against the pre-operative imaging (CBCT or periapical film) by the team before any incision."),
+        "marks": ["FDI", "CBCT"],
+    }],
+)
+
+module(
+    "omfs",
+    name=L("口腔颌面与头颈重建手术", "Oral and maxillofacial / head and neck reconstruction"),
+    location=ROOM_OR,
+    theatre=L("头颈与口腔综合手术室", "a head-and-neck theatre"),
+    signIn=L("困难气道评估与方案（经鼻插管/气管切开）、面神经监测（如适用）、皮瓣供区与显微器械、备血。", "difficult airway assessment and plan (nasal intubation or tracheostomy), facial nerve monitoring where used, flap donor site and microsurgical set, blood."),
+    timeOut=L("核对侧别与切除范围、影像与数字化导板已展示、神经监测与皮瓣计划、气道共享方案。", "side and extent of resection, imaging and digital guides displayed, nerve monitoring and flap plan, shared-airway plan confirmed."),
+    signOut=L("皮瓣血运与监测计划、气道管理（是否保留插管/气切）、引流、标本；术后神经功能检查。", "flap perfusion and monitoring plan, airway plan (tube kept or tracheostomy), drains, specimens; nerve function checked afterwards."),
+    count=COUNT_FULL,
+    guidelines=["ASA Practice Guidelines for Management of the Difficult Airway (2022)"],
+    references=["Apfelbaum JL, Hagberg CA, Connis RT, Abdelmalak BB, Agarkar M, Dutton RP, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology. 2022;136(1):31-81."],
+    teaching=L("颌面重建SOP：先定气道方案；面神经等重要神经全程辨认保护（必要时监测）；游离皮瓣术后定时监测血运，异常立即探查。",
+               "Maxillofacial reconstruction SOP: the airway plan comes first; key nerves such as the facial nerve are identified and protected throughout (monitored where needed); free flaps are checked at set intervals and explored at once if perfusion fails."),
+    corrections=[],
+)
+
+module(
+    "head-neck",
+    name=L("甲状腺、甲状旁腺与喉气管手术", "Thyroid, parathyroid and laryngotracheal surgery"),
+    location=ROOM_OR,
+    theatre=L("头颈综合手术室", "a head-and-neck theatre"),
+    signIn=L("困难气道与共享气道方案、喉返神经监测（如计划）、气道火灾风险、备用气管插管/气切器械。", "difficult and shared airway plan, recurrent laryngeal nerve monitoring if planned, airway fire risk, spare tubes and tracheostomy set."),
+    timeOut=L("核对侧别与范围、影像已展示、神经监测信号基线、通气方式与能量设备规则。", "side and extent, imaging displayed, nerve monitoring baseline, ventilation mode and energy-device rules confirmed."),
+    signOut=L("神经监测信号、止血（Valsalva试验）、引流与气道（是否带管）、标本；术后呼吸与低钙观察。", "nerve monitoring signal, haemostasis (Valsalva test), drains and airway (tube kept or not), specimens; breathing and hypocalcaemia watch afterwards."),
+    count=COUNT_FULL,
+    guidelines=["International Neural Monitoring Study Group guidelines on intraoperative neural monitoring in thyroid and parathyroid surgery (2011)",
+                "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+                "ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013)"],
+    references=["Randolph GW, Dralle H; International Intraoperative Monitoring Study Group. Electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery: international standards guideline statement. Laryngoscope. 2011;121 Suppl 1:S1-16.",
+                "Haugen BR, Alexander EK, Bible KC, Doherty GM, Mandel SJ, Nikiforov YE, et al. 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer. Thyroid. 2016;26(1):1-133."],
+    teaching=L("头颈手术SOP：气道方案先行；喉返神经全程显露保护并监测信号（先测迷走神经与喉返神经基线）；切开气道时降低吸入氧浓度并避免电凝（防火）；术后观察呼吸与血钙。",
+               "Head and neck SOP: the airway plan first; the recurrent laryngeal nerve exposed, protected and monitored (vagus and RLN baselines first); oxygen lowered and diathermy avoided when the airway is opened (fire); breathing and calcium watched afterwards."),
+    corrections=[],
+)
+
+module(
+    "ophthalmic",
+    name=L("眼科手术", "Ophthalmic surgery"),
+    location=ROOM_OR,
+    theatre=L("头颈综合手术室（眼科显微镜）", "a head-and-neck theatre with an ophthalmic microscope"),
+    signIn=L("核对手术眼（标记在眉上方）、人工晶状体型号与生物测量、麻醉方式（表面/球后/全麻）。", "operative eye (marked above the brow), intraocular lens model and biometry, anaesthetic technique (topical, regional or general) checked."),
+    timeOut=L("核对手术眼、术式、人工晶状体型号与度数（对照生物测量单）、特殊风险（眼球震颤、虹膜缺损、浅前房）。", "the eye, the procedure, the lens model and power against the biometry sheet, special risks (nystagmus, coloboma, shallow chamber) confirmed."),
+    signOut=L("核对植入晶状体与记录一致、眼压与切口密闭；术后用药与次日复查。", "the implanted lens matches the record, intraocular pressure and wound seal; post-operative drops and next-day review."),
+    count=COUNT_SMALL,
+    guidelines=["AAO Cataract in the Adult Eye Preferred Practice Pattern (2021)",
+                "WHO Surgical Safety Checklist adapted for cataract surgery (NPSA, 2010)"],
+    references=["Miller KM, Oetting TA, Tweeten JP, Carter K, Lee BS, Lin S, et al. Cataract in the Adult Eye Preferred Practice Pattern. Ophthalmology. 2022;129(1):P1-P126."],
+    teaching=L("白内障SOP：人工晶状体错误是眼科最常见的可预防差错——切皮前对照生物测量单核对晶状体型号与度数，植入前再读一遍；术眼标记在铺巾后可见。",
+               "Cataract SOP: the wrong lens is ophthalmology's commonest preventable error — the model and power are checked against the biometry sheet at the Time Out and read back again before insertion; the operative eye's mark stays visible after draping."),
+    corrections=[{
+        "id": "lens-without-biometry",
+        "misconception": L("晶状体度数凭经验估计即可", "The lens power can be estimated without the biometry sheet"),
+        "match": [["lens", "iol", "晶状体", "晶体"], ["estimate", "guess", "without biometry", "估计", "凭经验", "不用看"]],
+        "say": L("纠正：人工晶状体型号与度数必须对照患者本人的生物测量单，在暂停核查时和植入前两次核对。", "Correction: the lens model and power come from this patient's biometry sheet and are checked at the Time Out and again before insertion."),
+        "marks": ["biometry", "生物测量"],
+    }],
+)
+
+module(
+    "plastic",
+    name=L("整形与显微重建手术", "Plastic and microsurgical reconstruction"),
+    location=ROOM_OR,
+    theatre=L("综合手术室（显微器械）", "an integrated theatre with a microsurgical set"),
+    signIn=L("皮瓣供区与受区标记、显微镜与显微器械、保温与液体计划、备血。", "donor and recipient sites marked, microscope and microsurgical set, warming and fluid plan, blood."),
+    timeOut=L("核对供区与受区、侧别、皮瓣设计与血管吻合计划、扩张器/植入物（如有）。", "donor and recipient sites, sides, flap design and anastomotic plan, expander or implant if any confirmed."),
+    signOut=L("皮瓣颜色、温度、毛细血管充盈与多普勒信号，监测频率与异常处理；供区处理、标本、清点。", "flap colour, temperature, capillary refill and Doppler signal, monitoring frequency and escalation; donor site, specimens, counts."),
+    count=COUNT_FULL,
+    guidelines=["ERAS Society guidelines for perioperative care in breast reconstruction (2017)"],
+    references=["Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e."],
+    teaching=L("显微重建SOP：保温、充足容量、避免血管收缩药是皮瓣存活的前提；吻合后确认通畅；术后按固定频率监测皮瓣，异常立即返回手术室探查。",
+               "Microsurgical reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; patency confirmed after the anastomosis; the flap is checked at fixed intervals afterwards and any change means an immediate return to theatre."),
+    corrections=[],
+)
+
+module(
+    "hand-nerve",
+    name=L("手外科与周围神经手术", "Hand and peripheral nerve surgery"),
+    location=ROOM_OR,
+    theatre=L("综合手术室（显微器械）", "an integrated theatre with a microsurgical set"),
+    signIn=L("核对侧别与手指/神经、止血带、显微器械与神经刺激仪（如计划）。", "side and digit or nerve, tourniquet, microsurgical set and nerve stimulator if planned checked."),
+    timeOut=L("核对侧别与部位（标记可见）、止血带充气时间、神经辨认与保护计划。", "side and site (mark visible), tourniquet time, plan for identifying and protecting the nerves confirmed."),
+    signOut=L("止血带总时间、神经与肌腱处理、远端血运与感觉运动；标本、清点。", "total tourniquet time, nerves and tendons dealt with, distal circulation, sensation and movement; specimens, counts."),
+    count=COUNT_SMALL,
+    guidelines=["AAOS Clinical Practice Guideline: Management of Carpal Tunnel Syndrome (2016)"],
+    references=[],
+    teaching=L("手外科/神经手术SOP：侧别与具体手指/神经在切开前核对；止血带时间全程记录；神经在显微镜或放大镜下辨认、保护，修复无张力。",
+               "Hand and nerve SOP: the side and the exact digit or nerve are checked before the incision; tourniquet time recorded throughout; nerves identified and protected under magnification, and repaired without tension."),
+    corrections=[],
+)
+
+module(
+    "soft-tissue",
+    name=L("软组织肿瘤与体表手术", "Soft-tissue tumour and superficial surgery"),
+    location=ROOM_OR,
+    theatre=L("综合手术室", "an integrated general theatre"),
+    signIn=L("核对部位与切除范围、影像、术中冰冻病理（如计划）与重建方案。", "site and extent of excision, imaging, frozen section (if planned) and reconstruction plan checked."),
+    timeOut=L("核对部位与侧别（标记可见）、切缘计划、标本定向方法与重建方式。", "site and side (mark visible), planned margins, how the specimen will be oriented and the reconstruction confirmed."),
+    signOut=L("标本定向缝线标记并送病理、切缘与重建、引流、清点；术后伤口与引流观察。", "specimen oriented with marking sutures and sent, margins and reconstruction, drains, counts; wound and drain watch afterwards."),
+    count=COUNT_FULL,
+    guidelines=["ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021)"],
+    references=["Gronchi A, Miah AB, Dei Tos AP, Abecassis N, Bajpai J, Bauer S, et al. Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2021;32(11):1348-1365."],
+    teaching=L("肿瘤切除SOP：按术前影像计划切缘；标本离体后立即定向标记并与病理申请单一致；切缘可疑时术中送冰冻。",
+               "Tumour excision SOP: margins planned from the imaging; the specimen is oriented and marked as soon as it is out, matching the pathology request; doubtful margins go for frozen section."),
+    corrections=[],
+)
+
+module(
+    "neuromodulation",
+    name=L("神经调控与鞘内给药系统植入", "Neuromodulation and intrathecal drug delivery implants"),
+    location=ROOM_FLUORO,
+    theatre=L("具备C形臂透视的手术室", "a theatre with a C-arm"),
+    signIn=L("器械型号与程控设备、抗凝/抗血小板停用情况、感染风险与预防性抗菌药、透视与铅防护。", "device model and programmer, antithrombotic interruption, infection risk and prophylaxis, fluoroscopy and lead protection checked."),
+    timeOut=L("核对穿刺节段（透视）、导管/电极与泵/脉冲发生器囊袋位置、预防性抗菌药已给。", "entry level (fluoroscopy), catheter or lead and pump or generator pocket site, prophylactic antibiotic given confirmed."),
+    signOut=L("记录导管尖端位置、泵/电极程控参数与药物浓度；脑脊液漏与感染观察。", "catheter tip position, programming and drug concentration recorded; CSF leak and infection watch."),
+    count=COUNT_SMALL,
+    guidelines=["Polyanalgesic Consensus Conference (PACC) recommendations on intrathecal drug delivery (2017)",
+                "Neuromodulation Appropriateness Consensus Committee recommendations on infection prevention (2017)"],
+    references=["Deer TR, Pope JE, Hayek SM, Bux A, Buchser E, Eldabe S, et al. The Polyanalgesic Consensus Conference (PACC): recommendations on intrathecal drug infusion systems best practices and guidelines. Neuromodulation. 2017;20(2):96-132."],
+    teaching=L("鞘内泵/神经调控SOP：植入前停用抗栓药并确认凝血；预防性抗菌药在切皮前给予；导管尖端位置透视确认并记录；泵内药物浓度与程控双人核对。",
+               "Intrathecal pump and neuromodulation SOP: antithrombotics stopped and coagulation confirmed beforehand; prophylactic antibiotic before the incision; catheter tip position confirmed by fluoroscopy and recorded; drug concentration and programming double-checked."),
+    corrections=[],
+)
+
+module(
+    "breast",
+    name=L("乳腺与乳房重建手术", "Breast and breast reconstruction surgery"),
+    location=ROOM_OR,
+    theatre=L("综合手术室", "an integrated general theatre"),
+    signIn=L("核对侧别与标记、假体/扩张器型号与备用、抗菌药与无菌规程。", "side and marking, implant or expander sizes and back-ups, antibiotic and aseptic routine checked."),
+    timeOut=L("核对侧别、术式、假体型号与批号、囊袋层次计划。", "side, procedure, implant size and lot, pocket plane confirmed."),
+    signOut=L("记录植入假体批号与位置、引流、皮瓣/皮肤血运；术后感染与血肿观察。", "implant lot and position, drains, skin or flap perfusion recorded; infection and haematoma watch afterwards."),
+    count=COUNT_FULL,
+    guidelines=["ERAS Society guidelines for perioperative care in breast reconstruction (2017)"],
+    references=["Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e."],
+    teaching=L("乳房重建SOP：侧别与假体在暂停核查时核对；假体植入前更换手套、减少触碰（无接触技术）；记录假体批号以备追溯。",
+               "Breast reconstruction SOP: side and implant checked at the Time Out; gloves changed and handling minimised before the implant goes in (no-touch technique); the implant lot recorded for traceability."),
+    corrections=[],
+)
+
+module(
+    "colorectal",
+    name=L("结直肠与盆底手术", "Colorectal and pelvic floor surgery"),
+    location=ROOM_OR,
+    theatre=L("综合手术室", "an integrated general theatre"),
+    signIn=L("肠道准备情况、截石位/折刀位用具、备血、ERAS措施。", "bowel preparation status, lithotomy or prone jack-knife equipment, blood, ERAS measures checked."),
+    timeOut=L("核对术式与入路、体位相关风险（神经受压、骨筋膜室）、吻合/修补计划与造口标记（如有）。", "procedure and approach, positioning risks (nerve compression, compartment), anastomosis or repair plan and stoma site marked if any confirmed."),
+    signOut=L("标本、吻合/修补检查、引流、清点；术后排便/排尿功能与伤口观察。", "specimen, anastomosis or repair checked, drains, counts; bowel and bladder function and wound watch afterwards."),
+    count=COUNT_FULL,
+    guidelines=["ERAS Society guidelines for perioperative care in elective colorectal surgery (2018)"],
+    references=["Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695."],
+    teaching=L("结直肠SOP（ERAS）：体位（截石位、折刀位）注意神经与受压部位；关闭前检查吻合/修补并清点；术后早期进食和活动。",
+               "Colorectal SOP (ERAS): lithotomy or jack-knife positioning protects nerves and pressure points; anastomosis or repair checked and counts reconciled before closure; early feeding and mobilisation afterwards."),
+    corrections=[],
+)
+
+# Modules a brief may name.
+MODULE_IDS = sorted(MODULES)
