@@ -41,6 +41,8 @@ async function content(): Promise<Content> {
 }
 const sop = (c: CaseDefinition): Json => (c.extensions as Json).sop;
 const num = (c: CaseDefinition): number => (c.extensions as Json).datasetNumber;
+/** The dataset item as the dataset names it: 061. */
+const item = (c: CaseDefinition): string => String(num(c)).padStart(3, "0");
 const iv = (c: CaseDefinition, id: string): Json | undefined => (c.interventions as Json[]).find((x) => x.id === id);
 const flat = (x: unknown): string => JSON.stringify(x);
 const dois: Json = JSON.parse(readFileSync(`${ROOT}/tools/case-gen/sop/dois.json`, "utf8"));
@@ -54,8 +56,8 @@ describe("SOP cases · the collection", () => {
     const ids = new Set(cases.map((c) => c.id));
     expect((issues as Json[]).filter((i) => [...ids].some((id) => flat(i).includes(id)))).toEqual([]);
     for (const c of cases) {
-      const brief: Json = JSON.parse(readFileSync(`${BRIEFS}/${String(num(c)).padStart(3, "0")}.json`, "utf8"));
-      expect(c.id, String(num(c))).toBe(`cmcr-${brief.articleId}`);
+      const brief: Json = JSON.parse(readFileSync(`${BRIEFS}/${item(c)}.json`, "utf8"));
+      expect(c.id, item(c)).toBe(`cmcr-${brief.articleId}`);
     }
   });
 });
@@ -64,7 +66,7 @@ describe("SOP cases · the protocol of every case", () => {
   it("has the core stages, each in its place, and the phases in order", async () => {
     for (const c of (await content()).cases) {
       const s = sop(c);
-      const at = `${num(c)} ${c.id}`;
+      const at = `${item(c)} ${c.id}`;
       const core = ["consent", "vte-assessment", "attach-monitor", "sign-in", "iv-access", "anaesthesia", "positioning", "time-out", "closing-count", "sign-out", "pacu-handover", "open-historical-review"];
       for (const id of core) expect(iv(c, id), `${at}: ${id}`).toBeDefined();
       expect(!!iv(c, "site-marking"), `${at}: marking`).toBe(s.marking);
@@ -100,7 +102,7 @@ describe("SOP cases · the protocol of every case", () => {
 
   it("starts as a ward case in pre-op holding, goes to the operating room by room kind and on to the PACU", async () => {
     for (const c of (await content()).cases) {
-      const at = `${num(c)} ${c.id}`;
+      const at = `${item(c)} ${c.id}`;
       expect(c.setting, at).toBe("ward");
       expect(c.facility, at).toBe(FACILITY);
       expect(c.phases!.find((p) => p.id === "theatre")!.location, at).toEqual({ roomKind: "operating-room" });
@@ -113,20 +115,20 @@ describe("SOP cases · the protocol of every case", () => {
 describe("SOP cases · grounding labels", () => {
   it("a pseudonym, an editorial provenance, a DOI only when verified", async () => {
     for (const c of (await content()).cases) {
-      const at = `${num(c)} ${c.id}`;
+      const at = `${item(c)} ${c.id}`;
       const p = c.provenance as Json;
       expect(flat(c.patient), at).toContain("化名");
       expect(p.review?.status, at).toBe("editorial");
       expect((p.review?.reviewers as string[]).every((r) => r.includes("AI-assisted")), `${at}: no clinician review claimed`).toBe(true);
       const doi: string | undefined = p.doi;
-      const record = dois[String(num(c)).padStart(3, "0")];
+      const record = dois[item(c)];
       if (doi) expect(record?.registered && record.doi === doi, `${at}: DOI ${doi} verified`).toBe(true);
     }
   });
 
   it("unrecorded allergy and fasting data are unknown to the patient and managed as unknown before the Sign In", async () => {
     for (const c of (await content()).cases) {
-      const at = `${num(c)} ${c.id}`;
+      const at = `${item(c)} ${c.id}`;
       const history = c.history as Json[];
       const unknown = ["allergies", "fasting"].filter((id) => history.find((h) => h.id === id)?.disclosure === "unknown");
       const pre = iv(c, "unknowns-precautions");
@@ -143,7 +145,7 @@ describe("SOP cases · grounding labels", () => {
 
   it("prophylaxis and monitor values that the report does not record are labelled as teaching design", async () => {
     for (const c of (await content()).cases) {
-      const at = `${num(c)} ${c.id}`;
+      const at = `${item(c)} ${c.id}`;
       const abx = iv(c, "antibiotic");
       if (abx && !/原报告|报告记录|按原报告/.test(abx.response["zh-CN"])) expect(abx.response["zh-CN"], at).toContain("教学设定");
       if (abx) expect(abx.response.en, at).not.toBe("");
@@ -158,7 +160,7 @@ describe("SOP cases · grounding labels", () => {
 describe("SOP cases · in the world, end to end on the autopilot", async () => {
   const { cases, facility, catalogs } = await content();
   for (const c of [...cases].sort((a, b) => num(a) - num(b))) {
-    it(`${num(c)} ${c.id} (${sop(c).module}, ${sop(c).anaesthesia}): pre-op holding → OR 7 → PACU, 100 %, safety clear`, { timeout: 300_000 }, async () => {
+    it(`${item(c)} ${c.id} (${sop(c).module}, ${sop(c).anaesthesia}): pre-op holding → OR 7 → PACU, 100 %, safety clear`, { timeout: 300_000 }, async () => {
       const t = await makeSession({ caseDef: c, facility, catalogs, settingsPatch: { embodiment: "embodied", approvalMode: "bypass" } });
       const rooms: string[] = [];
       const note = () => {
