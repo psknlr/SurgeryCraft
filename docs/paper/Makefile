@@ -4,6 +4,10 @@
 PAPER  := surgerycraft-paper
 PYTHON ?= python3
 LATEX  := lualatex -interaction=nonstopmode -halt-on-error -file-line-error
+# Fixed dates inside the PDFs (matplotlib and LuaTeX both honour SOURCE_DATE_EPOCH), so that rebuilding
+# unchanged sources changes no file. The default is the date of this version (2026-12-11, UTC).
+export SOURCE_DATE_EPOCH ?= 1796947200
+export FORCE_SOURCE_DATE := 1
 
 .PHONY: all figures tables fig1 pdf clean
 
