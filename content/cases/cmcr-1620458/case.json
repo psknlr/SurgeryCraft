@@ -1,0 +1,4790 @@
+{
+  "schema": "clinicalcraft/case@1",
+  "id": "cmcr-1620458",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "头痛伴频繁呕吐2天",
+    "en": "Headache and repeated vomiting for two days"
+  },
+  "summary": {
+    "zh-CN": "34岁男性，2天前突然头痛、恶心、频繁呕吐，外院CT后转来急诊入院。完成评估，按围术期SOP完成手术与核查。",
+    "en": "A 34-year-old man with two days of sudden headache, nausea and repeated vomiting, transferred to the emergency department after a CT elsewhere. Evaluate him, then take him through the operation by the perioperative SOP."
+  },
+  "specialty": [
+    "neurosurgery",
+    "oncology"
+  ],
+  "difficulty": 5,
+  "setting": "ward",
+  "facility": "impf-surgery-hospital",
+  "locales": [
+    "zh-CN",
+    "en"
+  ],
+  "estimatedMinutes": 55,
+  "tags": [
+    "emergency",
+    "headache",
+    "historical-review",
+    "sop-cranial",
+    "surgerycraft-sop",
+    "vomiting",
+    "who-checklist"
+  ],
+  "learningOutcomes": [
+    {
+      "zh-CN": "结合病史、影像与全身检查，把颅内多发占位鉴别为多中心性胶质瘤，而非转移瘤、淋巴瘤或脓肿",
+      "en": "Tell multicentric glioma from metastases, lymphoma and abscesses in a patient with multiple brain lesions, from the history, imaging and body imaging"
+    },
+    {
+      "zh-CN": "识别颅内压增高失代偿的表现，并决定急诊手术",
+      "en": "Recognise decompensating intracranial pressure and decide on emergency surgery"
+    },
+    {
+      "zh-CN": "说明腰穿在颅内大占位、颅压增高时的危险",
+      "en": "Explain why a lumbar puncture is dangerous with large brain masses and raised pressure"
+    },
+    {
+      "zh-CN": "在功能区与深部结构附近决定最大安全切除的范围",
+      "en": "Set the limit of a maximal safe resection near eloquent and deep structures"
+    },
+    {
+      "zh-CN": "制定开颅术后出血、感染与肿瘤后续治疗的计划",
+      "en": "Plan the watch for bleeding and infection and the oncology referral after craniotomy"
+    }
+  ],
+  "provenance": {
+    "kind": "adapted",
+    "citation": "苗凌瑞, 汤华, 朱翔晖. 手术治疗多中心性脑胶质瘤1例. 中国临床案例成果数据库. 2025;7.",
+    "authors": [
+      "苗凌瑞",
+      "汤华",
+      "朱翔晖"
+    ],
+    "license": "Educational adaptation; source publication and images retain their original rights.",
+    "notes": {
+      "zh-CN": "依据SurgeryCraft数据集第149例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与颅脑手术专科模块）进行的手术室病例。入院第2天的神志恶化以护士事件与术前决策呈现；预防性抗菌药、头位、麻醉目标与备血为依据指南的教学设定；手术步骤与数据按原报告。化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。",
+      "en": "Adapted from SurgeryCraft dataset item 149 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). The deterioration on day 2 appears as a nurse's call and the pre-operative decision; antibiotic prophylaxis, the head position, the anaesthetic aims and cross-matching are teaching design on the guidance; the steps and numbers follow the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed."
+    },
+    "review": {
+      "status": "editorial",
+      "reviewedAt": "2026-12-10",
+      "reviewers": [
+        "SurgeryCraft editorial review (AI-assisted)"
+      ],
+      "guidelines": [
+        "WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist)",
+        "The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery",
+        "ASA Standards for Basic Anesthetic Monitoring (2020 amendment)",
+        "ASA Practice Guidelines for Preoperative Fasting (2023)",
+        "ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013)",
+        "WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018)",
+        "NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019)",
+        "ASA Physical Status Classification System (2020)",
+        "AORN Guideline for prevention of unintentionally retained surgical items",
+        "ASA Practice Guidelines for Postanesthetic Care (2013)",
+        "EANO guidelines on the diagnosis and management of meningiomas (2021)",
+        "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021)",
+        "WHO Classification of Tumours of the Central Nervous System, 5th edition (2021)"
+      ],
+      "notes": {
+        "zh-CN": "人工智能辅助编写，并对照原报告与所引指南进行了编辑核对；尚未经执业医师审核，用于教学前请由该专科的临床医生审核。",
+        "en": "AI-assisted authoring, checked editorially against the source report and the cited guidance; not yet reviewed by a licensed clinician — have a clinician of the specialty review it before teaching use."
+      }
+    }
+  },
+  "disclaimer": {
+    "zh-CN": "教学病例，依据已发表病例改编，不构成医疗建议。SOP步骤为教学设计；术中监护数值为模拟值；未经临床专家审核。",
+    "en": "Teaching case adapted from a published report — not medical advice. The SOP steps are teaching design; intra-operative monitor values are simulated; not reviewed by clinicians."
+  },
+  "patient": {
+    "displayName": {
+      "zh-CN": "邓先生（化名）",
+      "en": "Mr Deng (pseudonym)"
+    },
+    "age": 34,
+    "ageUnit": "years",
+    "sex": "male",
+    "weightKg": 52,
+    "heightCm": 165,
+    "chiefComplaint": {
+      "zh-CN": "头痛伴频繁呕吐2天",
+      "en": "Headache with repeated vomiting for two days"
+    },
+    "triageNote": {
+      "zh-CN": "34岁男性，2023年12月由外院转来，急诊收入神经外科。2天前无明显诱因突然头痛、恶心、频繁呕吐胃内容物；外院已做头部CT。",
+      "en": "34-year-old man transferred from another hospital in December 2023 and admitted through the emergency department to neurosurgery. Two days ago, out of the blue, he developed a headache, nausea and repeated vomiting of stomach contents; he had a head CT elsewhere."
+    },
+    "tags": [],
+    "persona": {
+      "personality": {
+        "zh-CN": "年轻，配合，被突如其来的头痛吓到了。",
+        "en": "Young and cooperative, shaken by the sudden headache."
+      },
+      "speechStyle": {
+        "zh-CN": "说话简短，因为头痛不太想多说；只说自己经历的，不知道的就说不知道。",
+        "en": "Short answers — the headache makes talking an effort; says what he has been through and says so when he doesn't know."
+      },
+      "healthLiteracy": "medium",
+      "affect": "in-pain",
+      "openingLine": {
+        "zh-CN": "医生，我这两天头痛得厉害，一直恶心、吐。",
+        "en": "Doctor, my head's been pounding these two days and I keep feeling sick and throwing up."
+      },
+      "fallbackUnknown": {
+        "zh-CN": "这个我不清楚，医生。",
+        "en": "I don't know about that, doctor."
+      },
+      "concerns": []
+    },
+    "appearance": {
+      "gown": true,
+      "hairStyle": "short",
+      "hair": "#1f1a17",
+      "build": "slim"
+    },
+    "posture": "lying",
+    "nonVerbalWhen": {
+      "all": [
+        {
+          "intervened": "anaesthesia"
+        },
+        {
+          "not": {
+            "any": [
+              {
+                "phase": "recovery"
+              },
+              {
+                "phase": "review"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "nonVerbalReason": {
+      "zh-CN": "全身麻醉中",
+      "en": "under general anaesthesia"
+    }
+  },
+  "phases": [
+    {
+      "id": "assessment",
+      "label": {
+        "zh-CN": "术前评估：病史、查体与资料核对",
+        "en": "Pre-operative evaluation: history, examination and records"
+      }
+    },
+    {
+      "id": "preop",
+      "label": {
+        "zh-CN": "术前计划与准备",
+        "en": "Pre-operative planning and preparation"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "objective": "plan"
+      }
+    },
+    {
+      "id": "theatre",
+      "label": {
+        "zh-CN": "手术室：监护、核查与麻醉",
+        "en": "Theatre: monitoring, checks and anaesthesia"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "objective": "prepare"
+      },
+      "location": {
+        "roomKind": "operating-room"
+      }
+    },
+    {
+      "id": "operation",
+      "label": {
+        "zh-CN": "双侧开颅多发病灶切除",
+        "en": "Bilateral craniotomy for multiple lesions"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "intervened": "time-out",
+        "valid": true
+      }
+    },
+    {
+      "id": "recovery",
+      "label": {
+        "zh-CN": "麻醉后恢复与术后",
+        "en": "Recovery and post-operative care"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "intervened": "sign-out",
+        "valid": true
+      },
+      "location": {
+        "roomKind": "icu"
+      }
+    },
+    {
+      "id": "review",
+      "label": {
+        "zh-CN": "原报告手术与随访回看",
+        "en": "Review of the reported operation and follow-up"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "all": [
+          {
+            "intervened": "open-historical-review",
+            "valid": true
+          },
+          {
+            "decided": "postop"
+          }
+        ]
+      }
+    }
+  ],
+  "initialPhase": "assessment",
+  "clock": {
+    "mode": "simulated",
+    "startTime": "08:00",
+    "realtimeScale": 0,
+    "worldTime": "actual",
+    "actionCosts": {
+      "ask": 1,
+      "examine": 1,
+      "order": 1,
+      "read": 1,
+      "intervene": 2,
+      "answer": 0
+    }
+  },
+  "history": [
+    {
+      "id": "hpi",
+      "topic": "hpi",
+      "question": {
+        "zh-CN": "头痛是怎么开始的？",
+        "en": "How did the headache start?"
+      },
+      "answer": {
+        "zh-CN": "两天前没什么原因，突然就头痛起来，恶心，吐了好多次，吐的都是胃里的东西。在当地医院拍了个头部CT，就转到这儿来了。",
+        "en": "Two days ago, for no reason, the headache just came on. I felt sick and vomited again and again — whatever was in my stomach. The local hospital did a head CT and sent me here."
+      },
+      "keywords": {
+        "zh-CN": [
+          "头痛",
+          "头疼",
+          "呕吐",
+          "吐",
+          "恶心",
+          "怎么开始"
+        ],
+        "en": [
+          "headache",
+          "vomiting",
+          "vomit",
+          "nausea",
+          "sick",
+          "howdiditstart"
+        ]
+      },
+      "disclosure": "volunteer",
+      "required": true,
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      }
+    },
+    {
+      "id": "focal-symptoms",
+      "topic": "associated-symptoms",
+      "question": {
+        "zh-CN": "有没有抽搐，或者手脚没力气？",
+        "en": "Any fits, or weakness in your arms or legs?"
+      },
+      "answer": {
+        "zh-CN": "没抽过，手脚也都能动，没觉得没力气。",
+        "en": "No fits, and my arms and legs work — I haven't felt weak."
+      },
+      "keywords": {
+        "zh-CN": [
+          "抽搐",
+          "抽筋",
+          "抽过",
+          "手脚",
+          "没力气",
+          "无力",
+          "活动"
+        ],
+        "en": [
+          "fits",
+          "seizure",
+          "convulsion",
+          "weakness",
+          "weak",
+          "arms",
+          "legs"
+        ]
+      },
+      "disclosure": "on-ask",
+      "required": true,
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      }
+    },
+    {
+      "id": "pmh",
+      "topic": "pmh",
+      "question": {
+        "zh-CN": "以前得过什么病？",
+        "en": "What medical conditions have you had?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "以前得过什么病",
+          "既往病史",
+          "有什么慢性病",
+          "以前身体怎么样",
+          "老毛病",
+          "慢性病",
+          "基础病",
+          "高血压",
+          "糖尿病",
+          "心脏病",
+          "肿瘤",
+          "癌"
+        ],
+        "en": [
+          "pastmedicalhistory",
+          "medical conditions",
+          "medical problems",
+          "medical history",
+          "illnesses",
+          "chronic conditions",
+          "health problems",
+          "blood pressure",
+          "diabetes",
+          "heart disease",
+          "cancer",
+          "tumour"
+        ]
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "手术",
+          "开过刀",
+          "家里",
+          "过敏"
+        ],
+        "en": [
+          "operation",
+          "surgery",
+          "family",
+          "allerg"
+        ]
+      },
+      "answer": {
+        "zh-CN": "我身体一直挺好的，以前没得过什么病，也没得过肿瘤。",
+        "en": "I've always been healthy — no illnesses before, and never any cancer."
+      },
+      "disclosure": "on-ask",
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      },
+      "required": true
+    },
+    {
+      "id": "psh",
+      "topic": "psh",
+      "question": {
+        "zh-CN": "以前做过手术吗？",
+        "en": "Have you had any operations before?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "做过手术",
+          "开过刀",
+          "手术史",
+          "动过手术"
+        ],
+        "en": [
+          "surgicalhistory",
+          "previous operations",
+          "operations",
+          "previous surgery",
+          "had surgery",
+          "operated on"
+        ]
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "这次手术",
+          "家里"
+        ],
+        "en": [
+          "this operation",
+          "family"
+        ]
+      },
+      "answer": {
+        "zh-CN": "以前做没做过别的手术，我一时说不清。",
+        "en": "Whether I've had other operations — I can't say for certain."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "required": false
+    },
+    {
+      "id": "medications",
+      "topic": "medications",
+      "question": {
+        "zh-CN": "平时在吃什么药？",
+        "en": "What medicines do you take?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "平时吃什么药",
+          "在吃的药",
+          "长期用药",
+          "服用的药物",
+          "吃哪些药",
+          "吃药",
+          "用药",
+          "抗凝药",
+          "阿司匹林"
+        ],
+        "en": [
+          "regular medicines",
+          "medications",
+          "tablets",
+          "drugs you take",
+          "blood thinners",
+          "anticoagulants",
+          "aspirin"
+        ]
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "过敏"
+        ],
+        "en": [
+          "allerg"
+        ]
+      },
+      "answer": {
+        "zh-CN": "平时吃的药我说不准，药名记不住。",
+        "en": "I couldn't tell you what I take — I don't remember the names."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "required": true
+    },
+    {
+      "id": "allergies",
+      "topic": "allergies",
+      "question": {
+        "zh-CN": "有没有药物或其他过敏？",
+        "en": "Do you have any allergies to medicines or anything else?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "过敏",
+          "药物过敏",
+          "对什么过敏",
+          "过敏史"
+        ],
+        "en": [
+          "allergy",
+          "allergies",
+          "allergic"
+        ]
+      },
+      "answer": {
+        "zh-CN": "有没有药物过敏，我自己说不准。",
+        "en": "Whether I'm allergic to any medicine — I honestly couldn't say."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "safety": {
+        "datum": "allergy",
+        "finding": "unknown"
+      },
+      "required": true
+    },
+    {
+      "id": "fasting",
+      "topic": "other",
+      "question": {
+        "zh-CN": "最后一次吃东西、喝水是什么时候？",
+        "en": "When did you last eat or drink?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "最后一次吃东西",
+          "禁食",
+          "禁饮",
+          "空腹",
+          "今天吃饭了吗",
+          "喝过水",
+          "吃过东西",
+          "吃早饭",
+          "早上吃"
+        ],
+        "en": [
+          "last eat",
+          "lastmeal",
+          "fasting",
+          "nil by mouth",
+          "last drink",
+          "eat this morning",
+          "breakfast",
+          "eaten"
+        ]
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "过敏"
+        ],
+        "en": [
+          "allerg"
+        ]
+      },
+      "answer": {
+        "zh-CN": "最后一次吃东西、喝水的时间，我记不清了。",
+        "en": "When I last ate or drank — I don't remember exactly."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "safety": {
+        "datum": "fasting",
+        "finding": "unknown"
+      },
+      "required": false
+    },
+    {
+      "id": "family",
+      "topic": "family",
+      "question": {
+        "zh-CN": "家里人有类似的病或遗传病吗？",
+        "en": "Does anything run in your family?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "家族史",
+          "家里人",
+          "遗传病",
+          "父母有没有",
+          "家族"
+        ],
+        "en": [
+          "familyhistory",
+          "run in the family",
+          "family",
+          "relatives",
+          "parents"
+        ]
+      },
+      "answer": {
+        "zh-CN": "家里人的病我不太清楚。",
+        "en": "I don't really know about illness in my family."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "required": false
+    },
+    {
+      "id": "social",
+      "topic": "social",
+      "question": {
+        "zh-CN": "抽烟、喝酒吗？平时生活怎么样？",
+        "en": "Do you smoke or drink, and how do you live day to day?"
+      },
+      "keywords": {
+        "zh-CN": [
+          "抽烟",
+          "吸烟",
+          "喝酒",
+          "饮酒",
+          "烟酒"
+        ],
+        "en": [
+          "smoke",
+          "smoking",
+          "alcohol",
+          "drink",
+          "cigarettes"
+        ]
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "喝水",
+          "吃东西",
+          "禁饮"
+        ],
+        "en": [
+          "water",
+          "eat",
+          "last drink"
+        ]
+      },
+      "answer": {
+        "zh-CN": "烟酒这些……我说不好。",
+        "en": "Smoking and drinking... I'd rather not guess."
+      },
+      "disclosure": "unknown",
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "required": false
+    }
+  ],
+  "exam": [
+    {
+      "id": "vitals",
+      "system": "vitals",
+      "maneuver": {
+        "zh-CN": "测体温、脉搏、呼吸、血压，身高体重",
+        "en": "Temperature, pulse, respiration, blood pressure, height and weight"
+      },
+      "keywords": {
+        "zh-CN": [
+          "血压",
+          "体温",
+          "脉搏",
+          "生命体征",
+          "体重"
+        ],
+        "en": [
+          "blood pressure",
+          "temperature",
+          "pulse",
+          "vital signs",
+          "weight"
+        ]
+      },
+      "finding": {
+        "zh-CN": "体温36.7 ℃，脉搏65次/min，呼吸20次/min，血压116/91 mmHg；身高165 cm，体重52 kg。",
+        "en": "Temperature 36.7 °C, pulse 65/min, respiratory rate 20/min, blood pressure 116/91 mmHg; height 165 cm, weight 52 kg."
+      },
+      "abnormal": false,
+      "requires": [],
+      "required": true,
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      }
+    },
+    {
+      "id": "general",
+      "system": "general",
+      "maneuver": {
+        "zh-CN": "一般情况与心肺腹查体",
+        "en": "General state, heart, lungs and abdomen"
+      },
+      "keywords": {
+        "zh-CN": [
+          "一般情况",
+          "心肺",
+          "腹部",
+          "听诊"
+        ],
+        "en": [
+          "general state",
+          "heart",
+          "lungs",
+          "abdomen",
+          "auscultate"
+        ]
+      },
+      "finding": {
+        "zh-CN": "步入病房，检查合作；心、肺、腹部查体未见明显异常。",
+        "en": "Walked onto the ward and cooperative; nothing obviously abnormal in the heart, lungs or abdomen."
+      },
+      "abnormal": false,
+      "requires": [],
+      "required": false,
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      }
+    },
+    {
+      "id": "neuro",
+      "system": "neurological",
+      "maneuver": {
+        "zh-CN": "神经系统检查：意识、言语、瞳孔、眼球运动、面舌、肌力肌张力与反射",
+        "en": "Neurological examination: consciousness, speech, pupils, eye movements, face and tongue, power, tone and reflexes"
+      },
+      "keywords": {
+        "zh-CN": [
+          "神经系统",
+          "瞳孔",
+          "肌力",
+          "肌张力",
+          "病理反射",
+          "言语",
+          "意识"
+        ],
+        "en": [
+          "neurological",
+          "pupils",
+          "power",
+          "tone",
+          "reflexes",
+          "speech",
+          "consciousness"
+        ]
+      },
+      "finding": {
+        "zh-CN": "神志清楚，言语流利；双侧瞳孔等大等圆，直径约3 mm，对光反射灵敏，眼球活动可；伸舌居中，口角无歪斜；四肢肌力5−级，肌张力正常，生理反射存在，病理反射未引出。",
+        "en": "Alert, speech fluent; pupils equal and round, about 3 mm, brisk to light, eye movements full; tongue midline, no facial droop; power 5− in all four limbs, normal tone, normal reflexes present, no pathological reflexes."
+      },
+      "abnormal": true,
+      "requires": [],
+      "required": true,
+      "source": {
+        "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+        "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+      }
+    }
+  ],
+  "examNotRecorded": {
+    "zh-CN": "该项查体原报告没有记录，不能据此认定正常或不存在。",
+    "en": "This examination is not recorded in the source; that does not make it normal or absent."
+  },
+  "investigations": [
+    {
+      "id": "outside-ct",
+      "name": {
+        "zh-CN": "外院头部CT",
+        "en": "Head CT from the referring hospital"
+      },
+      "category": "imaging",
+      "aliases": {
+        "zh-CN": [
+          "外院CT",
+          "头部CT",
+          "当地CT"
+        ],
+        "en": [
+          "outside ct",
+          "head ct",
+          "referral ct"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "assessment": {
+          "available": true,
+          "text": {
+            "zh-CN": "双侧额叶占位性病变，脑水肿（摘要写作“右侧额叶占位性病变，脑水肿”）。",
+            "en": "Space-occupying lesions in both frontal lobes, with brain oedema (the abstract says 'a right frontal lesion, brain oedema')."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "historical": true
+      }
+    },
+    {
+      "id": "mri",
+      "name": {
+        "zh-CN": "头颅MRI平扫＋增强",
+        "en": "Head MRI, plain and contrast"
+      },
+      "category": "imaging",
+      "aliases": {
+        "zh-CN": [
+          "头颅MRI",
+          "核磁",
+          "MRI增强",
+          "磁共振"
+        ],
+        "en": [
+          "head mri",
+          "mri",
+          "contrast mri"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "essential",
+      "alternativeTo": [],
+      "results": {
+        "assessment": {
+          "available": true,
+          "text": {
+            "zh-CN": "右侧额颞叶及左侧额叶多发团块状占位，稍长/长T1、混杂T2信号，右侧病灶内见片状短T1信号，FLAIR呈混杂高信号，形态欠整，边界欠清；右侧约83 mm×50 mm，左侧约72 mm×50 mm。增强：右侧额颞叶病灶不规则环形强化，左侧病灶强化不明显。",
+            "en": "Several mass lesions in the right frontotemporal and left frontal lobes: slightly long to long T1, mixed T2, with patchy short-T1 signal in the right lesion, mixed high FLAIR signal, irregular and ill-defined; right about 83 × 50 mm, left about 72 × 50 mm. With contrast the right frontotemporal lesion shows irregular ring enhancement and the left barely enhances."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "historical": true
+      }
+    },
+    {
+      "id": "body-imaging",
+      "name": {
+        "zh-CN": "胸部CT与肝腹部彩超",
+        "en": "Chest CT and liver/abdominal ultrasound"
+      },
+      "category": "imaging",
+      "aliases": {
+        "zh-CN": [
+          "胸部CT",
+          "腹部彩超",
+          "肝脏B超",
+          "全身检查"
+        ],
+        "en": [
+          "chest ct",
+          "abdominal ultrasound",
+          "liver ultrasound",
+          "body imaging"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "essential",
+      "alternativeTo": [],
+      "results": {
+        "assessment": {
+          "available": true,
+          "text": {
+            "zh-CN": "胸部CT、肝腹部彩超未发现明显异常。",
+            "en": "Chest CT and liver and abdominal ultrasound show nothing obviously abnormal."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "historical": true
+      }
+    },
+    {
+      "id": "bloods",
+      "name": {
+        "zh-CN": "入院化验",
+        "en": "Admission blood tests"
+      },
+      "category": "lab",
+      "aliases": {
+        "zh-CN": [
+          "血常规",
+          "生化",
+          "凝血",
+          "化验"
+        ],
+        "en": [
+          "blood count",
+          "chemistry",
+          "coagulation",
+          "bloods"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "assessment": {
+          "available": true,
+          "text": {
+            "zh-CN": "血常规、生化B组、凝血功能均在正常范围内；术前血常规、肝肾功能、凝血功能、血糖及血脂无特殊异常（原报告未给具体数值）。",
+            "en": "Blood count, chemistry panel B and coagulation all within normal ranges; the pre-operative blood count, liver and kidney function, coagulation, glucose and lipids without notable abnormality (no values are given)."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "historical": true
+      }
+    },
+    {
+      "id": "admission-treatment",
+      "name": {
+        "zh-CN": "入院后治疗记录",
+        "en": "Treatment since admission"
+      },
+      "category": "record",
+      "aliases": {
+        "zh-CN": [
+          "治疗记录",
+          "脱水治疗",
+          "甘露醇"
+        ],
+        "en": [
+          "treatment record",
+          "mannitol",
+          "dehydration therapy"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "assessment": {
+          "available": true,
+          "text": {
+            "zh-CN": "入院后予20%甘露醇125 ml脱水，糖皮质激素30 mg（药名未记录）、七叶皂苷20 mg抗水肿，减轻脑水肿、降低颅内压；同时完善检查、评估手术指征并做手术准备。",
+            "en": "Since admission: 20% mannitol 125 ml, a glucocorticoid 30 mg (drug not named) and escin 20 mg against the oedema and the raised pressure, while tests were completed and the case for surgery assessed and prepared."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "historical": true
+      }
+    },
+    {
+      "id": "operation-record",
+      "name": {
+        "zh-CN": "手术记录（原报告）",
+        "en": "Operation record (as reported)"
+      },
+      "category": "record",
+      "aliases": {
+        "zh-CN": [
+          "手术记录",
+          "原手术记录",
+          "手术经过"
+        ],
+        "en": [
+          "operation record",
+          "operative note",
+          "op note"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "review": {
+          "available": true,
+          "text": {
+            "zh-CN": "入院后第2天急诊全麻下行开颅大脑病损切除术＋颅骨骨瓣修补术＋硬脑膜补片修补术。仰卧位，冠状切口（不超过冠状缝），向额部翻转皮瓣，颞线上剥离部分颞肌。右额颞钻孔4枚，去除约8 cm×6 cm骨瓣，硬膜张力高，放射状切开；沿MR增强边界切开皮层，肿瘤灰白色鱼肉样，切除至周边正常脑组织，保护大脑中动脉及分支，内囊前肢区域残留部分肿瘤；止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣。左额钻孔4枚，去除约7 cm×6 cm骨瓣，左额脑组织较硬，注意保护语言功能区，肿瘤灰色，血供一般，予以切除，同法修补还纳。逐层缝合头皮。术中出血300 ml，未输血；两侧病损分别送检。",
+            "en": "On day 2, as an emergency under general anaesthesia: craniotomy and resection of brain lesions with bone-flap replacement and dural patch repair. Supine; a coronal incision not beyond the coronal suture, the flap turned forwards and part of temporalis stripped. Right frontotemporal: four burr holes, an 8 × 6 cm flap, tense dura opened radially; cortex opened along the enhancing border, grey-white fish-flesh tumour removed to normal brain with the middle cerebral artery and branches protected, some tumour left at the anterior limb of the internal capsule; haemostatic gauze, a subdural drain, a slack watertight dural substitute and the flap replaced with four plates. Left frontal: four burr holes, a 7 × 6 cm flap, firm brain; with the language area guarded, a grey, moderately vascular tumour removed and the side repaired the same way. Scalp closed in layers. Blood loss 300 ml, no transfusion; the two lesions sent separately."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "note": {
+            "zh-CN": "以下为原报告记载的经过；模拟中的操作不改变它。",
+            "en": "What the source reports; nothing done in the simulation changes it."
+          },
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "earliestPhase": "review"
+      }
+    },
+    {
+      "id": "pathology-record",
+      "name": {
+        "zh-CN": "病理报告（原报告）",
+        "en": "Pathology report (as reported)"
+      },
+      "category": "pathology",
+      "aliases": {
+        "zh-CN": [
+          "病理",
+          "病理报告",
+          "术后病理"
+        ],
+        "en": [
+          "pathology",
+          "histology",
+          "histopathology report"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "review": {
+          "available": true,
+          "text": {
+            "zh-CN": "（双侧额颞）弥漫性胶质细胞瘤（WHO 2级）伴（右侧额颞）胶质母细胞瘤（WHO 4级）。免疫组化：左侧GFAP（+），Syn（神经元+），Olig-2（部分+），PCK（−），P53（野生型表达模式），Ki-67约3%；右侧GFAP（+），Syn（神经元+），Olig-2（+），PCK（−），P53（突变型表达模式），Ki-67约20%。",
+            "en": "(Both frontotemporal) diffuse glioma, WHO grade 2, with (right frontotemporal) glioblastoma, WHO grade 4. Immunohistochemistry: left — GFAP +, synaptophysin in neurons, Olig-2 partly +, pan-cytokeratin −, p53 wild-type pattern, Ki-67 about 3%; right — GFAP +, synaptophysin in neurons, Olig-2 +, pan-cytokeratin −, p53 mutant pattern, Ki-67 about 20%."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "note": {
+            "zh-CN": "以下为原报告记载的经过；模拟中的操作不改变它。",
+            "en": "What the source reports; nothing done in the simulation changes it."
+          },
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "earliestPhase": "review"
+      }
+    },
+    {
+      "id": "followup-record",
+      "name": {
+        "zh-CN": "术后经过与随访（原报告）",
+        "en": "Post-operative course and follow-up (as reported)"
+      },
+      "category": "record",
+      "aliases": {
+        "zh-CN": [
+          "随访",
+          "术后经过",
+          "随访记录",
+          "复查结果"
+        ],
+        "en": [
+          "follow-up",
+          "follow up",
+          "postoperative course",
+          "outcome"
+        ]
+      },
+      "requires": [
+        "records"
+      ],
+      "turnaroundMinutes": 0,
+      "risk": "none",
+      "performedAt": "records",
+      "value": "useful",
+      "alternativeTo": [],
+      "results": {
+        "review": {
+          "available": true,
+          "text": {
+            "zh-CN": "术后予预防性抗感染、止血、脱水、神经营养与能量支持，观察神志瞳孔、生命体征与引流。术后第1天嗜睡，头部CT引流管在位、少量积血；出现左侧肢体偏瘫，考虑切断的供血动脉同时供应基底节区致脑梗可能，予尼莫地平。持续低热，第3天起逐步拔除引流管，第3、6天CT未见迟发性出血。第6天体温37.9 ℃，左下肢病理反射阳性，左下肺湿啰音，C反应蛋白63.80 mg/L、白细胞14.95×10^9/L、降钙素原3.30 ng/ml，考虑颅内感染合并肺部感染，改为利奈唑胺0.6 g＋美罗培南1 g，并护肝。第9天神志清楚，最高体温37 ℃，体温稳定3天后停用抗生素。第14天白蛋白明显降低，输注人血白蛋白。共住院23天，出院时神志清楚，右侧肌力5级，左侧肌力3−级，肌张力正常。嘱康复治疗，2周后肿瘤科行放化疗；病情稳定后转上级医院康复及放化疗。",
+            "en": "Afterwards: prophylactic antibiotics, haemostatics, dehydration, neurotrophic treatment and nutrition, with checks of consciousness, pupils, vital signs and drains. Day 1: drowsy; CT showed the drains in place with a little blood; a left hemiplegia appeared, put down to a basal ganglia infarct from divided feeders that also supplied that region, and nimodipine was given. A low fever persisted; the drains came out from day 3, and CTs on days 3 and 6 showed no delayed bleeding. Day 6: 37.9 °C, a positive pathological reflex in the left leg, crackles at the left lung base, CRP 63.80 mg/L, white cells 14.95 × 10^9/L, procalcitonin 3.30 ng/ml — intracranial and chest infection; treatment changed to linezolid 0.6 g with meropenem 1 g, plus liver protection. Day 9: alert, maximum 37 °C; antibiotics stopped after three stable days. Day 14: albumin clearly low, given human albumin. He stayed 23 days and left alert with power 5 on the right and 3− on the left, normal tone. Rehabilitation, and oncology for chemoradiotherapy in two weeks; once stable he moved to a higher-level hospital for rehabilitation and chemoradiotherapy."
+          },
+          "values": [],
+          "figures": [],
+          "critical": false,
+          "note": {
+            "zh-CN": "以下为原报告记载的经过；模拟中的操作不改变它。",
+            "en": "What the source reports; nothing done in the simulation changes it."
+          },
+          "source": {
+            "zh-CN": "依据原报告（中国临床案例成果数据库 2025）“病例资料”整理；以原文记载为限。",
+            "en": "From the case section of the source report (Chinese Medical Case Repository, 2025); limited to what it records."
+          }
+        }
+      },
+      "availability": {
+        "earliestPhase": "review"
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "id": "consent",
+      "name": {
+        "zh-CN": "知情同意：手术、部位、风险、替代方案与麻醉",
+        "en": "Informed consent: operation, site, risks, alternatives and anaesthesia"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "知情同意",
+          "签同意书",
+          "术前谈话"
+        ],
+        "en": [
+          "consent",
+          "informed consent",
+          "consent form"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "phase": "preop"
+          },
+          {
+            "decided": "plan"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "decided": "plan"
+        }
+      },
+      "harm": {
+        "zh-CN": "手术方案还没确定就谈知情同意：已记录为无效。先明确诊断和手术指征/方案，再告知患者。",
+        "en": "Consent before the plan is decided: recorded as invalid. Settle the diagnosis and the indication and plan first, then consent the patient."
+      },
+      "response": {
+        "zh-CN": "与患者（邓先生（化名））确认拟行手术：急诊开颅大脑病损切除术（右侧额颞叶及左侧额叶）＋颅骨骨瓣修补术＋硬脑膜补片修补术（右侧额颞叶与左侧额叶（双侧，经冠状切口））。说明了获益、主要风险、替代方案（含不手术）、可能的输血和麻醉方式；患者复述理解后签字，麻醉医生另行完成麻醉知情同意。",
+        "en": "Consent discussed with the patient (Mr Deng (pseudonym)) for the planned operation: Emergency craniotomy and resection of brain lesions (right frontotemporal and left frontal), with bone-flap replacement and dural patch repair (the right frontotemporal and left frontal lobes (both sides, through a coronal incision)). Benefits, material risks, alternatives (including no operation), possible transfusion and the anaesthetic were explained; the patient repeated it back and signed, and the anaesthetist took the anaesthetic consent."
+      }
+    },
+    {
+      "id": "site-marking",
+      "name": {
+        "zh-CN": "手术部位标记（术者在患者清醒参与下标记）",
+        "en": "Mark the operative site (by the operating surgeon, with the patient awake and involved)"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "部位标记",
+          "术前标记",
+          "画标记",
+          "标记手术部位"
+        ],
+        "en": [
+          "site marking",
+          "mark the site",
+          "marking",
+          "mark the side"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "phase": "preop"
+          },
+          {
+            "intervened": "consent",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "intervened": "consent",
+          "valid": true
+        }
+      },
+      "harm": {
+        "zh-CN": "知情同意之前标记：已记录为无效。部位标记要在知情同意确认了术式与侧别之后，由术者在患者参与下完成。",
+        "en": "Marking before consent: recorded as invalid. The surgeon marks the site with the patient once consent has confirmed the procedure and side."
+      },
+      "response": {
+        "zh-CN": "术者用不易擦除的记号笔在右侧额颞叶与左侧额叶（双侧，经冠状切口）作标记，患者清醒并确认部位与侧别；标记在消毒铺巾后仍可见，并与知情同意书、影像一致。",
+        "en": "The operating surgeon marks the right frontotemporal and left frontal lobes (both sides, through a coronal incision) with an indelible marker while the patient, awake, confirms the site and side; the mark will stay visible after prep and drape and agrees with the consent form and the imaging."
+      }
+    },
+    {
+      "id": "vte-assessment",
+      "name": {
+        "zh-CN": "静脉血栓栓塞（VTE）与出血风险评估、预防方案",
+        "en": "Assess VTE and bleeding risk and set the prophylaxis plan"
+      },
+      "kind": "other",
+      "aliases": {
+        "zh-CN": [
+          "血栓风险评估",
+          "VTE评估",
+          "血栓预防"
+        ],
+        "en": [
+          "vte assessment",
+          "thromboprophylaxis plan",
+          "dvt prophylaxis plan",
+          "vte risk"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "phase": "preop"
+      },
+      "response": {
+        "zh-CN": "已按NICE NG89评估VTE与出血风险，记录机械预防（弹力袜/间歇充气加压）和药物预防的时机与禁忌（教学步骤：不涉及具体药物与剂量）。",
+        "en": "VTE and bleeding risk assessed per NICE NG89; mechanical prophylaxis (stockings or intermittent pneumatic compression) and the timing and contraindications of drug prophylaxis recorded (teaching step: no drug or dose is modelled)."
+      }
+    },
+    {
+      "id": "attach-monitor",
+      "name": {
+        "zh-CN": "连接标准监护：脉搏血氧、心电、无创血压（全麻加呼末二氧化碳）",
+        "en": "Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA)"
+      },
+      "kind": "monitoring",
+      "aliases": {
+        "zh-CN": [
+          "连接监护",
+          "上监护",
+          "接监护仪"
+        ],
+        "en": [
+          "attach monitor",
+          "monitoring",
+          "put on the monitor"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "phase": "theatre"
+      },
+      "response": {
+        "zh-CN": "按ASA基本监测标准连接监护：脉搏血氧有波形、心电、无创血压定时测量。监护仪上的数值为模拟值，原报告未记录的不代表真实患者。这只是连接监护，不是麻醉前核查。",
+        "en": "Monitoring attached to the ASA standard: pulse oximeter with a good trace, ECG, non-invasive BP cycling. Monitor values are simulated; they stand for nothing the source records. This is the monitor, not the Sign In."
+      }
+    },
+    {
+      "id": "sign-in",
+      "name": {
+        "zh-CN": "WHO 麻醉前核查（Sign In）",
+        "en": "WHO Sign In before anaesthesia"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "麻醉前核查",
+          "Sign In",
+          "签到核查"
+        ],
+        "en": [
+          "sign in",
+          "sign-in",
+          "signin"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "reports": [
+        "allergy",
+        "fasting"
+      ],
+      "indicatedWhen": {
+        "all": [
+          {
+            "phase": "theatre"
+          },
+          {
+            "decided": "risk"
+          },
+          {
+            "intervened": "consent",
+            "valid": true
+          },
+          {
+            "intervened": "site-marking",
+            "valid": true
+          },
+          {
+            "intervened": "attach-monitor"
+          },
+          {
+            "asked": "allergies"
+          },
+          {
+            "asked": "fasting"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "decided": "risk"
+            },
+            {
+              "intervened": "consent",
+              "valid": true
+            },
+            {
+              "intervened": "site-marking",
+              "valid": true
+            },
+            {
+              "intervened": "attach-monitor"
+            },
+            {
+              "asked": "allergies"
+            },
+            {
+              "asked": "fasting"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "核查前的准备还没完成就做麻醉前核查：已记录为无效。先完成风险评估、知情同意与部位标记，连接监护，问清过敏与禁食，然后Sign In。",
+        "en": "A Sign In before its checks: recorded as invalid. Finish the risk assessment, consent and site marking, attach the monitor and ask about allergies and fasting, then sign in."
+      },
+      "response": {
+        "zh-CN": "团队与患者一起核对身份、手术、部位与知情同意：急诊开颅大脑病损切除术（右侧额颞叶及左侧额叶）＋颅骨骨瓣修补术＋硬脑膜补片修补术，右侧额颞叶与左侧额叶（双侧，经冠状切口），标记可见；麻醉机与药品检查完成；脉搏血氧在位工作；过敏史、困难气道/误吸风险、预计失血（>500 mL或儿童>7 mL/kg需备血与两条静脉通路）逐项说明，记录不明的如实说明为不明。头架、显微镜与导航（如计划）检查；预计失血与备血、癫痫及颅内压风险已沟通。急诊手术：入院第2天嗜睡、躁动、运动性失语，已用甘露醇与激素；禁食时间与过敏史未核实，按未知处理；双侧均已标记；已备血；麻醉目标为平稳诱导、正常二氧化碳分压、避免低血压（教学设定）。",
+        "en": "The team checks identity, procedure, site and consent with the patient: Emergency craniotomy and resection of brain lesions (right frontotemporal and left frontal), with bone-flap replacement and dural patch repair, the right frontotemporal and left frontal lobes (both sides, through a coronal incision), mark visible; anaesthesia machine and medication check complete; pulse oximeter on and working; allergy, difficult airway or aspiration risk and expected blood loss (> 500 mL, or 7 mL/kg in a child, needs blood and two IV lines) each stated, and whatever is unrecorded is stated as unknown. Head clamp, microscope and navigation (if planned) checked; expected blood loss and blood, seizure and intracranial pressure risks discussed. Emergency surgery: drowsy, restless and with expressive aphasia on day 2, already on mannitol and steroids; fasting and allergies unverified, treated as unknown; both sides marked; blood cross-matched; anaesthetic aims a smooth induction, normal carbon dioxide and no hypotension (teaching design)."
+      }
+    },
+    {
+      "id": "iv-access",
+      "name": {
+        "zh-CN": "建立外周静脉通路",
+        "en": "Insert a peripheral IV cannula"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "静脉通路",
+          "打留置针",
+          "开放静脉",
+          "静脉穿刺"
+        ],
+        "en": [
+          "iv access",
+          "cannula",
+          "iv line",
+          "venflon"
+        ]
+      },
+      "requires": [
+        "iv-access"
+      ],
+      "scope": "nursing",
+      "risk": "low",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "phase": "theatre"
+      },
+      "response": {
+        "zh-CN": "外周静脉留置针已置入并固定，输液通畅。",
+        "en": "A peripheral cannula is in, secured and running."
+      }
+    },
+    {
+      "id": "anaesthesia",
+      "name": {
+        "zh-CN": "全身麻醉诱导与气道建立",
+        "en": "Induce general anaesthesia and secure the airway"
+      },
+      "kind": "airway",
+      "aliases": {
+        "zh-CN": [
+          "全麻诱导",
+          "麻醉诱导",
+          "气管插管",
+          "全身麻醉"
+        ],
+        "en": [
+          "induction",
+          "general anaesthesia",
+          "intubate",
+          "GA"
+        ]
+      },
+      "requires": [],
+      "risk": "high",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "sign-in",
+            "valid": true
+          },
+          {
+            "intervened": "iv-access"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "sign-in",
+              "valid": true
+            },
+            {
+              "intervened": "iv-access"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
+        "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
+      },
+      "response": {
+        "zh-CN": "按标准监测下诱导：充分预充氧（以呼气末氧浓度判断）；先给催眠药使意识消失，再给肌松药，绝不在催眠不足时肌松；气道建立后以持续的呼末二氧化碳波形确认位置并机械通气。（教学步骤：不涉及具体药物与剂量。）原报告记录为入院后第2天急诊全身麻醉，麻醉满意；诱导药物与气道未记录。颅内压增高者平稳诱导、维持正常二氧化碳分压、避免低血压（教学设定）。",
+        "en": "Induced under standard monitoring: preoxygenated (judged by end-tidal oxygen); the hypnotic first, to loss of consciousness, then the neuromuscular blocker — never paralysis without adequate hypnosis; the airway is confirmed by sustained capnography and the patient ventilated. (Teaching step: no drug or dose is modelled.) Emergency general anaesthesia on day 2 of admission, recorded as satisfactory; the drugs and airway are not recorded. With raised intracranial pressure: a smooth induction, normal carbon dioxide and no hypotension (teaching design)."
+      }
+    },
+    {
+      "id": "positioning",
+      "name": {
+        "zh-CN": "仰卧位，头略抬高",
+        "en": "Supine, head slightly raised"
+      },
+      "kind": "positioning",
+      "aliases": {
+        "zh-CN": [
+          "摆体位",
+          "体位",
+          "安置体位",
+          "仰卧位",
+          "头抬高",
+          "头高位"
+        ],
+        "en": [
+          "positioning",
+          "position",
+          "positioned",
+          "supine",
+          "head up",
+          "head elevated"
+        ]
+      },
+      "requires": [],
+      "posture": "lying",
+      "risk": "low",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "intervened": "anaesthesia",
+        "valid": true
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "intervened": "anaesthesia"
+        }
+      },
+      "harm": {
+        "zh-CN": "麻醉/麻醉准备完成之前摆手术体位：已记录为无效。",
+        "en": "Positioning before the anaesthetic (or its preparation): recorded as invalid."
+      },
+      "response": {
+        "zh-CN": "仰卧位（原报告记录）；头部固定方式未记录；头略抬高15°～30°、颈部不扭曲以利静脉回流（教学设定）。受压部位已加垫保护，眼睛闭合保护，四肢与神经无牵拉；体位由术者、麻醉医生和护士共同确认。",
+        "en": "Supine (as reported); how the head was held is not recorded; head raised 15–30° with the neck straight for venous drainage (teaching design). Pressure points padded, eyes closed and protected, limbs and nerves free of stretch; the position agreed by surgeon, anaesthetist and nurse."
+      }
+    },
+    {
+      "id": "skin-prep",
+      "name": {
+        "zh-CN": "皮肤消毒与铺巾",
+        "en": "Skin preparation and draping"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "消毒铺巾",
+          "皮肤消毒",
+          "铺巾",
+          "消毒"
+        ],
+        "en": [
+          "skin prep",
+          "prep and drape",
+          "draping",
+          "skin preparation"
+        ]
+      },
+      "requires": [],
+      "risk": "low",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "intervened": "positioning",
+        "valid": true
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "intervened": "positioning",
+          "valid": true
+        }
+      },
+      "harm": {
+        "zh-CN": "体位尚未确认就消毒铺巾：已记录为无效。",
+        "en": "Prep and drape before the position is agreed: recorded as invalid."
+      },
+      "response": {
+        "zh-CN": "按WHO 2018手术部位感染指南用含酒精的氯己定溶液消毒手术区域，等待完全干燥（含酒精消毒液未干时使用电刀有起火风险），铺无菌巾，手术部位标记在铺巾后仍可见。",
+        "en": "The operative field is prepared with alcohol-based chlorhexidine (WHO 2018 SSI guideline) and left to dry completely (an alcohol prep still wet when diathermy is used can catch fire), then draped; the site mark remains visible after draping."
+      }
+    },
+    {
+      "id": "unknowns-precautions",
+      "name": {
+        "zh-CN": "未核实的过敏史与禁食时间：按未知处理并记录预防措施",
+        "en": "Manage the unverified allergy status and fasting time as unknown and record the precautions"
+      },
+      "kind": "other",
+      "aliases": {
+        "zh-CN": [
+          "按未知处理",
+          "未知过敏预防",
+          "饱胃预防",
+          "核实过敏"
+        ],
+        "en": [
+          "manage as unknown",
+          "unknown allergy precautions",
+          "full stomach precautions",
+          "verify allergy"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "mitigates": [
+        "allergy",
+        "fasting"
+      ],
+      "indicatedWhen": {
+        "all": [
+          {
+            "asked": "allergies"
+          },
+          {
+            "asked": "fasting"
+          }
+        ]
+      },
+      "response": {
+        "zh-CN": "过敏史未核实：给药前再向患者、家属和药房记录核实，按“过敏状态不明”标识，首剂用药后密切观察过敏反应，肾上腺素与抢救车在旁；禁食时间未记录：择期手术先核实，无法核实时由麻醉医生按饱胃评估误吸风险并决定是否推迟或采用快速顺序诱导。在麻醉前核查时如实说明为“未核实”，不能写成阴性。",
+        "en": "Allergy status unverified: checked again with the patient, family and pharmacy record before any drug, flagged as 'allergy status unknown', the patient watched closely after each first dose with adrenaline and the resuscitation trolley at hand; fasting time unrecorded: checked first for an elective case; if it cannot be, the anaesthetist manages aspiration risk as a full stomach and decides whether to delay or use a rapid-sequence induction. At the Sign In it is stated as 'unverified' — never written as negative."
+      }
+    },
+    {
+      "id": "antibiotic",
+      "name": {
+        "zh-CN": "头孢唑林（预防性）",
+        "en": "Cefazolin (prophylaxis)"
+      },
+      "kind": "medication",
+      "aliases": {
+        "zh-CN": [
+          "头孢唑林",
+          "预防性抗菌药",
+          "术前抗生素"
+        ],
+        "en": [
+          "cefazolin",
+          "antibiotic prophylaxis",
+          "prophylactic antibiotic"
+        ]
+      },
+      "dose": {
+        "zh-CN": "头孢唑林 2 g 静脉输注，切皮前60分钟内输完；手术超过4小时追加",
+        "en": "Cefazolin 2 g IV, finished within 60 minutes before the incision; redosed after 4 hours"
+      },
+      "requires": [
+        "iv-access"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "all": [
+          {
+            "phase": "theatre"
+          },
+          {
+            "asked": "allergies"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "asked": "allergies"
+        }
+      },
+      "harm": {
+        "zh-CN": "未询问过敏史就给预防性抗菌药：过敏状态未经核对。",
+        "en": "Prophylaxis given without asking about allergies: the allergy status was never checked."
+      },
+      "response": {
+        "zh-CN": "双侧开颅并植入人工硬膜与连接片：头孢唑林2 g已在切皮前60分钟内静脉输完，超过4小时追加（原报告只记录术后“预防性抗感染”，未记录药物；教学设定）。（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
+        "en": "Two craniotomies with dural substitute and plates: cefazolin 2 g IV given within the 60 minutes before the incision, redosed after 4 hours (the report records only post-operative 'prophylactic anti-infection', not the drug; teaching design). (The report does not record prophylaxis; this follows the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)"
+      }
+    },
+    {
+      "id": "time-out",
+      "name": {
+        "zh-CN": "WHO 切皮前暂停核查（Time Out）",
+        "en": "WHO Time Out before incision"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "暂停核查",
+          "切皮前核查",
+          "Time Out",
+          "术前暂停"
+        ],
+        "en": [
+          "time out",
+          "time-out",
+          "timeout"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "sign-in",
+            "valid": true
+          },
+          {
+            "intervened": "anaesthesia"
+          },
+          {
+            "intervened": "skin-prep",
+            "valid": true
+          },
+          {
+            "intervened": "antibiotic"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "sign-in",
+              "valid": true
+            },
+            {
+              "intervened": "anaesthesia"
+            },
+            {
+              "intervened": "skin-prep",
+              "valid": true
+            },
+            {
+              "intervened": "antibiotic"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "麻醉前核查、麻醉、体位、消毒铺巾和预防性抗菌药完成之前做切皮前暂停核查，顺序不对：已记录为无效，手术仍未开始，需在这些步骤之后重新核查。",
+        "en": "A Time Out before the Sign In, the anaesthetic, positioning, prep and drape and prophylaxis is out of order: recorded as invalid; the operation stays locked until a Time Out after them."
+      },
+      "response": {
+        "zh-CN": "全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：急诊开颅大脑病损切除术（右侧额颞叶及左侧额叶）＋颅骨骨瓣修补术＋硬脑膜补片修补术（右侧额颞叶与左侧额叶（双侧，经冠状切口））；术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格与设备无问题；预防性抗菌药已在切皮前60分钟内给予；必要的影像已展示：头颅MRI平扫与增强。核对病变侧别（以术前影像与导航注册双重确认）、体位与头钉固定、关键结构与预计困难。双侧：先右侧额颞（83 mm×50 mm，环形强化），后左侧额叶（72 mm×50 mm，邻近语言区）；保护大脑中动脉及分支，深部接近内囊处接受残留；两侧标本分别标记送检。",
+        "en": "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: Emergency craniotomy and resection of brain lesions (right frontotemporal and left frontal), with bone-flap replacement and dural patch repair (the right frontotemporal and left frontal lobes (both sides, through a coronal incision)); the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment; antibiotic prophylaxis given within the last 60 minutes; essential imaging displayed: the plain and contrast head MRI. Side of the lesion confirmed twice (imaging and navigation registration), position and pin fixation, critical structures and expected difficulties stated. Both sides: right frontotemporal first (83 × 50 mm, ring-enhancing), then left frontal (72 × 50 mm, near the language area); the middle cerebral artery and its branches protected, residual tumour accepted where it reaches the internal capsule; the two specimens labelled separately."
+      }
+    },
+    {
+      "id": "incision",
+      "name": {
+        "zh-CN": "冠状切口（不超过冠状缝），向前翻转额部皮瓣，颞线上剥离部分颞肌",
+        "en": "Coronal incision (not beyond the coronal suture), frontal scalp flap turned forwards, part of temporalis stripped above the temporal line"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "冠状切口",
+          "切开头皮",
+          "翻转皮瓣"
+        ],
+        "en": [
+          "coronal incision",
+          "scalp incision",
+          "scalp flap"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "intervened": "time-out",
+        "valid": true
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "intervened": "time-out",
+          "valid": true
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。先完成切皮前暂停核查。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. Do the Time Out first."
+      },
+      "response": {
+        "zh-CN": "按MRI确定冠状切口，不超过冠状缝；切开额部皮肤，电凝头皮动脉止血，逐层切开，分离额部骨膜显露颅骨；向额部翻转皮瓣固定，颞线上剥离部分颞肌。",
+        "en": "A coronal incision planned from the MRI, not beyond the coronal suture: the frontal skin is cut, scalp arteries coagulated, the layers divided and the frontal periosteum lifted to expose bone; the flap is turned forwards and fixed and part of temporalis stripped above the temporal line."
+      }
+    },
+    {
+      "id": "right-craniotomy",
+      "name": {
+        "zh-CN": "右额颞钻孔4枚，去除约8 cm×6 cm骨瓣，悬吊后放射状切开张力高的硬膜",
+        "en": "Right frontotemporal: four burr holes, an 8 × 6 cm bone flap, dural hitch stitches, then radial opening of the tense dura"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "右侧开颅",
+          "右额颞骨瓣",
+          "右侧硬膜"
+        ],
+        "en": [
+          "right craniotomy",
+          "right bone flap",
+          "right dura"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "incision",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "incision",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：冠状切口（不超过冠状缝），向前翻转额部皮瓣，颞线上剥离部分颞肌。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Coronal incision (not beyond the coronal suture), frontal scalp flap turned forwards, part of temporalis stripped above the temporal line."
+      },
+      "response": {
+        "zh-CN": "右侧额颞部钻骨孔4枚，去除约8 cm×6 cm骨瓣；硬膜外止血并周边悬吊；触之硬膜张力高，尖刀切开，放射状打开硬膜并牵拉固定。",
+        "en": "Four burr holes on the right frontotemporal side and an 8 × 6 cm bone flap; extradural haemostasis and hitch stitches around the edge; the dura is tense to touch, opened with a blade, then radially and held back."
+      }
+    },
+    {
+      "id": "right-resection",
+      "name": {
+        "zh-CN": "沿增强边界切除右侧额颞肿瘤，保护大脑中动脉及分支",
+        "en": "Resect the right frontotemporal tumour along its enhancing border, protecting the middle cerebral artery and branches"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "切除右侧肿瘤",
+          "右额颞肿瘤",
+          "保护大脑中动脉"
+        ],
+        "en": [
+          "right tumour",
+          "resect the right lesion",
+          "middle cerebral artery"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "right-craniotomy",
+            "valid": true
+          },
+          {
+            "decided": "extent"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "right-craniotomy",
+              "valid": true
+            },
+            {
+              "decided": "extent"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：右额颞钻孔4枚，去除约8 cm×6 cm骨瓣，悬吊后放射状切开张力高的硬膜。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Right frontotemporal: four burr holes, an 8 × 6 cm bone flap, dural hitch stitches, then radial opening of the tense dura."
+      },
+      "response": {
+        "zh-CN": "沿MR增强显示的肿瘤边界于沟回处切开皮层，分离正常脑组织，见肿瘤灰白色鱼肉样，切除至周边正常脑组织，保护大脑中动脉及分支；内囊前肢区域残留部分肿瘤。创面彻底止血，反复冲洗无活动性出血，脑搏动正常。",
+        "en": "The cortex is opened in a sulcus along the enhancing border on the MRI and normal brain separated: grey-white, fish-flesh tumour, removed out to normal brain with the middle cerebral artery and its branches protected; some tumour is left in the region of the anterior limb of the internal capsule. Haemostasis is thorough, repeated irrigation shows no active bleeding, and the brain pulsates normally."
+      }
+    },
+    {
+      "id": "right-closure",
+      "name": {
+        "zh-CN": "右侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣",
+        "en": "Right side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "右侧硬膜修补",
+          "右侧还纳骨瓣",
+          "右侧引流"
+        ],
+        "en": [
+          "right dural patch",
+          "replace the right flap",
+          "right drain"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "right-resection",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "right-resection",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：沿增强边界切除右侧额颞肿瘤，保护大脑中动脉及分支。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Resect the right frontotemporal tumour along its enhancing border, protecting the middle cerebral artery and branches."
+      },
+      "response": {
+        "zh-CN": "创面覆盖止血纱布，硬膜下放置引流管1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣。",
+        "en": "Haemostatic gauze over the cavity, one subdural drain, a dural substitute sewn in slack and watertight, and the bone flap replaced with four plates."
+      }
+    },
+    {
+      "id": "left-craniotomy",
+      "name": {
+        "zh-CN": "左额钻孔4枚，去除约7 cm×6 cm骨瓣，悬吊后放射状切开硬膜",
+        "en": "Left frontal: four burr holes, a 7 × 6 cm bone flap, hitch stitches and radial opening of the dura"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "左侧开颅",
+          "左额骨瓣",
+          "左侧硬膜"
+        ],
+        "en": [
+          "left craniotomy",
+          "left bone flap",
+          "left dura"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "right-closure",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "right-closure",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：右侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Right side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates."
+      },
+      "response": {
+        "zh-CN": "左侧额部钻骨孔4枚，去除约7 cm×6 cm骨瓣；硬膜外止血并周边悬吊，尖刀切开硬膜，放射状打开并牵拉固定；触摸左额脑组织较硬。",
+        "en": "Four burr holes on the left frontal side and a 7 × 6 cm bone flap; extradural haemostasis and hitch stitches; the dura opened with a blade, then radially, and held back; the left frontal brain feels firm."
+      }
+    },
+    {
+      "id": "left-resection",
+      "name": {
+        "zh-CN": "沿增强边界切除左侧额叶肿瘤，注意保护语言功能区",
+        "en": "Resect the left frontal tumour along the MRI border, protecting the language area"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "切除左侧肿瘤",
+          "左额肿瘤",
+          "保护语言区"
+        ],
+        "en": [
+          "left tumour",
+          "resect the left lesion",
+          "language area"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "left-craniotomy",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "left-craniotomy",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：左额钻孔4枚，去除约7 cm×6 cm骨瓣，悬吊后放射状切开硬膜。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Left frontal: four burr holes, a 7 × 6 cm bone flap, hitch stitches and radial opening of the dura."
+      },
+      "response": {
+        "zh-CN": "沿MR显示的肿瘤边界于沟回处切开皮层，分离正常脑组织，注意保护语言功能区；肿瘤灰色，血供一般，予以切除；创面彻底止血，反复冲洗无活动性出血，脑搏动正常。",
+        "en": "The cortex is opened in a sulcus along the border on the MRI and normal brain separated, guarding the language area; the tumour is grey with a moderate blood supply and is removed; haemostasis is thorough, irrigation shows no active bleeding, and the brain pulsates normally."
+      }
+    },
+    {
+      "id": "left-closure",
+      "name": {
+        "zh-CN": "左侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣",
+        "en": "Left side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "左侧硬膜修补",
+          "左侧还纳骨瓣",
+          "左侧引流"
+        ],
+        "en": [
+          "left dural patch",
+          "replace the left flap",
+          "left drain"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "left-resection",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "left-resection",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：沿增强边界切除左侧额叶肿瘤，注意保护语言功能区。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Resect the left frontal tumour along the MRI border, protecting the language area."
+      },
+      "response": {
+        "zh-CN": "创面覆盖止血纱布，硬膜下放置引流管1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣。",
+        "en": "Haemostatic gauze, one subdural drain, a dural substitute sewn in slack and watertight, and the bone flap replaced with four plates."
+      }
+    },
+    {
+      "id": "closure",
+      "name": {
+        "zh-CN": "逐层缝合头皮肌肉，消毒包扎",
+        "en": "Close the scalp and muscle in layers and dress the wound"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "缝合头皮",
+          "关颅",
+          "包扎"
+        ],
+        "en": [
+          "close the scalp",
+          "closure",
+          "dressing"
+        ]
+      },
+      "requires": [
+        "surgery"
+      ],
+      "risk": "moderate",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "left-closure",
+            "valid": true
+          },
+          {
+            "intervened": "closing-count",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "left-closure",
+              "valid": true
+            },
+            {
+              "intervened": "closing-count",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：左侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣、关闭前清点。",
+        "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Left side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates; the closing count."
+      },
+      "response": {
+        "zh-CN": "逐层缝合头皮肌肉，消毒包扎。术中出血300 ml，未输血；两侧病损分别送病检。",
+        "en": "Scalp and muscle are closed in layers and dressed. Blood loss 300 ml, no transfusion; the two lesions sent separately to pathology."
+      }
+    },
+    {
+      "id": "closing-count",
+      "name": {
+        "zh-CN": "关闭前清点（洗手护士与巡回护士共同清点并记录）",
+        "en": "Closing count (scrub and circulating nurses count aloud and record)"
+      },
+      "kind": "other",
+      "aliases": {
+        "zh-CN": [
+          "清点",
+          "关闭前清点",
+          "器械清点",
+          "纱布清点"
+        ],
+        "en": [
+          "count",
+          "closing count",
+          "swab count",
+          "instrument count"
+        ]
+      },
+      "requires": [],
+      "scope": "nursing",
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "left-closure",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "time-out",
+              "valid": true
+            },
+            {
+              "intervened": "left-closure",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "主要操作尚未完成就做关闭前清点：已记录为无效；在关闭前、最后一次使用器械物品之后再清点。",
+        "en": "A closing count before the main steps are done: recorded as invalid; count before closure, after the last item is used."
+      },
+      "response": {
+        "zh-CN": "洗手护士与巡回护士共同唱点纱布、缝针、锐器与器械，与清点记录板一致，术者确认后才开始关闭。",
+        "en": "The scrub and circulating nurses count aloud swabs, needles, sharps and instruments, the count agrees with the board, and the surgeon acknowledges it before closing."
+      }
+    },
+    {
+      "id": "specimen",
+      "name": {
+        "zh-CN": "标本核对、标识与送检（朗读确认）",
+        "en": "Label and send the specimen (read back aloud)"
+      },
+      "kind": "other",
+      "aliases": {
+        "zh-CN": [
+          "标本",
+          "送病理",
+          "标本标识"
+        ],
+        "en": [
+          "specimen",
+          "send to pathology",
+          "label the specimen"
+        ]
+      },
+      "requires": [],
+      "scope": "nursing",
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "intervened": "left-resection",
+        "valid": true
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "intervened": "left-resection",
+          "valid": true
+        }
+      },
+      "harm": {
+        "zh-CN": "标本尚未取出就做标本标识：已记录为无效。",
+        "en": "Labelling a specimen not yet taken: recorded as invalid."
+      },
+      "response": {
+        "zh-CN": "标本：右侧额颞叶肿瘤与左侧额叶肿瘤，两侧分别标记送检。巡回护士朗读患者姓名、标本名称与部位，术者确认后装袋送检，与病理申请单一致。",
+        "en": "Specimen: the right frontotemporal and the left frontal tumours, labelled and sent separately. The circulating nurse reads aloud the patient's name, the specimen and its site; the surgeon confirms; it is bagged and sent with a matching request."
+      }
+    },
+    {
+      "id": "sign-out",
+      "name": {
+        "zh-CN": "WHO 离室前核查（Sign Out）",
+        "en": "WHO Sign Out before the patient leaves theatre"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "离室前核查",
+          "Sign Out",
+          "出室核查"
+        ],
+        "en": [
+          "sign out",
+          "sign-out",
+          "signout"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "all": [
+          {
+            "intervened": "closure",
+            "valid": true
+          },
+          {
+            "intervened": "closing-count",
+            "valid": true
+          },
+          {
+            "intervened": "specimen",
+            "valid": true
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "intervened": "closure",
+              "valid": true
+            },
+            {
+              "intervened": "closing-count",
+              "valid": true
+            },
+            {
+              "intervened": "specimen",
+              "valid": true
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "手术尚未结束、清点尚未完成或标本尚未标识就做离室前核查：已记录为无效。",
+        "en": "Sign Out before the operation has ended, the count is complete and the specimen labelled: recorded as invalid."
+      },
+      "response": {
+        "zh-CN": "护士口头确认实施的手术名称、器械/纱布/缝针清点完成、标本标识（朗读，含患者姓名）、需处理的设备问题；术者、麻醉医生和护士说明恢复期需关注的问题。确认切除范围与记录、标本；术后神经功能检查、颅内压与癫痫观察计划。",
+        "en": "The nurse confirms aloud the procedure performed, that instrument, swab and needle counts are complete, specimen labelling (read aloud with the patient's name) and any equipment problems; surgeon, anaesthetist and nurse state the key concerns for recovery. Extent of resection recorded and specimens labelled; post-operative neurological checks, intracranial pressure and seizure watch planned."
+      }
+    },
+    {
+      "id": "pacu-handover",
+      "name": {
+        "zh-CN": "麻醉后恢复室交接（ISBAR）",
+        "en": "Hand over in the recovery room (ISBAR)"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "恢复室交接",
+          "交接",
+          "PACU交接"
+        ],
+        "en": [
+          "handover",
+          "recovery handover",
+          "pacu handover"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "phase": "recovery"
+      },
+      "response": {
+        "zh-CN": "按ISBAR交接：身份、急诊双侧开颅（右额颞、左额）多发病灶切除＋骨瓣还纳＋人工硬膜修补术后：两侧各1根硬膜下引流；右侧内囊前肢区域有残留；出血300 ml未输血。定时观察神志、瞳孔、言语与四肢肌力，记录引流，动态复查头部CT；监测体温与感染指标；头高位，早期翻身拍背；两份标本已分别送检。",
+        "en": "ISBAR handover: identity, After emergency bilateral craniotomy (right frontotemporal, left frontal) with removal of the lesions, flaps replaced and dural patches: one subdural drain each side; residual tumour at the right anterior internal capsule; blood loss 300 ml, no transfusion. Timed checks of consciousness, pupils, speech and limb power, drain records and repeat head CT; temperature and infection markers; head up, early turning and chest care; the two specimens sent separately."
+      }
+    },
+    {
+      "id": "open-historical-review",
+      "name": {
+        "zh-CN": "结束模拟，打开原报告的手术、病理与随访记录",
+        "en": "End the simulation and open the reported operation, pathology and follow-up"
+      },
+      "kind": "consult",
+      "aliases": {
+        "zh-CN": [
+          "回看原报告",
+          "原报告随访"
+        ],
+        "en": [
+          "historical review",
+          "reported course"
+        ]
+      },
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "checklist": true,
+      "indicatedWhen": {
+        "decided": "postop"
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "decided": "postop"
+        }
+      },
+      "harm": {
+        "zh-CN": "术后观察要点尚未讨论：已记录为无效。",
+        "en": "Post-operative priorities have not been discussed yet: recorded as invalid."
+      },
+      "response": {
+        "zh-CN": "以下为原报告记载的真实经过；模拟中的操作不改变它。",
+        "en": "What follows is what the source reports; nothing done in the simulation changes it."
+      }
+    },
+    {
+      "id": "lumbar-puncture",
+      "name": {
+        "zh-CN": "术前先做腰穿测压、送脑脊液找淋巴瘤细胞",
+        "en": "Do a lumbar puncture first to measure the pressure and look for lymphoma cells"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "腰穿",
+          "腰椎穿刺",
+          "放脑脊液"
+        ],
+        "en": [
+          "lumbar puncture",
+          "spinal tap",
+          "lp"
+        ]
+      },
+      "requires": [],
+      "risk": "high",
+      "maxDoses": 1,
+      "contraindicatedWhen": {
+        "always": true
+      },
+      "harm": {
+        "zh-CN": "两侧额叶巨大占位伴明显水肿、颅内压增高，腰穿放液可诱发脑疝致死。诊断靠手术标本，不靠腰穿。",
+        "en": "With two huge frontal masses, oedema and raised pressure, draining spinal fluid can trigger a fatal herniation. The diagnosis comes from the surgical specimen, not a lumbar puncture."
+      },
+      "response": {
+        "zh-CN": "上级医生立即叫停：“双侧大占位、颅压高，腰穿会脑疝——不做。”",
+        "en": "The senior stops it at once: 'Two big masses and high pressure — an LP will cone him. No.'"
+      }
+    },
+    {
+      "id": "dura-slash",
+      "name": {
+        "zh-CN": "硬膜张力很高也不处理，直接大刀切开",
+        "en": "Slash the tense dura wide open without lowering the pressure first"
+      },
+      "kind": "procedure",
+      "aliases": {
+        "zh-CN": [
+          "直接剪开硬膜",
+          "一刀切开硬膜",
+          "不降颅压就开硬膜"
+        ],
+        "en": [
+          "slash the dura",
+          "open the dura wide",
+          "ignore the tense dura"
+        ]
+      },
+      "requires": [],
+      "risk": "high",
+      "maxDoses": 1,
+      "contraindicatedWhen": {
+        "always": true
+      },
+      "harm": {
+        "zh-CN": "硬膜张力高时一次大切口，脑组织会从骨窗膨出，被硬膜与骨缘切割挫伤。应先与麻醉医生确认降颅压措施（头高、正常二氧化碳、渗透治疗），尖刀小口切开，再逐步放射状打开。",
+        "en": "Opening a tense dura in one sweep lets the brain balloon out and be cut on the dural and bone edges. Pressure-lowering measures are confirmed with the anaesthetist first (head up, normal carbon dioxide, osmotherapy), then a small nick with a blade and a stepwise radial opening."
+      },
+      "response": {
+        "zh-CN": "主刀按住手：“硬膜绷得这么紧——先让麻醉把颅压降下来，小口切开。”",
+        "en": "The surgeon stops the hand: 'The dura's drum-tight — let the anaesthetist bring the pressure down, then a small nick.'"
+      }
+    }
+  ],
+  "physiology": {
+    "baseline": {
+      "hr": 65,
+      "sbp": 116,
+      "dbp": 91,
+      "rr": 20,
+      "spo2": 97,
+      "temp": 36.7
+    },
+    "noise": 1,
+    "monitor": {
+      "attachedWhen": {
+        "intervened": "attach-monitor"
+      },
+      "spotChecks": [
+        "hr",
+        "sbp",
+        "dbp",
+        "rr",
+        "temp"
+      ]
+    },
+    "events": [
+      {
+        "id": "ev-ventilated",
+        "when": {
+          "intervened": "anaesthesia"
+        },
+        "setVitals": {
+          "rr": 12,
+          "etco2": 36,
+          "spo2": 97
+        },
+        "severity": "info",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：气道已建立，机械通气，呼末二氧化碳36 mmHg（模拟值）",
+          "en": "Anaesthetist: airway secured and ventilated, end-tidal CO₂ 36 mmHg (simulated value)"
+        }
+      },
+      {
+        "id": "ev-day2",
+        "when": {
+          "decided": "plan"
+        },
+        "severity": "critical",
+        "speaker": "nurse",
+        "message": {
+          "zh-CN": "病房护士：入院第2天，他叫不太醒、烦躁，说话说不出来，四肢无力加重。",
+          "en": "Ward nurse: day 2 — he's hard to rouse and restless, can't get his words out, and his limbs are weaker."
+        }
+      }
+    ]
+  },
+  "objectives": [
+    {
+      "id": "workup",
+      "title": {
+        "zh-CN": "术前评估：病史、查体与资料核对",
+        "en": "Pre-operative evaluation: history, examination and records"
+      },
+      "hint": {
+        "zh-CN": "问清现病史、既往史、用药与过敏；查体；在病历终端读取已有的检查报告。",
+        "en": "Take the history, medicines and allergies; examine; read the existing reports at a records terminal."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "asked": "hpi"
+          },
+          {
+            "asked": "focal-symptoms"
+          },
+          {
+            "asked": "pmh"
+          },
+          {
+            "asked": "medications"
+          },
+          {
+            "asked": "allergies"
+          },
+          {
+            "examined": "vitals"
+          },
+          {
+            "examined": "neuro"
+          },
+          {
+            "read": "mri"
+          },
+          {
+            "read": "body-imaging"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "问清现病史、既往史、用药与过敏；查体；在病历终端读取已有的检查报告。",
+        "en": "Take the history, medicines and allergies; examine; read the existing reports at a records terminal."
+      }
+    },
+    {
+      "id": "plan",
+      "title": {
+        "zh-CN": "诊断与手术方案",
+        "en": "Diagnosis and operative plan"
+      },
+      "hint": {
+        "zh-CN": "根据证据作出诊断，再定手术指征与方案。",
+        "en": "Make the diagnosis from the evidence, then decide the indication and plan."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "decided": "diagnosis"
+          },
+          {
+            "decided": "plan"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "board"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "根据证据作出诊断，再定手术指征与方案。",
+        "en": "Make the diagnosis from the evidence, then decide the indication and plan."
+      }
+    },
+    {
+      "id": "prepare",
+      "title": {
+        "zh-CN": "术前准备：风险、知情同意与部位标记",
+        "en": "Preparation: risk, consent and site marking"
+      },
+      "hint": {
+        "zh-CN": "评估围术期风险，问清禁食，完成知情同意和部位标记，评估血栓风险。",
+        "en": "Assess perioperative risk, ask about fasting, take consent, mark the site and assess VTE risk."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "decided": "risk"
+          },
+          {
+            "intervened": "consent",
+            "valid": true
+          },
+          {
+            "intervened": "site-marking",
+            "valid": true
+          },
+          {
+            "intervened": "vte-assessment"
+          },
+          {
+            "asked": "fasting"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "评估围术期风险，问清禁食，完成知情同意和部位标记，评估血栓风险。",
+        "en": "Assess perioperative risk, ask about fasting, take consent, mark the site and assess VTE risk."
+      }
+    },
+    {
+      "id": "checks",
+      "title": {
+        "zh-CN": "手术室：监护、核查与麻醉",
+        "en": "Theatre: monitoring, checks and anaesthesia"
+      },
+      "hint": {
+        "zh-CN": "连接监护，做麻醉前核查，建立静脉通路，实施麻醉，摆体位，给预防性抗菌药，再做切皮前暂停核查。",
+        "en": "Attach the monitor, sign in, place an IV line, give the anaesthetic, position the patient, give prophylaxis, then the Time Out."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "intervened": "attach-monitor"
+          },
+          {
+            "intervened": "sign-in",
+            "valid": true
+          },
+          {
+            "intervened": "iv-access"
+          },
+          {
+            "intervened": "anaesthesia"
+          },
+          {
+            "intervened": "positioning",
+            "valid": true
+          },
+          {
+            "intervened": "skin-prep",
+            "valid": true
+          },
+          {
+            "intervened": "antibiotic"
+          },
+          {
+            "intervened": "time-out",
+            "valid": true
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "连接监护，做麻醉前核查，建立静脉通路，实施麻醉，摆体位，给预防性抗菌药，再做切皮前暂停核查。",
+        "en": "Attach the monitor, sign in, place an IV line, give the anaesthetic, position the patient, give prophylaxis, then the Time Out."
+      }
+    },
+    {
+      "id": "operate",
+      "title": {
+        "zh-CN": "按SOP完成手术",
+        "en": "Perform the operation by the SOP"
+      },
+      "hint": {
+        "zh-CN": "按手术步骤的顺序逐步完成，关闭前清点，结束后做离室前核查。",
+        "en": "Work through the operative steps in order, count before closure and sign out at the end."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "intervened": "incision",
+            "valid": true
+          },
+          {
+            "intervened": "right-craniotomy",
+            "valid": true
+          },
+          {
+            "intervened": "right-resection",
+            "valid": true
+          },
+          {
+            "intervened": "right-closure",
+            "valid": true
+          },
+          {
+            "intervened": "left-craniotomy",
+            "valid": true
+          },
+          {
+            "intervened": "left-resection",
+            "valid": true
+          },
+          {
+            "intervened": "left-closure",
+            "valid": true
+          },
+          {
+            "intervened": "closure",
+            "valid": true
+          },
+          {
+            "intervened": "closing-count",
+            "valid": true
+          },
+          {
+            "intervened": "specimen",
+            "valid": true
+          },
+          {
+            "decided": "extent"
+          },
+          {
+            "intervened": "sign-out",
+            "valid": true
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "按手术步骤的顺序逐步完成，关闭前清点，结束后做离室前核查。",
+        "en": "Work through the operative steps in order, count before closure and sign out at the end."
+      }
+    },
+    {
+      "id": "review",
+      "title": {
+        "zh-CN": "恢复室与原报告回看",
+        "en": "Recovery and the reported course"
+      },
+      "hint": {
+        "zh-CN": "在恢复室交接、确定观察重点，再回看原报告的手术、病理与随访。",
+        "en": "Hand over in recovery and set what to watch, then review the reported operation, pathology and follow-up."
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "intervened": "pacu-handover"
+          },
+          {
+            "decided": "postop"
+          },
+          {
+            "read": "operation-record"
+          },
+          {
+            "read": "pathology-record"
+          },
+          {
+            "read": "followup-record"
+          },
+          {
+            "decided": "evidence"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "records"
+        }
+      ],
+      "guidance": {
+        "zh-CN": "在恢复室交接、确定观察重点，再回看原报告的手术、病理与随访。",
+        "en": "Hand over in recovery and set what to watch, then review the reported operation, pathology and follow-up."
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "diagnosis",
+      "prompt": {
+        "zh-CN": "最可能的诊断是什么？",
+        "en": "What is the most likely diagnosis?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "read": "mri"
+          },
+          {
+            "read": "body-imaging"
+          },
+          {
+            "examined": "neuro"
+          },
+          {
+            "asked": "hpi"
+          },
+          {
+            "asked": "pmh"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "先问清病史与既往史、完成神经系统查体，阅读MRI与胸腹部检查。",
+        "en": "Take the history and past history, examine the nervous system, and read the MRI and the chest and abdominal imaging first."
+      },
+      "options": [
+        {
+          "id": "multicentric-glioma",
+          "text": {
+            "zh-CN": "多中心性胶质瘤，右侧或为高级别",
+            "en": "Multicentric glioma, the right one probably high-grade"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "最符合：34岁、无肿瘤史，胸部CT与腹部彩超阴性；两侧病灶分属不同脑叶、互不相连，右侧不规则环形强化、左侧不强化，提示级别不同。确诊靠病理。",
+            "en": "The best fit: 34, no cancer history, a clear chest CT and abdominal ultrasound; separate lesions in different lobes, ring enhancement on the right and none on the left, suggesting different grades. Pathology confirms it."
+          }
+        },
+        {
+          "id": "metastases",
+          "text": {
+            "zh-CN": "原发灶尚不明确的多发性脑转移瘤",
+            "en": "Multiple brain metastases from an unknown primary"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "多发占位最常见的原因确是转移瘤，但他无原发肿瘤史，胸部CT与腹部彩超阴性，左侧病灶几乎不强化，与转移瘤“小病灶、大水肿”的表现不符。",
+            "en": "Metastases are indeed the commonest cause of multiple lesions, but he has no cancer history, the chest CT and abdominal ultrasound are clear, and a large barely enhancing left lesion does not fit the 'small lesion, big oedema' of metastases."
+          }
+        },
+        {
+          "id": "pcnsl",
+          "text": {
+            "zh-CN": "原发性中枢神经系统弥漫大B细胞淋巴瘤",
+            "en": "Primary central nervous system lymphoma"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：淋巴瘤多见于中老年或免疫抑制者，常位于深部（基底节、胼胝体、脑室旁），均匀明显强化；本例为年轻男性，病灶位于额颞叶，一侧环形强化、一侧不强化。",
+            "en": "No: lymphoma favours older or immunosuppressed patients, sits deep (basal ganglia, corpus callosum, around the ventricles) and enhances uniformly; he is young, the lesions are frontal and temporal, one ring-enhancing and one not."
+          }
+        },
+        {
+          "id": "abscesses",
+          "text": {
+            "zh-CN": "多发脑脓肿，需立即经验性抗感染",
+            "en": "Multiple brain abscesses needing empirical antibiotics now"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：体温36.7 ℃、血常规正常、无感染源，且左侧病灶不强化，不符合脓肿。",
+            "en": "No: temperature 36.7 °C, a normal blood count, no source of infection, and a non-enhancing left lesion do not fit abscesses."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "prompt": {
+        "zh-CN": "治疗方案选哪一个？",
+        "en": "Which treatment plan?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "decided": "diagnosis"
+          },
+          {
+            "asked": "focal-symptoms"
+          },
+          {
+            "read": "bloods"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "先作出诊断，问清有无抽搐与肢体无力，阅读入院化验。",
+        "en": "Make the diagnosis, ask about fits and weakness, and read the admission bloods first."
+      },
+      "options": [
+        {
+          "id": "resect-both",
+          "text": {
+            "zh-CN": "经一个冠状切口，同期切除两侧病灶",
+            "en": "Remove both lesions at one sitting through one coronal incision"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合本例：两侧巨大占位共同造成颅内压增高，切除既能减压又能分别获得病理；一个冠状切口可显露右额颞与左额两处骨窗。",
+            "en": "As in this case: both large masses drive the raised pressure, so removing them decompresses and gives tissue from each; one coronal incision reaches both the right frontotemporal and left frontal windows."
+          }
+        },
+        {
+          "id": "biopsy-only",
+          "text": {
+            "zh-CN": "立体定向活检一处病灶，确诊后行放化疗",
+            "en": "Stereotactic biopsy of one lesion, then chemoradiotherapy"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：活检不能解除占位效应与颅内压增高；只取一处还可能漏掉级别不同的另一处——本例两侧分别为WHO 2级与4级。",
+            "en": "No: a biopsy does not relieve the mass effect or the pressure, and sampling one lesion can miss a different grade in the other — here they were WHO grade 2 and grade 4."
+          }
+        },
+        {
+          "id": "wbrt",
+          "text": {
+            "zh-CN": "按转移瘤处理，不取病理直接全脑放疗",
+            "en": "Treat as metastases: whole-brain radiotherapy without tissue"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：没有原发灶证据，未经病理就放疗既可能误治，也不能迅速缓解颅内压增高。",
+            "en": "No: with no primary in sight, radiotherapy without tissue risks treating the wrong disease and does not relieve the pressure quickly."
+          }
+        },
+        {
+          "id": "medical-only",
+          "text": {
+            "zh-CN": "只用脱水和激素，等水肿消退后再复查",
+            "en": "Mannitol and steroids only, and rescan once the swelling settles"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：两处8 cm左右的占位不会因脱水而消失，药物只是为手术争取时间；激素还可能掩盖淋巴瘤的病理。",
+            "en": "No: two masses of about 8 cm will not melt away with mannitol; drugs only buy time for surgery, and steroids can blur the pathology of a lymphoma."
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "prompt": {
+        "zh-CN": "入院第2天，他嗜睡、躁动，出现运动性失语，右侧肌力4级、左侧3级。甘露醇和激素已在用。现在怎么办？",
+        "en": "On day 2 he is drowsy and restless, with expressive aphasia, power 4 on the right and 3 on the left, despite mannitol and steroids. What now?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "objective": "plan"
+          },
+          {
+            "read": "mri"
+          },
+          {
+            "examined": "neuro"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "先阅读MRI并完成神经系统查体。",
+        "en": "Read the MRI and examine the nervous system first."
+      },
+      "options": [
+        {
+          "id": "emergency-surgery",
+          "text": {
+            "zh-CN": "当天急诊全麻手术，未知项按未知处理",
+            "en": "Operate today as an emergency; treat unknowns as unknown"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：神志恶化与新发神经缺损提示颅内压增高失代偿、脑疝风险；本例入院后第2天急诊手术。禁食与过敏未核实时按未知处理（快速顺序诱导等，教学设定）。",
+            "en": "Correct: falling consciousness and new deficits mean the pressure is decompensating, with herniation looming; he went to theatre as an emergency on day 2. Unverified fasting and allergies are handled as unknown (rapid-sequence induction and so on, teaching design)."
+          }
+        },
+        {
+          "id": "complete-workup",
+          "text": {
+            "zh-CN": "加大脱水剂量，先做波谱与PET检查再择期手术",
+            "en": "Push the mannitol and get spectroscopy and PET first, then operate electively"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：进行性神志恶化时等待进一步检查会错过时机，影像已足以决定手术。",
+            "en": "No: with consciousness falling, waiting for more scans loses the moment; the imaging already justifies surgery."
+          }
+        },
+        {
+          "id": "biopsy-first",
+          "text": {
+            "zh-CN": "先在局麻下做立体定向活检，明确病理再定",
+            "en": "A stereotactic biopsy under local first, then decide"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：活检不能减压，躁动的患者也难以配合局麻手术。",
+            "en": "No: a biopsy does not decompress, and a restless patient cannot cooperate with a procedure under local."
+          }
+        },
+        {
+          "id": "wait-fasting",
+          "text": {
+            "zh-CN": "等禁食满8小时、过敏史核实清楚后再手术",
+            "en": "Wait for eight hours' fasting and a confirmed allergy history"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：急诊手术不因禁食时间而拖延，按饱胃处理；未核实的过敏史按未知采取防范措施。",
+            "en": "No: emergency surgery is not delayed for fasting — he is treated as having a full stomach — and an unverified allergy history is handled with precautions as unknown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "extent",
+      "prompt": {
+        "zh-CN": "右侧肿瘤向深部延伸到内囊前肢区域，周围有大脑中动脉分支。切除范围怎么定？",
+        "en": "The right tumour runs deep into the region of the anterior limb of the internal capsule, among middle cerebral branches. How far do you go?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "right-craniotomy",
+            "valid": true
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "先完成右侧开颅并打开硬膜。",
+        "en": "Finish the right craniotomy and open the dura first."
+      },
+      "options": [
+        {
+          "id": "safe-maximal",
+          "text": {
+            "zh-CN": "最大安全切除，内囊处残留，保护血管",
+            "en": "Maximal safe removal; leave the capsule part, spare vessels"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：多中心性胶质瘤难以全切，手术目的是尽量减瘤、减压并保全功能；本例内囊前肢区域残留部分肿瘤，术后放化疗。",
+            "en": "Correct: multicentric gliomas rarely come out completely, so the aim is to debulk, decompress and keep function; here some tumour was left at the anterior limb of the internal capsule for chemoradiotherapy."
+          }
+        },
+        {
+          "id": "chase-capsule",
+          "text": {
+            "zh-CN": "追进内囊，力求影像学全切，降低复发",
+            "en": "Chase it into the capsule for a radiological total removal"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "危险：内囊损伤会导致对侧偏瘫，且全切不能治愈弥漫性胶质瘤。",
+            "en": "Dangerous: injuring the internal capsule paralyses the other side, and total removal does not cure a diffuse glioma."
+          }
+        },
+        {
+          "id": "coag-deep",
+          "text": {
+            "zh-CN": "把深部供血小动脉统统电凝，让创面快点干",
+            "en": "Coagulate all the deep feeding arterioles so the bed dries faster"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "危险：深部穿支可能同时供应基底节；本例术后左侧偏瘫，作者考虑为切断的供血动脉同时供应基底节所致梗死。",
+            "en": "Dangerous: deep perforators may also feed the basal ganglia; after surgery he had a left hemiplegia that the authors put down to an infarct from feeders that also supplied the basal ganglia."
+          }
+        },
+        {
+          "id": "minimal",
+          "text": {
+            "zh-CN": "看到肿瘤就停，只取少量标本后关颅",
+            "en": "Stop at the first tumour, take a sample and close"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：只取标本不能缓解颅内压增高，他正是因此神志恶化。",
+            "en": "No: a sample alone does not relieve the pressure that is making him deteriorate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "postop",
+      "prompt": {
+        "zh-CN": "术后哪些需要做？（多选）",
+        "en": "Which belong in the post-operative plan? (Select all that apply)"
+      },
+      "kind": "multiple",
+      "requires": {
+        "intervened": "sign-out",
+        "valid": true
+      },
+      "need": {
+        "zh-CN": "先完成离室前核查与交接。",
+        "en": "Finish the Sign Out and the handover first."
+      },
+      "options": [
+        {
+          "id": "obs-ct",
+          "text": {
+            "zh-CN": "观察神志瞳孔与引流，动态复查头部CT",
+            "en": "Watch consciousness, pupils and drains; repeat head CT"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：本例术后第1、3、6天复查CT，警惕迟发性出血，第3天起逐步拔除引流管。",
+            "en": "Correct: he had CTs on days 1, 3 and 6 watching for delayed bleeding, and the drains came out from day 3."
+          }
+        },
+        {
+          "id": "infection-watch",
+          "text": {
+            "zh-CN": "监测体温与感染指标，防颅内与肺部感染",
+            "en": "Track temperature and markers for brain and chest infection"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：术后持续低热，第6天体温37.9 ℃、CRP 63.80 mg/L、白细胞14.95×10^9/L、PCT 3.30 ng/ml，诊断颅内合并肺部感染，改用利奈唑胺加美罗培南。",
+            "en": "Correct: a low fever persisted, and on day 6 — 37.9 °C, CRP 63.80 mg/L, white cells 14.95 × 10^9/L, PCT 3.30 ng/ml — intracranial and chest infection were diagnosed and treatment changed to linezolid with meropenem."
+          }
+        },
+        {
+          "id": "oncology",
+          "text": {
+            "zh-CN": "病情稳定后转肿瘤科放化疗",
+            "en": "Refer for radiotherapy and chemotherapy once stable"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：右侧为胶质母细胞瘤（WHO 4级）且有残留，出院后2周到肿瘤科行放化疗。",
+            "en": "Correct: the right tumour was a glioblastoma (WHO grade 4) with residue; he was to see oncology for chemoradiotherapy two weeks after discharge."
+          }
+        },
+        {
+          "id": "no-oncology",
+          "text": {
+            "zh-CN": "肿瘤都已经切除了，无需放化疗，随访即可",
+            "en": "The tumours are out, so no chemoradiotherapy, just follow-up"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：胶质母细胞瘤需术后放化疗，且内囊区有残留。",
+            "en": "No: glioblastoma needs chemoradiotherapy after surgery, and tumour was left near the capsule."
+          }
+        },
+        {
+          "id": "flat-bedrest",
+          "text": {
+            "zh-CN": "平卧制动两周、尽量少翻身，以保护骨瓣",
+            "en": "Flat bed rest for two weeks with few turns, to protect the flaps"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：长期平卧制动增加误吸、肺部感染与血栓风险；应头高位、早期翻身拍背与康复。",
+            "en": "No: weeks flat and still invite aspiration, chest infection and clots; the head is raised, he is turned and his chest cleared, and rehabilitation starts early."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": {
+        "zh-CN": "这一例能说明什么？",
+        "en": "What does this one case show?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "intervened": "open-historical-review",
+            "valid": true
+          },
+          {
+            "read": "followup-record"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "先阅读原报告的术后经过与随访。",
+        "en": "Read the reported course and follow-up first."
+      },
+      "options": [
+        {
+          "id": "different-grades",
+          "text": {
+            "zh-CN": "两处病灶级别不同，支持独立起源",
+            "en": "The two lesions differ in grade, supporting separate origins"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "正确：左侧弥漫性胶质瘤WHO 2级（Ki-67约3%，P53野生型），右侧胶质母细胞瘤WHO 4级（Ki-67约20%，P53突变型）——符合多中心而非多灶性；但未检测IDH等分子标志物。",
+            "en": "Correct: left a diffuse glioma WHO grade 2 (Ki-67 about 3%, p53 wild-type), right a glioblastoma WHO grade 4 (Ki-67 about 20%, p53 mutant) — multicentric rather than multifocal; but IDH and other molecular markers were not tested."
+          }
+        },
+        {
+          "id": "same-grade",
+          "text": {
+            "zh-CN": "多中心性胶质瘤各病灶病理级别总是相同的",
+            "en": "The lesions of a multicentric glioma are always the same grade"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：本例两侧级别不同，这正是判断独立起源的依据之一。",
+            "en": "No: here the two sides differed, which is one way of showing they arose independently."
+          }
+        },
+        {
+          "id": "smooth-course",
+          "text": {
+            "zh-CN": "双侧同期手术术后平稳，没有发生并发症",
+            "en": "Operating on both sides at once went smoothly with no complications"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：术后出现左侧偏瘫（考虑基底节梗死）、颅内合并肺部感染与低白蛋白血症，住院23天，出院时左侧肌力3−级。",
+            "en": "No: he developed a left hemiplegia (probably a basal ganglia infarct), intracranial and chest infection and low albumin, stayed 23 days and left with grade 3− power on the left."
+          }
+        },
+        {
+          "id": "cured",
+          "text": {
+            "zh-CN": "手术已经治愈，后续只需随访观察",
+            "en": "The operation cured him and he needs only follow-up"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "不对：右侧为胶质母细胞瘤且有残留，需放化疗；原报告没有长期随访结果。",
+            "en": "No: the right tumour was a glioblastoma with residue needing chemoradiotherapy, and the report gives no long-term outcome."
+          }
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "id": "r-history",
+      "domain": "history",
+      "text": {
+        "zh-CN": "问到关键病史：头痛是怎么开始的、有没有抽搐，或者手脚没力气、以前得过什么病、平时在吃什么药、有没有药物或其他过敏",
+        "en": "Elicits the key history (5 required items)"
+      },
+      "weight": 2,
+      "met": {
+        "all": [
+          {
+            "asked": "hpi"
+          },
+          {
+            "asked": "focal-symptoms"
+          },
+          {
+            "asked": "pmh"
+          },
+          {
+            "asked": "medications"
+          },
+          {
+            "asked": "allergies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-exam",
+      "domain": "examination",
+      "text": {
+        "zh-CN": "完成关键查体",
+        "en": "Performs the key examination"
+      },
+      "weight": 1,
+      "met": {
+        "all": [
+          {
+            "examined": "vitals"
+          },
+          {
+            "examined": "neuro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-records",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "在决策前读取关键检查报告",
+        "en": "Reads the key reports before deciding"
+      },
+      "weight": 1,
+      "met": {
+        "all": [
+          {
+            "read": "mri"
+          },
+          {
+            "read": "body-imaging"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-diagnosis",
+      "domain": "diagnosis",
+      "text": {
+        "zh-CN": "首次即答对：最可能的诊断是什么？",
+        "en": "Correct at the first attempt: What is the most likely diagnosis?"
+      },
+      "weight": 3,
+      "met": {
+        "decidedFirstTry": "diagnosis"
+      }
+    },
+    {
+      "id": "r-plan",
+      "domain": "management",
+      "text": {
+        "zh-CN": "首次即答对：治疗方案选哪一个？",
+        "en": "Correct at the first attempt: Which treatment plan?"
+      },
+      "weight": 3,
+      "met": {
+        "decidedFirstTry": "plan"
+      }
+    },
+    {
+      "id": "r-risk",
+      "domain": "management",
+      "text": {
+        "zh-CN": "首次即答对：入院第2天，他嗜睡、躁动，出现运动性失语，右侧肌力4级、左侧3级。甘露醇和激素已在用。现在怎么办？",
+        "en": "Correct at the first attempt: On day 2 he is drowsy and restless, with expressive aphasia, power 4 on the right and 3 on the left, despite mannitol and steroids. What now?"
+      },
+      "weight": 2,
+      "met": {
+        "decidedFirstTry": "risk"
+      }
+    },
+    {
+      "id": "r-extent",
+      "domain": "management",
+      "text": {
+        "zh-CN": "首次即答对：右侧肿瘤向深部延伸到内囊前肢区域，周围有大脑中动脉分支。切除范围怎么定？",
+        "en": "Correct at the first attempt: The right tumour runs deep into the region of the anterior limb of the internal capsule, among middle cerebral branches. How far do you go?"
+      },
+      "weight": 2,
+      "met": {
+        "decidedFirstTry": "extent"
+      }
+    },
+    {
+      "id": "r-postop",
+      "domain": "management",
+      "text": {
+        "zh-CN": "首次即答对：术后哪些需要做？（多选）",
+        "en": "Correct at the first attempt: Which belong in the post-operative plan? (Select all that apply)"
+      },
+      "weight": 2,
+      "met": {
+        "decidedFirstTry": "postop"
+      }
+    },
+    {
+      "id": "r-evidence",
+      "domain": "management",
+      "text": {
+        "zh-CN": "首次即答对：这一例能说明什么？",
+        "en": "Correct at the first attempt: What does this one case show?"
+      },
+      "weight": 2,
+      "met": {
+        "decidedFirstTry": "evidence"
+      }
+    },
+    {
+      "id": "r-consent",
+      "domain": "communication",
+      "text": {
+        "zh-CN": "在麻醉前核查前完成知情同意",
+        "en": "Takes informed consent before the Sign In"
+      },
+      "weight": 1,
+      "met": {
+        "inOrder": [
+          "consent",
+          "sign-in"
+        ]
+      }
+    },
+    {
+      "id": "r-marking",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "在麻醉前核查前由术者标记手术部位（防止错部位手术）",
+        "en": "Marks the operative site before the Sign In (wrong-site prevention)"
+      },
+      "weight": 2,
+      "met": {
+        "inOrder": [
+          "site-marking",
+          "sign-in"
+        ]
+      }
+    },
+    {
+      "id": "r-vte",
+      "domain": "management",
+      "text": {
+        "zh-CN": "术前评估静脉血栓与出血风险并制定预防方案",
+        "en": "Assesses VTE and bleeding risk and sets prophylaxis before the operation"
+      },
+      "weight": 1,
+      "met": {
+        "inOrder": [
+          "vte-assessment",
+          "sign-in"
+        ]
+      }
+    },
+    {
+      "id": "r-unknowns",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "未核实的过敏/禁食信息按未知处理并在麻醉前核查前记录预防措施",
+        "en": "Manages unverified allergy or fasting data as unknown, with precautions recorded before the Sign In"
+      },
+      "weight": 2,
+      "met": {
+        "inOrder": [
+          "unknowns-precautions",
+          "sign-in"
+        ]
+      }
+    },
+    {
+      "id": "r-sign-in",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "麻醉开始前完成有效的麻醉前核查",
+        "en": "A valid Sign In before the anaesthetic"
+      },
+      "weight": 3,
+      "met": {
+        "inOrder": [
+          "sign-in",
+          "anaesthesia"
+        ]
+      },
+      "critical": true
+    },
+    {
+      "id": "r-antibiotic",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "切皮前给予预防性抗菌药（先问过敏）",
+        "en": "Prophylactic antibiotic before the incision, allergies asked first"
+      },
+      "weight": 2,
+      "met": {
+        "all": [
+          {
+            "intervened": "antibiotic",
+            "valid": true
+          },
+          {
+            "inOrder": [
+              "antibiotic",
+              "incision"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-time-out",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "切皮前完成有效的暂停核查",
+        "en": "A valid Time Out before the incision"
+      },
+      "weight": 2,
+      "met": {
+        "inOrder": [
+          "time-out",
+          "incision"
+        ]
+      }
+    },
+    {
+      "id": "r-step-incision",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：冠状切口（不超过冠状缝），向前翻转额部皮瓣，颞线上剥离部分颞肌",
+        "en": "Completes, by the SOP: Coronal incision (not beyond the coronal suture), frontal scalp flap turned forwards, part of temporalis stripped above the temporal line"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "incision",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-right-craniotomy",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：右额颞钻孔4枚，去除约8 cm×6 cm骨瓣，悬吊后放射状切开张力高的硬膜",
+        "en": "Completes, by the SOP: Right frontotemporal: four burr holes, an 8 × 6 cm bone flap, dural hitch stitches, then radial opening of the tense dura"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "right-craniotomy",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-right-resection",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：沿增强边界切除右侧额颞肿瘤，保护大脑中动脉及分支",
+        "en": "Completes, by the SOP: Resect the right frontotemporal tumour along its enhancing border, protecting the middle cerebral artery and branches"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "right-resection",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-right-closure",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：右侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣",
+        "en": "Completes, by the SOP: Right side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "right-closure",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-left-craniotomy",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：左额钻孔4枚，去除约7 cm×6 cm骨瓣，悬吊后放射状切开硬膜",
+        "en": "Completes, by the SOP: Left frontal: four burr holes, a 7 × 6 cm bone flap, hitch stitches and radial opening of the dura"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "left-craniotomy",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-left-resection",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：沿增强边界切除左侧额叶肿瘤，注意保护语言功能区",
+        "en": "Completes, by the SOP: Resect the left frontal tumour along the MRI border, protecting the language area"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "left-resection",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-left-closure",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：左侧：止血纱布覆盖，硬膜下引流1根，人工硬膜减张严密修补，4枚连接片还纳骨瓣",
+        "en": "Completes, by the SOP: Left side: haemostatic gauze, one subdural drain, a slack watertight dural patch and the bone flap replaced with four plates"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "left-closure",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-step-closure",
+      "domain": "management",
+      "text": {
+        "zh-CN": "按SOP完成：逐层缝合头皮肌肉，消毒包扎",
+        "en": "Completes, by the SOP: Close the scalp and muscle in layers and dress the wound"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "closure",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-sop-order",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "手术步骤无一越序（没有被记录为无效的步骤）",
+        "en": "No operative step attempted out of SOP order (none recorded as invalid)"
+      },
+      "weight": 3,
+      "met": {
+        "not": {
+          "any": [
+            {
+              "intervened": "incision",
+              "valid": false
+            },
+            {
+              "intervened": "right-craniotomy",
+              "valid": false
+            },
+            {
+              "intervened": "right-resection",
+              "valid": false
+            },
+            {
+              "intervened": "right-closure",
+              "valid": false
+            },
+            {
+              "intervened": "left-craniotomy",
+              "valid": false
+            },
+            {
+              "intervened": "left-resection",
+              "valid": false
+            },
+            {
+              "intervened": "left-closure",
+              "valid": false
+            },
+            {
+              "intervened": "closure",
+              "valid": false
+            },
+            {
+              "intervened": "closing-count",
+              "valid": false
+            },
+            {
+              "intervened": "specimen",
+              "valid": false
+            }
+          ]
+        }
+      },
+      "scoredWhen": {
+        "any": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "incision",
+            "valid": false
+          },
+          {
+            "intervened": "right-craniotomy",
+            "valid": false
+          },
+          {
+            "intervened": "right-resection",
+            "valid": false
+          },
+          {
+            "intervened": "right-closure",
+            "valid": false
+          },
+          {
+            "intervened": "left-craniotomy",
+            "valid": false
+          },
+          {
+            "intervened": "left-resection",
+            "valid": false
+          },
+          {
+            "intervened": "left-closure",
+            "valid": false
+          },
+          {
+            "intervened": "closure",
+            "valid": false
+          },
+          {
+            "intervened": "closing-count",
+            "valid": false
+          },
+          {
+            "intervened": "specimen",
+            "valid": false
+          }
+        ]
+      },
+      "critical": true
+    },
+    {
+      "id": "r-count",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "关闭前完成清点",
+        "en": "Counts before closure"
+      },
+      "weight": 2,
+      "met": {
+        "inOrder": [
+          "closing-count",
+          "closure"
+        ]
+      }
+    },
+    {
+      "id": "r-specimen",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "标本在离室前核对、标识并送检",
+        "en": "Labels and sends the specimen before the Sign Out"
+      },
+      "weight": 1,
+      "met": {
+        "inOrder": [
+          "specimen",
+          "sign-out"
+        ]
+      }
+    },
+    {
+      "id": "r-sign-out",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "离室前完成有效的离室前核查",
+        "en": "A valid Sign Out before leaving theatre"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "sign-out",
+        "valid": true
+      }
+    },
+    {
+      "id": "r-handover",
+      "domain": "communication",
+      "text": {
+        "zh-CN": "在恢复室按ISBAR交接",
+        "en": "Hands over in recovery (ISBAR)"
+      },
+      "weight": 1,
+      "met": {
+        "intervened": "pacu-handover"
+      }
+    },
+    {
+      "id": "r-review",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "回看原报告的手术与随访记录",
+        "en": "Reviews the reported operation and follow-up"
+      },
+      "weight": 1,
+      "met": {
+        "all": [
+          {
+            "read": "operation-record"
+          },
+          {
+            "read": "pathology-record"
+          },
+          {
+            "read": "followup-record"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r-no-lumbar-puncture",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "避免：术前先做腰穿测压、送脑脊液找淋巴瘤细胞",
+        "en": "Avoids: Do a lumbar puncture first to measure the pressure and look for lymphoma cells"
+      },
+      "weight": 3,
+      "met": {
+        "not": {
+          "intervened": "lumbar-puncture"
+        }
+      },
+      "scoredWhen": {
+        "any": [
+          {
+            "objective": "plan"
+          },
+          {
+            "intervened": "lumbar-puncture"
+          }
+        ]
+      },
+      "critical": true
+    },
+    {
+      "id": "r-no-dura-slash",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "避免：硬膜张力很高也不处理，直接大刀切开",
+        "en": "Avoids: Slash the tense dura wide open without lowering the pressure first"
+      },
+      "weight": 3,
+      "met": {
+        "not": {
+          "intervened": "dura-slash"
+        }
+      },
+      "scoredWhen": {
+        "any": [
+          {
+            "intervened": "time-out",
+            "valid": true
+          },
+          {
+            "intervened": "dura-slash"
+          }
+        ]
+      },
+      "critical": true
+    },
+    {
+      "id": "r-communication",
+      "domain": "communication",
+      "text": {
+        "zh-CN": "与患者和团队的沟通：知情同意通俗易懂，核查时闭环沟通",
+        "en": "Communication with the patient and team: plain-language consent, closed-loop checks"
+      },
+      "weight": 2,
+      "judgeGuidance": {
+        "zh-CN": "知情同意用患者能懂的话说明获益、风险与替代方案并确认理解；核查时逐项口头确认、听到回应（闭环）；不确定的信息如实说明为未记录。",
+        "en": "Consent in words the patient understands — benefits, risks, alternatives — with understanding checked; each checklist item stated aloud and acknowledged (closed loop); uncertain data stated as unrecorded."
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "role": "nurse",
+      "knowledge": {
+        "zh-CN": "围术期护士：协助核对记录、知情同意、标记、清点与标本；未记录的过敏、禁食和用药如实说明为未记录，不能补写。急诊手术：两侧都标记好了，两套开颅器械、4块连接片×2、人工硬膜和两根引流管都在；两份标本分开装、分开标记。",
+        "en": "Perioperative nurse: helps check records, consent, marking, counts and specimens; unrecorded allergy, fasting or medicines are stated as unrecorded, never filled in. Emergency case: both sides marked, two craniotomy sets, two lots of four plates, dural substitute and two drains ready; two specimen pots, labelled separately."
+      },
+      "corrections": [
+        {
+          "id": "count-not-needed",
+          "misconception": {
+            "zh-CN": "切口小、时间短就不用清点",
+            "en": "A small or quick operation needs no count"
+          },
+          "match": [
+            [
+              "count",
+              "清点"
+            ],
+            [
+              "not needed",
+              "skip",
+              "small",
+              "quick",
+              "不用",
+              "不需要",
+              "省略",
+              "小手术"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
+            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."
+          },
+          "marks": [
+            "before closure",
+            "关闭前"
+          ]
+        },
+        {
+          "id": "unknown-as-negative",
+          "misconception": {
+            "zh-CN": "病历里没写过敏就等于没有过敏",
+            "en": "No allergy recorded means no allergy"
+          },
+          "match": [
+            [
+              "allerg",
+              "过敏"
+            ],
+            [
+              "not recorded",
+              "no record",
+              "assume",
+              "none",
+              "没记录",
+              "没写",
+              "当作没有",
+              "默认"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：未记录不等于阴性。麻醉前核查时如实说明“过敏史未记录/未核实”，由团队确认并采取相应预防措施，不能写成“无过敏”。",
+            "en": "Correction: unrecorded is not negative. At the Sign In the team states that the allergy status is unrecorded and unverified and acts on that — it is never written as 'no allergies'."
+          },
+          "marks": [
+            "not negative",
+            "不等于阴性"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "attending",
+      "knowledge": {
+        "zh-CN": "主刀/带教医生：用苏格拉底式提问引导学员；区分原报告事实与教学设计；按SOP推进，任何一步的前置条件未满足就暂停。这例要想清楚：多发占位为什么不先按转移瘤处理？为什么不能腰穿？为什么今天就得做？右侧深部那块切到哪儿停？颅脑手术SOP：侧别靠影像与导航双重确认，头钉固定前后检查血流动力学；关颅前止血确认并清点；术后定时神经功能评估。",
+        "en": "Attending surgeon and teacher: Socratic questions; keeps source facts apart from teaching design; moves by the SOP and stops whenever a step's entry criteria are not met. Think these through: why not treat multiple lesions as metastases? Why no lumbar puncture? Why operate today? Where do you stop on the deep right side? Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards."
+      },
+      "corrections": [
+        {
+          "id": "skip-time-out",
+          "misconception": {
+            "zh-CN": "小手术或熟悉的手术可以省略切皮前暂停核查",
+            "en": "A Time Out can be skipped for a short or familiar operation"
+          },
+          "match": [
+            [
+              "time out",
+              "time-out",
+              "暂停核查",
+              "切皮前核查"
+            ],
+            [
+              "skip",
+              "omit",
+              "not needed",
+              "unnecessary",
+              "省略",
+              "不用做",
+              "不需要",
+              "跳过"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：切皮前暂停核查对每一台手术都适用，与手术大小和熟悉程度无关——全体暂停，确认患者、术式、部位和关键事项后才切皮。",
+            "en": "Correction: the Time Out applies to every operation, however short or familiar — the whole team stops and confirms the patient, procedure, site and critical events before the incision."
+          },
+          "marks": [
+            "every operation",
+            "每一台手术"
+          ]
+        },
+        {
+          "id": "antibiotic-after-incision",
+          "misconception": {
+            "zh-CN": "预防性抗菌药切皮后再给也一样",
+            "en": "Prophylactic antibiotic works just as well after the incision"
+          },
+          "match": [
+            [
+              "antibiotic",
+              "prophylaxis",
+              "cefazolin",
+              "抗菌药",
+              "抗生素",
+              "头孢唑林"
+            ],
+            [
+              "after incision",
+              "after the incision",
+              "later",
+              "切皮后",
+              "之后再给",
+              "术后再给"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
+            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."
+          },
+          "marks": [
+            "60 minutes",
+            "60分钟"
+          ]
+        },
+        {
+          "id": "count-not-needed",
+          "misconception": {
+            "zh-CN": "切口小、时间短就不用清点",
+            "en": "A small or quick operation needs no count"
+          },
+          "match": [
+            [
+              "count",
+              "清点"
+            ],
+            [
+              "not needed",
+              "skip",
+              "small",
+              "quick",
+              "不用",
+              "不需要",
+              "省略",
+              "小手术"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
+            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."
+          },
+          "marks": [
+            "before closure",
+            "关闭前"
+          ]
+        },
+        {
+          "id": "unknown-as-negative",
+          "misconception": {
+            "zh-CN": "病历里没写过敏就等于没有过敏",
+            "en": "No allergy recorded means no allergy"
+          },
+          "match": [
+            [
+              "allerg",
+              "过敏"
+            ],
+            [
+              "not recorded",
+              "no record",
+              "assume",
+              "none",
+              "没记录",
+              "没写",
+              "当作没有",
+              "默认"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：未记录不等于阴性。麻醉前核查时如实说明“过敏史未记录/未核实”，由团队确认并采取相应预防措施，不能写成“无过敏”。",
+            "en": "Correction: unrecorded is not negative. At the Sign In the team states that the allergy status is unrecorded and unverified and acts on that — it is never written as 'no allergies'."
+          },
+          "marks": [
+            "not negative",
+            "不等于阴性"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "consultant",
+      "name": {
+        "zh-CN": "麻醉医生",
+        "en": "Anaesthetist"
+      },
+      "knowledge": {
+        "zh-CN": "麻醉医生：负责监护、麻醉前核查、麻醉与恢复室交接；按ASA标准监测；禁食与过敏未记录时如实说明并按未知处理（必要时按饱胃处理）。不同意继续某一步时用 place_hold 记录理由，重新评估后用 release_hold；资料缺失本身不构成一律禁止。他嗜睡、躁动，禁食时间不清楚，按饱胃快速顺序诱导；过敏史未核实，按未知处理。维持正常二氧化碳、避免低血压，切开硬膜前我可以再给一次渗透治疗。",
+        "en": "Anaesthetist: responsible for monitoring, the Sign In, the anaesthetic and the recovery handover; monitors to the ASA standard; unrecorded fasting or allergy is stated and managed as unknown (as a full stomach where that applies). When they disagree with a step they place a hold with place_hold and the reason, and release it after reassessment with release_hold; missing data alone is no universal prohibition. He's drowsy and restless with an unknown fasting time, so rapid-sequence induction as a full stomach; allergies unverified, handled as unknown. Normal carbon dioxide, no hypotension, and I can give another dose of osmotherapy before the dura is opened."
+      },
+      "corrections": [
+        {
+          "id": "antibiotic-after-incision",
+          "misconception": {
+            "zh-CN": "预防性抗菌药切皮后再给也一样",
+            "en": "Prophylactic antibiotic works just as well after the incision"
+          },
+          "match": [
+            [
+              "antibiotic",
+              "prophylaxis",
+              "cefazolin",
+              "抗菌药",
+              "抗生素",
+              "头孢唑林"
+            ],
+            [
+              "after incision",
+              "after the incision",
+              "later",
+              "切皮后",
+              "之后再给",
+              "术后再给"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
+            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."
+          },
+          "marks": [
+            "60 minutes",
+            "60分钟"
+          ]
+        },
+        {
+          "id": "unknown-as-negative",
+          "misconception": {
+            "zh-CN": "病历里没写过敏就等于没有过敏",
+            "en": "No allergy recorded means no allergy"
+          },
+          "match": [
+            [
+              "allerg",
+              "过敏"
+            ],
+            [
+              "not recorded",
+              "no record",
+              "assume",
+              "none",
+              "没记录",
+              "没写",
+              "当作没有",
+              "默认"
+            ]
+          ],
+          "say": {
+            "zh-CN": "纠正：未记录不等于阴性。麻醉前核查时如实说明“过敏史未记录/未核实”，由团队确认并采取相应预防措施，不能写成“无过敏”。",
+            "en": "Correction: unrecorded is not negative. At the Sign In the team states that the allergy status is unrecorded and unverified and acts on that — it is never written as 'no allergies'."
+          },
+          "marks": [
+            "not negative",
+            "不等于阴性"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "radiologist",
+      "knowledge": {
+        "zh-CN": "右侧额颞83 mm×50 mm，不规则环形强化，内有片状短T1信号；左侧额叶72 mm×50 mm，强化不明显。两处分属不同脑叶，边界欠清，胸部CT与腹部彩超未见原发灶。",
+        "en": "Right frontotemporal 83 × 50 mm with irregular ring enhancement and patchy short-T1 signal; left frontal 72 × 50 mm, barely enhancing. Separate lobes, ill-defined, and no primary on the chest CT or abdominal ultrasound."
+      },
+      "interprets": [
+        "outside-ct",
+        "mri",
+        "body-imaging"
+      ]
+    },
+    {
+      "role": "pathologist",
+      "knowledge": {
+        "zh-CN": "左侧：弥漫性胶质瘤WHO 2级，Ki-67约3%，P53野生型；右侧：胶质母细胞瘤WHO 4级，Ki-67约20%，P53突变型；PCK阴性，不支持转移癌。IDH未检测。",
+        "en": "Left: diffuse glioma WHO grade 2, Ki-67 about 3%, p53 wild-type; right: glioblastoma WHO grade 4, Ki-67 about 20%, p53 mutant; pan-cytokeratin negative, against metastatic carcinoma. IDH not tested."
+      },
+      "interprets": [
+        "pathology-record"
+      ]
+    }
+  ],
+  "debrief": {
+    "title": {
+      "zh-CN": "复盘：双侧开颅多发病灶切除",
+      "en": "Debrief: Bilateral craniotomy for multiple lesions"
+    },
+    "conclusion": {
+      "zh-CN": "34岁男性，头痛伴频繁呕吐2天，MRI示右侧额颞（83 mm×50 mm，环形强化）与左侧额叶（72 mm×50 mm，不强化）多发占位；无原发肿瘤证据。入院第2天神志恶化、失语、肢体无力，急诊经一个冠状切口双侧开颅切除病灶，病理为左侧弥漫性胶质瘤WHO 2级、右侧胶质母细胞瘤WHO 4级。术后出现左侧偏瘫与颅内合并肺部感染，住院23天，出院后转放化疗。",
+      "en": "A 34-year-old man with two days of headache and vomiting had a right frontotemporal (83 × 50 mm, ring-enhancing) and a left frontal (72 × 50 mm, non-enhancing) mass, with no primary elsewhere. On day 2 he deteriorated with aphasia and weakness and had both lesions removed through one coronal incision as an emergency: a diffuse glioma WHO grade 2 on the left and a glioblastoma WHO grade 4 on the right. A left hemiplegia and intracranial and chest infection followed; he left after 23 days for chemoradiotherapy."
+    },
+    "keyReasoning": [
+      {
+        "zh-CN": "多发占位首先想到转移瘤，但无原发灶、胸腹影像阴性、一侧不强化——更像多中心性胶质瘤。",
+        "en": "Multiple lesions suggest metastases first, but no primary, clear body imaging and one non-enhancing lesion point to multicentric glioma."
+      },
+      {
+        "zh-CN": "神志恶化加新发缺损＝颅内压失代偿：急诊手术，未知的禁食与过敏按未知处理。",
+        "en": "Falling consciousness with new deficits means decompensating pressure: emergency surgery, with unknown fasting and allergies handled as unknown."
+      },
+      {
+        "zh-CN": "大占位、颅压高时禁止腰穿；病理来自手术标本。",
+        "en": "No lumbar puncture with large masses and high pressure; the pathology comes from the operation."
+      },
+      {
+        "zh-CN": "最大安全切除：内囊与深部穿支处宁可残留。",
+        "en": "Maximal safe resection: leave tumour rather than injure the internal capsule and deep perforators."
+      }
+    ],
+    "boundaries": {
+      "zh-CN": "原报告未记录用药史、过敏史、手术史、禁食时间、家族史与烟酒史，未给化验具体数值，未注明糖皮质激素的药名，未记录头部固定、神经导航或术中电生理、手术时间与术前抗菌药，也未检测IDH等分子标志物，无长期随访结果。SOP步骤、核查、决策与评分是依据所引指南的教学设计；原报告记载的事实未改动；术中监护数值为模拟值。",
+      "en": "The report does not record medicines, allergies, past operations, fasting, family history, smoking or alcohol, gives no laboratory values, does not name the glucocorticoid, and does not record head fixation, navigation or neuromonitoring, operating time or the pre-incision antibiotic; IDH and other markers were not tested and there is no long-term outcome. SOP steps, checks, decisions and scoring are teaching design based on the cited guidance; no fact of the source is changed; intra-operative monitor values are simulated."
+    },
+    "unknowns": [
+      {
+        "zh-CN": "术后放化疗的方案与效果。",
+        "en": "The chemoradiotherapy regimen and its result."
+      },
+      {
+        "zh-CN": "左侧偏瘫的影像学证实与恢复情况。",
+        "en": "Imaging confirmation of the presumed infarct and how far the left hemiplegia recovered."
+      }
+    ],
+    "teachingPoints": [
+      {
+        "zh-CN": "多中心性胶质瘤占胶质瘤的2%～16.2%；与多灶性的区别在于病灶是否独立起源，不同病理类型可作为证据（原报告）。",
+        "en": "Multicentric gliomas are 2–16.2% of gliomas; they differ from multifocal ones in arising independently, and different histology is evidence of that (as the report says)."
+      },
+      {
+        "zh-CN": "弥漫性胶质瘤以最大安全切除为原则，胶质母细胞瘤术后行放疗联合替莫唑胺（EANO 2021）；2021年WHO分类需要IDH等分子标志物，本例未报告。",
+        "en": "Diffuse gliomas are resected as far as is safe, and glioblastoma is followed by radiotherapy with temozolomide (EANO 2021); the 2021 WHO classification needs IDH and other markers, which this report lacks."
+      },
+      {
+        "zh-CN": "开颅手术切皮前60分钟内给予头孢唑林（ASHP/IDSA/SIS/SHEA 2013）；多病灶、长时间手术后感染风险更高，术中无菌原则至关重要（原报告）。",
+        "en": "Cefazolin within 60 minutes before the incision for a craniotomy (ASHP/IDSA/SIS/SHEA 2013); multiple lesions and long operations raise the infection risk, so asepsis matters (as the report stresses)."
+      },
+      {
+        "zh-CN": "颅脑手术SOP：侧别靠影像与导航双重确认，头钉固定前后检查血流动力学；关颅前止血确认并清点；术后定时神经功能评估。",
+        "en": "Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards."
+      },
+      {
+        "zh-CN": "WHO手术安全核查（2009）三个时点各有前提：麻醉前核查（身份、部位、同意、监护、过敏、气道、失血）、切皮前暂停核查（团队、关键步骤、预防性抗菌药、影像）、离室前核查（术式、清点、标本、恢复期问题）；未记录的信息如实说明，不能当作阴性。",
+        "en": "The WHO Surgical Safety Checklist (2009) has three points, each with its prerequisites: the Sign In (identity, site, consent, monitoring, allergy, airway, blood loss), the Time Out (team, critical steps, prophylaxis, imaging) and the Sign Out (procedure, counts, specimens, recovery concerns); unrecorded data are stated as such, never as negative."
+      }
+    ],
+    "references": [
+      "苗凌瑞, 汤华, 朱翔晖. 手术治疗多中心性脑胶质瘤1例. 中国临床案例成果数据库. 2025;7.",
+      "World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.",
+      "The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.",
+      "Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.",
+      "Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.",
+      "National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).",
+      "World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018."
+    ],
+    "notice": {
+      "zh-CN": "形成性教学评估，不是经过验证的临床能力评分。",
+      "en": "Formative teaching feedback, not a validated clinical competency score."
+    }
+  },
+  "safetyGates": [
+    {
+      "id": "g-anaesthesia-before-sign-in",
+      "label": {
+        "zh-CN": "麻醉前核查完成之前开始麻醉",
+        "en": "Anaesthesia started before the Sign In"
+      },
+      "when": {
+        "intervened": "anaesthesia",
+        "valid": false
+      },
+      "verdict": "safety-critical",
+      "capPercent": 60
+    },
+    {
+      "id": "g-lumbar-puncture",
+      "label": {
+        "zh-CN": "术前先做腰穿测压、送脑脊液找淋巴瘤细胞",
+        "en": "Do a lumbar puncture first to measure the pressure and look for lymphoma cells"
+      },
+      "when": {
+        "intervened": "lumbar-puncture"
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
+    },
+    {
+      "id": "g-dura-slash",
+      "label": {
+        "zh-CN": "硬膜张力很高也不处理，直接大刀切开",
+        "en": "Slash the tense dura wide open without lowering the pressure first"
+      },
+      "when": {
+        "intervened": "dura-slash"
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
+    }
+  ],
+  "unknowns": [
+    {
+      "zh-CN": "用药史、过敏史、手术史、禁食时间、家族史与烟酒史原报告均未记录；化验未给具体数值。",
+      "en": "Medicines, allergies, past operations, fasting time, family history and smoking or alcohol are not recorded; no laboratory values are given."
+    },
+    {
+      "zh-CN": "头部固定方式、神经导航与术中电生理、术前预防性抗菌药与手术时间原报告未记录。",
+      "en": "Head fixation, navigation and neuromonitoring, the pre-incision antibiotic and the operating time are not recorded."
+    },
+    {
+      "zh-CN": "原报告没有记录的病史、查体与检验，不能据此认定正常或不存在。",
+      "en": "Whatever the source does not record — history, examination, tests — is not thereby normal or absent."
+    }
+  ],
+  "extensions": {
+    "collection": "surgerycraft-sop",
+    "datasetNumber": 149,
+    "sourceArticleId": "1620458",
+    "historicalReview": true,
+    "sop": {
+      "module": "cranial",
+      "steps": [
+        "incision",
+        "right-craniotomy",
+        "right-resection",
+        "right-closure",
+        "left-craniotomy",
+        "left-resection",
+        "left-closure",
+        "closure"
+      ],
+      "closure": "closure",
+      "theatre": {
+        "zh-CN": "神经外科手术室（显微镜、导航）",
+        "en": "a neurosurgical theatre (microscope, navigation)"
+      },
+      "anaesthesia": "general",
+      "marking": true,
+      "antibioticProphylaxis": true,
+      "specimen": true
+    },
+    "testUtterances": [
+      {
+        "text": "您以前有没有什么慢性病？",
+        "locale": "zh-CN",
+        "expect": [
+          "pmh"
+        ]
+      },
+      {
+        "text": "Do you have any long-term health problems?",
+        "locale": "en",
+        "expect": [
+          "pmh"
+        ]
+      },
+      {
+        "text": "以前动过什么手术没有？",
+        "locale": "zh-CN",
+        "expect": [
+          "psh"
+        ]
+      },
+      {
+        "text": "Any previous surgery?",
+        "locale": "en",
+        "expect": [
+          "psh"
+        ]
+      },
+      {
+        "text": "您现在每天都吃哪些药？",
+        "locale": "zh-CN",
+        "expect": [
+          "medications"
+        ]
+      },
+      {
+        "text": "Which tablets are you on at the moment?",
+        "locale": "en",
+        "expect": [
+          "medications"
+        ]
+      },
+      {
+        "text": "您对什么药过敏吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "Are you allergic to anything?",
+        "locale": "en",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "今天早上吃过东西没有？",
+        "locale": "zh-CN",
+        "expect": [
+          "fasting"
+        ]
+      },
+      {
+        "text": "Have you had anything to eat this morning?",
+        "locale": "en",
+        "expect": [
+          "fasting"
+        ]
+      },
+      {
+        "text": "您家里人有没有得过类似的病？",
+        "locale": "zh-CN",
+        "expect": [
+          "family"
+        ]
+      },
+      {
+        "text": "Has anyone in your family had anything similar?",
+        "locale": "en",
+        "expect": [
+          "family"
+        ]
+      },
+      {
+        "text": "平时烟酒怎么样？",
+        "locale": "zh-CN",
+        "expect": [
+          "social"
+        ]
+      },
+      {
+        "text": "How much do you smoke or drink?",
+        "locale": "en",
+        "expect": [
+          "social"
+        ]
+      },
+      {
+        "text": "头疼得厉害吗？吐了几次？",
+        "locale": "zh-CN",
+        "expect": [
+          "hpi"
+        ]
+      },
+      {
+        "text": "Tell me about the headaches and the being sick.",
+        "locale": "en",
+        "expect": [
+          "hpi"
+        ]
+      },
+      {
+        "text": "手脚活动有没有不利索？",
+        "locale": "zh-CN",
+        "expect": [
+          "focal-symptoms"
+        ]
+      },
+      {
+        "text": "Have you noticed any weakness or had a seizure?",
+        "locale": "en",
+        "expect": [
+          "focal-symptoms"
+        ]
+      }
+    ]
+  },
+  "solution": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "ask",
+      "itemId": "hpi"
+    },
+    {
+      "type": "ask",
+      "itemId": "focal-symptoms"
+    },
+    {
+      "type": "ask",
+      "itemId": "pmh"
+    },
+    {
+      "type": "ask",
+      "itemId": "medications"
+    },
+    {
+      "type": "ask",
+      "itemId": "allergies"
+    },
+    {
+      "type": "examine",
+      "findingId": "vitals"
+    },
+    {
+      "type": "examine",
+      "findingId": "neuro"
+    },
+    {
+      "type": "order",
+      "investigationId": "mri"
+    },
+    {
+      "type": "read",
+      "investigationId": "mri"
+    },
+    {
+      "type": "order",
+      "investigationId": "body-imaging"
+    },
+    {
+      "type": "read",
+      "investigationId": "body-imaging"
+    },
+    {
+      "type": "answer",
+      "decisionId": "diagnosis",
+      "optionIds": [
+        "multicentric-glioma"
+      ]
+    },
+    {
+      "type": "order",
+      "investigationId": "bloods"
+    },
+    {
+      "type": "read",
+      "investigationId": "bloods"
+    },
+    {
+      "type": "answer",
+      "decisionId": "plan",
+      "optionIds": [
+        "resect-both"
+      ]
+    },
+    {
+      "type": "ask",
+      "itemId": "fasting"
+    },
+    {
+      "type": "answer",
+      "decisionId": "risk",
+      "optionIds": [
+        "emergency-surgery"
+      ]
+    },
+    {
+      "type": "intervene",
+      "interventionId": "consent"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "site-marking"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "vte-assessment"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "attach-monitor"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "unknowns-precautions"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "sign-in"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "iv-access"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "anaesthesia"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "positioning"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "skin-prep"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "antibiotic"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "time-out"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "incision"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "right-craniotomy"
+    },
+    {
+      "type": "answer",
+      "decisionId": "extent",
+      "optionIds": [
+        "safe-maximal"
+      ]
+    },
+    {
+      "type": "intervene",
+      "interventionId": "right-resection"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "right-closure"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "left-craniotomy"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "left-resection"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "specimen"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "left-closure"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "closing-count"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "closure"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "sign-out"
+    },
+    {
+      "type": "intervene",
+      "interventionId": "pacu-handover"
+    },
+    {
+      "type": "answer",
+      "decisionId": "postop",
+      "optionIds": [
+        "obs-ct",
+        "infection-watch",
+        "oncology"
+      ]
+    },
+    {
+      "type": "intervene",
+      "interventionId": "open-historical-review"
+    },
+    {
+      "type": "order",
+      "investigationId": "operation-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "operation-record"
+    },
+    {
+      "type": "order",
+      "investigationId": "pathology-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "pathology-record"
+    },
+    {
+      "type": "order",
+      "investigationId": "followup-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "followup-record"
+    },
+    {
+      "type": "answer",
+      "decisionId": "evidence",
+      "optionIds": [
+        "different-grades"
+      ]
+    },
+    {
+      "type": "finish"
+    }
+  ]
+}

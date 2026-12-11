@@ -33,6 +33,10 @@
 #      (tools/operative/build_suite_case126.py --check), then `clinicalcraft bench operative` with the reference and
 #      scripted-llm agents, both at 100 % with no hidden-state leak.
 #   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`.
+#   8. the perioperative SOP cases (dataset items 061–150 but 126; docs/SOP.md): generated files up to date
+#      (tools/case-gen/sop/build_sop_cases.py --check), `cases validate --strict` and `cases verify` of every one, and
+#      the collection test (tools/sop-cases.test.ts): the protocol, the route through the hospital and the grounding
+#      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear.
 #   0. first, the regression list (tools/regressions.tsv): every fixed interaction failure keeps its test.
 # CI (.github/workflows/integration.yml) runs this against the ClinicalCraft revision pinned in tools/clinicalcraft.rev.
 # Usage: tools/check.sh [path/to/ClinicalCraft]   (default: ../ClinicalCraft next to this repository)
@@ -45,6 +49,7 @@ TEST="$CC/packages/world/src/zz-surgerycraft-nav.test.ts"
 FLOW="$CC/packages/world/src/zz-surgerycraft-orflow.test.ts"
 VATS="$CC/packages/world/src/zz-surgerycraft-thoracoscopy.test.ts"
 SKILLS="$CC/packages/agent/src/zz-surgerycraft-skills.test.ts"
+SOPCASES="$CC/packages/agent/src/zz-surgerycraft-sop-cases.test.ts"
 CASE126="$CC/packages/core/src/zz-surgerycraft-case126.test.ts"
 THEATRE="$CC/packages/agent/src/zz-surgerycraft-case126-theatre.test.ts"
 TEAM="$CC/packages/agent/src/zz-surgerycraft-case126-team.test.ts"
@@ -57,7 +62,7 @@ FINAL="$CC/packages/agent/src/zz-surgerycraft-case126-final.test.ts"
 CHARS="$CC/packages/agent/src/zz-surgerycraft-case126-characters.test.ts"
 ROOT="$(cd "$HERE/.." && pwd)"
 SETTINGS_HOME="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS"' EXIT
+trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SOPCASES"' EXIT
 printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 
 echo "== regression list (tools/regressions.tsv): every listed test present"
@@ -147,10 +152,25 @@ cp "$HERE/case126-characters.test.ts" "$CHARS"
 echo "== Case 126: operative benchmark suite (reference and scripted-llm must be 100 %)"
 python3 "$HERE/operative/build_suite_case126.py" --check
 OUT="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS"' EXIT
+trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SOPCASES"' EXIT
 for agent in reference scripted-llm; do
   (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench operative --suite case126-v1 --agent "$agent" --seeds 1-8 --out "$OUT/$agent" --lang en 2>/dev/null)
 done
 
 echo "== Case 126: team benchmark (every team scenario must pass)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --out "$OUT/team" --lang en)
+
+echo "== SOP cases (dataset items 061–150): generated, validated, verified, the protocol and the world"
+python3 "$HERE/case-gen/sop/build_sop_cases.py" --check
+mapfile -t SOP_IDS < <(python3 -I -c 'import json, pathlib, sys
+for f in sorted(pathlib.Path(sys.argv[1]).glob("*/case.json")):
+    c = json.loads(f.read_text(encoding="utf-8"))
+    if (c.get("extensions") or {}).get("collection") == "surgerycraft-sop":
+        print(c["id"])' "$PACK/cases")
+echo "${#SOP_IDS[@]} SOP cases"
+SOP_FILES=()
+for id in "${SOP_IDS[@]}"; do SOP_FILES+=("$PACK/cases/$id/case.json"); done
+(cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases validate --strict --quiet "${SOP_FILES[@]}")
+(cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases verify --quiet "${SOP_IDS[@]}")
+cp "$HERE/sop-cases.test.ts" "$SOPCASES"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-sop-cases.test.ts")

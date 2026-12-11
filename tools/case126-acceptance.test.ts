@@ -15,13 +15,23 @@
  * `tools/check.sh` copies this file into `<ClinicalCraft>/packages/agent/src/` for the run and removes it afterwards.
  */
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { PRIMARY_ACTOR, type NavGoal } from "@clinicalcraft/world";
 import { assess, evaluate, type ClinicalAction } from "@clinicalcraft/core";
+import { CaseSchema } from "@clinicalcraft/core";
 import { makeSession, msgsOf, type TestSession } from "./__fixtures__/harness.js";
 import { loadContent } from "./node/content.js";
 
 const ROOT = process.env.SURGERYCRAFT_ROOT ?? "";
 const CASE = "cmcr-1654623";
+
+/**
+ * Case 126 alone. The pack is loaded without its cases, because parsing every case of the SOP collection
+ * (docs/SOP.md) takes longer than a test may; the case file is parsed by the schema the loader parses it with.
+ */
+function case126() {
+  return CaseSchema.parse(JSON.parse(readFileSync(`${ROOT}/content/cases/${CASE}/case.json`, "utf8")));
+}
 const BOARD = "eq:or-7.checklist";
 const COUNT = "eq:or-7.count-board";
 const WAND = "eq:or-7.rf-wand";
@@ -60,8 +70,8 @@ const validCount = (t: TestSession, id: string) => t.session.state.interventions
 
 describe("Case 126 · release acceptance in OR 7, history to recovery handover", () => {
   it("one run: the record, the WHO board and the score agree at every checklist step and at the end", { timeout: 300_000 }, async () => {
-    const pack = await loadContent({ dirs: [`${ROOT}/content`] });
-    const caseDef = pack.cases.get(CASE)!.def;
+    const pack = await loadContent({ dirs: [`${ROOT}/content`], cases: false });
+    const caseDef = case126();
     const facility = pack.facilities.get("impf-surgery-hospital")!.def;
     const catalogs = facility.catalogs.map((id) => pack.catalogs.get(id)!.def);
     const settingsPatch = { embodiment: "embodied", approvalMode: "bypass" } as const;

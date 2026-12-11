@@ -3,7 +3,7 @@ name: SurgeryCraft × ClinicalCraft
 # The content pack is checked against the engine it is written for: ClinicalCraft at the revision pinned in
 # tools/clinicalcraft.rev (a commit), never "whatever main is today". `tools/check.sh` runs the regression list first
 # (tools/regressions.tsv), then validation, the Case 126 tests inside the ClinicalCraft checkout, the operative and
-# team benchmarks. Moving the pin is a change of its own, with this run green.
+# team benchmarks, and the perioperative SOP cases (docs/SOP.md). Moving the pin is a change of its own, with this run green.
 on:
   push:
     branches: [main, "claude/**"]
@@ -20,7 +20,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
@@ -48,5 +48,5 @@ jobs:
       - name: Install ClinicalCraft
         working-directory: ClinicalCraft
         run: npm ci
-      - name: tools/check.sh (regression list, validation, Case 126 tests, benchmarks)
+      - name: tools/check.sh (regression list, validation, Case 126 tests, benchmarks, SOP cases)
         run: SurgeryCraft/tools/check.sh ClinicalCraft
