@@ -1,0 +1,76 @@
+% Fig. 1 of the SurgeryCraft paper: from a published case report to an executable, assessable operation.
+% Build: lualatex fig1-overview.tex   (fontspec, Liberation Sans: the same face as the matplotlib figures)
+\documentclass[border=0.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{ink2}{HTML}{555555}
+\definecolor{blue}{HTML}{257DE0}
+\definecolor{paleblue}{HTML}{EAF2FC}
+\definecolor{grey}{HTML}{F2F2F2}
+% numbers generated from the data (tables/make_tables.py)
+\makeatletter
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value #1 in tables/numbers.tex}\fi}
+\makeatother
+\input{../tables/numbers}
+\newcommand{\pbox}[3]{\parbox[t][#2][t]{#1}{\raggedright #3}}
+\begin{document}
+\fontsize{6.5}{7.9}\selectfont
+\begin{tikzpicture}[x=1mm, y=1mm,
+  stage/.style={draw=ink, line width=0.45pt, rounded corners=1.2pt, fill=white, inner sep=2pt, anchor=north west},
+  hidden/.style={draw=ink, line width=0.45pt, rounded corners=1.2pt, fill=grey, inner sep=2pt, anchor=north west},
+  seen/.style={draw=blue, line width=0.45pt, rounded corners=1.2pt, fill=paleblue, inner sep=2pt, anchor=north west},
+  arr/.style={-{Stealth[length=3.2pt,width=2.6pt]}, line width=0.55pt, draw=ink},
+  lab/.style={font=\fontsize{8}{8}\selectfont\bfseries, anchor=north west, inner sep=0pt},
+  note/.style={font=\fontsize{5.8}{7}\selectfont, text=ink2},
+]
+% ---------------------------------------------------------------- a: the pipeline
+\node[lab] at (-1.5, 3.2) {a};
+\def\w{31.2mm}\def\h{20.5mm}
+\node[stage] (b1) at (0, 0) {\pbox{\w}{\h}{{\bfseries Published case report}\\[1pt]
+  Two pages, in Chinese.\\[1pt] An 84-year-old man; laparoscopic cholecystectomy in situs inversus totalis.}};
+\node[stage] (b2) at (36.7, 0) {\pbox{\w}{\h}{{\bfseries Evidence ledger}\\[1pt]
+  \val{facts} facts: \val{facts.stated} stated, \val{facts.unknown} not reported.\\[1pt] \val{values} values: \val{values.published} published, \val{values.synthetic} synthetic, flagged for review.\\[1pt] 5 cited counterfactual anatomies.}};
+\node[stage] (b3) at (73.4, 0) {\pbox{\w}{\h}{{\bfseries Executable case}\\[1pt]
+  6 phases of care, WHO checklist, counts.\\[1pt] Operative field: anatomy, 4 regions, 7 port sites.\\[1pt] The reported and 5 hidden anatomies.}};
+\node[stage] (b4) at (110.1, 0) {\pbox{\w}{\h}{{\bfseries Deterministic engine}\\[1pt]
+  A pure function of (state, action) returns the next state and its events.\\[1pt] No clock, no randomness: a replay reproduces the run.}};
+\node[stage] (b5) at (146.8, 0) {\pbox{\w}{\h}{{\bfseries Assessment}\\[1pt]
+  \val{rubric.items} rubric items (\val{rubric.points} points).\\[1pt] \val{gates.sc} safety gates cap the score at \val{cap.min}--\val{cap.max}\,\%.\\[1pt] \val{gates.comp} complications, reported without a cap.}};
+\foreach \i/\j in {b1/b2, b2/b3, b3/b4, b4/b5} \draw[arr] (\i.east) -- (\j.west);
+
+% ---------------------------------------------------------------- b: the observation boundary
+\def\yb{-29}
+\def\xm{43.2}
+\node[lab] at (-1.5, \yb + 3.2) {b};
+\node[note, font=\fontsize{5.8}{6.4}\selectfont\itshape, align=center, inner sep=0pt, anchor=south] at (\xm, \yb - 1.2) {observation\\boundary};
+\node[hidden] (truth) at (0, \yb - 2.4) {\pbox{36mm}{20.5mm}{{\bfseries Known only to the engine}\\[1.5pt]
+  Which anatomy is loaded (1 of 6).\\[1pt]
+  The name of every duct and vessel.\\[1pt]
+  Tissue state, injuries and their cause.\\[1pt]
+  Whether a safety-pause claim is true.}};
+\node[seen] (view) at (49, \yb - 2.4) {\pbox{36mm}{20.5mm}{{\bfseries\color{blue} Given to the operator}\\[1.5pt]
+  Handles T1\ldots T$n$ for what is exposed.\\[1pt]
+  Appearance text, hedged until the region is cleared.\\[1pt]
+  Exposure, felt resistance, events; refusals with a reason.}};
+% the arrows are drawn after the boundary so that their labels (white ground) interrupt it
+\def\arrows{%
+  \draw[arr] ($(truth.east) + (0, 3.5)$) -- node[note, fill=white, inner sep=0.8pt, pos=0.5] {view} ($(view.west) + (0, 3.5)$);
+  \draw[arr] ($(view.west) + (0, -4.5)$) -- node[note, fill=white, inner sep=0.8pt, pos=0.5] {action} ($(truth.east) + (0, -4.5)$);}
+% one handle, two descriptions (caterpillar-hump anatomy, triangle not yet fully cleared)
+\node[note, anchor=north west, inner sep=0pt] at (0, \yb - 27.4) {Example: the caterpillar-hump anatomy};
+\node[hidden] (tk) at (0, \yb - 30.6) {\pbox{36mm}{11mm}{T\textsubscript{\itshape k} is the {\bfseries right hepatic artery}, looping into the triangle. Clipping it is a vascular injury (score capped at 40\,\%).}};
+\node[seen] (tkv) at (49, \yb - 30.6) {\pbox{36mm}{11mm}{Before the triangle is cleared, T\textsubscript{\itshape k} is \emph{``a sizeable pulsating artery that seems to run up to the gallbladder neck''}.}};
+\draw[ink2, line width=0.5pt, dash pattern=on 2pt off 1.5pt] (\xm, \yb - 1.6) -- (\xm, \yb - 43.6);
+\arrows
+\node[note, anchor=north west, inner sep=0pt, text width=88mm] at (0, \yb - 45.4) {Audit of \val{audit.views} operator views: no hidden name or anatomy identifier crossed the boundary.};
+
+% ---------------------------------------------------------------- c: the surgery window (screenshot)
+\node[lab] at (92.7, \yb + 3.2) {c};
+\node[anchor=north west, inner sep=0pt] (shot) at (94.2, \yb + 1.0) {\includegraphics[width=85.8mm]{../../img/case126-v4-surgery-window.jpg}};
+\end{tikzpicture}
+\end{document}

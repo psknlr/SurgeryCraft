@@ -21,6 +21,8 @@ acceptance run (history to recovery handover, with a reload before the board's T
 WHO board and the score in agreement. See [docs/CASE_126.md](docs/CASE_126.md) for
 what is implemented, its sources and the validation still owed, and
 [docs/figures](docs/figures/README.md) for the whole case as one flowchart (IEEE style; PDF, SVG, PNG).
+[docs/paper](docs/paper/README.md) is a research paper on the case and its hidden anatomies (preprint, not peer
+reviewed; computational experiments only, reproducible with `tools/experiments/run.sh` and `make`).
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:

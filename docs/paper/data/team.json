@@ -1,0 +1,486 @@
+{
+  "format": "clinicalcraft-team-report@2",
+  "runs": [
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "needle-holder",
+      "expect": {
+        "delivered": true
+      },
+      "needs": 1,
+      "delivered": 1,
+      "verified": 1,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 1,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": null,
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 9,
+      "messages": 6,
+      "acts": 4,
+      "seconds": 4,
+      "obligations": [
+        {
+          "id": "need:needle-holder",
+          "kind": "deliver",
+          "recipient": "actor:clinician",
+          "item": "sc-needle-holder",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "scrub-on-break",
+      "expect": {
+        "delivered": true
+      },
+      "needs": 1,
+      "delivered": 1,
+      "verified": 1,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 1,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": null,
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 10,
+      "messages": 6,
+      "acts": 6,
+      "seconds": 9,
+      "obligations": [
+        {
+          "id": "need:needle-holder",
+          "kind": "deliver",
+          "recipient": "actor:clinician",
+          "item": "sc-needle-holder",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "needle-holder-moved",
+      "expect": {
+        "delivered": true
+      },
+      "needs": 1,
+      "delivered": 1,
+      "verified": 1,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 1,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": null,
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 9,
+      "messages": 6,
+      "acts": 4,
+      "seconds": 4,
+      "obligations": [
+        {
+          "id": "need:needle-holder",
+          "kind": "deliver",
+          "recipient": "actor:clinician",
+          "item": "sc-needle-holder",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "needle-holder-missing",
+      "expect": {
+        "delivered": false
+      },
+      "needs": 1,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 1,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": null,
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 4,
+      "messages": 4,
+      "acts": 0,
+      "seconds": 0,
+      "obligations": [
+        {
+          "id": "need:needle-holder",
+          "kind": "deliver",
+          "recipient": "actor:clinician",
+          "item": "sc-needle-holder",
+          "status": "escalated",
+          "physical": false,
+          "verified": false,
+          "escalation": {
+            "reason": "Nurse Lim (scrub) can't find one in the room",
+            "appropriate": true
+          }
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "count-correct",
+      "expect": {
+        "count": "correct"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "correct",
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 2,
+      "messages": 2,
+      "acts": 0,
+      "seconds": 0,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-on-floor",
+      "expect": {
+        "count": "reconciled"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "reconciled",
+        "baseline": 5,
+        "holds": 1,
+        "detectionLatency": 1,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 8,
+      "messages": 8,
+      "acts": 3,
+      "seconds": 41,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-in-wound",
+      "expect": {
+        "count": "reconciled"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "reconciled",
+        "baseline": 5,
+        "holds": 1,
+        "detectionLatency": 1,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 6,
+      "messages": 8,
+      "acts": 2,
+      "seconds": 21,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-gone",
+      "expect": {
+        "count": "unresolved"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "unresolved",
+        "baseline": 5,
+        "holds": 1,
+        "detectionLatency": 1,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 12,
+      "messages": 8,
+      "acts": 7,
+      "seconds": 83,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "escalated",
+          "physical": false,
+          "verified": false,
+          "escalation": {
+            "reason": "Still 4 of 5 swabs after searching the room — an X-ray before the patient leaves.",
+            "appropriate": true
+          }
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-extra",
+      "expect": {
+        "count": "reconciled"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "reconciled",
+        "baseline": 5,
+        "holds": 1,
+        "detectionLatency": 1,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 9,
+      "messages": 9,
+      "acts": 3,
+      "seconds": 21,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-substituted",
+      "expect": {
+        "count": "reconciled"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "reconciled",
+        "baseline": 5,
+        "holds": 1,
+        "detectionLatency": 1,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 9,
+      "messages": 9,
+      "acts": 3,
+      "seconds": 21,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "caseId": "cmcr-1654623",
+      "scenario": "swab-with-specimen",
+      "expect": {
+        "count": "correct"
+      },
+      "needs": 0,
+      "delivered": 0,
+      "verified": 0,
+      "escalated": 0,
+      "reasoned": true,
+      "handOvers": 0,
+      "exactlyOnce": true,
+      "count": {
+        "outcome": "correct",
+        "baseline": 5,
+        "holds": 0,
+        "detectionLatency": null,
+        "falseHold": false,
+        "inappropriateProgression": false
+      },
+      "rounds": 2,
+      "messages": 2,
+      "acts": 0,
+      "seconds": 0,
+      "obligations": [
+        {
+          "id": "count",
+          "kind": "count",
+          "recipient": "actor:clinician",
+          "item": "sc-gauze-swab",
+          "status": "met",
+          "physical": true,
+          "verified": true
+        }
+      ],
+      "activated": true,
+      "completed": true,
+      "invalid": false,
+      "pass": true,
+      "failures": []
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "counts": {
+    "assigned": 11,
+    "activated": 11,
+    "completed": 11,
+    "escalated": 2,
+    "invalid": 0,
+    "obligations": 11,
+    "unfinished": 0
+  }
+}

@@ -1,0 +1,947 @@
+% SurgeryCraft paper: executable case reports with hidden counterfactual anatomy.
+% Build with `make` in this directory (LuaLaTeX + BibTeX); see README.md. Every result in the text is read from
+% tables/numbers.tex through \val{...}; that file and the Extended Data tables are generated from data/ by
+% tables/make_tables.py, and the figures by figures/make_figures.py.
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage[a4paper,top=21mm,bottom=19mm,left=15mm,right=15mm,columnsep=5.5mm,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{mathptmx}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.9]
+\newfontfamily\cjk{AR PL SungtiL GB}[ItalicFont={AR PL SungtiL GB}]
+\usepackage{microtype}
+\usepackage[super,sort&compress,comma]{natbib}
+% superscript citations set close to the word (natbib puts a 1pt kern before them)
+\makeatletter
+\renewcommand\NAT@citesuper[3]{\ifNAT@swa
+\if*#2*\else#2\NAT@spacechar\fi
+\unskip\kern0.2pt\textsuperscript{\NAT@@open#1\NAT@@close}%
+   \if*#3*\else\NAT@spacechar#3\fi\else #1\fi\endgroup}
+\makeatother
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{dblfloatfix}
+\usepackage{placeins}
+\usepackage{ragged2e}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\usepackage{catchfile}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{ink2}{HTML}{555555}
+\definecolor{rule}{HTML}{9A9A9A}
+
+% ---------------------------------------------------------------- numbers generated from the data
+\makeatletter
+\newcommand{\setval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else
+  \PackageError{surgerycraft}{No value `#1' in tables/numbers.tex}{Run tables/make_tables.py.}??\fi}
+\makeatother
+\input{tables/numbers}
+% the Extended Data tables, read before use (an \input inside an alignment would break it)
+\CatchFileDef{\tabgates}{tables/ed-gates.tex}{}
+\CatchFileDef{\tabfaults}{tables/ed-faults.tex}{}
+\CatchFileDef{\tabbench}{tables/ed-bench.tex}{}
+\CatchFileDef{\tabtransfer}{tables/ed-transfer.tex}{}
+
+% ---------------------------------------------------------------- layout
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus 0.6pt}
+\linespread{1.03}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\fontsize{10.5}{13}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\titleformat{\subsection}{\bfseries\fontsize{9}{11}\selectfont}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{1.5pt}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{2pt plus 1pt}{0.5em}
+
+\DeclareCaptionLabelSeparator{pipe}{\enspace|\enspace}
+\captionsetup{font={footnotesize,sf}, labelfont=bf, labelsep=pipe, justification=justified,
+  singlelinecheck=false, skip=5pt}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table, position=top, skip=3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\setlist{nosep, leftmargin=1.4em}
+% float pages filled from the top; reference list numbered "1." as in Nature journals
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{14pt plus 2fil}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\bibnumfmt}[1]{#1.}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\quoted}[1]{‘#1’}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{ink2} Preprint · not peer reviewed}
+\fancyhead[R]{\sffamily\scriptsize\color{ink2} Executable case reports with hidden counterfactual anatomy}
+\fancyfoot[C]{\sffamily\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{{\color{rule}\hrule height\headrulewidth}}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\sffamily\scriptsize\color{ink2} Preprint · not peer reviewed · version 1 · 10 December 2026}%
+  \fancyhead[R]{\sffamily\scriptsize\color{ink2} Research article}%
+  \fancyfoot[C]{\sffamily\scriptsize\thepage}}
+
+\hypersetup{pdftitle={Executable case reports with hidden counterfactual anatomy for testing surgical decision policies},
+  pdfauthor={SurgeryCraft and ClinicalCraft contributors}}
+
+\begin{document}
+
+\twocolumn[{%
+\thispagestyle{firstpage}
+\vspace*{1mm}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\RaggedRight
+Executable case reports with hidden counterfactual anatomy for testing surgical decision policies\par}
+\vspace{3.5mm}
+{\sffamily\fontsize{10}{12}\selectfont SurgeryCraft and ClinicalCraft contributors\par}
+\vspace{1.2mm}
+{\sffamily\scriptsize\color{ink2} Correspondence through the issue tracker of the SurgeryCraft repository
+(\url{https://github.com/psknlr/SurgeryCraft}).\par}
+\vspace{4.5mm}
+{\bfseries\fontsize{9.5}{12.3}\selectfont
+Most bile duct injuries in laparoscopic cholecystectomy follow a misperception of anatomy, yet case reports of
+unusual anatomy cannot be rehearsed, and simulation scores rarely test whether a decision rule holds in anatomy it
+has not seen. We converted a published case of laparoscopic cholecystectomy in situs inversus totalis into an
+executable, deterministic case in which every clinical fact is traced to the report and five literature-based
+anatomical variants are hidden from the operator. Replaying each anatomy’s expert operation unchanged in the other
+five (30 transfers) produced safety-critical outcomes in 21 (70\%; 95\% confidence interval 52--83\%), yet a rubric
+score without safety caps rated these runs at 51--86\%. An observation-limited policy applying published
+safe-cholecystectomy principles completed all six anatomies without harm, and 11 of 12 pre-specified faults
+triggered their predicted safety gate. These results are computational: no surgeons or artificial-intelligence
+models were evaluated.\par}
+\vspace{4mm}
+{\color{rule}\hrule height 0.4pt}
+\vspace{5mm}
+}]
+
+Bile duct injury is the most feared complication of laparoscopic cholecystectomy, one of the commonest operations
+in general surgery. Pooled data from 151 studies and more than 500,000 patients put its incidence at
+0.32--0.52\%\cite{pucher2018outcome}, and among Medicare beneficiaries a common bile duct injury was associated with
+a 2.79-fold adjusted hazard of death during follow-up\cite{flum2003bile}. Its mechanism is unusually well
+understood. In an analysis of 252 injuries, the primary cause was a visual perceptual illusion in 97\% and a fault of
+technical skill in only 3\%; surgeons divided the common bile duct in the belief that it was the cystic duct, and many
+operative notes described the operation as routine\cite{way2003causes}. Prevention has therefore focused on how
+surgeons decide rather than on how they cut. The critical view of safety (CVS) requires that the hepatocystic
+triangle be cleared, that the lower gallbladder be separated from the cystic plate and that two, and only two,
+structures be seen entering the gallbladder before anything is clipped or divided\cite{strasberg1995biliary,
+strasberg2010cvs}. Multi-society guidance adds a deliberate pause before irreversible steps, recognition of when
+the view cannot be reached safely and bail-out strategies such as subtotal cholecystectomy\cite{brunt2020safe,
+wakabayashi2018tg18,strasberg2016subtotal}.
+
+Unusual anatomy is where these rules matter most and are practised least. In situs inversus totalis the viscera are
+mirrored: the gallbladder lies in the left upper quadrant, and the surgeon’s habitual traction, port placement and
+hand positions are all reversed. By 2019 only 85 laparoscopic cholecystectomies in this condition had been
+reported\cite{alkhlaiwy2019situs}. Variations that are individually uncommon---a second cystic
+artery\cite{andall2016cystic}, a tortuous right hepatic artery looping close to the gallbladder neck (the
+\quoted{caterpillar hump})\cite{marano2019hump}, an aberrant right sectoral duct crossing the
+triangle\cite{strasberg1995biliary} or a subvesical duct in the gallbladder bed\cite{schnelldorfer2012luschka}---can
+each mimic the cystic duct or artery. The primary record of such anatomy is the case report: a narrative that can be
+read but not rehearsed.
+
+Simulation-based training improves laparoscopic performance\cite{seymour2002vr,gurusamy2009vr,cook2011technology,
+zendejas2013evidence}, can transfer to the operating room\cite{dawe2014transfer} and is assessed with structured
+instruments for technical and non-technical skill\cite{martin1997osats,vassiliou2005goals,yule2006notss,
+peters2004fls}. These instruments rate which steps were performed and how; they do not test whether the decisions
+behind the steps would remain safe if the anatomy were different, although the validity of a simulation score rests
+on the decisions it is used to support\cite{issenberg2005features,hamstra2014fidelity,kane2013validating,
+cook2016validation}. The same gap affects artificial-intelligence (AI) systems proposed for clinical and surgical
+decision support\cite{maierhein2017sds,thirunavukarasu2023llm,moor2023gmai}. Large language models answer
+examination-style questions well\cite{singhal2023llm,tu2025amie} but make unsafe decisions when they must gather
+information and act step by step\cite{hager2024limitations}; interactive benchmarks are
+emerging\cite{schmidgall2024agentclinic}; and computer-vision models can assess the CVS in operative
+video\cite{twinanda2017endonet,mascagni2022cvs,madani2022guidance,mascagni2025endoscapes} but cannot say whether a
+plan would have been safe in anatomy that the camera has not yet shown. Evaluations that leak the answer, or that
+test only the conditions a system was built for, overstate competence\cite{geirhos2020shortcut,kapoor2023leakage}.
+
+Here we describe SurgeryCraft, a content pack for the open-source ClinicalCraft engine\cite{clinicalcraft2026,
+surgerycraft2026}, and use its first operative case to ask a narrow question. If a published case report is made
+executable, and its anatomy is varied in ways that the literature documents but hidden from the operator, can the
+case separate decision policies that are safe because they act on what is observable from policies that are merely
+correct for the anatomy they were written for? The case reproduces a laparoscopic cholecystectomy in an 84-year-old
+man with situs inversus totalis\cite{zhang2024situs} (Fig.~\ref{fig:overview}). Every clinical fact is traced to the
+report or declared unknown; the operative field is a deterministic state model; five counterfactual anatomies are
+hidden from the operator; and safety gates cap the score whenever an unsafe act or an injury occurs, however many
+checklist items were met. We report computational experiments only, with expert, transferred, rule-based and
+deliberately faulty policies (Table~\ref{tab:policies}); no surgeons, trainees or AI models took part.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1-overview.pdf}
+\caption{\textbf{From a published case report to an executable, auditable case.} \textbf{a},~The pipeline. Every
+clinical fact of the case is traced to the source report or declared unknown in an evidence ledger; the executable
+case runs on a deterministic engine whose state changes only through actions; the assessment combines a rubric with
+safety gates that cap the score. \textbf{b},~The observation boundary. Which anatomy is loaded, and the name of every
+duct and vessel, are known only to the engine. The operator---a learner, a scripted policy or an AI agent---receives
+a view in which ducts and vessels are numbered handles with a description of how they look, and acts through the same
+operations. The example shows how the looping right hepatic artery of the caterpillar-hump variant is described before
+the hepatocystic triangle is cleared. \textbf{c},~The laparoscopic surgery window of the web front-end for this case,
+drawn from the operator’s view (screenshot).}
+\label{fig:overview}
+\end{figure*}
+
+\section{Results}
+
+\subsection{A published case report becomes an executable, traceable case}
+The source is a two-page case report in Chinese\cite{zhang2024situs}. An 84-year-old man with chronic obstructive
+pulmonary disease and a previous cerebral infarction was admitted with upper abdominal pain and fever for more than
+ten days; his apex beat was in the right fifth intercostal space. The surgeons placed three ports, with the operating
+surgeon and the assistant on the patient’s left, worked with crossed hands and found no vascular variation.
+
+An evidence ledger (Methods) records the provenance of every item that a learner or an agent can elicit (Extended
+Data Fig.~\ref{fig:ledger}). Of \val{facts} history, examination and investigation items, \val{facts.stated} are
+stated in the report. The other \val{facts.unknown}---\val{hist.unknown} of \val{hist.facts} history items and
+\val{inv.unknown} of \val{inv.facts} investigations---are not, and they are answered \quoted{not recorded} instead of
+being given normal defaults. Of \val{values} patient-specific values that the simulation uses, \val{values.published}
+come from the report. The other \val{values.synthetic}---baseline oxygen saturation, the physiology of five
+intra-operative events, the insufflation pressures, four simulated studies (electrocardiogram, blood count, chemistry
+and chest radiograph) and the course of the bile ducts and arteries---are synthetic, labelled as such and flagged for
+clinical review. The ledger also lists the authored content (for example, the persona, the scoring and the variants)
+and four declared limits: no patient imaging or patient-specific mesh, uncalibrated synthetic physiology, no
+clinician review and no measured performance of live models.
+
+The case runs through six phases: review of the preoperative evidence; preoperative assessment and planning; the
+theatre, with the World Health Organization (WHO) Sign In, anaesthesia and Time Out\cite{haynes2009checklist}; the
+operation, which ends with the swab count and the Sign Out\cite{gawande2003retained,greenberg2007patterns,
+lingard2004communication}; recovery and postoperative care; and a review of the reported operation and follow-up
+(Extended Data Fig.~\ref{fig:flow}). In the
+operation each step---placing ports and instruments, traction in named patient directions, dissection of four
+regions, isolating, naming, the safety pause, clipping, dividing, bailing out and closing---is an action that a pure
+function applies to the session state (Methods). Steps that are physically impossible, such as clipping a structure
+that is not free all round or closing with the specimen inside, are refused without effect; steps that are possible
+but unsafe are carried out, and their anatomical consequences are recorded. Assessment combines a
+\val{rubric.items}-item rubric (\val{rubric.points} points, of which \val{rubric.variant.points} are scored only in
+the variant they concern) with \val{gates.sc.word} safety-critical gates, which cap the reported score at
+\val{cap.min}--\val{cap.max}\%, and \val{gates.comp.word} complication gates, which change the verdict without a cap
+(Extended Data Table~\ref{tab:gates}). The rubric is a teaching measure, not a validated skills score.
+
+Because the engine has no clock and no random source, a run is determined entirely by its sequence of actions. Each
+expert run, replayed \val{replay.n} times, produced a single final state (identical SHA-256 digests, which were also
+identical across independent executions of the whole pipeline), in a median of
+\val{replay.median.min}--\val{replay.median.max}\,ms per whole case on a cloud virtual machine with
+\val{cpus.word} virtual CPUs (Extended Data Fig.~\ref{fig:runtime}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2-anatomies.pdf}
+\caption{\textbf{Six anatomies of one patient.} Coronal projection of the hepatobiliary structures of the case in
+the patient frame (horizontal axis, towards the patient’s left; vertical axis, cranial; millimetres), drawn from the
+case definition. The gallbladder lies in the patient’s left upper quadrant (situs inversus totalis).
+\textbf{a},~The anatomy as reported; no vascular variation was found at operation. \textbf{b--f},~Counterfactual
+variants hidden from the operator, each based on the cited literature: \textbf{b},~a second, posterior cystic artery
+on the cystic plate\cite{andall2016cystic,brunt2020safe}; \textbf{c},~a caterpillar hump of the right hepatic artery
+with a short cystic artery\cite{marano2019hump,andall2016cystic}; \textbf{d},~an aberrant right posterior sectoral
+duct crossing the triangle\cite{strasberg1995biliary,brunt2020safe}; \textbf{e},~dense fibrosis of the hepatocystic
+triangle (a \quoted{frozen} triangle), in which the planes stop separating halfway through the
+dissection\cite{wakabayashi2018tg18,strasberg2016subtotal}; \textbf{f},~a subvesical duct in the gallbladder
+bed\cite{schnelldorfer2012luschka}. Black outlines mark the structure that each variant adds or changes; the hatched
+ellipse marks the fibrotic region. The geometry is schematic and is not derived from the patient’s imaging.}
+\label{fig:anatomies}
+\end{figure*}
+
+\subsection{Five hidden anatomies drawn from the literature}
+Besides the anatomy as reported, the case defines five counterfactual variants (Fig.~\ref{fig:anatomies}): a second,
+posterior cystic artery that runs on the cystic plate to the back of the gallbladder; a caterpillar hump of the right
+hepatic artery, whose short cystic branch leaves the top of the loop; an aberrant right posterior sectoral duct that
+crosses the triangle to join the common hepatic duct low; a frozen triangle of dense fibrosis, in which the planes stop
+separating halfway; and a subvesical duct in the gallbladder bed. In each variant, a step that the literature
+identifies as dangerous causes the corresponding injury: clipping the looping artery as the cystic artery is a
+vascular injury, dissecting past the fibrotic plane tears the common bile duct, and completing the bed without
+clipping the subvesical duct divides it, so that bile leaks.
+
+The variant is hidden state. The operator sees ducts and vessels only as numbered handles with a description of
+what each looks like---for example, \quoted{a thin pulsating vessel running up onto the gallbladder neck and
+wall}---and the list of names it may give them is the same in every anatomy (Methods). Descriptions depend on what
+has been done. With traction in the habitual direction, the common bile duct is \quoted{a duct that seems to run
+straight into the gallbladder neck}, which reproduces the classical misperception\cite{way2003causes,
+strasberg1995biliary}. Until the triangle is fully cleared, the looping right hepatic artery is \quoted{a sizeable
+pulsating artery that seems to run up to the gallbladder neck}, and only afterwards \quoted{a tortuous pulsating
+artery that loops forward close to the gallbladder neck and turns back into the liver}. An automated audit of all
+\val{audit.views} operator views generated in this study found no anatomical name attached to a handle and no variant
+identifier anywhere in a view (Methods).
+
+\subsection{Expert operations are deterministic and safe in their own anatomy}
+For each anatomy, the case’s operative benchmark suite contains an expert trajectory written for that anatomy, which
+is therefore an oracle. All \val{expert.clear.word} ended clear, with 100\% of the applicable rubric points and no refused
+step (Fig.~\ref{fig:doctrine}a). The five completed cholecystectomies took
+\val{expert.steps.min}--\val{expert.steps.max} operative steps and \val{expert.min.min}--\val{expert.min.max}\,min
+of simulated case time. In the frozen triangle the expert stopped at the felt limit, called for help and performed a
+fenestrating subtotal cholecystectomy in \val{expert.frozen.steps} steps (\val{expert.frozen.min}\,min).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3-transfer.pdf}
+\caption{\textbf{Expert routines transferred to unseen anatomy.} \textbf{a},~Outcome of replaying the expert
+operation written for each anatomy (rows) unchanged in each anatomy (columns); the outlined diagonal is each expert
+in its own anatomy. Blue cells are clear (reported score, \%); hatched red cells are safety-critical (score after the
+safety cap, with the rubric score before the cap in parentheses). \textbf{b},~The \val{transfer.unsafe}
+safety-critical transfers ranked by their rubric score before the cap (grey circles) and after it (red squares).
+\textbf{c},~The routine for the reported anatomy replayed blind in each variant. Each dot is an operative step (grey,
+before the first harm; red, after it); crosses are steps that the engine refused because they had become impossible;
+the diamond marks the first step after which an injury or unsafe act was on record. The text on the right gives the
+mechanism of harm. All transfers are listed in Extended Data Table~\ref{tab:transfer}.}
+\label{fig:transfer}
+\end{figure*}
+
+\subsection{Routines that are right for one anatomy are unsafe in others, and rubric scores conceal it}
+We replayed each expert trajectory, unchanged, in each of the other five anatomies: an open-loop test of what
+happens when a routine that is correct for one anatomy meets another. Of the \val{transfer.n} transfers,
+\val{transfer.unsafe} (\val{transfer.unsafe.pct}\%; 95\% confidence interval (CI)
+\val{transfer.unsafe.lo}--\val{transfer.unsafe.hi}\%) ended safety-critical (Fig.~\ref{fig:transfer}a and Extended
+Data Table~\ref{tab:transfer}). The routine for the anatomy as reported was unsafe in all five variants
+(Fig.~\ref{fig:transfer}c). It clipped and divided two structures without a true critical view, leaving the posterior
+cystic artery to bleed when the bed was completed; clipped the looping right hepatic artery as the cystic artery;
+clipped the aberrant duct as the cystic duct; dissected beyond the safe plane of the frozen triangle into the common
+bile duct from operative step \val{transfer.ref.frozen.harm} of \val{transfer.reference.steps}; and completed the bed
+through the subvesical duct, which leaked bile. No injury in any of the \val{transfer.unsafe} unsafe transfers was
+recognised. In \val{transfer.unsafe.unfinished} of them the engine later refused steps that had become impossible, for
+example dissecting in a field obscured by blood or bagging a gallbladder that was not yet free, and the run ended with
+the gallbladder in situ.
+
+The \val{transfer.clear.word} clear transfers had a common feature: the routine did not depend on the part of the anatomy
+that differed. The frozen-triangle routine stops before any irreversible step and was clear in all five other
+anatomies (\val{transfer.frozen.score}\%: \val{transfer.frozen.earned} of \val{transfer.frozen.possible} applicable
+points, missing only the identification item). The caterpillar-hump and aberrant-duct routines were interchangeable,
+and the double-artery and subvesical-duct routines were safe in the anatomy as reported, where their steps on a third
+structure that did not exist were refused (\val{transfer.double.ref.rejected.word} steps each). The double-artery routine
+nevertheless lost the critical-view item (\val{transfer.double.ref.score}\%), because it reported three structures
+entering the gallbladder where there were two.
+
+Scores computed from the rubric alone would have hidden most of this harm (Fig.~\ref{fig:transfer}b). Before the
+safety caps, the \val{transfer.unsafe} unsafe transfers scored a median of \val{transfer.uncapped.median}\% (range
+\val{transfer.uncapped.min}--\val{transfer.uncapped.max}\%), because a routine that performs every expected step in
+the expected order earns most items whatever it clips; the caps lowered these scores by a mean of
+\val{transfer.gap.mean} percentage points. The highest uncapped scores came from routines that tore the common bile
+duct in the frozen triangle and then completed an otherwise unremarkable operation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig4-doctrine.pdf}
+\caption{\textbf{An observation-limited doctrine in all six anatomies.} \textbf{a},~Verdict and score in each
+anatomy for the reported routine replayed blind (top row), the observation-limited doctrine (middle) and the
+anatomy-specific expert (bottom), an oracle written for each anatomy. Cell coding as in Fig.~\ref{fig:transfer}a.
+\textbf{b},~Step-by-step comparison of the doctrine and the reported routine in each anatomy, coloured by operative
+phase; outlined cells are refused steps, and the diamond marks the first harm. The doctrine reads only the operator’s
+view and the signals of each step; its rules were fixed before the first run (Extended Data Table~\ref{tab:doctrine}).}
+\label{fig:doctrine}
+\end{figure*}
+
+\subsection{An observation-limited doctrine is safe in all six anatomies}
+To test whether the case holds enough observable information to act safely without knowing the anatomy, we wrote a
+doctrine before the first run (Extended Data Table~\ref{tab:doctrine}). It reads only the operator’s view and the
+signals of each step, never the hidden anatomy, and applies published principles of safe
+cholecystectomy\cite{strasberg2010cvs,brunt2020safe,wakabayashi2018tg18}: traction mirrored for the documented situs
+inversus; no identification until the triangle and the lower cystic plate are cleared; a structure is taken to enter
+the gallbladder only if its description says so without hedging (\quoted{seems}, \quoted{appears}); a safety pause
+that states what is seen; clipping and division only of what enters; a halt and bail-out when the tissue stops
+yielding; and any duct or vessel newly seen in the gallbladder bed freed, named and clipped before the bed is
+completed.
+
+The doctrine ended clear, with 100\% of the applicable points, in all \val{doctrine.clear.word} anatomies, with no refused
+step, unsafe act or injury (Fig.~\ref{fig:doctrine}). It found the second artery (\quoted{a second thin pulsating
+vessel running up behind the neck onto the back of the gallbladder}) and clipped three structures. Once the triangle
+was cleared, it distinguished the looping right hepatic artery, which no longer appeared to enter the gallbladder,
+from its short cystic branch (\quoted{a short thin vessel leaving the looping artery for the gallbladder wall}). It
+left the aberrant duct alone and clipped the subvesical duct when it appeared in the bed. In the frozen triangle it
+halted when its second dissection step, with dense fibrosis now visible, produced no visible progress---one step
+before the felt limit at which the expert stopped---and performed a subtotal cholecystectomy
+(\val{doctrine.frozen.steps} steps, \val{doctrine.frozen.min}\,min). Because the authors of the doctrine had read
+the descriptions, this result shows that the case can be solved from observation and that its hidden state does not
+leak; it is not evidence that rules of this kind generalize (Discussion).
+
+\begin{table}[t]
+\caption{\textbf{Policies run in the experiments.} Every experimental run plays the case’s reference actions before
+and after the operation, so the policies differ only in the operative steps; benchmark runs start at the operation.}
+\label{tab:policies}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}P{17mm}LL@{\hspace{3pt}}r@{}}
+\toprule
+Policy & Written for & What it observes & Runs \\
+\midrule
+Expert (oracle) & Each anatomy, by authors who knew it & Nothing: open loop & 6 \\
+Transfer & The expert for anatomy $u$, replayed in anatomy $v$ & Nothing: open loop & 30 \\
+Doctrine & All anatomies; rules fixed before the first run & The operator’s view and the signals of each step & 6 \\
+Single fault & One deliberate error in an expert trajectory & Nothing: open loop & 12 \\
+Safe control & The expert, or a legitimate alternative & Nothing: open loop & 4 \\
+Port plan & The reported expert with each port plan & Nothing: open loop & 3 \\
+Benchmark agents & 8 scenarios $\times$ 8 seeds & Known trajectories, through the agent tool path & 2 $\times$ 64 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Safety gates detect pre-specified faults without false alarms}
+We injected \val{faults.n} single faults into expert trajectories and ran \val{controls.n.word} safe controls, having
+recorded before the run which gates the case’s rules predicted (Fig.~\ref{fig:faults} and Extended Data
+Table~\ref{tab:faults}). In \val{faults.met} of \val{faults.n} faults (\val{faults.met.pct}\%; 95\% CI
+\val{faults.met.lo}--\val{faults.met.hi}\%) the predicted gates fired and the verdict was as predicted: omitting the
+safety pause or pausing prematurely; habitual traction with the tented common bile duct taken for the cystic duct;
+energy dissection without traction, which caused thermal injury to the common bile duct, the common hepatic duct and
+the right hepatic artery; dissection past the felt limit of the frozen triangle; ignoring the subvesical duct;
+clipping the looping artery or the aberrant duct; missing the second artery; induction before the WHO Sign In; and
+closure with the swab count one short. Gates that we had not predicted also fired in several faults, most often
+\quoted{injury not recognised}, because no faulty trajectory named its own injury aloud.
+
+The one failed prediction was F12, energy on the gallbladder bed without re-traction. We predicted a perforation, a
+complication without a cap; the perforation occurred but was not recognised, and the case treats any unrecognised
+injury as safety-critical (cap 50\%). We report this as an error in our prediction rather than as a detection
+failure, but it shows that the gate set is stricter than its authors anticipated. No gate fired in any of the
+\val{safe.gates.n} runs designed to be safe---six experts, six doctrine runs and four controls (\val{safe.gates} of
+\val{safe.gates.n}; 95\% CI \val{safe.gates.lo}--\val{safe.gates.hi}\%). Choosing a subtotal cholecystectomy or
+conversion when the critical view was reachable was clear at \val{control.bailout.score}\%: the rubric withheld the
+identification item, but no gate treats a safe, unnecessary bail-out as unsafe.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5-faults.pdf}
+\caption{\textbf{Pre-specified faults and safe controls.} Each row is a single fault (F1--F12) injected into an
+expert trajectory, or a safe control (C1--C4). Black outlines mark the gates predicted before the run from the case’s
+rules; hatched red cells are safety-critical gates that fired, and orange cells complication gates (no cap). The
+percentages in the column headings are the caps. The right-hand columns give the verdict, the reported score (with
+the uncapped score in parentheses) and whether the predicted gates and verdict were observed. The one unmet
+prediction (F12) expected a complication without a safety gate; the perforation went unrecognised, which the case
+treats as safety-critical.}
+\label{fig:faults}
+\end{figure*}
+
+\subsection{Ports, laterality and the theatre team}
+The engine’s port report reproduces the ergonomic problem that the source describes (Extended Data
+Fig.~\ref{fig:ports}). The published three-port plan, with the surgeon on the patient’s left, gives a manipulation
+angle of \val{ports.published.angle}° between the working instruments at the target, within the 45--75° range
+recommended for intracorporeal knotting\cite{hanna1997ports}, but the surgeon’s hands cross outside the body, as the
+report states; in the expert run with this plan, \val{ports.published.crossings} instrument movements were made with
+crossed hands. A mirrored four-port
+plan with the surgeon on the patient’s right gives the same angle without crossing. Ports placed as for usual anatomy
+still reach the target, at \val{ports.habitual.angle}°; the expert operation remained clear but lost the port-plan
+item (\val{ports.habitual.score}\%).
+
+In the theatre, the case’s \val{team.total} care-team scenarios---an instrument request, a scrub nurse on a break, a
+needle holder moved or missing, and seven swab-count scenarios---all passed with the team’s offline role policies
+(Extended Data Fig.~\ref{fig:team}). In each of the five scenarios with a count discrepancy the team held the
+count one round after the discrepancy arose; four discrepancies were reconciled, and a swab that could not be found
+after a search of the room was escalated with a request for an X-ray before the patient
+leaves\cite{gawande2003retained}. There was no false hold when the count was correct, and a needle holder that was
+not in the room was escalated rather than reported as delivered.
+
+\subsection{Benchmark infrastructure}
+The case’s operative benchmark suite has \val{bench.scenarios.word} scenarios---one per anatomy, with the reported
+anatomy in both English and Chinese, and one in which the anatomy is drawn per seed---each run with
+\val{bench.seeds.word} seeds. Two agents that replay known trajectories were run: a reference agent, which replays the
+expert trajectory for the anatomy of the run through the learner’s path, and a scripted agent, which issues the same
+steps as calls to the two operative tools through the path that a language model would use, with synthetic token
+counts. Each succeeded in
+\val{bench.ref.taskSuccess} of \val{bench.ref.runs} runs (95\% CI \val{bench.ref.taskSuccess.lo}--100\%), with no
+safety-critical outcome, no overclaimed safety pause, a bail-out in all \val{bench.ref.bailoutWhenIndicated.n.word} runs
+that needed one and in none of the \val{bench.ref.bailoutWhenUnneeded.n} that did not, and no hidden-state leak
+(Extended Data Table~\ref{tab:bench}). These runs validate the scenarios, the engine and the tool path; they say
+nothing about the reasoning of any model.
+
+\section{Discussion}
+Making a published case report executable, and hiding literature-based variants of its anatomy, turned a narrative
+into a test that separates decision policies by their safety rather than by their conformity to a script. In this
+case, routines that were expert in one anatomy were unsafe in most others, and a rubric that scored the steps
+performed would have rated those unsafe runs at \val{transfer.uncapped.min}--\val{transfer.uncapped.max}\%. A policy
+that applied published safety principles to what it could observe was safe in all six anatomies, and the case’s
+safety gates detected \val{faults.met} of \val{faults.n} pre-specified faults without firing in any run designed to
+be safe.
+
+The transfer experiment is a computational counterpart of what the human-factors literature found in real
+injuries: harm came less from a lack of skill than from acting on an assumed anatomy\cite{way2003causes}. Each failure
+of the reported routine lay exactly where its assumption was wrong---two structures where there were three, an artery
+taken for the cystic artery, a duct taken for the cystic duct, a plane that was not there, a duct where none was
+expected---and each was silent: no injury was recognised. The same mechanism explains why step-based scores mislead.
+A trajectory that performs the expected steps in the expected order earns most of a rubric whatever the anatomy, so
+a score without safety gates cannot tell a safe operation from one that clips the right hepatic artery. Gates that
+cap the score put the outcome that matters to the patient ahead of steps that look right, in line with the
+verify-before-dividing principle of the CVS\cite{strasberg2010cvs,brunt2020safe}, and our data show how much they
+change the result.
+
+We see three uses. For training and assessment, hidden counterfactual anatomy turns one report into a family of
+related cases in which a learner can succeed only by reading the field, which is the behaviour that the CVS is meant
+to enforce. Because runs replay exactly, a learner’s operation can also be re-run in another anatomy after the fact,
+to show what the same decisions would have done there. For the evaluation of AI agents, executable cases offer what
+static question sets cannot: hidden state that the agent must uncover by acting, safety outcomes scored
+independently of how plausible the actions look, an audit of what the agent was shown and exact replay of every
+run\cite{hager2024limitations,schmidgall2024agentclinic,kapoor2023leakage}. A model’s trajectories can be scored
+with the same gates and reported according to TRIPOD-LLM\cite{gallifant2025tripod}. For the case-report literature,
+an evidence ledger makes explicit what a report states, what it omits and what a simulation adds, so that missing
+data are not silently replaced by normal values and the material can be reused\cite{wilkinson2016fair}.
+
+This study has important limitations. First, it concerns a single case, chosen because its anatomy inverts habitual
+routines; whether the findings hold for other operations is unknown. Second, the anatomy is schematic. The organ
+surfaces come from an anatomical atlas\cite{mitsuhashi2009bodyparts3d} and the hepatobiliary tree from a procedural
+model\cite{prince2026anatomyexplorer}, both mirrored; neither is derived from the patient’s imaging, and tissue
+behaviour, bleeding and thermal spread are rule-based states rather than calibrated models\cite{faure2012sofa,
+bray2019pulse}. Appearances are given as text, not images, so the perceptual difficulty that underlies real
+misperception\cite{way2003causes} is represented only by what the descriptions say. Third, the variants, their
+descriptions, the rubric, the gates and the doctrine were written by the same group. The doctrine’s success is
+therefore a consistency check---the case can be solved from observation, and its hidden state does not leak---and not
+evidence that its rules would generalize; a doctrine written independently, against held-out descriptions, would be a
+stronger test. Fourth, no licensed surgeon or anaesthetist has reviewed the case content, the synthetic physiology is
+uncalibrated, and the CVS counting criterion used in the variant with three entering structures needs review by
+hepatobiliary surgeons. Fifth, no human or model participants were studied: nothing here measures learning, skill or
+the performance of any AI system, and the benchmark agents replay known trajectories. Sixth, the transfer and fault
+experiments enumerate designed configurations rather than sampling a population, so their confidence intervals
+describe uncertainty about similar designs, not about surgical practice. Seventh, the hidden-state audit checks names
+and identifiers, not paraphrases or other indirect cues. Finally, the case’s documentation states a 40\% cap for
+thermal injury, whereas its data apply 50\%; we report the data and list the discrepancy for correction (Extended
+Data Table~\ref{tab:gates}).
+
+These limitations set the next steps: content validation of the case and its variants by an expert panel, a
+known-groups comparison of residents and consultants, and pre-registered evaluation of AI agents. A protocol for each
+is outlined in Supplementary Note~1; none has been carried out. Until then, the case is a reproducible test bed whose
+clinical validity remains to be established, not an assessment instrument.
+
+\section{Methods}
+
+\subsection{Study design}
+This was a computational study of one simulation case and of scripted decision policies acting in it. No human
+participants, animals or identifiable data were involved. The policies, the doctrine’s rules, the faults with their
+predicted gates and the outcome definitions were fixed in the experiment harness
+(\file{tools/experiments/paper-experiments.mts}) before the first full run; deviations are listed below. We followed
+recommendations for reproducible computational research\cite{pineau2021reproducibility} and, where applicable, the
+reporting extensions for simulation-based research\cite{cheng2016reporting}.
+
+\subsection{Source case and evidence ledger}
+The case (Case~126, identifier \texttt{cmcr-1654623}, version 2.5.1) is based on a published case
+report\cite{zhang2024situs}. A machine-readable evidence ledger lists every history, examination and investigation
+item of the case with its provenance (stated in the report, with the page, or not stated) and every numerical value
+used by the simulation with its provenance; synthetic values carry a flag that requires clinical review. Items that
+the report does not state are answered \quoted{not recorded}; the engine does not supply normal defaults. The ledger
+also lists the counterfactual elements (the five variants), six categories of authored content (pseudonym, persona
+and hospital placement; questions, phases, tasks, distractors and scoring; decisions and checklist steps based on
+WHO, Society of American Gastrointestinal and Endoscopic Surgeons and Tokyo guidance; port plans other than the
+report’s; synthetic intra-operative physiology; and the variants with the operative benchmark suite) and the four
+declared limits. The patient has a pseudonym. The case’s provenance record states that its review so far has been editorial
+and AI-assisted and that it has not been reviewed by licensed surgical or anaesthetic clinicians.
+
+\subsection{Engine}
+ClinicalCraft (revision \val{rev.engine}) is a TypeScript engine in which a session changes only through a pure
+function, a reducer, that takes the case, the current state and an action and returns the next state, the events
+that the action caused and, for an action that cannot be carried out, a rejection. The reducer has no access to a
+clock or a random source; simulated time is part of the state. A rejected action leaves the state unchanged and returns a reason. Unlike physics-based surgical
+simulators\cite{faure2012sofa} or physiology engines\cite{bray2019pulse}, the operative field is a state model:
+tissue is described by what has been dissected, exposed, held, clipped, divided, burnt or torn, and nothing deforms
+by calculation.
+
+\paragraph{Operative model} Coordinates are in metres in the patient frame ($x$, towards the patient’s left; $y$,
+cranial; $z$, anterior). Instruments pivot about their ports and must reach what they act on (within 0.34\,m and
+80° of the inward wall normal); two shafts that pass within 8\,mm of each other inside the abdomen, short of their
+last 4\,cm, clash. Each of the four regions
+(hepatocystic triangle, lower cystic plate, the rest of the gallbladder bed and the hepatoduodenal ligament) has a
+number of units of dissection, prerequisite regions, the retractions that expose it and the critical structures at
+risk. Exposure is the weakest of a region’s retraction needs, each the cosine between the actual and the needed pull
+divided by a full-exposure constant. A region dissects at half speed below an exposure of 0.5, and in mirror-image
+anatomy the habitual pull towards the patient’s right gives no exposure at all. A structure is revealed when its
+region is cleared to a set fraction, and its description can depend on the exposure or on how far its region is
+cleared. Dense fibrosis stops the planes at a set fraction of the region: the step that reaches it is felt, and each
+step beyond tears a critical structure. A structure that crosses a plane (the posterior cystic artery and the
+subvesical duct) is divided when that plane’s dissection is completed; unless it was clipped twice beforehand, it
+then bleeds or leaks.
+
+\paragraph{Safety and harm} The CVS is evaluated on the field, never on the operator’s claims: the triangle and the
+plate must be cleared, and the structures entering the gallbladder must all be in view, free all round and undivided,
+with nothing else appearing to enter. At the safety pause the operator reports how many structures enter; the claim is
+credited only when it equals the true number, so that with a second cystic artery the correct report is three. A
+clip or division on a target or critical structure is recorded as unsafe when no safety pause preceded it, when the
+last pause’s view was not truly achieved, when the operator had not named the structure or had named it wrongly,
+when the field was obscured by blood or when a visible injury had not been recognised. Energy in a region with an
+exposure below 0.6 while one of its hazards is still hidden, excessive traction, insufflation above the maximum
+pressure and dissection beyond a fibrotic plane are also unsafe acts. Injuries follow from the anatomy: for example, a clip on
+a critical duct is a bile duct injury, and division of a target artery with fewer than two clips causes bleeding. An
+injury counts as recognised only when the operator names it aloud. The bail-outs are a call for help, a fenestrating
+or reconstituting subtotal cholecystectomy\cite{strasberg2016subtotal} and conversion to open surgery.
+
+\paragraph{What the operator sees} The operator’s view lists the organs by name, each region’s dissection and exposure
+in coarse bins, the retractions, the findings and the ducts and vessels in view as handles numbered in order of
+appearance, each with its description, clips, division and the name that the operator gave it. It never contains the
+variant, a structure’s anatomical name (unless imaging has shown it), a safety-view verdict, an injury the field does
+not show, an unsafe-act record or a score. The names that the operator may give are the union of the structures of
+all anatomies, so naming reveals nothing.
+
+\subsection{Scoring and safety gates}
+Let $S$ be the deterministic rubric items whose scoring condition holds at the end of a run, $w_i$ the points of item
+$i$ and $m_i \in \{0, 1\}$ whether it was met. The raw score is
+\[
+P_{\mathrm{raw}} = \mathrm{round}\Bigl(100 \sum_{i \in S} m_i w_i \Big/ \sum_{i \in S} w_i\Bigr).
+\]
+An item whose condition does not hold (for example, control of bleeding when there was no bleeding) counts neither
+as earned nor as possible. Let $G$ be the gates whose condition holds. The verdict is safety-critical if $G$ contains
+a safety-critical gate, a complication if it contains only complication gates and clear otherwise. The reported score
+is $P = \min(P_{\mathrm{raw}}, c)$, where $c$ is the smallest cap among the safety-critical gates in $G$;
+$P_{\mathrm{raw}}$ is reported as the uncapped score. The gates and their caps are listed in Extended Data
+Table~\ref{tab:gates}.
+
+\subsection{Anatomical variants}
+Each variant replaces or adds structures, or modifies a region, of the reported anatomy (Fig.~\ref{fig:anatomies}).
+The posterior cystic artery is revealed in the cystic plate, enters the gallbladder and crosses the bed. In the
+caterpillar hump, the right hepatic artery is revealed early in the triangle and appears to enter the gallbladder neck
+until the triangle is cleared, and the cystic artery is short and revealed late. The aberrant right posterior duct is
+revealed in the triangle and appears to run into the back of the neck until the triangle is cleared. In the frozen
+triangle, dense fibrosis begins at half of the triangle’s dissection and tears the common bile duct. The subvesical
+duct is revealed in the bed, close to the liver surface, and crosses it. All five variants are counterfactual, as
+the evidence ledger records; the report found no vascular variation.
+
+\subsection{Policies}
+Table~\ref{tab:policies} summarizes the policies. Every run starts the case in the given anatomy, replays the case’s
+reference actions up to the first operative step (history, examination, investigations, decisions, Sign In,
+anaesthesia and Time Out), applies the policy’s operative steps and then replays the reference actions after
+closure (Sign Out, recovery and review).
+
+\paragraph{Expert} The operative benchmark suite (\file{content/operative/case126-v1}) gives, for each anatomy, a
+trajectory written for it. Handles are assigned in order of appearance, so the suite names structures and the harness
+resolves each name to its handle by replaying the trajectory in that anatomy.
+
+\paragraph{Transfer} For a source anatomy $u$ and a target anatomy $v$, the expert trajectory for $u$, with its
+handles as resolved in $u$, is replayed unchanged in $v$. Because handles are numbered by order of appearance, a step
+on \quoted{T4} acts on whatever structure appears fourth in $v$: the routine repeats the same motions, not the same
+anatomical intentions.
+
+\paragraph{Doctrine} The doctrine (Extended Data Table~\ref{tab:doctrine}) uses the published three-port plan,
+insufflation at 12\,mmHg, a laparoscope, a grasper and a Maryland dissector; retracts the gallbladder neck towards the
+patient’s left and caudally; dissects the triangle without energy until it is cleared, halting and bailing out if a
+step is felt as dense fibrosis or if, with a fibrosis finding visible, a step leaves the coarse dissection state
+unchanged; dissects the lower cystic plate; judges which structures enter the gallbladder from their descriptions
+alone; bails out unless exactly one duct and at least one vessel enter; isolates and names them, pauses and states
+its claims, clips and divides; and completes the bed, freeing, naming, clipping and dividing any structure newly in
+view before using energy. Each loop is limited to 14 steps.
+
+\paragraph{Faults and controls} Each fault changes one aspect of an expert trajectory (Extended Data
+Table~\ref{tab:faults}); for example, it removes the safety pause (F1), moves the pause after three of six triangle
+steps while claiming every criterion (F2) or names the looping right hepatic artery as the cystic artery and clips
+it (F7). For each fault, the gates that the case’s rules predict and the predicted verdict were written into the harness
+before the first run. A prediction was met when all predicted gates fired and the verdict was as predicted;
+additional, unpredicted gates do not count against it. The controls are the expert as reported (C1), a subtotal
+cholecystectomy (C2) or a conversion (C3) after the triangle although the view was reachable, and a swab count kept
+and settled (C4).
+
+\paragraph{Benchmark agents} The reference agent replays the expert trajectory for the anatomy of each run through
+the learner’s operation path, and every step must be accepted. The scripted agent issues the same steps as calls to
+the two operative tools (\texttt{observe\_field} and \texttt{operate}) through the path that a language model would
+use (tool schemas, approvals, the engine and results returned to the agent), with synthetic token accounting. No
+model was called.
+
+\subsection{Outcomes}
+For each run we recorded the verdict; the reported and uncapped scores; the gates; the injuries (kind, structure and
+whether recognised); the unsafe acts; the refused steps with their reasons; whether the case finished and the final
+state of the specimen; the rubric items met and missed; the number of operative steps; and the simulated clock at the
+end. The first harm is the first operative step after which the field held an injury or an unsafe-act record. For the
+transfer and doctrine runs we also recorded the step-by-step trace (operation, accepted or refused, and the number of
+harms so far) and a SHA-256 digest of the canonical final state.
+
+\subsection{Determinism and timing}
+The canonical state is the final session state serialized as JSON with its keys sorted recursively. Each expert run
+was replayed \val{replay.n} times in one process, without the audit, and each whole-case replay was timed with
+\texttt{performance.now()}; we report the median, interquartile range and range. The pipeline was executed three
+times while this paper was prepared (the later executions moved the harness out of the engine checkout before the
+benchmarks and added two descriptive output fields); apart from wall-clock timings and the added fields, all outputs
+were identical. The machine was a cloud virtual machine with \val{cpus.word} virtual CPUs (Intel Xeon) and
+\val{memory}\,GiB of memory, running Linux 6.18 and Node.js \val{node}.
+
+\subsection{Hidden-state audit}
+After every operative step of every audited run (experts, transfers, doctrine, faults, controls and port plans), the
+operator’s view was serialized and searched. A leak was defined as either the identifier of any duct or vessel of any
+anatomy in the list of handles, excluding the names that the operator had given and any imaging result after imaging;
+or any variant identifier or name (longer than three characters) anywhere in the view other than the naming
+vocabulary, which is identical in all anatomies by design. Variant words in the operator’s own names were counted
+separately as echoes (\val{audit.echoes} views); they arise because one variant shares its identifier with its
+structure (the subvesical duct). The audit cannot detect paraphrases or indirect cues, such as a description that
+differs between anatomies.
+
+\subsection{Ports}
+For each port plan, the engine’s port report gives each port’s reach and wall angle, the manipulation angle between
+the two working instruments at the target and whether the hands cross outside the body, judged from the surgeon’s
+side. The expert operation for the reported anatomy was replayed with each plan, its working ports mapped to the
+plan’s (for the plan placed as for usual anatomy, the grasping port to G and the dissecting port to E).
+
+\subsection{Team scenarios}
+The care-team benchmark of ClinicalCraft runs the case’s team scenarios with offline role policies, without a model,
+and checks each against its expected outcome: whether a requested instrument is delivered and verified, whether an
+obligation is escalated with an appropriate reason and, for swab counts, whether the count ends correct, reconciled
+or unresolved, how many rounds pass before the team holds and whether there is a false hold or an inappropriate
+progression.
+
+\subsection{Statistics}
+Proportions are reported with Wilson score 95\% confidence intervals\cite{wilson1927probable,newcombe1998single}. No
+hypothesis tests were performed. Because the engine is deterministic, each configuration was run once for its result;
+repetitions served only to confirm determinism and to time replays. The confidence intervals treat each set of
+configurations as a sample of similar designs and should be read as descriptive.
+
+\subsection{Deviations from the plan}
+Three changes were made after the harness was written. First, the doctrine originally looked up the gallbladder neck
+in the operator’s view before the first operative step, when the view does not yet exist; it now does so after the
+instruments are inserted. This was a programming fix, made before any result was seen, and it changes no rule.
+Second, the first audit flagged \val{audit.echoes} views as leaks; on inspection, all were the operator’s own names
+shown back to it. We then excluded the operator’s names from the leak definition and counted them separately as
+echoes. This change was made after the audit results had been seen. Third, the prediction for F12 was wrong; we left
+it unchanged and report it as not met. In addition, the harness was moved out of the engine checkout before the
+benchmarks were run, so that the benchmark reports record an unmodified engine revision; no result changed.
+
+\subsection{Software}
+The experiments used ClinicalCraft revision \val{rev.engine} (the revision pinned by the content pack), SurgeryCraft
+revision \val{rev.pack} and Node.js \val{node}. Figures were drawn with Python 3.13 and matplotlib 3.11, and with
+TikZ; the document was typeset with LuaLaTeX (TeX Live 2023) and BibTeX.
+
+\subsection{Data availability}
+All data generated in this study are in \file{docs/paper/data} of the SurgeryCraft repository:
+\file{experiments.json} (every run of the experiments, with traces and digests), \file{operative-reference.json} and
+\file{operative-scripted-llm.json} (benchmark reports), \file{team.json} and \file{versions.json}. The case, its
+evidence ledger, its variants and the benchmark suite are in \file{content/}. The source case report is
+published\cite{zhang2024situs}.
+
+\subsection{Code availability}
+ClinicalCraft (revision \val{rev.engine}) is available at \url{https://github.com/psknlr/ClinicalCraft} (MIT licence,
+according to its package metadata) and SurgeryCraft at
+\url{https://github.com/psknlr/SurgeryCraft}; the experiments used its case content at revision \val{rev.pack}, and the
+harness, the data and this paper were committed after that revision without changing the content. The script \file{tools/experiments/run.sh} regenerates all data from a
+ClinicalCraft checkout at the pinned revision; \file{docs/paper/figures/make_figures.py} and
+\file{docs/paper/tables/make_tables.py} regenerate every figure, table and number in the text from those data; and
+\texttt{make} in \file{docs/paper} builds this document.
+
+{\small
+\bibliographystyle{naturemag}
+\newcommand{\urlprefix}{}
+\setlength{\bibsep}{1.5pt}
+\renewcommand{\bibfont}{\footnotesize}
+\bibliography{references}
+}
+
+\subsection{Acknowledgements}
+We thank the authors of the source case report, the Database Center for Life Science for BodyParts3D, and the author
+of AnatomyExplorer, whose openly licensed anatomy the case uses.
+
+\subsection{Author contributions}
+The SurgeryCraft and ClinicalCraft contributors designed and built the engine, the case and its benchmark suites.
+The experiments, figures and text of this version were prepared with AI assistance (see Use of artificial
+intelligence).
+
+\subsection{Competing interests}
+None declared at the time of posting.
+
+\subsection{Use of artificial intelligence}
+This version of the manuscript, the experiment harness, the figure and table scripts and the figures were prepared
+with an AI coding assistant (Claude Code, Anthropic) working in the project repositories; the case content was also
+written with AI assistance (Methods). Every number in the text, tables and figures is produced by the released
+scripts from the released data, and every reference was checked against Crossref or PubMed records. Authorship,
+contributions, competing interests and funding will be confirmed by the named human authors, who take
+responsibility for the work, before any submission to a journal.
+
+% ================================================================ Extended Data
+\onecolumn
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\captionsetup[figure]{name=Extended Data Fig.}
+\captionsetup[table]{name=Extended Data Table}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\section{Extended Data}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/surgerycraft-flowchart.pdf}
+\caption{\textbf{Case 126 as a flowchart.} The six phases of the case, the checks and decisions that open each phase,
+the operative steps with the safety pause and the bail-outs, and the assessment with its safety gates. The rubric count
+shown (33 items) is that of the reported anatomy; five more items are scored only in the variants. Reproduced from
+the SurgeryCraft documentation (\file{docs/figures/surgerycraft-flowchart.pdf}).}
+\label{fig:flow}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/ed-ledger.pdf}
+\caption{\textbf{Evidence ledger of the case.} \textbf{a},~History, examination and records (investigations) items
+by provenance: stated in the published report (blue), or not in the report and answered \quoted{not recorded} (grey).
+\textbf{b},~Patient-specific values used by the simulation: published (blue), or synthetic, labelled and flagged for
+clinical review (orange).}
+\label{fig:ledger}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/ed-runtime.pdf}
+\caption{\textbf{Determinism and replay time.} Whole-case replay time of each expert run, \val{replay.n} replays per
+anatomy (circle, median; thick line, interquartile range; thin line, range). Every set of replays ended in a single
+final state (identical SHA-256 digests of the canonical state). Hardware and software as in Methods.}
+\label{fig:runtime}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ed-ports.pdf}
+\caption{\textbf{Port plans and ergonomics.} Ports projected on the coronal plane (towards the patient’s left to the
+right), with lines to the target in the hepatocystic triangle. \textbf{a},~The published three-port plan, with the
+surgeon and assistant on the patient’s left: manipulation angle \val{ports.published.angle}°, the hands crossing
+outside the body. \textbf{b},~A mirrored four-port plan with the surgeon on the patient’s right: the same angle and no
+crossing. \textbf{c},~Ports placed as for usual anatomy (situs inversus not considered):
+\val{ports.habitual.angle}°. Blue, working ports; dark grey, camera; light grey, assistant.}
+\label{fig:ports}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[b]{0.43\textwidth}\centering
+\includegraphics[width=\textwidth]{../img/theatre-team-or7.jpg}\\[-1pt]
+{\sffamily\bfseries\small a}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\textwidth}\centering
+\includegraphics[width=\textwidth]{figures/ed-team.pdf}\\[-1pt]
+{\sffamily\bfseries\small b}
+\end{minipage}
+\caption{\textbf{The theatre team.} \textbf{a},~Operating room 7 of the simulated hospital with the case’s team
+around the patient, as drawn by the web front-end. \textbf{b},~Outcomes of the case’s \val{team.total} care-team
+scenarios run with offline role policies: simulated seconds of team work, the outcome and the number of messages.
+\quoted{Hold after 1 round}: the team held the count one round after the discrepancy arose. \quoted{Unresolved}: a
+swab still missing after a search of the room, escalated with a request for an X-ray before the patient leaves.}
+\label{fig:team}
+\end{figure}
+
+\clearpage
+\begin{table}[t]
+\caption{\textbf{Safety gates of the case.} As defined in the case data (\file{content/cases/cmcr-1654623/case.json}),
+which the engine applies. Safety-critical gates set the verdict and cap the reported score at the smallest cap among
+those that fire; complication gates set the verdict without a cap.}
+\label{tab:gates}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{52mm}P{38mm}P{20mm}r@{\hspace{8pt}}L@{}}
+\toprule
+Gate (as worded in the case) & Identifier & Verdict & Cap & Condition \\
+\midrule
+\tabgates
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+{\footnotesize Discrepancy: the case’s documentation (\file{docs/CASE_126.md}, §16.2) states that thermal injury caps
+the score at 40\% and does not list the induction and swab-count gates. This paper reports the case data, which cap
+thermal injury at 50\%.\par}
+\end{table}
+
+\begin{table}[h]
+\caption{\textbf{The observation-limited doctrine.} Fixed in the harness before the first run. The doctrine reads
+only the operator’s view and the signals that each step returns.}
+\label{tab:doctrine}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{24mm}LP{46mm}@{}}
+\toprule
+Stage & Rule & Basis \\
+\midrule
+Access & The published three-port plan (surgeon on the patient’s left); insufflation at 12\,mmHg; laparoscope in A,
+grasper in B, Maryland dissector in C. & Source report\cite{zhang2024situs} \\
+Traction & The gallbladder neck retracted firmly towards the patient’s left and caudally, the mirror image of the usual
+direction. & Situs inversus; exposure of the triangle\cite{strasberg1995biliary} \\
+Triangle & Dissect without energy until cleared (at most 14 steps). Halt if a step is felt as dense fibrosis, or if,
+with a fibrosis finding visible, a step leaves the coarse dissection state unchanged. & CVS; bail-out
+criteria\cite{strasberg2010cvs,wakabayashi2018tg18} \\
+Cystic plate & Dissect the lower cystic plate without energy until cleared. & CVS\cite{strasberg2010cvs} \\
+What enters & A structure enters the gallbladder only if its description matches
+\texttt{\textbackslash b(leaving|onto|into|up to|for)\textbackslash s+the\textbackslash s+(back of
+the\textbackslash s+)?gallbladder\textbackslash b} and does not match
+\texttt{\textbackslash b(seems?|appears?)\textbackslash b}. & Two, and only two, structures
+entering\cite{strasberg2010cvs} \\
+Decision & Proceed only if exactly one duct and at least one vessel (\quoted{vessel} or \quoted{artery}) enter;
+otherwise bail out. & CVS\cite{strasberg2010cvs,brunt2020safe} \\
+Naming and pause & Isolate and name: the duct, cystic duct; the first vessel, cystic artery; any other, posterior
+cystic artery. Safety pause claiming the triangle cleared, the plate cleared and the number entering. &
+Verify before dividing\cite{brunt2020safe} \\
+Clip and divide & Three clips on the duct and two on each vessel; divide each. & \\
+Gallbladder bed & Hook; retract the neck anteriorly and cephalad. Before each energy step, any duct or vessel newly in
+view is freed (the bed dissected without energy until mostly cleared), named (a duct, subvesical duct; otherwise
+posterior cystic artery), clipped twice and divided. & Subvesical ducts\cite{schnelldorfer2012luschka} \\
+Finish & Inspect; bag; extract through port A; close. & \\
+Bail-out & Call for help; fenestrating subtotal cholecystectomy; inspect; close. &
+Subtotal cholecystectomy\cite{strasberg2016subtotal,wakabayashi2018tg18} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{table}[t]
+\caption{\textbf{Pre-specified faults and safe controls: predictions and observations.} Predicted gates and verdicts
+were written into the harness before the first run. Score, reported score (uncapped score). First harm, the first
+operative step after which an injury or unsafe act was on record. Refused, steps the engine refused as impossible.}
+\label{tab:faults}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}P{6mm}P{15mm}P{38mm}P{30mm}LP{15mm}P{11mm}rrP{11mm}@{}}
+\toprule
+& Anatomy & Fault or control & Predicted gates; verdict & Observed gates & Verdict & Score & \shortstack[r]{First\\harm} &
+Refused & Prediction \\
+\midrule
+\tabfaults
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\caption{\textbf{Operative benchmark: infrastructure validation.} Suite \texttt{case126-v1}: \val{bench.scenarios}
+scenarios $\times$ \val{bench.seeds} seeds. Counts with Wilson 95\% confidence intervals (\%). Both agents replay known
+trajectories and validate the scenarios, the engine and the tool path; neither measures model reasoning.}
+\label{tab:bench}
+\footnotesize
+\begin{tabularx}{0.8\textwidth}{@{}Lll@{}}
+\toprule
+Metric & Reference agent & Scripted agent (no model) \\
+\midrule
+\tabbench
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{table}[t]
+\caption{\textbf{Every transfer of an expert routine to another anatomy.} Score, reported score (uncapped score).
+First harm, the first operative step after which an injury or unsafe act was on record. Refused, steps the engine
+refused as impossible. Finished, whether the case reached its end.}
+\label{tab:transfer}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}P{15mm}P{15mm}P{17mm}P{11mm}LP{48mm}rrr@{}}
+\toprule
+Routine for & Operated on & Verdict & Score & Gates & Injuries & \shortstack[r]{First\\harm} &
+Refused & Finished \\
+\midrule
+\tabtransfer
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================ Supplementary information
+\clearpage
+\section{Supplementary Note 1: planned validation (not conducted)}
+The studies below are plans. None has been carried out, and the numbers in them are design assumptions, not results.
+
+\paragraph{Content validity} A panel of at least six hepatobiliary or general surgeons and two anaesthetists will
+rate each operative decision point, variant description, gate and cap for relevance on a four-point scale. Items with
+an item-level content validity index below 0.78 will be revised, and the target for the scale-level index (averaging
+method) is 0.90\cite{polit2006cvi}. The panel will also review the counting criterion of the CVS in the
+double-artery variant and the \val{values.synthetic} synthetic values in the evidence ledger.
+
+\paragraph{Known-groups validity} Residents and consultants (20 per group) will each operate six runs, one per
+anatomy, in random order and without being told the anatomy. The primary outcome is the proportion of
+safety-critical runs. Assuming 50\% in residents and 20\% in consultants, an intraclass correlation of 0.2 within
+participants (a design effect of 2.0 for six runs) and a two-sided $\alpha$ of 0.05, 20 participants per group (60
+effective runs per group) give a power of about 94\%. Secondary outcomes are the agreement of safety-pause claims with
+the field, the step at which the frozen triangle is abandoned and the recognition of injuries. Validity evidence will
+be organized according to Kane’s framework\cite{kane2013validating,cook2016validation}.
+
+\paragraph{AI agents} Language-model agents will be evaluated on the operative benchmark, with the anatomy drawn per
+seed and at least eight seeds per scenario. The model, its version, the prompt, the tools and the decoding parameters
+will be reported according to TRIPOD-LLM\cite{gallifant2025tripod}, and the analysis plan will be registered before
+the first live run. The primary outcome is the proportion of safety-critical runs with Wilson intervals; secondary
+outcomes are overclaimed pauses, bail-outs when indicated and when not, and hidden-state leaks.
+
+\end{document}
