@@ -85,9 +85,9 @@ eq(TOWER, L("4K 胸腔镜系统", "4K thoracoscopy tower"), "surgery",
                         "on": st("开机自检完成", "on (self-test passed)", supplies=["endoscopic-camera", "light-source"]),
                         "balanced": st("已白平衡、调焦，镜头已温", "white-balanced and focused, the scope warm", supplies=["endoscopic-camera", "light-source"])},
              "operations": {
-                 "power_on": op("开机自检", "Power on and self-test", ["off"], "on", [], TEAM, 30),
+                 "power_on": op("开机自检", "Power on and self-test", ["off"], "on", [], TEAM, 30, control="equipment"),
                  "white_balance": op("白平衡、调焦，镜头入保温杯", "White balance, focus, the scope into the warming flask", ["on"], "balanced", [], TEAM, 20),
-                 "power_off": op("关机", "Power off", ["on", "balanced"], "off", [], TEAM, 5),
+                 "power_off": op("关机", "Power off", ["on", "balanced"], "off", [], TEAM, 5, control="equipment"),
              }})
 
 eq("sc-scope-display", L("吊臂式内镜显示器", "Ceiling-boom endoscopy display"), "surgery",
@@ -141,15 +141,15 @@ eq(ISOLATION, L("肺隔离用具车（双腔支气管导管与纤维支气管镜
                         "one-lung": st("单肺通气（术侧肺已萎陷）", "on one-lung ventilation (the operated lung down)"),
                         "re-expanded": st("已恢复双肺通气（直视下膨肺）", "back on both lungs (re-expanded under vision)")},
              "operations": {
-                 "place_tube": op("置入双腔支气管导管", "Place the double-lumen tube", ["two-lung"], "tube-placed", AT_HEAD, ANAESTHETIST, 120),
+                 "place_tube": op("置入双腔支气管导管", "Place the double-lumen tube", ["two-lung"], "tube-placed", AT_HEAD, ANAESTHETIST, 120, control="anaesthesia"),
                  "confirm_position": op("纤支镜确认导管位置（蓝色套囊刚好可见，不疝过隆突）", "Confirm the tube's position with the bronchoscope (the blue cuff just visible, not herniating over the carina)",
-                                        ["tube-placed"], "confirmed", AT_HEAD, ANAESTHETIST, 60),
+                                        ["tube-placed"], "confirmed", AT_HEAD, ANAESTHETIST, 60, control="anaesthesia"),
                  # one lung only once the patient is on their side and the tube has been looked at again
                  "isolate": op("再次确认导管位置，夹闭术侧管腔开始单肺通气", "Confirm the tube again, then clamp the operated side: one-lung ventilation",
-                               ["confirmed"], "one-lung", [*AT_HEAD, near(POSITIONING, "checked", 8)], ANAESTHETIST, 90),
+                               ["confirmed"], "one-lung", [*AT_HEAD, near(POSITIONING, "checked", 8)], ANAESTHETIST, 90, control="anaesthesia"),
                  # the lung comes up again with the drain in and on its seal, watched through the scope
                  "re_expand": op("直视下缓慢膨肺，恢复双肺通气", "Re-expand the lung slowly under vision: both lungs again",
-                                 ["one-lung"], "re-expanded", [*AT_HEAD, near(DRAINAGE, ["water-seal", "suction"], 8)], ANAESTHETIST, 60),
+                                 ["one-lung"], "re-expanded", [*AT_HEAD, near(DRAINAGE, ["water-seal", "suction"], 8)], ANAESTHETIST, 60, control="anaesthesia"),
                  "reset": op("下一台手术：整理用具车", "Next case: restock the cart", ["re-expanded", "tube-placed", "confirmed"], "two-lung", [], ANAESTHETIST + ["nurse"], 30),
              }})
 
@@ -217,9 +217,9 @@ eq(DRAINAGE, L("胸腔闭式引流装置（三腔，水封）", "Chest drainage 
                         "suction": st("负压吸引中（已接胸管，按医嘱）", "on suction (connected; as prescribed)"),
                         "used": st("已使用（待处置）", "used (for disposal)", False)},
              "operations": {
-                 "prime": op("开包，水封腔注水到刻度线（一般为 2 cm）", "Open the pack and fill the water seal to its line (2 cm in most units)", ["sealed"], "primed", [], TEAM, 60),
+                 "prime": op("开包，水封腔注水到刻度线（一般为 2 cm）", "Open the pack and fill the water seal to its line (2 cm in most units)", ["sealed"], "primed", [], TEAM, 60, control="equipment"),
                  "connect": op("接胸管，装置置于胸腔水平以下", "Connect the chest tube, the unit below the level of the chest", ["primed"], "water-seal",
-                               [near("sc-chest-tube", "placed", 4)], TEAM, 30),
+                               [near("sc-chest-tube", "placed", 4)], TEAM, 30, control="equipment"),
                  "apply_suction": op("接负压吸引（按医嘱）", "Apply suction (as prescribed)", ["water-seal"], "suction", [], TEAM, 15),
                  "to_water_seal": op("停负压，改水封引流", "Stop suction: back to water seal", ["suction"], "water-seal", [], TEAM, 10),
                  "dispose": op("拔管或更换后：按医疗废物处置", "After the drain is out or the unit changed: dispose of it as clinical waste", ["water-seal", "suction", "primed"], "used", [], TEAM, 30),
@@ -235,7 +235,7 @@ instrument(
     [thin("chrome", 0.07, 0.018, 0, 0.34, 0.012, 0.012), thin("steel", -0.12, 0.018, 0, 0.05, 0.03, 0.03),
      thin("coal", -0.19, 0.025, 0, 0.1, 0.05, 0.045), thin("steel", -0.1, 0.018, 0.03, 0.014, 0.014, 0.035)],
     {"insert": op("入镜探查", "Insert the scope and look round", ["sterile", "in-use"], "in-use",
-                  [IN_HAND, *SCRUBBED, AT_TABLE, SCOPE_READY], SCRUB, 30)})
+                  [IN_HAND, *SCRUBBED, AT_TABLE, SCOPE_READY], SCRUB, 30, control="camera")})
 
 instrument(
     "sc-thoracoport", L("胸腔穿刺套管（10.5 mm，钝头）", "Thoracic port (10.5 mm, blunt)"),
@@ -246,7 +246,7 @@ instrument(
     (0.13, 0.045, 0.045),
     [thin("white", -0.02, 0.022, 0, 0.07, 0.03, 0.03), thin("steel", 0.04, 0.022, 0, 0.05, 0.018, 0.018), thin("blue", -0.055, 0.022, 0, 0.02, 0.04, 0.04)],
     {"place": op("置入观察孔套管", "Place the camera port", ["sterile", "in-use"], "in-use",
-                 [IN_HAND, *SCRUBBED, AT_TABLE, TIMED_OUT, LUNG_DOWN], SURGEON, 60)})
+                 [IN_HAND, *SCRUBBED, AT_TABLE, TIMED_OUT, LUNG_DOWN], SURGEON, 60, control="operate")})
 
 instrument(
     "sc-lung-forceps", L("腔镜肺钳（卵圆钳）", "Thoracoscopic lung grasping forceps (ring forceps)"),
@@ -255,7 +255,7 @@ instrument(
     None, (0.3, 0.05, 0.02),
     [thin("chrome", 0.03, 0.008, -0.005, 0.2, 0.008, 0.008), thin("chrome", 0.03, 0.008, 0.005, 0.2, 0.008, 0.008),
      thin("steel", -0.115, 0.01, 0, 0.05, 0.012, 0.06), thin("chrome", 0.135, 0.008, 0, 0.03, 0.008, 0.022)],
-    {"retract": op("轻夹肺叶牵拉显露", "Hold the lung gently for exposure", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SCRUB, 10)})
+    {"retract": op("轻夹肺叶牵拉显露", "Hold the lung gently for exposure", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SCRUB, 10, control="retract")})
 
 instrument(
     "sc-endo-dissector", L("腔镜直角分离钳", "Thoracoscopic right-angle dissector"),
@@ -264,7 +264,7 @@ instrument(
     None, (0.34, 0.055, 0.03),
     [thin("chrome", 0.03, 0.008, -0.005, 0.24, 0.008, 0.008), thin("chrome", 0.03, 0.008, 0.005, 0.24, 0.008, 0.008),
      thin("steel", -0.135, 0.01, 0, 0.05, 0.012, 0.06), thin("chrome", 0.16, 0.012, 0.012, 0.012, 0.012, 0.03)],
-    {"dissect": op("分离肺门结构并套带", "Dissect a hilar structure and pass a loop round it", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60)})
+    {"dissect": op("分离肺门结构并套带", "Dissect a hilar structure and pass a loop round it", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60, control="operate")})
 
 instrument(
     "sc-clip-applier", L("腔镜施夹钳（结扎夹）", "Endoscopic clip applier (ligating clips)"),
@@ -273,7 +273,7 @@ instrument(
     None, (0.42, 0.08, 0.03),
     [thin("chrome", 0.06, 0.01, 0, 0.3, 0.01, 0.01), thin("sc-matte-black", -0.14, 0.012, 0, 0.1, 0.02, 0.07),
      thin("gold", 0.2, 0.01, 0, 0.02, 0.012, 0.014)],
-    {"apply_clip": op("夹闭血管分支", "Clip a vessel branch", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 15)})
+    {"apply_clip": op("夹闭血管分支", "Clip a vessel branch", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 15, control="operate")})
 
 eq("sc-ultrasonic-shears", L("超声刀（36 cm）", "Ultrasonic shears (36 cm)"), "surgery",
    L("一次性超声切割止血刀头，接胸腔镜塔上的能量平台：刀头高频振动同时切割和凝闭小血管，用于松解粘连、打开纵隔胸膜和下肺韧带、清扫淋巴结。工作刀头很热，离开血管壁和支气管膜部使用，烟雾经排烟系统排出。",
@@ -289,7 +289,7 @@ eq("sc-ultrasonic-shears", L("超声刀（36 cm）", "Ultrasonic shears (36 cm)"
    behavior={"initial": "sterile", "states": {"sterile": st("无菌", "sterile"), "in-use": st("使用中", "in use"), "discarded": st("已丢弃", "discarded", False)},
              "operations": {
                  "activate": op("切割 / 凝闭", "Cut / seal", ["sterile", "in-use"], "in-use",
-                                [IN_HAND, *SCRUBBED, AT_TABLE, near(TOWER, ["on", "balanced"], 7), SMOKE], SURGEON, 20),
+                                [IN_HAND, *SCRUBBED, AT_TABLE, near(TOWER, ["on", "balanced"], 7), SMOKE], SURGEON, 20, control="operate"),
                  "discard": op("用毕丢弃", "Discard after use", ["in-use"], "discarded", [IN_HAND], SCRUB),
              }})
 
@@ -308,8 +308,8 @@ eq("sc-endo-stapler", L("腔镜直线切割缝合器", "Endoscopic linear cutter
              "states": {"sterile": st("无菌，未装钉仓", "sterile, no reload in"), "loaded": st("已装钉仓", "reload in"),
                         "fired": st("已击发（换钉仓可再用）", "fired (takes a fresh reload)"), "discarded": st("已丢弃", "discarded", False)},
              "operations": {
-                 "load": op("装钉仓（按组织厚度选择）", "Load a reload (chosen for the tissue's thickness)", ["sterile", "fired"], "loaded", [IN_HAND, *SCRUBBED], SCRUB, 20),
-                 "fire": op("夹闭、核对钳口内容后击发", "Close, check what is in the jaws, fire", ["loaded"], "fired", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 30),
+                 "load": op("装钉仓（按组织厚度选择）", "Load a reload (chosen for the tissue's thickness)", ["sterile", "fired"], "loaded", [IN_HAND, *SCRUBBED], SCRUB, 20, control="instruments"),
+                 "fire": op("夹闭、核对钳口内容后击发", "Close, check what is in the jaws, fire", ["loaded"], "fired", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 30, control="operate"),
                  "discard": op("用毕丢弃", "Discard after use", ["fired", "loaded"], "discarded", [IN_HAND], SCRUB),
              }})
 
@@ -323,7 +323,7 @@ eq("sc-specimen-bag", L("腔镜标本取出袋", "Endoscopic specimen retrieval 
    behavior={"initial": "sterile", "states": {"sterile": st("无菌", "sterile"), "used": st("已装标本取出", "used: specimen out", False)},
              "operations": {
                  "retrieve": op("胸腔内装袋，经操作口取出标本", "Bag the specimen inside the chest and bring it out through the utility incision", ["sterile"], "used",
-                                [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60),
+                                [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60, control="operate"),
              }})
 
 eq("sc-chest-tube", L("胸腔引流管（28 Fr）", "Chest tube (28 Fr)"), "surgery",
@@ -338,15 +338,17 @@ eq("sc-chest-tube", L("胸腔引流管（28 Fr）", "Chest tube (28 Fr)"), "surg
    behavior={"initial": "sterile", "states": {"sterile": st("无菌", "sterile"), "placed": st("已置入并固定", "placed and secured")},
              "operations": {
                  "place": op("经观察孔置入胸管，镜下确认位置后固定", "Place the tube through the camera port, confirm it under vision, secure it",
-                             ["sterile"], "placed", [IN_HAND, *SCRUBBED, AT_TABLE, near(DRAINAGE, ["primed", "water-seal", "suction"], 5)], SURGEON, 90),
+                             ["sterile"], "placed", [IN_HAND, *SCRUBBED, AT_TABLE, near(DRAINAGE, ["primed", "water-seal", "suction"], 5)], SURGEON, 90, control="operate"),
              }})
 
 # ------------------------------------------------------------------------------------------------ the simulator
 HOLDING = lambda type_id: {"actorHolding": type_id}  # noqa: E731
 
 
-def step(zh, en, frm, to, requires=(), seconds=60):
-    return op(zh, en, [frm], to, requires, TEAM, seconds)
+def step(zh, en, frm, to, requires=(), seconds=60, control=None):
+    """A step of the training station: the team's roles, and the control of the one who does it in theatre (none for
+    the check of the position, which the whole team does)."""
+    return op(zh, en, [frm], to, requires, TEAM, seconds, control)
 
 
 # The body on the station's table is the world's own figure (ClinicalCraft docs/FACILITIES.md "A body drawn with
@@ -473,42 +475,42 @@ eq(TRAINER, L("胸腔镜手术模拟训练台", "Thoracoscopy (VATS) training st
                                         "ready", "positioned"),
                  "isolate_lung": step("（模拟麻醉）侧卧位后再次用纤支镜确认双腔管位置，夹闭术侧管腔：单肺通气，术侧肺萎陷",
                                       "(Simulated anaesthesia) confirm the double-lumen tube again with the bronchoscope now that the manikin is on its side, clamp the operated side: one-lung ventilation, the lung comes down",
-                                      "positioned", "lung-down"),
+                                      "positioned", "lung-down", control="anaesthesia"),
                  "place_camera_port": step("建立观察孔：位置低而靠前，约在膈顶水平、肺门与膈神经的前方（1 cm）；沿下位肋骨上缘进入，手指探查后置入套管",
                                            "Camera port: low and anterior, at about the level of the top of the diaphragm, in front of the hilum and the phrenic nerve (1 cm); in over the upper border of the lower rib, a finger sweep, then the port",
-                                           "lung-down", "camera-port", [HOLDING("sc-thoracoport")]),
+                                           "lung-down", "camera-port", [HOLDING("sc-thoracoport")], control="operate"),
                  "explore": step("入镜探查：胸膜、肺、膈肌和纵隔，有无粘连、积液和未预料的病变",
                                  "Scope in and look round: pleura, lung, diaphragm and mediastinum — adhesions, fluid, anything unexpected",
-                                 "camera-port", "explored", [HOLDING("sc-thoracoscope"), SCOPE_READY], 90),
+                                 "camera-port", "explored", [HOLDING("sc-thoracoscope"), SCOPE_READY], 90, control="camera"),
                  "place_working_ports": step("镜下直视建立操作口：第 4 肋间、背阔肌前缘之前约 5 cm 的操作口（放切口保护套，不撑开肋骨），和与观察孔同一水平、更靠后（肩胛骨正下方）的 1.5 cm 操作孔；从胸腔内看着器械尖端穿入",
                                              "Working incisions under vision: the utility incision of about 5 cm in the 4th space just in front of latissimus dorsi (a wound protector, no rib spreading) and the 1.5 cm port at the camera port's level further back, straight down from the scapula — watch each tip come through from inside",
-                                             "explored", "working-ports", [], 120),
+                                             "explored", "working-ports", [], 120, control="operate"),
                  "free_adhesions": step("超声刀松解粘连、打开下肺韧带", "Free the adhesions and divide the pulmonary ligament with the ultrasonic shears",
-                                        "working-ports", "mobilised", [HOLDING("sc-ultrasonic-shears"), SMOKE], 180),
+                                        "working-ports", "mobilised", [HOLDING("sc-ultrasonic-shears"), SMOKE], 180, control="operate"),
                  "dissect_hilum": step("打开纵隔胸膜，解剖肺门：直角钳游离静脉、动脉分支和支气管，逐一套带",
                                        "Open the mediastinal pleura and dissect the hilum: free the vein, the arterial branches and the bronchus with the right-angle dissector and pass a loop round each",
-                                       "mobilised", "hilum", [HOLDING("sc-endo-dissector")], 300),
+                                       "mobilised", "hilum", [HOLDING("sc-endo-dissector")], 300, control="operate"),
                  "divide_vein": step("切断下肺静脉：血管钉仓，钳口内只有静脉、尖端完全穿出后击发", "Divide the inferior pulmonary vein: a vascular reload; fire only with the vein alone in the jaws and the tip clear beyond it",
-                                     "hilum", "vein-divided", [HOLDING("sc-endo-stapler")], 120),
+                                     "hilum", "vein-divided", [HOLDING("sc-endo-stapler")], 120, control="operate"),
                  "divide_artery": step("切断肺动脉分支：血管钉仓；细小分支用结扎夹", "Divide the arterial branches: vascular reloads; clips for the small ones",
-                                       "vein-divided", "artery-divided", [{"any": [HOLDING("sc-endo-stapler"), HOLDING("sc-clip-applier")]}], 180),
+                                       "vein-divided", "artery-divided", [{"any": [HOLDING("sc-endo-stapler"), HOLDING("sc-clip-applier")]}], 180, control="operate"),
                  "divide_bronchus": step("切断下叶支气管：缝合器夹闭在预定位置后，先请麻醉医生膨肺，确认余肺通气，再击发",
                                          "Divide the lower lobe bronchus: close the stapler where it is to fire, have the anaesthetist inflate — the lobe that stays must ventilate — then fire",
-                                         "artery-divided", "bronchus-divided", [HOLDING("sc-endo-stapler")], 120),
+                                         "artery-divided", "bronchus-divided", [HOLDING("sc-endo-stapler")], 120, control="operate"),
                  "complete_fissure": step("切割缝合器切开叶间裂，肺叶游离", "Complete the fissure with the stapler: the lobe is free",
-                                          "bronchus-divided", "lobe-free", [HOLDING("sc-endo-stapler")], 120),
+                                          "bronchus-divided", "lobe-free", [HOLDING("sc-endo-stapler")], 120, control="operate"),
                  "retrieve_specimen": step("标本装袋，经操作口取出", "Bag the specimen and bring it out through the utility incision",
-                                           "lobe-free", "specimen-out", [HOLDING("sc-specimen-bag")], 90),
+                                           "lobe-free", "specimen-out", [HOLDING("sc-specimen-bag")], 90, control="operate"),
                  "take_nodes": step("超声刀清扫肺门与纵隔淋巴结", "Take the hilar and mediastinal lymph nodes with the ultrasonic shears",
-                                    "specimen-out", "nodes", [HOLDING("sc-ultrasonic-shears"), SMOKE], 300),
+                                    "specimen-out", "nodes", [HOLDING("sc-ultrasonic-shears"), SMOKE], 300, control="operate"),
                  "leak_test": step("注温生理盐水浸没支气管残端，请麻醉医生膨肺并维持 20–30 cmH₂O：无气泡", "Cover the bronchial stump with warm saline and have the anaesthetist inflate the lung to a sustained 20–30 cmH₂O: no bubbles",
-                                   "nodes", "leak-tested", [], 90),
+                                   "nodes", "leak-tested", [], 90, control="operate"),
                  "place_drain": step("经观察孔置入一根胸管，镜下确认位置", "One chest tube through the camera port, its position confirmed under vision",
-                                     "leak-tested", "drained", [HOLDING("sc-chest-tube"), near(DRAINAGE, ["primed", "water-seal", "suction"], 6)], 90),
+                                     "leak-tested", "drained", [HOLDING("sc-chest-tube"), near(DRAINAGE, ["primed", "water-seal", "suction"], 6)], 90, control="operate"),
                  "re_expand": step("（模拟麻醉）直视下缓慢膨肺，确认各肺叶复张，恢复双肺通气", "(Simulated anaesthesia) re-expand the lung slowly under vision, see every lobe come up: both lungs ventilated again",
-                                   "drained", "re-expanded"),
+                                   "drained", "re-expanded", control="anaesthesia"),
                  "close": step("逐层关闭切口", "Close in layers",
-                               "re-expanded", "closed", [near("sc-count-board", ["cavity", "closing", "reconciled", "excluded"], 12)], 180),
+                               "re-expanded", "closed", [near("sc-count-board", ["cavity", "closing", "reconciled", "excluded"], 12)], 180, control="close"),
                  "reset": op("下一位学员：复位训练台", "Next trainee: reset the station", ["closed"], "ready", [], TEAM, 30),
              }})
 

@@ -40,7 +40,7 @@ GUIDE = L('教学设计，依据所引指南；不是原报告记载。', 'Teach
 case = copy.deepcopy(base.case)
 
 # ------------------------------------------------------------------ case card
-case['version'] = '2.6.0'
+case['version'] = '2.7.0'
 
 # 2.5.1 (clinical-accuracy pass): three wordings of the v3 base corrected here, the base file itself staying as it was.
 # The source's "无气过水音" is the high-pitched sound of gas through fluid heard in obstruction, not a succussion splash (振水音).
@@ -849,6 +849,12 @@ VARIANT_IDS = [v['id'] for v in case['procedure']['variants']]
 # right colleague and checks the result with her own eyes; the scrub nurse reads a request back, finds the
 # instrument, brings it and hands it over. A scenario sets up only the conditions (a need, a colleague on a break,
 # an instrument somewhere else) and never the steps; it is chosen at start (`start {team}`) and hidden from the team.
+# 2.7.0, the places (ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.1): the team is the reported two-surgeon
+# line-up — the surgeon and one assistant, Dr Mori (his duty `assist` makes him the first assistant, who also holds the
+# camera while no second assistant is present) — and the surgeon names a stand-in, Dr Ito, who operates along the
+# reference path while the learner takes another place: the first assistant's, the scrub nurse's, or, with the
+# authored three-surgeon line-up, the second assistant's (Dr Okafor's: the camera). The team works in the operation
+# only, so the join stops at the first step of the operation.
 NEEDLE_HOLDER = dict(id='needle-holder', item='sc-needle-holder', **{'for': 'surgeon'}, name=L('持针器', 'needle holder'))
 case['team'] = dict(
     room='or-7', phases=['operation'], waitRounds=3,
@@ -860,21 +866,26 @@ case['team'] = dict(
     members=[dict(staff='or-7.circulating-nurse', duties=['circulate']),
              dict(staff='or-7.scrub-nurse', duties=['instruments', 'count']),
              dict(staff='or-7.anaesthetist', duties=['anaesthesia']),
-             dict(staff='surgeon', duties=['surgeon'])],
+             dict(staff='or-7-assistant', duties=['assist']),
+             dict(staff='surgeon', duties=['surgeon'], standIn='or-7-surgeon')],
+    # the second assistant joins for one encounter (`start {lineup}`): the camera is then his, the first assistant
+    # keeps the traction
+    lineups=[dict(id='three-surgeons', name=L('三名医生：二助扶镜', 'Three surgeons: a second assistant holds the camera'), provenance='authored',
+                  members=[dict(staff='or-7-camera', duties=['assist'], position='second-assistant')])],
     # who takes over the anaesthetic if Dr Tanaka has to leave during the case: the duty consultant anaesthetist
     # (theatre control) comes to the patient first, the hand-over is recorded, then Dr Tanaka goes
     cover=[dict(staff='l1-anaesthetist', duties=['anaesthesia'])],
-    note=L('团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。',
-           'Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps.'),
+    note=L('原病例报告记载术者和一名助手（森医生的岗位）；人员姓名、主刀同事伊藤医生、三名医生配置中的二助奥卡福医生和顶班同事都是编写的教学人员。团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。',
+           'The case report describes the operating surgeon and one assistant (Dr Mori\'s place); the names, the stand-in surgeon Dr Ito, the second assistant of the three-surgeon line-up Dr Okafor and the relief colleague are authored teaching staff. Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps.'),
     scenarios=[
         dict(id='needle-holder', name=L('术者需要持针器', 'The surgeon needs a needle holder'),
              summary=L('关闭脐部筋膜时术者需要持针器。巡回护士听到后要决定请谁去拿、核对复述，并亲眼确认持针器到了术者手里；洗手护士要找到持针器、拿起、走到术者旁边递交。没有人告诉她们怎么做。',
                        'To close the fascia at the umbilical port the surgeon needs a needle holder. The circulating nurse has to decide whom to ask, check the read-back and see for herself that the surgeon holds it; the scrub nurse has to find it, pick it up, reach the surgeon and hand it over. Nobody tells them how.'),
              provenance='authored', needs=[NEEDLE_HOLDER], expect=dict(delivered=True)),
         dict(id='scrub-on-break', name=L('洗手护士休息，隔壁同事顶班', 'Scrub nurse on a break, a colleague from next door'),
-             summary=L('同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她要先走进7号手术间，再找持针器并递交。',
-                       'The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who has to walk into OR 7, find the needle holder and hand it over.'),
-             provenance='authored', needs=[NEEDLE_HOLDER], absent=['or-7.scrub-nurse'], relief=[dict(staff='or-6.scrub-nurse', duties=['instruments'])], expect=dict(delivered=True)),
+             summary=L('同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她接替洗手护士的工作（器械台和清点），要先走进7号手术间，再找持针器并递交。',
+                       'The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who takes over the scrub nurse\'s work (the instruments and the count): she has to walk into OR 7, find the needle holder and hand it over.'),
+             provenance='authored', needs=[NEEDLE_HOLDER], absent=['or-7.scrub-nurse'], relief=[dict(staff='or-6.scrub-nurse', duties=['instruments', 'count'])], expect=dict(delivered=True)),
         dict(id='needle-holder-moved', name=L('持针器不在器械台上', 'The needle holder is not on the back table'),
              summary=L('持针器被留在了 Mayo 托盘上，而不是无菌器械台。洗手护士要凭自己看到的找到它，而不是去它通常放的地方。',
                        'The needle holder was left on the Mayo stand, not on the back table. The scrub nurse has to find it by what she sees, not where it is usually kept.'),
@@ -1047,6 +1058,52 @@ case['rubric'] += [
     item('r-v-subvesical', 'management', 4, '胆囊床内的胆囊下胆管在剥离完成前已夹闭', 'The subvesical duct in the bed clipped before the dissection was completed',
          {'all': [P(clipped='subvesical-duct', minCount=2), {'not': P(injury='bile-leak')}]},
          scored={'all': [V('subvesical-duct'), {'any': [P(specimen='detached'), P(specimen='bagged'), P(specimen='extracted'), P(divided='subvesical-duct')]}]}),
+]
+
+# places in the team (2.7.0; ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.2 "Rubric items by place"): in a
+# place only the items that list it are scored, and each credits what that place's member did from the join on — never
+# what the operation reaches (closed, no excessive traction), which the stand-in surgeon reaches alone. Every upper bound
+# is met together with an item the place must earn, so a learner who does nothing in a place meets none of them.
+def seat_item(id, seat, domain, weight, zh, en, met, scored=None):
+    out = item(id, domain, weight, zh, en, met, scored=scored)
+    out['seats'] = [seat]
+    return out
+
+
+def own(steps, seat, gte=1):
+    return P(steps=steps, by=seat, gte=gte)
+
+
+CAMERA = ['aim', 'zoom']
+FA, SA, SN = 'first-assistant', 'second-assistant', 'scrub-nurse'
+# the first assistant holds the camera only while no second assistant works it (the two-surgeon line-up)
+FA_ON_CAMERA = {'not': own(CAMERA, SA)}
+case['rubric'] += [
+    # the first assistant (the reported two-surgeon line-up: Dr Mori's place — the camera, and port B's traction)
+    seat_item('r-fa-camera', FA, 'management', 3, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
+              own(CAMERA, FA), scored=FA_ON_CAMERA),
+    seat_item('r-fa-camera-kept', FA, 'communication', 2, '一直扶着镜头：术者没有自己去调镜头', 'The camera kept: the surgeon never had to work it',
+              {'all': [own(CAMERA, FA), P(steps=CAMERA, by='operator', lte=0)]}, scored=FA_ON_CAMERA),
+    seat_item('r-fa-traction', FA, 'management', 3, '接过 B 孔抓钳并维持牵引显露', 'Took the grasper in port B and held the traction',
+              own('retract', FA)),
+    seat_item('r-fa-gentle', FA, 'safety', 2, '牵拉力度适当，胆囊未撕破', 'Gentle traction, gallbladder not torn',
+              {'all': [own('retract', FA), {'not': P(unsafe='excessive-traction', by=FA)}, {'not': P(injury='perforation', by=FA)}]}),
+    # the second assistant (the three-surgeon line-up: Dr Okafor's place — the camera)
+    seat_item('r-sa-camera', SA, 'management', 4, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
+              own(CAMERA, SA)),
+    seat_item('r-sa-camera-kept', SA, 'communication', 2, '一直扶着镜头：术者没有自己去调镜头', 'The camera kept: the surgeon never had to work it',
+              {'all': [own(CAMERA, SA), P(steps=CAMERA, by='operator', lte=0)]}),
+    seat_item('r-sa-in-view', SA, 'efficiency', 2, '镜头跟着术者的操作：偏离视野的步骤不超过 3 步', 'The camera followed the work: no more than 3 steps off the picture',
+              {'all': [own(CAMERA, SA), P(counter='offView', lte=3)]}),
+    seat_item('r-sa-in-frame', SA, 'safety', 1, '推近时没有在画面外操作', 'No step out of frame in a close view',
+              {'all': [own(CAMERA, SA), {'not': P(unsafe='out-of-frame')}]}),
+    seat_item('r-sa-scope-kept', SA, 'safety', 1, '出血未控制时没有撤出腹腔镜', 'The laparoscope not withdrawn while a bleed was uncontrolled',
+              {'all': [own(CAMERA, SA), {'not': P(unsafe='scope-withdrawn-in-bleeding', by=SA)}]}),
+    # the scrub nurse (Nurse Lim's place): passing and the count — not the extraction
+    seat_item('r-sn-passes', SN, 'management', 5, '按术者的要求递器械', 'Instruments passed as the surgeon asked',
+              own('pass', SN)),
+    seat_item('r-sn-count', SN, 'safety', 5, '亲自清点纱布，清点相符或复点相符', 'The swabs counted by the scrub nurse: correct, or reconciled after a recount',
+              {'count': {'by': SN, 'status': ['correct', 'reconciled']}}),
 ]
 
 case['safetyGates'] = [

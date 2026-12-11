@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654623",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "title": {
     "zh-CN": "上腹痛伴发热 · 84岁男性",
     "en": "Upper abdominal pain and fever · 84-year-old man"
@@ -4016,6 +4016,343 @@
           }
         ]
       }
+    },
+    {
+      "id": "r-fa-camera",
+      "domain": "management",
+      "weight": 3,
+      "text": {
+        "zh-CN": "按术者的要求扶镜：镜头对准、推近、拉远",
+        "en": "The camera worked as the surgeon asked: aimed, closer, wider"
+      },
+      "met": {
+        "procedure": {
+          "steps": [
+            "aim",
+            "zoom"
+          ],
+          "by": "first-assistant",
+          "gte": 1
+        }
+      },
+      "scoredWhen": {
+        "not": {
+          "procedure": {
+            "steps": [
+              "aim",
+              "zoom"
+            ],
+            "by": "second-assistant",
+            "gte": 1
+          }
+        }
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-fa-camera-kept",
+      "domain": "communication",
+      "weight": 2,
+      "text": {
+        "zh-CN": "一直扶着镜头：术者没有自己去调镜头",
+        "en": "The camera kept: the surgeon never had to work it"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "first-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "operator",
+              "lte": 0
+            }
+          }
+        ]
+      },
+      "scoredWhen": {
+        "not": {
+          "procedure": {
+            "steps": [
+              "aim",
+              "zoom"
+            ],
+            "by": "second-assistant",
+            "gte": 1
+          }
+        }
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-fa-traction",
+      "domain": "management",
+      "weight": 3,
+      "text": {
+        "zh-CN": "接过 B 孔抓钳并维持牵引显露",
+        "en": "Took the grasper in port B and held the traction"
+      },
+      "met": {
+        "procedure": {
+          "steps": "retract",
+          "by": "first-assistant",
+          "gte": 1
+        }
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-fa-gentle",
+      "domain": "safety",
+      "weight": 2,
+      "text": {
+        "zh-CN": "牵拉力度适当，胆囊未撕破",
+        "en": "Gentle traction, gallbladder not torn"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": "retract",
+              "by": "first-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "unsafe": "excessive-traction",
+                "by": "first-assistant"
+              }
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "injury": "perforation",
+                "by": "first-assistant"
+              }
+            }
+          }
+        ]
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-camera",
+      "domain": "management",
+      "weight": 4,
+      "text": {
+        "zh-CN": "按术者的要求扶镜：镜头对准、推近、拉远",
+        "en": "The camera worked as the surgeon asked: aimed, closer, wider"
+      },
+      "met": {
+        "procedure": {
+          "steps": [
+            "aim",
+            "zoom"
+          ],
+          "by": "second-assistant",
+          "gte": 1
+        }
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-camera-kept",
+      "domain": "communication",
+      "weight": 2,
+      "text": {
+        "zh-CN": "一直扶着镜头：术者没有自己去调镜头",
+        "en": "The camera kept: the surgeon never had to work it"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "operator",
+              "lte": 0
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-in-view",
+      "domain": "efficiency",
+      "weight": 2,
+      "text": {
+        "zh-CN": "镜头跟着术者的操作：偏离视野的步骤不超过 3 步",
+        "en": "The camera followed the work: no more than 3 steps off the picture"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "counter": "offView",
+              "lte": 3
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-in-frame",
+      "domain": "safety",
+      "weight": 1,
+      "text": {
+        "zh-CN": "推近时没有在画面外操作",
+        "en": "No step out of frame in a close view"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "unsafe": "out-of-frame"
+              }
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-scope-kept",
+      "domain": "safety",
+      "weight": 1,
+      "text": {
+        "zh-CN": "出血未控制时没有撤出腹腔镜",
+        "en": "The laparoscope not withdrawn while a bleed was uncontrolled"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "unsafe": "scope-withdrawn-in-bleeding",
+                "by": "second-assistant"
+              }
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sn-passes",
+      "domain": "management",
+      "weight": 5,
+      "text": {
+        "zh-CN": "按术者的要求递器械",
+        "en": "Instruments passed as the surgeon asked"
+      },
+      "met": {
+        "procedure": {
+          "steps": "pass",
+          "by": "scrub-nurse",
+          "gte": 1
+        }
+      },
+      "seats": [
+        "scrub-nurse"
+      ]
+    },
+    {
+      "id": "r-sn-count",
+      "domain": "safety",
+      "weight": 5,
+      "text": {
+        "zh-CN": "亲自清点纱布，清点相符或复点相符",
+        "en": "The swabs counted by the scrub nurse: correct, or reconciled after a recount"
+      },
+      "met": {
+        "count": {
+          "by": "scrub-nurse",
+          "status": [
+            "correct",
+            "reconciled"
+          ]
+        }
+      },
+      "seats": [
+        "scrub-nurse"
+      ]
     }
   ],
   "npcs": [
@@ -7728,9 +8065,35 @@
         ]
       },
       {
+        "staff": "or-7-assistant",
+        "duties": [
+          "assist"
+        ]
+      },
+      {
         "staff": "surgeon",
         "duties": [
           "surgeon"
+        ],
+        "standIn": "or-7-surgeon"
+      }
+    ],
+    "lineups": [
+      {
+        "id": "three-surgeons",
+        "name": {
+          "zh-CN": "三名医生：二助扶镜",
+          "en": "Three surgeons: a second assistant holds the camera"
+        },
+        "provenance": "authored",
+        "members": [
+          {
+            "staff": "or-7-camera",
+            "duties": [
+              "assist"
+            ],
+            "position": "second-assistant"
+          }
         ]
       }
     ],
@@ -7743,8 +8106,8 @@
       }
     ],
     "note": {
-      "zh-CN": "团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。",
-      "en": "Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps."
+      "zh-CN": "原病例报告记载术者和一名助手（森医生的岗位）；人员姓名、主刀同事伊藤医生、三名医生配置中的二助奥卡福医生和顶班同事都是编写的教学人员。团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。",
+      "en": "The case report describes the operating surgeon and one assistant (Dr Mori's place); the names, the stand-in surgeon Dr Ito, the second assistant of the three-surgeon line-up Dr Okafor and the relief colleague are authored teaching staff. Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps."
     },
     "scenarios": [
       {
@@ -7780,8 +8143,8 @@
           "en": "Scrub nurse on a break, a colleague from next door"
         },
         "summary": {
-          "zh-CN": "同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她要先走进7号手术间，再找持针器并递交。",
-          "en": "The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who has to walk into OR 7, find the needle holder and hand it over."
+          "zh-CN": "同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她接替洗手护士的工作（器械台和清点），要先走进7号手术间，再找持针器并递交。",
+          "en": "The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who takes over the scrub nurse's work (the instruments and the count): she has to walk into OR 7, find the needle holder and hand it over."
         },
         "provenance": "authored",
         "needs": [
@@ -7802,7 +8165,8 @@
           {
             "staff": "or-6.scrub-nurse",
             "duties": [
-              "instruments"
+              "instruments",
+              "count"
             ]
           }
         ],

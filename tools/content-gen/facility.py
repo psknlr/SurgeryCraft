@@ -297,22 +297,26 @@ def or_sign(zh, en, color):
     return {"text": L(zh, en), "color": color}
 
 
-# Each OR's team by name (template staff: scrub-nurse, circulating-nurse, anaesthetist) — an international team.
+# Each OR's team by name (template staff: scrub-nurse, circulating-nurse, anaesthetist; in the thoracic theatre also
+# surgeon, first-assistant, second-assistant) — an international team.
 OR_TEAMS = {
     "or-7": (("林护士（洗手）", "Nurse Lim (scrub)"), ("阿伊莎护士（巡回）", "Nurse Aisyah (circulating)"), ("田中医生（麻醉）", "Dr Tanaka (anaesthesia)")),
     "or-1": (("穆勒护士（洗手）", "Nurse Müller (scrub)"), ("皮莱护士（巡回）", "Nurse Pillai (circulating)"), ("佐藤医生（麻醉）", "Dr Sato (anaesthesia)")),
     "or-2": (("陈护士（洗手）", "Nurse Tan (scrub)"), ("法蒂玛护士（巡回）", "Nurse Fatimah (circulating)"), ("安德森医生（麻醉）", "Dr Andersen (anaesthesia)")),
     "or-3": (("山本护士（洗手）", "Nurse Yamamoto (scrub)"), ("洛朗护士（巡回）", "Nurse Laurent (circulating)"), ("库马尔医生（麻醉）", "Dr Kumar (anaesthesia)")),
     "or-4": (("吴护士（洗手）", "Nurse Ng (scrub)"), ("罗西护士（巡回）", "Nurse Rossi (circulating)"), ("施密特医生（麻醉）", "Dr Schmidt (anaesthesia)")),
-    "or-5": (("黄护士（洗手）", "Nurse Wong (scrub)"), ("奥康纳护士（巡回）", "Nurse O'Connor (circulating)"), ("铃木医生（麻醉）", "Dr Suzuki (anaesthesia)")),
+    "or-5": (("黄护士（洗手）", "Nurse Wong (scrub)"), ("奥康纳护士（巡回）", "Nurse O'Connor (circulating)"), ("铃木医生（麻醉）", "Dr Suzuki (anaesthesia)"),
+             ("桥本医生（主刀）", "Dr Hashimoto (surgeon)"), ("诺瓦克医生（一助）", "Dr Novak (first assistant)"), ("门萨医生（二助）", "Dr Mensah (second assistant)")),
     "or-6": (("拉曼护士（洗手）", "Nurse Rahman (scrub)"), ("范德贝格护士（巡回）", "Nurse van den Berg (circulating)"), ("李医生（麻醉）", "Dr Lee (anaesthesia)")),
     "or-8": (("高桥护士（洗手）", "Nurse Takahashi (scrub)"), ("加西亚护士（巡回）", "Nurse García (circulating)"), ("梅农医生（麻醉）", "Dr Menon (anaesthesia)")),
 }
 
 
+TEAM_POSTS = ("scrub-nurse", "circulating-nurse", "anaesthetist", "surgeon", "first-assistant", "second-assistant")
+
+
 def or_team_names(or_id):
-    scrub, circ, anaes = OR_TEAMS[or_id]
-    return {"staff": {"scrub-nurse": {"name": L(*scrub)}, "circulating-nurse": {"name": L(*circ)}, "anaesthetist": {"name": L(*anaes)}}}
+    return {"staff": {post: {"name": L(*name)} for post, name in zip(TEAM_POSTS, OR_TEAMS[or_id])}}
 
 
 # OR 7 first: the first slot accepting the operating-room setting is where a case starts
@@ -377,6 +381,14 @@ inst("clean-lift-l1", "elevator-cabin", -6, -6, 90, overrides={"name": L("洁净
 # standing by the scrub bay until then — the walk to the table is part of taking over
 staff("or-7-assistant", "attending", L("森医生（助手）", "Dr Mori (assistant surgeon)"), "or-7", 6.5 + 1.2, 2.5 + 3.2, 180,
       L("今天我当助手——需要我拉哪里就说，我来维持牵引。", "I'm assisting today — tell me what to hold and I'll keep the traction."), position="assistant-surgeon")
+# OR 7's other surgeons (Case 126 2.7.0): Dr Ito operates while the learner takes a place in the team (the team's
+# stand-in surgeon), Dr Okafor holds the camera when three surgeons are at the table (the case's line-up). Both wait
+# scrubbed by the scrub door (east wall, z +3.1), in the pocket by the south wall: off the clinical island, out of the
+# way from the doors to the table
+staff("or-7-surgeon", "attending", L("伊藤医生（主刀）", "Dr Ito (surgeon)"), "or-7", 6.5 + 2.75, 2.5 + 3.75, 180,
+      L("我是伊藤，普外科。今天你若当助手或洗手护士，就由我主刀。", "I'm Ito, general surgery. If you're assisting or scrubbing today, I'll operate."), position="surgeon")
+staff("or-7-camera", "attending", L("奥卡福医生（二助）", "Dr Okafor (second assistant)"), "or-7", 6.5 + 3.25, 2.5 + 3.75, 180,
+      L("我是奥卡福。三个人上台的时候，我当二助扶镜。", "I'm Okafor. When there are three of us at the table, I'm second assistant on the camera."), position="second-assistant")
 P("or-7-infant-warmer", "sc-infant-warmer", 6.5 - 3.6, 2.5 + 0.45, 90, "or-7", L("新生儿复苏辐射台", "Neonatal resuscitation warmer"))
 P("or-7-cell-salvage", "sc-cell-salvage", 6.5 - 0.1, 2.5 + 3.0, 180, "or-7", L("术中自体血回收", "Cell salvage"))
 # OR 7's swabs in use, one by one on the Mayo tray (Case 126's team keeps the count item by item)
@@ -551,7 +563,10 @@ inst("l0-sim-or", "sc-or-thoracic", -16.5, -8.5, 90, L0, {
     "name": L("高仿真模拟手术室（胸腔镜模拟训练）", "High-fidelity simulation OR (thoracoscopy training)"),
     "staff": {"scrub-nurse": {"name": L("模拟教学护士（洗手）", "Sim faculty nurse (scrub)")},
               "circulating-nurse": {"name": L("模拟教学护士（巡回）", "Sim faculty nurse (circulating)")},
-              "anaesthetist": {"name": L("模拟教学麻醉医生", "Sim faculty anaesthetist")}},
+              "anaesthetist": {"name": L("模拟教学麻醉医生", "Sim faculty anaesthetist")},
+              "surgeon": {"name": L("模拟教学医生（主刀）", "Sim faculty surgeon (operating)")},
+              "first-assistant": {"name": L("模拟教学医生（一助）", "Sim faculty surgeon (first assistant)")},
+              "second-assistant": {"name": L("模拟教学医生（二助）", "Sim faculty surgeon (second assistant)")}},
     "sign": {"text": L("模拟手术室 · 胸腔镜训练", "Simulation OR · thoracoscopy training"), "color": "#a397bc"},
     "omit": ["slot", "sterile", "table"],
 })
