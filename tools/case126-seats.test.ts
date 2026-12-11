@@ -8,10 +8,11 @@
  *   (a) the places offered and refused, said why: the operating surgeon's by default, the second assistant's only with
  *       three surgeons, the scrub nurse's not while she is on a break, none with an anatomical variant, none in clinical
  *       mode; the demonstration refused in a place;
- *   (b) the first assistant: joined at the operation while Dr Ito operates and Nurse Lim passes; the camera and port B's
- *       traction asked of the learner, dissection refused (NOT_AUTHORIZED, before any approval, in both languages);
- *       saved and resumed with the place, the holders and the camera; leaving the table drops both ports and Dr Ito goes
- *       on alone; closed with the count settled;
+ *   (b) the first assistant: joined at the operation while Dr Ito operates and Nurse Lim passes; the camera asked of the
+ *       learner, and port B's traction only once they hold the port and let it go (Dr Ito pulls port B himself: a
+ *       working port, docs/TEAM.md §4.5, 6.), dissection refused (NOT_AUTHORIZED, before any approval, in both
+ *       languages); saved and resumed with the place, the holders and the camera; leaving the table drops both ports
+ *       and Dr Ito goes on alone; closed with the count settled;
  *   (c) the second assistant (three surgeons): the camera taken and aimed on request — closer for the safety pause,
  *       wider after —; "wider" ignored, Dr Ito takes the camera back; a step off the camera's aim is counted (offView);
  *   (d) the scrub nurse: every instrument passed on request; the needle holder the circulating nurse asks for read back
@@ -19,14 +20,18 @@
  *   (e) delegation by control and by position, and a request to the team closing its loop in the surgeon's place;
  *   (f) the surgeon's place is the encounter as before: the same field with no place and with `seat: "surgeon"`, for the
  *       base anatomy and every variant;
- *   and each place's rubric items credit the place's own part: nothing for a learner who does nothing, all for one who
- *   does the part.
+ *   and each place's rubric items credit the place's own part: nothing for a learner who does nothing, every item scored
+ *   for one who does what the place is asked — with three surgeons nothing is asked of the first assistant on this path
+ *   and nothing in that place is scored; with a swab gone the scrub nurse's count cannot come out correct or reconciled
+ *   and is not scored.
  *
  * Where the engine as committed differs from the work package's wording (ClinicalCraft docs win), these tests follow the
  * engine: a request the learner leaves unanswered is asked twice, then "No — not now." and Dr Ito does it himself (A17);
  * once the learner has left the table nobody holds the ports, so Dr Ito works the camera and pulls port B again himself
  * without asking; his own steps on tissue wait for the camera on their region, so in a place offView stays 0 and only a
- * step off the camera's aim counts it.
+ * step off the camera's aim counts it; port B is a working port Dr Ito pulls himself and the reference has no assist port
+ * to hand on (TEAM.md §4.5, 6.), so the first assistant is never asked for a traction on this path and the work
+ * package's traction items for that place are not in the case.
  *
  * `tools/check.sh` copies this file into `<ClinicalCraft>/packages/agent/src/` for the run and removes it afterwards.
  * The repository root comes from $SURGERYCRAFT_ROOT.
@@ -208,15 +213,6 @@ async function idle(t: TestSession, o: { until?: (t: TestSession) => boolean; ro
   }
 }
 
-/** The first assistant's own part, as a learner who knows it plays it: port B taken once Dr Ito has set its traction up, and pulled. */
-async function takeB(t: TestSession): Promise<void> {
-  const p = t.session.state.procedure!;
-  if (past(5)(t) && p.ports.find((x) => x.site === "B")?.holder === undefined && !(p.stepsBy?.colleagues?.["or-7-assistant"]?.retract ?? 0)) {
-    expect(msgsOf(await step(t, { op: "hand-over", port: "B", to: "or-7-assistant" }), "error")).toEqual([]);
-    expect(msgsOf(await step(t, LATERAL), "error")).toEqual([]);
-  }
-}
-
 const said = (events: readonly AgentEvent[]) => [...msgsOf(events, "error").map((e) => e.message), ...msgsOf(events, "warning").map((w) => w.message)];
 
 describe("Case 126 in OR 7 · the learner's places in the care team", () => {
@@ -296,7 +292,7 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     }
   }, 120_000);
 
-  it("the first assistant (Dr Mori's place): joined at the operation while Dr Ito operates and Nurse Lim passes; the camera and port B's traction are asked of the learner, a request left unanswered asked again and then done by Dr Ito; dissection refused before any approval, in English and in Chinese; saved and resumed as it was; leaving the table drops both ports and Dr Ito goes on; closed with the count settled", async () => {
+  it("the first assistant (Dr Mori's place): joined at the operation while Dr Ito operates and Nurse Lim passes; the camera is asked of the learner, and port B's traction only once they hold the port and let it go; a request left unanswered asked again and then done by Dr Ito; dissection refused before any approval, in English and in Chinese; saved and resumed as it was; leaving the table drops both ports and Dr Ito goes on; closed with the count settled", async () => {
     const { caseDef } = await content();
     const t = await inPlace({ seat: "first-assistant", team: "needle-holder" });
     // joined at the operation: the learner's body is Dr Mori's place, Dr Mori stands by, Dr Ito operates
@@ -309,6 +305,8 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     const camera = toLearner(t).find((m) => m.kind === "request")!;
     expect(camera).toMatchObject({ from: ITO, about: { field: { op: "camera", port: "A" } }, text: { en: "The first assistant (you), take the camera, please.", "zh-CN": "第一助手（你），请扶镜。" } });
     expect(steps).toEqual([{ op: "hand-over", port: "A", to: "or-7-assistant" }]);
+    // port B is a working port Dr Ito pulls himself: its traction is not asked of the first assistant
+    expect(requests(t)).toEqual(["The first assistant (you), take the camera, please."]);
     // port B taken from Dr Ito with its traction, then let go: before his next dissection he asks the learner for it
     expect(said(await step(t, { op: "hand-over", port: "B", to: "or-7-assistant" }))).toEqual([]);
     expect(said(await step(t, { op: "release", structure: "gallbladder-infundibulum" }))).toEqual([]);
@@ -477,7 +475,9 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
         for (const [operation, extra] of [
           ["navigate", { goal: { kind: "interact", id: NEEDLE_HOLDER } }],
           ["pick_up", { targetId: NEEDLE_HOLDER }],
-          ["navigate", { goal: { kind: "interact", id: ITO } }],
+          // (within arm's reach of him where he stands at the table, as a hand-over needs: interacting with a person is
+          // talking range)
+          ["navigate", { goal: { kind: "entity", id: ITO, range: 1 } }],
           ["hand_over", { targetId: NEEDLE_HOLDER, parameters: { to: ITO } }],
           ["navigate", { goal: { kind: "interact", id: patientId(x) } }],
         ] as const) {
@@ -647,61 +647,82 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     await seated.session.close();
   }, 300_000);
 
-  it("each place's rubric items credit the place's own part: a learner who does nothing earns none of them, one who plays the place earns them all", async () => {
-    const FA = ["r-fa-camera", "r-fa-camera-kept", "r-fa-traction", "r-fa-gentle"];
+  it("each place's rubric items credit the place's own part: a learner who does nothing earns none of them, one who does what the place is asked earns every item scored in it; with three surgeons nothing is asked of the first assistant and nothing in that place is scored, and with a swab gone the scrub nurse's count is not scored", async () => {
+    const FA = ["r-fa-camera", "r-fa-camera-kept"];
     const SA = ["r-sa-camera", "r-sa-camera-kept", "r-sa-in-view", "r-sa-in-frame", "r-sa-scope-kept"];
     const SN = ["r-sn-passes", "r-sn-count"];
     const all = (ids: readonly string[], met: boolean, scored = true) => Object.fromEntries(ids.map((id) => [id, { met, scored }]));
-    // the first assistant: the camera as asked and port B's traction
+    const score = (t: TestSession) => assess(t.session.caseDef, t.session.state).score;
+    // the place's items are all its rubric: nothing the first assistant does in the field is listed for another place
+    expect(cached!.caseDef.rubric.filter((r) => r.seats?.includes("first-assistant")).map((r) => r.id)).toEqual(FA);
+    // the first assistant: the camera, as asked — nothing else is asked of the place (Dr Ito pulls port B himself)
     const fa = await inPlace({ seat: "first-assistant", team: "count-correct" });
-    await play(fa, { each: takeB });
+    await play(fa);
     seenThrough(fa);
+    const askedOf = toLearner(fa).filter((m) => m.kind === "request").map((m) => m.about.field?.op);
+    expect(askedOf.length).toBeGreaterThan(0);
+    expect(askedOf.filter((op) => !["camera", "aim", "zoom"].includes(op ?? "")), requests(fa).join(" | ")).toEqual([]);
+    expect(fa.session.state.procedure!.stepsBy?.colleagues?.["or-7-assistant"]?.retract ?? 0).toBe(0);
     expect(rubricOf(fa, FA)).toEqual(all(FA, true));
-    expect(assess(fa.session.caseDef, fa.session.state).score.percent).toBe(100);
+    expect(score(fa).percent).toBe(100);
     await fa.session.close();
     const faIdle = await inPlace({ seat: "first-assistant", team: "count-correct" });
     await idle(faIdle);
     seenThrough(faIdle);
     expect(rubricOf(faIdle, FA)).toEqual(all(FA, false));
-    expect(assess(faIdle.session.caseDef, faIdle.session.state).score.percent).toBe(0);
+    expect(score(faIdle).percent).toBe(0);
     await faIdle.session.close();
-    // with three surgeons the camera is the second assistant's: the first assistant's camera items are not scored there
+    // with three surgeons the camera is the second assistant's and the reference has no assist port to hand on: nothing
+    // is asked of the first assistant, and nothing in the place is scored (the engine reports 0 of 0)
     const fa3 = await inPlace({ seat: "first-assistant", lineup: "three-surgeons", team: "count-correct" });
-    await play(fa3, { each: takeB });
+    await play(fa3);
     seenThrough(fa3);
-    expect(rubricOf(fa3, FA)).toEqual({ ...all(["r-fa-camera", "r-fa-camera-kept"], false, false), ...all(["r-fa-traction", "r-fa-gentle"], true) });
+    expect(requests(fa3)).toEqual([]);
+    expect(rubricOf(fa3, FA)).toEqual(all(FA, false, false));
+    expect(score(fa3)).toMatchObject({ earned: 0, possible: 0 });
     await fa3.session.close();
     // the second assistant: the camera as asked
     const sa = await inPlace({ seat: "second-assistant", lineup: "three-surgeons", team: "count-correct" });
     await play(sa);
     expect(rubricOf(sa, SA)).toEqual(all(SA, true));
-    expect(assess(sa.session.caseDef, sa.session.state).score.percent).toBe(100);
+    expect(score(sa).percent).toBe(100);
     await sa.session.close();
     const saIdle = await inPlace({ seat: "second-assistant", lineup: "three-surgeons", team: "count-correct" });
     await idle(saIdle);
     seenThrough(saIdle);
     expect(rubricOf(saIdle, SA)).toEqual(all(SA, false));
     await saIdle.session.close();
-    // the scrub nurse: the passes and the count — doing nothing, nothing goes in, and nothing is credited
-    const sn = await inPlace({ seat: "scrub-nurse", team: "count-correct" });
-    let counted = false;
-    await play(sn, {
-      each: async (x) => {
-        if (!counted && toLearner(x).some((m) => m.kind === "request" && m.about.item === "sc-gauze-swab")) {
-          counted = true;
+    // the scrub nurse: the passes and the count, said by the learner each time it is asked of them
+    const counting = () => {
+      const answered = new Set<string>();
+      return async (x: TestSession) => {
+        for (const m of toLearner(x).filter((q) => q.kind === "request" && q.about.item === "sc-gauze-swab" && !answered.has(q.id))) {
+          answered.add(m.id);
           expect(said(await x.session.run({ type: "team", action: "count" }))).toEqual([]);
         }
-      },
-    });
+      };
+    };
+    const sn = await inPlace({ seat: "scrub-nurse", team: "count-correct" });
+    await play(sn, { each: counting() });
     seenThrough(sn);
     expect(rubricOf(sn, SN)).toEqual(all(SN, true));
-    expect(assess(sn.session.caseDef, sn.session.state).score.percent).toBe(100);
+    expect(score(sn).percent).toBe(100);
     await sn.session.close();
+    // a swab gone from the room: counted by the learner, still one short after the search — escalated, never correct or
+    // reconciled —, so the count item is not scored; the passes are
+    const gone = await inPlace({ seat: "scrub-nurse", team: "swab-gone" });
+    await play(gone, { each: counting() });
+    seenThrough(gone);
+    expect(gone.session.state.count!.entries.some((e) => e.op === "escalate")).toBe(true);
+    expect(closingCount(gone).some((c) => c.staff === "or-7.scrub-nurse")).toBe(true);
+    expect(rubricOf(gone, SN)).toEqual({ "r-sn-passes": { met: true, scored: true }, "r-sn-count": { met: false, scored: false } });
+    expect(score(gone).percent).toBe(100);
+    await gone.session.close();
     const snIdle = await inPlace({ seat: "scrub-nurse", team: "count-correct" });
     await idle(snIdle, { rounds: 60 });
     expect(snIdle.session.state.procedure?.closed ?? false).toBe(false);
     expect(toLearner(snIdle).at(-1)!.text).toEqual({ en: "I'm waiting for the laparoscope to be passed.", "zh-CN": "我在等递腹腔镜。" });
     expect(rubricOf(snIdle, SN)).toEqual(all(SN, false));
     await snIdle.session.close();
-  }, 300_000);
+  }, 420_000);
 });

@@ -22,10 +22,11 @@ WHO board and the score in agreement. **2.6.0** meets ClinicalCraft's content st
 with no warning): no key is cued by its length, the patient answers in character (what the report does not record he
 is not sure of), no decision waits on a question the report cannot answer, and the utterance corpus is paraphrases a
 learner would type. **2.7.0** offers places in the care team, in in-world mode: besides operating, the learner may
-take the first assistant's place (the camera and the traction), the scrub nurse's (the passes and the count) or, with
-three surgeons at the table, the second assistant's (the camera), while Dr Ito, a surgeon of OR 7, operates along the
-reference path and asks the learner for their part; each place has rubric items that credit its own part only. See
-[docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still owed.
+take the first assistant's place (the camera, with two surgeons as reported), the scrub nurse's (the passes and the
+count) or, with three surgeons at the table, the second assistant's (the camera), while Dr Ito, a surgeon of OR 7,
+operates along the reference path and asks the learner for their part; each place has rubric items that credit its own
+part only. See [docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still
+owed.
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:

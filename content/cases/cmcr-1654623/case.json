@@ -4100,64 +4100,6 @@
       ]
     },
     {
-      "id": "r-fa-traction",
-      "domain": "management",
-      "weight": 3,
-      "text": {
-        "zh-CN": "接过 B 孔抓钳并维持牵引显露",
-        "en": "Took the grasper in port B and held the traction"
-      },
-      "met": {
-        "procedure": {
-          "steps": "retract",
-          "by": "first-assistant",
-          "gte": 1
-        }
-      },
-      "seats": [
-        "first-assistant"
-      ]
-    },
-    {
-      "id": "r-fa-gentle",
-      "domain": "safety",
-      "weight": 2,
-      "text": {
-        "zh-CN": "牵拉力度适当，胆囊未撕破",
-        "en": "Gentle traction, gallbladder not torn"
-      },
-      "met": {
-        "all": [
-          {
-            "procedure": {
-              "steps": "retract",
-              "by": "first-assistant",
-              "gte": 1
-            }
-          },
-          {
-            "not": {
-              "procedure": {
-                "unsafe": "excessive-traction",
-                "by": "first-assistant"
-              }
-            }
-          },
-          {
-            "not": {
-              "procedure": {
-                "injury": "perforation",
-                "by": "first-assistant"
-              }
-            }
-          }
-        ]
-      },
-      "seats": [
-        "first-assistant"
-      ]
-    },
-    {
       "id": "r-sa-camera",
       "domain": "management",
       "weight": 4,
@@ -4348,6 +4290,17 @@
             "correct",
             "reconciled"
           ]
+        }
+      },
+      "scoredWhen": {
+        "not": {
+          "count": {
+            "status": [
+              "unresolved",
+              "excluded"
+            ],
+            "by": "scrub-nurse"
+          }
         }
       },
       "seats": [

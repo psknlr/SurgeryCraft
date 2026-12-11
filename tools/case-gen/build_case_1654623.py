@@ -849,7 +849,7 @@ VARIANT_IDS = [v['id'] for v in case['procedure']['variants']]
 # right colleague and checks the result with her own eyes; the scrub nurse reads a request back, finds the
 # instrument, brings it and hands it over. A scenario sets up only the conditions (a need, a colleague on a break,
 # an instrument somewhere else) and never the steps; it is chosen at start (`start {team}`) and hidden from the team.
-# 2.7.0, the places (ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.1): the team is the reported two-surgeon
+# 2.7.0, the places (ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.2): the team is the reported two-surgeon
 # line-up — the surgeon and one assistant, Dr Mori (his duty `assist` makes him the first assistant, who also holds the
 # camera while no second assistant is present) — and the surgeon names a stand-in, Dr Ito, who operates along the
 # reference path while the learner takes another place: the first assistant's, the scrub nurse's, or, with the
@@ -868,8 +868,9 @@ case['team'] = dict(
              dict(staff='or-7.anaesthetist', duties=['anaesthesia']),
              dict(staff='or-7-assistant', duties=['assist']),
              dict(staff='surgeon', duties=['surgeon'], standIn='or-7-surgeon')],
-    # the second assistant joins for one encounter (`start {lineup}`): the camera is then his, the first assistant
-    # keeps the traction
+    # the second assistant joins for one encounter (`start {lineup}`): the camera is then his. The reference pulls port B
+    # (a working port, no assist port on its plan) itself, so on this path nothing is asked of the first assistant then
+    # (ClinicalCraft docs/TEAM.md §4.5, 6.)
     lineups=[dict(id='three-surgeons', name=L('三名医生：二助扶镜', 'Three surgeons: a second assistant holds the camera'), provenance='authored',
                   members=[dict(staff='or-7-camera', duties=['assist'], position='second-assistant')])],
     # who takes over the anaesthetic if Dr Tanaka has to leave during the case: the duty consultant anaesthetist
@@ -1078,16 +1079,18 @@ CAMERA = ['aim', 'zoom']
 FA, SA, SN = 'first-assistant', 'second-assistant', 'scrub-nurse'
 # the first assistant holds the camera only while no second assistant works it (the two-surgeon line-up)
 FA_ON_CAMERA = {'not': own(CAMERA, SA)}
+# a swab truly gone (the count escalated: open, or a retained swab excluded by a scan) leaves the scrub nurse no count
+# that can come out correct or reconciled: once they counted, the count item is not scored
+SWAB_GONE = {'count': {'status': ['unresolved', 'excluded'], 'by': SN}}
 case['rubric'] += [
-    # the first assistant (the reported two-surgeon line-up: Dr Mori's place — the camera, and port B's traction)
+    # the first assistant (the reported two-surgeon line-up: Dr Mori's place — the camera). The reference pulls port B
+    # itself (a working port: ClinicalCraft docs/TEAM.md §4.5, 6.), so a traction is asked of the first assistant only
+    # after they took port B and let it go — no part of the place to credit; with three surgeons nothing is asked of
+    # them on this path, and nothing in the place is scored
     seat_item('r-fa-camera', FA, 'management', 3, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
               own(CAMERA, FA), scored=FA_ON_CAMERA),
     seat_item('r-fa-camera-kept', FA, 'communication', 2, '一直扶着镜头：术者没有自己去调镜头', 'The camera kept: the surgeon never had to work it',
               {'all': [own(CAMERA, FA), P(steps=CAMERA, by='operator', lte=0)]}, scored=FA_ON_CAMERA),
-    seat_item('r-fa-traction', FA, 'management', 3, '接过 B 孔抓钳并维持牵引显露', 'Took the grasper in port B and held the traction',
-              own('retract', FA)),
-    seat_item('r-fa-gentle', FA, 'safety', 2, '牵拉力度适当，胆囊未撕破', 'Gentle traction, gallbladder not torn',
-              {'all': [own('retract', FA), {'not': P(unsafe='excessive-traction', by=FA)}, {'not': P(injury='perforation', by=FA)}]}),
     # the second assistant (the three-surgeon line-up: Dr Okafor's place — the camera)
     seat_item('r-sa-camera', SA, 'management', 4, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
               own(CAMERA, SA)),
@@ -1103,7 +1106,7 @@ case['rubric'] += [
     seat_item('r-sn-passes', SN, 'management', 5, '按术者的要求递器械', 'Instruments passed as the surgeon asked',
               own('pass', SN)),
     seat_item('r-sn-count', SN, 'safety', 5, '亲自清点纱布，清点相符或复点相符', 'The swabs counted by the scrub nurse: correct, or reconciled after a recount',
-              {'count': {'by': SN, 'status': ['correct', 'reconciled']}}),
+              {'count': {'by': SN, 'status': ['correct', 'reconciled']}}, scored={'not': SWAB_GONE}),
 ]
 
 case['safetyGates'] = [

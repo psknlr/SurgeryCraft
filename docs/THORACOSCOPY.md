@@ -24,7 +24,7 @@ displays on their booms, all on one camera; lung isolation and the airway trolle
 | Devices | lung-isolation cart (double-lumen tubes, bronchoscope), lateral-positioning aids, chest drainage unit |
 | Training station | a patient simulator in the lateral position — one of the world's own figures, drawn as its people are — on which the three incisions of the standardized three-port anterior approach are made; 17 steps from the position check to the closure, and what is drawn of it follows each one: under a blanket, then draped and on one lung; the marks, the ports, the scope, the lung held, the specimen, the drain, the dressings; the monitor dark or showing the picture |
 | Rules | the tube confirmed before turning and again after; no port before the time-out and the lung down; no picture before the white balance; energy with smoke evacuation; the drain primed, connected, and on its seal before the lung is re-expanded; each theatre operation by its control — the surgeon's, the camera's, the scrub nurse's, the circulating nurse's, the anaesthetist's |
-| Team | OR 5 and the simulation OR: a scrub and a circulating nurse, an anaesthetist, and three surgeons — the operating surgeon, the first and the second assistant — waiting scrubbed by the scrub door |
+| Team | OR 5 and the simulation OR: a scrub and a circulating nurse, an anaesthetist, and three surgeons — the operating surgeon, the first and the second assistant — waiting scrubbed against the wall by the positioning aids, out of every doorway |
 | Skill | `impf_thoracoscopy_setup`: tower on and white-balanced, smoke evacuator on, drainage unit primed |
 | Checked by | `tools/thoracoscopy.test.ts` (11 tests), the gate and navigation tests, `tools/skills.test.ts`, `tools/figure-fit.mts --check`, the station's model against its looks (`assets inspect --type`) — all run by `tools/check.sh` |
 
@@ -50,12 +50,12 @@ IMPF 外科医院新增了胸腔镜（VATS）肺手术所需的全部内容：**
   在胸腔内时，床头显示器才显示画面。无论是学员、同事还是智能体推进步骤，用的都是同一个操作，画面跟随训练台
   在世界中的状态——以后由大模型驱动的团队成员或带教老师介入时也一样。
 * **手术团队与分工权限**：5 号手术间和模拟手术室除洗手护士、巡回护士和麻醉医生外，还各有三名手术医生
-  （主刀医生、第一助手、第二助手），刷好手在刷手门旁的墙边待命。手术间的操作按分工权限进行：置入套管、
-  切割缝合器击发、分离和取标本由主刀医生（主刀操作）；入镜探查由主刀医生或扶镜的助手（扶镜：有第二助手时
-  由第二助手扶镜，否则由第一助手扶镜）；肺钳牵开由手术医生（牵引显露）；装钉仓由洗手护士（器械台）；胸腔镜塔
-  和烟雾排除器的开关、引流装置的预充和连接由巡回护士（设备）；插管定位、单肺通气和膨肺由麻醉医生（麻醉）。
-  其他岗位的人去做会被拒绝，并说明由谁负责。学员不担任岗位时拥有全部分工权限，训练台的 17 个步骤一个人就能
-  做完——没有哪一步需要第二个人。
+  （主刀医生、第一助手、第二助手），刷好手靠体位用具车两侧的墙边、面向手术台待命——不在门口，也不挡墙上
+  设备和走向设备的路。手术间的操作按分工权限进行：置入套管、切割缝合器击发、分离和取标本由主刀医生（主刀
+  操作）；入镜探查由主刀医生或第二助手（扶镜；第一助手只有在病例的手术团队里、且台上没有第二助手时才扶镜）；
+  肺钳牵开由手术医生（牵引显露）；装钉仓由洗手护士（器械台）；胸腔镜塔和烟雾排除器的开关、引流装置的预充和
+  连接由巡回护士（设备）；插管定位、单肺通气和膨肺由麻醉医生（麻醉）。其他岗位的人去做会被拒绝，并说明由谁
+  负责。学员不担任岗位时拥有全部分工权限，训练台的 17 个步骤一个人就能做完——没有哪一步需要第二个人。
 * 参考用的手术画面、器械和手术室图片只用于建模和绘制时对照，**没有任何一张收入本仓库**。
 * 尚未包含胸腔镜手术的临床病例；病例中的卧位患者仍画成仰卧（侧卧位目前只画在训练台的模拟人身上）；
   训练台旁没有画出术者——操作的人是学员自己。详见[局限](#9-limits)。
@@ -91,10 +91,11 @@ added or moved:
 * the **lateral-positioning aids** on their trolley at the west wall;
 * the **chest drainage unit** on the floor at the foot of the table;
 * three **posts for the surgeons** — the operating surgeon, the first and the second assistant —
-  by the south wall beside the scrub door, off the clinical island and out of the way to the
-  table, where they wait scrubbed; at the table the four sterile bodies (the three surgeons and
-  the scrub nurse) each find a place of their own within reach of the patient
-  (`tools/navcheck.test.ts`).
+  against the west wall on either side of the positioning aids' trolley, facing the table, where
+  they wait scrubbed: off the clinical island, out of every doorway, clear of the wall devices the
+  learner works and of the way to them, and a name tag's width apart; at the table the four sterile
+  bodies (the three surgeons and the scrub nurse) each find a place of their own within reach of the
+  patient (`tools/navcheck.test.ts`).
 
 ![The two sterile tables](img/thoracoscopy-instruments.jpg)
 *The scrub nurse between the two tables: on the left the thoracoscopy table — stapler,
@@ -326,7 +327,8 @@ count done — and by the step's control (the last column above): the learner at
 without a place holds every control; a colleague, by their position's controls — the faculty
 nurse checks the position and the faculty anaesthetist lets the lung down, the faculty second
 assistant looks round with the scope while the first assistant does not (the camera is the
-second assistant's when one is present), the faculty scrub nurse loads a reload but neither
+second assistant's: a first assistant holds it only as a member of a case's care team with no
+second assistant at the table), the faculty scrub nurse loads a reload but neither
 fires the stapler nor divides, and the anaesthetist does not divide (`tools/thoracoscopy.test.ts`,
 the refusals word for word in both languages); an agent through `interact_object`, as the
 learner. The world records the state, and every scene follows it (ClinicalCraft docs/EMBODIED.md
@@ -440,8 +442,9 @@ tools/check.sh ../ClinicalCraft
   what the pinned ClinicalCraft's figure kit says the body is.
 * `tools/orflow.test.ts` — every gate in OR 5 and the simulation OR is met only by its own
   room's device; `tools/navcheck.test.ts` — everything interactive can be reached, the
-  surgeons' posts too, and the operating surgeon, both assistants and the scrub nurse each find
-  a place within reach of the patient at the table.
+  surgeons' posts too, and they keep clear of the doorways, of the wall devices the learner
+  works and of the way to them, and of each other; the operating surgeon, both assistants and
+  the scrub nurse each find a place within reach of the patient at the table.
 * `tools/skills.test.ts` — `impf_thoracoscopy_setup` in OR 5 and in the simulation OR, and
   never in the theatre next door.
 * every model against its catalog reference (licence, hash, size against the footprint; the

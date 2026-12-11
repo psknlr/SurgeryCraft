@@ -3,17 +3,19 @@
  * world model. `tools/check.sh` copies this file into `<ClinicalCraft>/packages/world/src/` for the run and
  * removes it afterwards (ClinicalCraft's vitest only includes `packages/*\/src/**`).
  *
- * The theatre teams' posts (the operating surgeon, the first and second assistants, by the wall of OR 5 and the
- * simulation OR, by the scrub bay in OR 7) are reachable, and the four sterile bodies of a full team — the surgeon,
- * both assistants and the scrub nurse — find places of their own within the operate range of OR 7's and OR 5's tables
- * (ClinicalCraft docs/EMBODIED.md §8.5: within 1.5 m of the patient, no body on another's place).
+ * The theatre teams' posts (the operating surgeon, the first and second assistants, against the west wall of OR 5 and
+ * OR 7, the south wall of the simulation OR) are reachable and keep clear — out of every doorway, away from the wall
+ * devices the learner works and from their approach, a name tag's width from every other post in the room —, and the
+ * four sterile bodies of a full team — the surgeon, both assistants and the scrub nurse — find places of their own
+ * within the operate range of OR 7's and OR 5's tables (ClinicalCraft docs/EMBODIED.md §8.5: within 1.5 m of the
+ * patient, no body on another's place).
  *
  * The pack directory comes from $SURGERYCRAFT_CONTENT.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { compileFacility, parseCase, parseCatalog, parseFacility, parseRoomTemplate, type FacilityDefinition, type RoomTemplate } from "@clinicalcraft/core";
-import { buildCollisionModel } from "./collision.js";
+import { buildCollisionModel, staffBodyBox } from "./collision.js";
 import type { NavGoal, NavPlan, Pose } from "./contracts.js";
 import { GridAStarBackend } from "./nav/backend.js";
 import { distanceToArea, footprintArea } from "./raster.js";
@@ -58,7 +60,7 @@ const world = (slotId = F.patientSlots[0].id) => {
   const spawn: Pose = { x: F.spawn.x, y: 0, z: F.spawn.z, yaw: 0, pitch: 0, level: "L0" };
   const plan = (goal: NavGoal, opts: { from?: Pose; role?: Role; accessibleOnly?: boolean; occupied?: { level: string; x: number; z: number }[] } = {}) =>
     backend.plan({ actorId: "actor:clinician", from: opts.from ?? spawn, goal, role: opts.role ?? "clinician", ...(opts.accessibleOnly ? { accessibleOnly: true } : {}), ...(opts.occupied ? { occupied: opts.occupied } : {}) });
-  return { registry, plan };
+  return { registry, plan, collision };
 };
 const ok = (p: NavPlan) => {
   if (!p.ok) throw new Error(`${p.code}: ${p.message} ${JSON.stringify(p.details ?? {})}`);
@@ -107,6 +109,74 @@ describe("IMPF Surgery Hospital", () => {
       const target = id.startsWith("l0-sim-or") ? "eq:l0-sim-vats-trainer" : "patient";
       ok((id.startsWith("or-5") ? world("or-5.slot") : w).plan({ kind: "interact", id: target }, { from, role: "attending" }));
     }
+  });
+
+  it("the surgeons' posts keep clear: out of every doorway, away from the wall devices the learner works and their approach, and a name tag's width from every other post in the room", () => {
+    const rooms: [string, string, string[]][] = [
+      ["or-7", "or-7.slot", ["or-7-surgeon", "or-7-camera"]],
+      ["or-5", "or-5.slot", ["or-5.surgeon", "or-5.first-assistant", "or-5.second-assistant"]],
+      ["l0-sim-or", "or-7.slot", ["l0-sim-or.surgeon", "l0-sim-or.first-assistant", "l0-sim-or.second-assistant"]],
+    ];
+    // the wall devices the learner works or reads: the WHO board, the records terminal, the control panel, the count
+    // board, the RF wand, the hand rub, the PACS display — and, by the walls, every other device the learner works
+    // (the infant warmer, the drug and airway trolleys…)
+    const WALL = /\.(checklist|records|control-panel|count-board|rf-wand|sanitizer|pacs)$/u;
+    const overlaps = (a: { minX: number; maxX: number; minZ: number; maxZ: number }, b: typeof a) => a.minX < b.maxX && b.minX < a.maxX && a.minZ < b.maxZ && b.minZ < a.maxZ;
+    const toSegment = (x: number, z: number, a: { x: number; z: number }, b: { x: number; z: number }) => {
+      const dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz;
+      const t = l2 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / l2)) : 0;
+      return Math.hypot(x - a.x - t * dx, z - a.z - t * dz);
+    };
+    const bad: string[] = [];
+    for (const [roomId, slot, posts] of rooms) {
+      const here = world(slot);
+      const room = F.rooms.find((r) => r.id === roomId)!;
+      const level = here.registry.entity(`staff:${posts[0]}`)!.level;
+      const rect = { minX: room.rect.x - room.rect.w / 2, maxX: room.rect.x + room.rect.w / 2, minZ: room.rect.z - room.rect.d / 2, maxZ: room.rect.z + room.rect.d / 2 };
+      const doorways = here.collision.doors.filter((d) => d.level === level);
+      const devices = here.registry.ofKind("equipment").filter((e) => e.room === roomId && WALL.test(e.id));
+      expect(devices.length, roomId).toBeGreaterThanOrEqual(5);
+      const sideOf = (b: { minX: number; maxX: number; minZ: number; maxZ: number }) => {
+        const gaps = { w: b.minX - rect.minX, e: rect.maxX - b.maxX, n: b.minZ - rect.minZ, s: rect.maxZ - b.maxZ };
+        const side = (Object.keys(gaps) as (keyof typeof gaps)[]).reduce((m, k) => (gaps[k] < gaps[m] ? k : m));
+        return { side, gap: gaps[side] };
+      };
+      const others = here.registry
+        .ofKind("equipment")
+        .filter((e) => e.room === roomId && !WALL.test(e.id) && e.interaction !== "none" && e.portable !== "handheld" && e.footprint && e.footprint.w * e.footprint.d >= 0.03)
+        .filter((e) => sideOf(footprintArea(e)).gap <= 0.6);
+      // where the learner stands to work each wall device, coming in by each of the room's doors or from its middle
+      const inside = (x: number, z: number): Pose => ({ x: Math.min(Math.max(x, rect.minX + 0.7), rect.maxX - 0.7), y: 0, z: Math.min(Math.max(z, rect.minZ + 0.7), rect.maxZ - 0.7), yaw: 0, pitch: 0, level });
+      const starts = [...doorways.filter((d) => d.rooms.includes(roomId)).map((d) => inside(d.centre.x, d.centre.z)), inside(room.rect.x, room.rect.z)];
+      const stands = devices
+        .filter((e) => e.interaction !== "none")
+        .flatMap((e) => starts.map((from) => here.plan({ kind: "interact", id: e.id }, { from })).flatMap((p) => (p.ok ? [{ id: e.id, at: p.target, device: e.position }] : [])))
+        .filter((s, i, all) => all.findIndex((t) => t.id === s.id && t.at.x === s.at.x && t.at.z === s.at.z) === i);
+      expect(new Set(stands.map((s) => s.id)).size, roomId).toBeGreaterThanOrEqual(4);
+      // the face of each wall device: 1.6 m into the room (1 m for the other devices by the walls), 0.3 m beyond it on
+      // either side
+      const fronts = [...devices.map((e) => [e, 1.6] as const), ...others.map((e) => [e, 1] as const)].map(([e, depth]) => {
+        const b = footprintArea(e);
+        const { side } = sideOf(b);
+        const front = side === "n" ? { ...b, minX: b.minX - 0.3, maxX: b.maxX + 0.3, maxZ: b.maxZ + depth } : side === "s" ? { ...b, minX: b.minX - 0.3, maxX: b.maxX + 0.3, minZ: b.minZ - depth } : side === "w" ? { ...b, minZ: b.minZ - 0.3, maxZ: b.maxZ + 0.3, maxX: b.maxX + depth } : { ...b, minZ: b.minZ - 0.3, maxZ: b.maxZ + 0.3, minX: b.minX - depth };
+        return { id: e.id, front };
+      });
+      for (const id of posts) {
+        const post = F.staff.find((x) => x.id === id)!;
+        expect(post.room, id).toBe(roomId);
+        const body = staffBodyBox(post.x, post.z);
+        for (const d of doorways) if (overlaps(body, d.area)) bad.push(`${id} stands in the doorway of ${d.id}`);
+        for (const f of fronts) if (overlaps(body, f.front)) bad.push(`${id} stands before ${f.id}`);
+        for (const s of stands) {
+          if (Math.hypot(s.at.x - post.x, s.at.z - post.z) < 1.5) bad.push(`${id} stands 1.5 m or less from where one works ${s.id} (${s.at.x}, ${s.at.z})`);
+          else if (toSegment(post.x, post.z, s.at, s.device) < 0.55) bad.push(`${id} stands between ${s.id} and where one works it (${s.at.x}, ${s.at.z})`);
+        }
+        for (const other of F.staff.filter((x) => x.room === roomId && x.id !== id)) {
+          if (Math.hypot(other.x - post.x, other.z - post.z) < 1.5) bad.push(`${id} stands within 1.5 m of ${other.id}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
   });
 
   it("a full team fits at the table: the surgeon, both assistants and the scrub nurse each find a place of their own within the operate range, at OR 7 and at OR 5", () => {

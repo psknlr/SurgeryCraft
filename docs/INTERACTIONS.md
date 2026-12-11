@@ -39,9 +39,12 @@ and the colleague whose place the learner holds stands by. The team passes, coun
 | simulation OR (ground floor) | sim faculty nurse | sim faculty nurse | sim faculty anaesthetist | sim faculty surgeons: operating, first assistant, second assistant |
 
 The surgeons who joined with the positions (OR 7's Dr Ito and Dr Okafor, OR 5's and the simulation OR's three) wait
-scrubbed by the scrub door, off the clinical island and out of the way to the table; four sterile bodies — the operating
-surgeon, both assistants and the scrub nurse — find a place of their own within reach of the patient at OR 5's and
-OR 7's tables (tools/navcheck.test.ts).
+scrubbed against the west wall (the simulation OR's south wall: the room is turned a quarter), facing the table: off the
+clinical island, out of every doorway, clear of the wall devices the learner works (the WHO board, the records terminal,
+the control panel, the PACS display, the count board, the RF wand, the hand rub) and of the way to them, and a name
+tag's width (1.5 m) from every other post in the room; four sterile bodies — the operating surgeon, both assistants and
+the scrub nurse — find a place of their own within reach of the patient at OR 5's and OR 7's tables
+(tools/navcheck.test.ts).
 
 Talk to them by name (`@Nurse Lim`, or pick them in the conversation) or by position ("first assistant", "一助").
 Besides "pass me …" they do what ClinicalCraft colleagues do: monitor, ECG, IV access, fetch, give within scope, come,
@@ -56,7 +59,7 @@ position (a ward or recovery nurse, a physician, a porter) holds none.
 | position · 岗位 | controls · 分工权限 |
 |---|---|
 | operating surgeon · 主刀医生 | Operate · 主刀操作, Camera · 扶镜, Traction · 牵引显露, Suction · 吸引, Closure · 关闭切口 |
-| first assistant · 第一助手 ("assistant surgeon", Dr Mori's title, is its old name) | Traction · 牵引显露, Suction · 吸引 — and the Camera · 扶镜 while no second assistant is at the table |
+| first assistant · 第一助手 ("assistant surgeon", Dr Mori's title, is its old name) | Traction · 牵引显露, Suction · 吸引 — and the Camera · 扶镜 as a member of a case's care team in which no second assistant is at the table (Case 126 as reported); outside a case's team, never |
 | second assistant · 第二助手 | Camera · 扶镜, Traction · 牵引显露, Suction · 吸引 |
 | scrub nurse · 洗手护士 | Instrument table · 器械台, Count · 清点 |
 | circulating nurse · 巡回护士 | Count · 清点, Equipment · 设备 |
@@ -71,7 +74,7 @@ those who hold Traction (ClinicalCraft docs/EMBODIED.md §8.6). The pack's tags:
 | control | operations | done by (holds the control) |
 |---|---|---|
 | Operate · 主刀操作 | scalpel: incise; dissecting scissors: dissect; ESU pencil: cut; laparoscopy tower: start insufflation; thoracoport: place; endoscopic dissector: dissect; clip applier: apply a clip; ultrasonic shears: activate; endostapler: fire; specimen bag: retrieve; chest tube: place; the training station's operative steps (camera port, working ports, adhesions, hilum, vein, artery, bronchus, fissure, specimen, nodes, leak test, drain) | the operating surgeon |
-| Camera · 扶镜 | thoracoscope: insert; the training station: scope in and look round | the operating surgeon, the second assistant, or the first assistant while no second assistant is at the table |
+| Camera · 扶镜 | thoracoscope: insert; the training station: scope in and look round | the operating surgeon and the second assistant (a first assistant holds the camera only as a case team's member with no second assistant at the table: no case of the pack gives OR 5 or the simulation OR one) |
 | Traction · 牵引显露 | tissue forceps: grasp; lung forceps: retract | the operating surgeon and the assistants |
 | Closure · 关闭切口 | needle holder: suture; the training station: close | the operating surgeon |
 | Instrument table · 器械台 | needle holder: load the needle; endostapler: load a reload | the scrub nurse |

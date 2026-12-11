@@ -108,7 +108,7 @@ The safety pause records the operator's claims against what the field shows.
 
 ## Decisions and assessment
 
-There are 8 decisions and 33 rubric items (plus one per anatomical variant, and eleven for the places in the team, scored only in their place), weighted by domain (15/10/15/30/15/10/5). Complication
+There are 8 decisions and 33 rubric items (plus one per anatomical variant, and nine for the places in the team, scored only in their place), weighted by domain (15/10/15/30/15/10/5). Complication
 items are scored only when a complication occurs; the percentage is earned divided by possible.
 Critical items are laterality, verify-before-dividing and the true critical view. Safety gates cap
 the score.
@@ -208,7 +208,9 @@ The learner answers as the surgeon on the **Team** panel, or chooses **Observe**
 
 **Places in the team (2.7.0).** The learner may also join at the operation in a place of the team (`start {seat}`;
 the case card's place picker), while Dr Ito, a surgeon of OR 7, operates along the reference path:
-- **the first assistant** (Dr Mori's place): the camera — with two surgeons, as reported — and port B's traction;
+- **the first assistant** (Dr Mori's place): the camera, with two surgeons as reported. Port B is a working port Dr Ito
+  pulls himself; its traction is asked of the learner only after they took the port and let it go. With three surgeons
+  nothing is asked of this place, and nothing in it is scored;
 - **the second assistant** (Dr Okafor's place, with the three-surgeon line-up `three-surgeons`, authored): the camera,
   aimed and brought closer for the safety pause, wider after;
 - **the scrub nurse** (Nurse Lim's place; not in `scrub-on-break`): every instrument Dr Ito asks for, the needle holder
@@ -216,9 +218,10 @@ the case card's place picker), while Dr Ito, a surgeon of OR 7, operates along t
 
 Dr Ito asks for each part; the learner reads it back, does it and reports. A request about the camera or the traction
 left unanswered he asks once more, then does it himself ("No — not now."); an instrument he waits for until it is
-passed. Each place is scored on its own items only, which credit what the
-learner did in it (their camera steps, their traction, their passes, a count of their own), never what the
-operation reaches on its own; doing nothing earns none of them. A place is refused with an anatomical variant (Dr Ito
+passed. Each place is scored on its own items only, which credit what the learner did in it (their camera steps,
+their passes, a count of their own), never what the operation reaches on its own; doing nothing earns none of them.
+With a swab gone from the room (`swab-gone`) the count cannot come out correct or reconciled, so the scrub nurse's
+count item is not scored there once they have counted. A place is refused with an anatomical variant (Dr Ito
 follows the reference path), in clinical mode, and for a member who is away; the demonstration does not run in a
 place.
 
@@ -275,12 +278,12 @@ never the JSON (`--check`, run by `tools/check.sh`, fails on a hand edit).
   objectives, the operating surgeon's 33 items, gates, the reference path, the port plans, the utterance corpus, the
   team scenarios' expectations and the operative suite unchanged; the tables are in docs/CASE_126.md "2.7.0" and
   "Places in the team"):
-  - the team is the reported two-surgeon line-up with Dr Mori as a member (the first assistant: the camera and port
-    B's traction); the surgeon names a stand-in, Dr Ito, who operates while the learner holds another place; the
+  - the team is the reported two-surgeon line-up with Dr Mori as a member (the first assistant: the camera); the
+    surgeon names a stand-in, Dr Ito, who operates while the learner holds another place; the
     authored line-up `three-surgeons` adds Dr Okafor as the second assistant (the camera); the team's note says what
     the report names and what is authored;
-  - eleven rubric items by place, each crediting the place's own part from the join on: four for the first assistant,
-    five for the second, two for the scrub nurse;
+  - nine rubric items by place, each crediting the place's own part from the join on: two for the first assistant
+    (the camera), five for the second, two for the scrub nurse (the count not scored in `swab-gone`);
   - in `scrub-on-break` Nurse Rahman takes over the scrub nurse's work — the instruments and the count — so that
     someone counts in every place;
   - OR 7 gains Dr Ito and Dr Okafor (the hospital: 49 staff), and the theatre's operations are tagged with the
@@ -382,6 +385,6 @@ and three `bench team --seat` runs, each at 100 % with the operation closed.
 
 2.6.0 按 ClinicalCraft 的病例内容标准修订（`cases validate --strict` 无警告），事实、目标、评分、参考路径和手术基准不变：单选题的正确选项不再总是最长的一项，每个干扰项写出学员可能选它的理由，反馈逐一回应；患者按人物身份回答，原报告未记录的事项他说“说不上来”，不再提“原报告”，也不补写任何事实（只说“用不用”“吃不吃”，不暗示他在用吸入药或长期服药）；家族史里唯一有记录的事实（家里没发现内脏反位的人）只回答关于这种情况的提问，家里人的其他疾病单列为未记录的问诊项；发烧、哪里疼、多久了、慢阻肺、脑梗这些问法都能找到他已说过的事实；易混的问法（问用药时提到过敏、问家族时提到具体疾病等）用排除词分开，并有 32 条防误配问句；“术前计划”决策改为在查阅化验记录后开放，不再以无法回答的过敏问题为前提；问句语料改为学员会说的问法；未完成麻醉前核查即诱导记为严重安全失误；结局题的正确项写明“出院后1个月复查时恢复良好”。
 
-2.7.0 新增团队中的岗位（实景模式）：除担任术者外，学员可以在手术阶段加入团队，担任第一助手（森医生的岗位：扶镜和 B 孔的牵引显露）、洗手护士（林护士的岗位：递器械和清点），或在三名医生的配置（编写）中担任第二助手（奥卡福医生的岗位：扶镜，安全暂停前推近、之后拉远），由主刀同事伊藤医生按参考路径主刀，并请学员完成本岗位的工作；学员复述确认、完成后报告；关于扶镜或牵引的请求没有回应时他再问一次，然后自己去做（“先不用。”），器械则一直等到递过来。每个岗位只计本岗位的评分项（共 11 项），只认学员自己完成的部分，什么都不做的学员得不到这些分；选择解剖变异、临床模式或该岗位的成员不在场时不提供岗位，担任岗位时不能使用示范接诊。洗手护士休息的情境里，顶班的拉曼护士同时接手器械台和清点。7 号手术间新增伊藤医生和奥卡福医生，全院共 49 名员工；手术间的操作按分工权限进行。
+2.7.0 新增团队中的岗位（实景模式）：除担任术者外，学员可以在手术阶段加入团队，担任第一助手（森医生的岗位：两名医生时扶镜；B 孔是伊藤医生自己牵引的操作孔，三名医生时这个岗位没有要做的事，也不计分）、洗手护士（林护士的岗位：递器械和清点），或在三名医生的配置（编写）中担任第二助手（奥卡福医生的岗位：扶镜，安全暂停前推近、之后拉远），由主刀同事伊藤医生按参考路径主刀，并请学员完成本岗位的工作；学员复述确认、完成后报告；关于扶镜或牵引的请求没有回应时他再问一次，然后自己去做（“先不用。”），器械则一直等到递过来。每个岗位只计本岗位的评分项（共 9 项），只认学员自己完成的部分，什么都不做的学员得不到这些分；纱布确实丢失（一块纱布找不到）时清点不可能相符，洗手护士清点过后，清点一项就不计分；选择解剖变异、临床模式或该岗位的成员不在场时不提供岗位，担任岗位时不能使用示范接诊。洗手护士休息的情境里，顶班的拉曼护士同时接手器械台和清点。7 号手术间新增伊藤医生和奥卡福医生，全院共 49 名员工；手术间的操作按分工权限进行。
 
 三维解剖不是患者CT重建，术中生命体征为模拟值，本病例尚未经临床专家审核。

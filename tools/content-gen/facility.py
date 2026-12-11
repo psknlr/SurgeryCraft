@@ -383,11 +383,13 @@ staff("or-7-assistant", "attending", L("森医生（助手）", "Dr Mori (assist
       L("今天我当助手——需要我拉哪里就说，我来维持牵引。", "I'm assisting today — tell me what to hold and I'll keep the traction."), position="assistant-surgeon")
 # OR 7's other surgeons (Case 126 2.7.0): Dr Ito operates while the learner takes a place in the team (the team's
 # stand-in surgeon), Dr Okafor holds the camera when three surgeons are at the table (the case's line-up). Both wait
-# scrubbed by the scrub door (east wall, z +3.1), in the pocket by the south wall: off the clinical island, out of the
-# way from the doors to the table
-staff("or-7-surgeon", "attending", L("伊藤医生（主刀）", "Dr Ito (surgeon)"), "or-7", 6.5 + 2.75, 2.5 + 3.75, 180,
+# scrubbed against the west wall, facing the table: Dr Ito beside the door from scrub bay 6–7, Dr Okafor beside the
+# door from set-up room 6–7 — off the clinical island, out of every doorway, clear of the wall devices the learner
+# works and of their approach (the WHO board, the records terminal, the control panel, the PACS display, the count
+# board, the RF wand, the hand rub, the trolleys by the walls: tools/navcheck.test.ts), and their name tags apart
+staff("or-7-surgeon", "attending", L("伊藤医生（主刀）", "Dr Ito (surgeon)"), "or-7", 6.5 - 3.9, 2.5 + 1.65, 90,
       L("我是伊藤，普外科。今天你若当助手或洗手护士，就由我主刀。", "I'm Ito, general surgery. If you're assisting or scrubbing today, I'll operate."), position="surgeon")
-staff("or-7-camera", "attending", L("奥卡福医生（二助）", "Dr Okafor (second assistant)"), "or-7", 6.5 + 3.25, 2.5 + 3.75, 180,
+staff("or-7-camera", "attending", L("奥卡福医生（二助）", "Dr Okafor (second assistant)"), "or-7", 6.5 - 3.9, 2.5 - 2.25, 90,
       L("我是奥卡福。三个人上台的时候，我当二助扶镜。", "I'm Okafor. When there are three of us at the table, I'm second assistant on the camera."), position="second-assistant")
 P("or-7-infant-warmer", "sc-infant-warmer", 6.5 - 3.6, 2.5 + 0.45, 90, "or-7", L("新生儿复苏辐射台", "Neonatal resuscitation warmer"))
 P("or-7-cell-salvage", "sc-cell-salvage", 6.5 - 0.1, 2.5 + 3.0, 180, "or-7", L("术中自体血回收", "Cell salvage"))

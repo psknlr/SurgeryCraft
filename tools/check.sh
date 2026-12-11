@@ -4,8 +4,9 @@
 #      are what the generator writes, with this ClinicalCraft's built-in catalogs), then `clinicalcraft facilities
 #      validate --all` with the pack in contentDirs (schemas, compiled facility, room templates, catalogs, overlaps,
 #      levels/connectors/zones, case capability gaps);
-#   2. the navigation & zoning test — the theatre teams' posts reachable, a full sterile team within reach of OR 7's
-#      and OR 5's tables (tools/navcheck.test.ts) —, the operating-room interaction test — the wound during the
+#   2. the navigation & zoning test — the theatre teams' posts reachable and clear of the doorways, of the wall devices
+#      the learner works and of each other, a full sterile team within reach of OR 7's and OR 5's tables
+#      (tools/navcheck.test.ts) —, the operating-room interaction test — the wound during the
 #      operation the surgeons' to check (tools/orflow.test.ts) — and the thoracoscopy test — the thoracic theatre's
 #      rules on a patient in OR 5, the whole sequence on the training station in the simulation OR, the faculty by the
 #      controls of their positions (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on ClinicalCraft's world model;

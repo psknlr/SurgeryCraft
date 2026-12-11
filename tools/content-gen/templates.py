@@ -160,7 +160,7 @@ def or_team(scrub, circulating, anaesthetist, surgeons=None):
     """The OR team at their posts (named per OR in the facility): scrub nurse at the set-up table, circulating
     nurse, anaesthetist at the head of the table, and — given `surgeons`, three posts by the wall — the operating
     surgeon, the first and the second assistant, scrubbed and waiting to go to the table. The learner operates, or
-    takes a place in the team (ClinicalCraft docs/TEAM.md "Places")."""
+    takes a place in the team."""
     team = [
         {"id": "scrub-nurse", "role": "nurse", "position": "scrub-nurse", "name": L("洗手护士", "Scrub nurse"), "x": num(scrub[0]), "z": num(scrub[1]), "rot": scrub[2],
          "greeting": L("器械台已按清单摆好，纱布已清点。要什么器械说一声，我递给您。", "The set-up is laid out to the tray list and the swabs are counted. Call for what you need and I'll pass it.")},
@@ -175,7 +175,7 @@ def or_team(scrub, circulating, anaesthetist, surgeons=None):
             {"id": "surgeon", "role": "attending", "position": "surgeon", "name": L("主刀医生", "Operating surgeon"), "x": num(surgeon[0]), "z": num(surgeon[1]), "rot": surgeon[2],
              "greeting": L("手已经刷好了。不管谁主刀，切皮前全组都先停下来做 Time out。", "Scrubbed and ready. Whoever operates, the whole team stops for the time-out before the incision.")},
             {"id": "first-assistant", "role": "attending", "position": "first-assistant", "name": L("第一助手", "First assistant"), "x": num(first[0]), "z": num(first[1]), "rot": first[2],
-             "greeting": L("我当一助：牵引和吸引交给我，需要的话我也可以扶镜。", "I'm first assistant: traction and suction are mine, and I'll take the camera if you need me to.")},
+             "greeting": L("我当一助：牵引和吸引交给我。", "I'm first assistant: traction and suction are mine.")},
             {"id": "second-assistant", "role": "attending", "position": "second-assistant", "name": L("第二助手", "Second assistant"), "x": num(second[0]), "z": num(second[1]), "rot": second[2],
              "greeting": L("我当二助，负责扶镜——镜头对准哪里、推近还是拉远，说一声就行。", "I'm second assistant, on the camera — tell me where to aim, closer or wider.")},
         ]
@@ -183,9 +183,13 @@ def or_team(scrub, circulating, anaesthetist, surgeons=None):
 
 
 OR_TEAM_9 = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90))
-# the thoracic theatre's full team: the surgeons wait by the south wall, beside the scrub door (east, z +3.1), off the
-# clinical island and out of the way to the table
-OR_TEAM_THORACIC = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90), surgeons=((2.75, 3.75, 180), (3.25, 3.75, 180), (3.75, 3.75, 180)))
+# the thoracic theatre's full team: the surgeons wait against the west wall (no door in it in OR 5 or the simulation
+# OR), facing the table — the operating surgeon and the first assistant south of the lateral-positioning set, the
+# second assistant north of it — off the clinical island, out of every doorway, clear of the wall devices the learner
+# works and of their approach (the WHO board, the records terminal, the control panel, the PACS display, the count
+# board, the RF wand, the hand rub, the trolleys by the walls: tools/navcheck.test.ts), and 1.5 m apart, the width of
+# a name tag
+OR_TEAM_THORACIC = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90), surgeons=((-3.875, 2.25, 90), (-3.875, 3.75, 90), (-3.875, -2.1, 90)))
 
 
 def or_skeleton(canopy, light="surgical-light", table="operating-table"):
