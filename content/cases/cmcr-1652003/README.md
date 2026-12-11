@@ -42,6 +42,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `outside-records` Outside records (laryngoscopy, neck CT, tracheal biopsy) (useful): Laryngoscopy: a dark red growth below the glottis (printed as 'subglottic main bronchus'). Plain and contrast neck CT: possible lymphoma at the lower pole of the left thyroid, carcinoma not excluded. Tracheal biopsy: invasive adenocarcinoma.
@@ -139,7 +140,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 赵君杰, 闫静, 任晓勇. 局部晚期甲状腺乳头状癌侵犯气管一期重建气管1例. 中国临床案例成果数据库. 2025;7:.
+1. 赵君杰, 闫静, 任晓勇. 局部晚期甲状腺乳头状癌侵犯气管一期重建气管1例. 中国临床案例成果数据库. 2025;7.
 2. Shindo ML, Caruana SM, Kandil E, et al. Management of invasive well-differentiated thyroid cancer: an American Head and Neck Society consensus statement. Head Neck. 2014;36(10):1379-1390.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

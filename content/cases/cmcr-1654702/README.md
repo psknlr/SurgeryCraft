@@ -33,12 +33,12 @@ These are authoring objectives, not validated competency measures.
 **History (as the patient gives it).**
 - `hpi` — A week ago we noticed her eyes and skin had gone yellow.
 - `outside` — The other hospital did blood tests and said her liver enzymes and bilirubin were high. They also did an MRI of the bile ducts — the ducts inside the liver were wider and the common bile duct had swollen into a cyst. They called it a type I choledochal cyst and sent us here for the operation.
-- `pmh` — What illnesses she's had before — we couldn't list them for you; it would be in her notes. *(unrecorded: the patient cannot say)*
-- `psh` — Whether she's had any operations before — we can't say for certain. *(unrecorded: the patient cannot say)*
-- `medications` — What medicines she takes — we couldn't say; we don't remember the names. *(unrecorded: the patient cannot say)*
-- `allergies` — Whether I'm allergic to any medicine — I honestly couldn't say. *(unrecorded: the patient cannot say)*
-- `fasting` — When I last ate or drank — I don't remember exactly. *(unrecorded: the patient cannot say)*
-- `family` — We don't really know about illness in the family. *(unrecorded: the patient cannot say)*
+- `pmh` — What illnesses she's had before — we couldn't list them for you; it would be in her notes. *(unrecorded: the companion cannot say)*
+- `psh` — Whether she's had any operations before — we can't say for certain. *(unrecorded: the companion cannot say)*
+- `medications` — What medicines she takes — we couldn't say; we don't remember the names. *(unrecorded: the companion cannot say)*
+- `allergies` — Whether my child is allergic to any medicine — I honestly couldn't say. *(unrecorded: the companion cannot say)*
+- `fasting` — When my child last ate or drank — I don't remember exactly. *(unrecorded: the companion cannot say)*
+- `family` — We don't really know about illness in the family. *(unrecorded: the companion cannot say)*
 
 **Examination.**
 - `skin` Look at the skin, sclerae and mucosa: Generalised yellow staining of the skin and mucosa.

@@ -33,8 +33,7 @@
     "speechStyle": {"zh": "简短口语；不清楚的事情直说不知道。", "en": "Short, plain speech; says so when she doesn't know."},
     "affect": "calm",
     "fallbackUnknown": {"zh": "这个我说不上来，医生。", "en": "I couldn't tell you, doctor."},
-    "appearance": {"hairStyle": "short", "hair": "#8c8783", "build": "average"},
-    "concerns": [{"zh": "想知道脖子上这个肿物是什么、怎么治。", "en": "She wants to know what the lump in her neck is and how it will be treated."}]
+    "appearance": {"hairStyle": "short", "hair": "#8c8783", "build": "average"}
   },
   "vitals": {"recorded": {}},
   "history": [
@@ -139,11 +138,11 @@
      "prompt": {"zh": "术前对这个肿物最恰当的判断是？", "en": "What is the most accurate pre-operative judgement of this lump?"},
      "need": {"zh": "先检查肿块、观察吞咽，并阅读超声、CT和激素检查。", "en": "Examine the mass and watch her swallow, and read the ultrasound, the CT and the hormone results first."},
      "options": [
-       {"id": "large-cyst", "correct": true, "text": {"zh": "甲状腺右叶下极巨大囊性病变（甲状腺或甲状旁腺来源），向胸骨后延伸、压迫气管，激素正常", "en": "A giant cyst at the right lower thyroid pole — thyroid or parathyroid — behind the sternum, compressing the trachea, hormones normal"},
+       {"id": "large-cyst", "correct": true, "text": {"zh": "右叶下极巨大囊肿，甲状腺或甲状旁腺来源，压迫气管，激素正常", "en": "A giant thyroid-or-parathyroid cyst at the right lower pole, retrosternal, compressing the trachea, hormones normal"},
         "feedback": {"zh": "最恰当：超声为7.1 cm×4.0 cm囊性病变、随吞咽移动，CT示压迫气管；甲状腺激素和甲状旁腺激素正常，提示无功能。甲状旁腺囊肿极少见，术前多被误认为甲状腺囊肿——本例术中证实为右下甲状旁腺囊肿。", "en": "Most accurate: a 7.1 × 4.0 cm cyst that moves on swallowing, compressing the trachea on CT, with normal thyroid and parathyroid hormones — no sign of function. Parathyroid cysts are rare and usually taken for thyroid cysts before surgery; this one proved to be a right inferior parathyroid cyst."}},
        {"id": "functioning-adenoma", "correct": false, "text": {"zh": "功能性甲状旁腺腺瘤（原发性甲旁亢）", "en": "A functioning parathyroid adenoma with primary hyperparathyroidism"},
         "feedback": {"zh": "不对：甲状旁腺激素正常，没有甲旁亢证据；病变为囊性。", "en": "No: parathyroid hormone is normal, so there is no hyperparathyroidism, and the lesion is cystic."}},
-       {"id": "carcinoma", "correct": false, "text": {"zh": "甲状腺癌", "en": "Thyroid cancer"},
+       {"id": "carcinoma", "correct": false, "text": {"zh": "甲状腺右叶下极的囊性甲状腺乳头状癌，向胸骨后延伸并压迫气管", "en": "A cystic papillary thyroid carcinoma of the right lower pole, running down behind the sternum and compressing the trachea"},
         "feedback": {"zh": "不支持：超声为单纯囊性回声、边界清，未描述实性或可疑成分；但囊性病变不能完全排除恶性，所以术中送冰冻病理。", "en": "Not supported: the ultrasound shows a cystic echo with a clear border and no solid or suspicious component; a cyst cannot exclude malignancy entirely, which is why a frozen section is sent."}},
        {"id": "branchial", "correct": false, "text": {"zh": "鳃裂囊肿", "en": "A branchial cyst"},
         "feedback": {"zh": "不对：鳃裂囊肿位于胸锁乳突肌前缘、不随吞咽移动；本例肿块位于甲状腺右叶下极、随吞咽上下移动并向胸骨后延伸。", "en": "No: a branchial cyst lies along the front of sternocleidomastoid and does not move on swallowing; this mass sits at the lower thyroid pole, moves with swallowing and runs behind the sternum."}}
@@ -153,9 +152,9 @@
      "prompt": {"zh": "选择哪种治疗？", "en": "Which treatment do you plan?"},
      "need": {"zh": "先作出判断，问清发现经过。", "en": "Make the judgement and take the history first."},
      "options": [
-       {"id": "endoscopic-excision", "correct": true, "text": {"zh": "全麻下手术完整切除囊肿：经胸乳入路腔镜手术", "en": "Complete surgical excision under general anaesthesia, endoscopically via the chest-breast approach"},
+       {"id": "endoscopic-excision", "correct": true, "text": {"zh": "全麻下手术完整切除囊肿：经胸乳入路腔镜手术", "en": "Complete excision under general anaesthesia, endoscopically via the chest-breast approach"},
         "feedback": {"zh": "符合本例：囊肿巨大、压迫气管，手术切除是主要治疗；经胸乳入路颈部不留瘢痕，可视野下保护喉返神经（传统颈部切口开放切除同样可行）。", "en": "As in this case: a giant cyst compressing the trachea is treated by excision; the chest-breast approach leaves no neck scar and lets the nerve be protected under vision (open excision through a neck incision is an equally valid route)."}},
-       {"id": "aspirate-only", "correct": false, "text": {"zh": "超声引导下穿刺抽液，必要时硬化剂注射", "en": "Ultrasound-guided aspiration, with sclerotherapy if needed"},
+       {"id": "aspirate-only", "correct": false, "text": {"zh": "超声引导下穿刺抽吸囊液，必要时再注射硬化剂治疗", "en": "Ultrasound-guided aspiration of the cyst fluid, with sclerotherapy injected afterwards if it refills"},
         "feedback": {"zh": "不是本例选择：作者指出穿刺抽液和硬化剂注射复发率较高，且可能遗漏恶性病变。", "en": "Not chosen: the authors note that aspiration and sclerotherapy recur more often and can miss a malignancy."}},
        {"id": "observe", "correct": false, "text": {"zh": "定期超声随访", "en": "Follow it with ultrasound"},
         "feedback": {"zh": "不对：约7 cm、向胸骨后延伸并已压迫气管，观察不合适。", "en": "No: at about 7 cm, running behind the sternum and already compressing the trachea, it should not simply be watched."}},
@@ -181,9 +180,9 @@
      "prompt": {"zh": "囊肿很大，壁薄易破，无法经操作空间完整取出。怎么办？", "en": "The cyst is large with a thin wall that tears easily, and it will not come out whole through the working space. What now?"},
      "need": {"zh": "先游离囊壁、判断囊肿来源。", "en": "Free the cyst wall and judge its origin first."},
      "options": [
-       {"id": "aspirate-clamp", "correct": true, "text": {"zh": "控制性吸除大部分囊液，钳夹破口，再钝性剥离完整囊壁", "en": "Aspirate most of the fluid in a controlled way, clamp the opening, then dissect out the whole wall"},
+       {"id": "aspirate-clamp", "correct": true, "text": {"zh": "控制性吸出大部分囊液、钳夹破口，再完整剥离囊壁", "en": "Aspirate most of the fluid in a controlled way, clamp the hole, then dissect out the whole wall"},
         "feedback": {"zh": "正确：本例即如此。减压后视野开阔、组织疏松，囊壁可完整钝性剥离；钳夹破口减少囊液外溢。", "en": "Correct, as done here: once decompressed the view opens and the tissues are loose, so the wall can be dissected out whole; clamping the opening limits spillage."}},
-       {"id": "convert", "correct": false, "text": {"zh": "立即中转颈部开放手术", "en": "Convert at once to an open neck operation"},
+       {"id": "convert", "correct": false, "text": {"zh": "立即中转为颈部低领式切口开放手术，在直视下切除囊肿", "en": "Convert at once to an open operation through a low collar incision in the neck and remove the cyst under direct vision"},
         "feedback": {"zh": "不必：减压后腔镜下即可完整剥离；中转留给出血失控或无法辨认喉返神经时。", "en": "Not needed: after decompression it can be dissected endoscopically; conversion is for uncontrolled bleeding or a nerve that cannot be found."}},
        {"id": "leave-wall", "correct": false, "text": {"zh": "抽干囊液后把囊壁留在原处", "en": "Empty it and leave the wall behind"},
         "feedback": {"zh": "不对：残留囊壁可致复发，也无法得到完整病理。", "en": "No: a retained wall can recur and leaves no complete specimen for pathology."}},
@@ -195,13 +194,13 @@
      "prompt": {"zh": "快速冰冻病理回报：（右叶）甲状旁腺囊肿。下一步？", "en": "Frozen section: parathyroid cyst (right). What next?"},
      "need": {"zh": "先完整取出囊壁并送冰冻。", "en": "Remove the whole wall and send it for frozen section first."},
      "options": [
-       {"id": "finish", "correct": true, "text": {"zh": "不切除甲状腺；彻底止血、冲洗、放置引流后关闭", "en": "Leave the thyroid; secure haemostasis, irrigate, drain and close"},
+       {"id": "finish", "correct": true, "text": {"zh": "保留甲状腺，止血、冲洗、放置引流后关闭", "en": "Leave the thyroid; secure haemostasis, irrigate, drain and close"},
         "feedback": {"zh": "正确：良性甲状旁腺囊肿已完整切除，甲状腺无需处理。", "en": "Correct: a benign parathyroid cyst has been removed whole, and the thyroid needs nothing."}},
        {"id": "lobectomy", "correct": false, "text": {"zh": "追加右侧甲状腺腺叶切除", "en": "Add a right thyroid lobectomy"},
         "feedback": {"zh": "不对：病变来自甲状旁腺且为良性，切除甲状腺腺叶是过度治疗。", "en": "No: the lesion is a benign parathyroid cyst; a lobectomy would be overtreatment."}},
        {"id": "four-gland", "correct": false, "text": {"zh": "探查全部四枚甲状旁腺", "en": "Explore all four parathyroid glands"},
         "feedback": {"zh": "不需要：甲状旁腺激素正常，不是甲旁亢；广泛探查只会增加神经与甲状旁腺损伤。", "en": "Not needed: parathyroid hormone is normal and this is not hyperparathyroidism; wide exploration only adds risk to nerves and glands."}},
-       {"id": "no-drain", "correct": false, "text": {"zh": "囊腔空了，不放引流直接关闭", "en": "The cavity is empty — close without a drain"},
+       {"id": "no-drain", "correct": false, "text": {"zh": "囊腔已经空了，止血后不放引流管，直接逐层关闭", "en": "The cavity is empty now — close in layers without leaving any drain"},
         "feedback": {"zh": "不是本例做法：巨大囊肿切除后残腔较大，且胸乳入路皮下分离范围广，本例放置了高负压引流。", "en": "Not what was done: a giant cyst leaves a large cavity and the chest-breast route a wide subcutaneous field, so a high-negative-pressure drain was placed."}}
      ]},
     {"id": "postop", "phase": "recovery", "kind": "multiple",
@@ -228,7 +227,7 @@
         "feedback": {"zh": "不对：本例超声即误认为甲状腺囊性病变；作者指出甲状旁腺囊肿多被误诊为甲状腺囊肿。", "en": "No: this very ultrasound called it thyroid; the authors note that parathyroid cysts are usually misdiagnosed as thyroid cysts."}},
        {"id": "aspiration-first", "correct": false, "text": {"zh": "甲状旁腺囊肿应首选穿刺抽液", "en": "Aspiration should be first-line for parathyroid cysts"},
         "feedback": {"zh": "不对：本例未尝试穿刺；作者认为穿刺与硬化剂注射复发率较高，仍以手术为主。", "en": "No: aspiration was not tried here; the authors regard aspiration and sclerotherapy as more prone to recurrence, with surgery the main treatment."}},
-       {"id": "retrosternal-easy", "correct": false, "text": {"zh": "胸乳入路处理胸骨后病变没有困难", "en": "The chest-breast route handles retrosternal lesions without difficulty"},
+       {"id": "retrosternal-easy", "correct": false, "text": {"zh": "胸乳入路处理胸骨后病变没有困难", "en": "The chest-breast route reaches low and retrosternal lesions without any difficulty at all"},
         "feedback": {"zh": "不对：作者指出胸骨后存在盲区，低位或胸骨后病变不易探查；本例靠减压后才完整剥离。", "en": "No: the authors note a blind area behind the sternum where low or retrosternal lesions are hard to reach; here decompression made the complete dissection possible."}}
      ]}
   ],

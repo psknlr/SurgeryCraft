@@ -94,7 +94,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and the lung down before the first port.
+- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
@@ -109,10 +109,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **`diagnosis`** — Before surgery, what is the most reasonable view of this right upper lobe lesion? **Key:** Indeterminate: probably inflammatory, cancer not excluded — needs histology
 - **`plan`** — After the team review he wants it dealt with. Which plan? **Key:** Thoracoscopic resection, with the extent set by frozen section
-- **`risk`** — Beyond the routine, what in his preparation most needs its own plan? **Key:** Manage his antiplatelets by an individual post-PCI assessment, and plan for bleeding beside great vessels
+- **`risk`** — Beyond the routine, what in his preparation most needs its own plan? **Key:** Individual post-PCI antiplatelet plan, and a bleeding plan beside the great vessels
 - **`extent`** — Frozen section shows fibrosis with inflammation, a fish-bone-like object lies inside the mass, and it is still stuck fast to the superior vena cava and subclavian vessels. What now? **Key:** Wedge out the lung and the foreign body, leave a rim on the vessels and cauterise it
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch drain volume, character and air leak, alert for oozing from the raw areas / With cardiology, restart antiplatelets as soon as bleeding risk allows / Early mobilisation and breathing exercises, stop smoking, follow the haemoptysis
-- **`evidence`** — What does this case show best? **Key:** A foreign body in an unusual place can be avid and 'lymphangitic' on imaging, mimicking cancer
+- **`evidence`** — What does this case show best? **Key:** A foreign body in an unusual site can look avid and 'lymphangitic', mimicking cancer
 
 ## The reported course (opened in the review phase)
 

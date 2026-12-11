@@ -136,8 +136,9 @@ Grounding follows ClinicalCraft's `docs/CASE_AUTHORING.md`.
 
 **From the report:** the history, examination, investigations, diagnosis, operation and course.
 Each case's README lists what the report does not record. Those items stay unknown in the case
-(`disclosure: unknown`): the patient says they do not know, and the Sign In states them as
-unverified. Unrecorded allergy and fasting data must be managed as unknown before the Sign In.
+(`disclosure: unknown`): the patient says they do not know, or the companion does when they answer
+for the patient (a child's parent, the relative of a patient who cannot talk). The Sign In states them
+as unverified. Unrecorded allergy and fasting data must be managed as unknown before the Sign In.
 
 **Teaching design, labelled in the case:**
 
@@ -161,7 +162,18 @@ The cases are generated for the ClinicalCraft revision pinned in `tools/clinical
 engine does not know two intervention fields that newer ClinicalCraft has: `critical` and
 `doseSpec`. Unknown keys are errors, so the generator leaves both out.
 `ENGINE_HAS_CRITICAL` and `ENGINE_HAS_DOSE_SPEC` in `build_sop_cases.py` put them back once the
-pin moves.
+pin moves. The generator already fills them in the way newer engines expect:
+
+- each hazard is `critical` unless its brief says otherwise;
+- a high-risk operative step is `critical: false` unless its brief marks it critical, because a
+  step out of order is scored by the case's `r-sop-order` item;
+- a high-risk anaesthetic is `critical: false`, because its safety verdict comes from the Sign In
+  gate;
+- an antibiotic dose by weight has no preset (`doseSpec`) when the report gives no weight, so the
+  order is checked against the dose text.
+
+With both flags on, every SOP case validates under `--strict` with no error and no warning on
+ClinicalCraft 4c53c87, including that engine's length-cue lint.
 
 The specialty ids `dentistry`, `oral-maxillofacial-surgery`, `plastic-surgery` and `gynecology`
 are canonical in ClinicalCraft from the commit that added them. The pinned engine does not check
@@ -198,4 +210,6 @@ tools/case-gen/sop/check_brief.sh -C ../ClinicalCraft 061
 - `build_sop_cases.py --check`;
 - `cases validate --strict` and `cases verify` of every SOP case;
 - the collection test (`tools/sop-cases.test.ts`). It checks every case's protocol, routing and
-  grounding labels, and runs every case in the world on the autopilot.
+  grounding labels. It checks that no case has a length cue: the correct option may be the uniquely
+  longest in at most one decision per language, which is the newer engines' content lint and is
+  not in the pinned one. It also runs every case in the world on the autopilot.

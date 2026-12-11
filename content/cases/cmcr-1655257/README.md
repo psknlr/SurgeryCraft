@@ -1,4 +1,4 @@
-# cmcr-1655257: Unsteady standing and walking for two months after a fall · 35-month-old man (SOP case, dataset item 100)
+# cmcr-1655257: Unsteady standing and walking for two months after a fall · 35-month-old boy (SOP case, dataset item 100)
 
 摔倒后站立行走不稳两个月
 
@@ -35,11 +35,10 @@ These are authoring objectives, not validated competency measures.
 - `standing` — For the past month he hasn't been able to get up on his own at all — he just sits slumped.
 - `pmh` — He was diagnosed with Down syndrome right after he was born. The doctors also said he has a heart defect he was born with — a patent ductus arteriosus.
 - `psh` — On 27 October he had the head ring put on here under a general anaesthetic. He was on 1 kg of traction to begin with, then 2 kg after three days — it's been a week now.
-- `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
-- `allergies` — Whether I'm allergic to any medicine — I honestly couldn't say. *(unrecorded: the patient cannot say)*
-- `fasting` — When I last ate or drank — I don't remember exactly. *(unrecorded: the patient cannot say)*
-- `family` — I don't really know about illness in my family. *(unrecorded: the patient cannot say)*
-- `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
+- `medications` — I couldn't tell you what my child takes — I don't remember the names. *(unrecorded: the companion cannot say)*
+- `allergies` — Whether my child is allergic to any medicine — I honestly couldn't say. *(unrecorded: the companion cannot say)*
+- `fasting` — When my child last ate or drank — I don't remember exactly. *(unrecorded: the companion cannot say)*
+- `family` — I don't really know about illness in the family. *(unrecorded: the companion cannot say)*
 
 **Examination.**
 - `neck` Examine the neck: curve, movement and tenderness: The cervical lordosis is slightly straightened; extension and right lateral flexion are markedly limited; marked paraspinal muscle tenderness.

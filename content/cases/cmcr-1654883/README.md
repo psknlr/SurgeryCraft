@@ -44,6 +44,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `local-imaging` Outside urinary tract ultrasound and abdominal CT (useful): Urinary tract ultrasound: small right renal cyst, enlarged prostate (no bladder lesion found). Abdominal CT a week ago: a space-occupying lesion in the midline of the anterior bladder wall.

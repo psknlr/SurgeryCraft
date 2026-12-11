@@ -33,8 +33,7 @@
     "speechStyle": {"zh": "简短口语；只说自己知道的事，药名记不清就直说。", "en": "Brief everyday speech; says what he knows and admits when he can't recall a drug's name."},
     "affect": "calm",
     "fallbackUnknown": {"zh": "这个我说不清楚，医生。", "en": "I couldn't say, doctor."},
-    "appearance": {"hairStyle": "short", "hair": "#5a5550", "build": "average"},
-    "concerns": [{"zh": "包块在慢慢长大，想治好。", "en": "The lump is slowly growing and he wants it treated."}]
+    "appearance": {"hairStyle": "short", "hair": "#5a5550", "build": "average"}
   },
   "vitals": {"recorded": {}},
   "history": [
@@ -167,7 +166,7 @@
      "options": [
        {"id": "warthin", "correct": true, "text": {"zh": "右腮腺良性肿瘤，Warthin瘤可能性大", "en": "A benign right parotid tumour, probably Warthin tumour"},
         "feedback": {"zh": "最可能：59岁男性，腮腺后下极无痛、缓慢生长、光滑可活动的包块，无颈部淋巴结肿大，超声提示Warthin瘤、CT考虑良性；确诊靠病理（本例冰冻与石蜡病理均为Warthin瘤）。", "en": "Most likely: a 59-year-old man with a painless, slow-growing, smooth, mobile lump at the lower pole of the parotid, no neck nodes, ultrasound suggesting Warthin and CT suggesting benign; histology confirms it (frozen and final sections both showed Warthin tumour)."}},
-       {"id": "pleomorphic", "correct": false, "text": {"zh": "多形性腺瘤（腮腺最常见的良性肿瘤）", "en": "Pleomorphic adenoma, the commonest benign parotid tumour"},
+       {"id": "pleomorphic", "correct": false, "text": {"zh": "多形性腺瘤（即腮腺最常见的良性上皮性肿瘤）", "en": "Pleomorphic adenoma, the commonest benign parotid tumour"},
         "feedback": {"zh": "是重要的鉴别诊断，但本例超声提示Warthin瘤、位于腮腺后下极、老年男性，更支持Warthin瘤；最终靠病理区分。", "en": "An important differential, but the ultrasound pointed to Warthin, and the lower-pole site in an older man fits Warthin better; histology tells them apart."}},
        {"id": "malignant", "correct": false, "text": {"zh": "腮腺恶性肿瘤", "en": "A malignant parotid tumour"},
         "feedback": {"zh": "可能性小：无疼痛、无颈部淋巴结、包块光滑可活动；但CT边缘欠光滑、强化不均，正因如此术中送冰冻病理。", "en": "Unlikely: painless, no nodes, smooth and mobile; but the CT margin was a little irregular with uneven enhancement — exactly why a frozen section was sent."}},
@@ -179,13 +178,13 @@
      "prompt": {"zh": "选择哪种治疗方案？", "en": "Which treatment do you plan?"},
      "need": {"zh": "先作出诊断，问清包块的经过。", "en": "Make the diagnosis and take the history of the lump first."},
      "options": [
-       {"id": "robotic-excision", "correct": true, "text": {"zh": "经耳后发际线入路机器人辅助肿瘤及部分浅叶切除，面神经监测", "en": "Robot-assisted tumour and partial superficial lobe excision via the hairline, nerve monitored"},
+       {"id": "robotic-excision", "correct": true, "text": {"zh": "经发际线入路机器人辅助切除肿瘤及部分浅叶，监测面神经", "en": "Robot-assisted tumour and partial superficial lobe excision via the hairline, nerve monitored"},
         "feedback": {"zh": "符合本例：良性可能大、位于后下极，可行包膜外连同部分浅叶切除；与患者及家属沟通后选择机器人辅助、切口隐蔽于发际线内的方案，面神经全程监测。", "en": "As in this case: probably benign and at the lower pole, so extracapsular excision with part of the superficial lobe; after discussion he and his family chose the robot-assisted route with the scar hidden in the hairline, monitoring the facial nerve throughout."}},
        {"id": "watch", "correct": false, "text": {"zh": "定期超声随访观察，暂不处理", "en": "Watch it with ultrasound and leave it for now"},
         "feedback": {"zh": "不是本例选择：未经病理证实、仍在增大，且患者要求治疗；只有在确诊Warthin瘤、手术风险高时才考虑观察。", "en": "Not chosen here: there is no tissue diagnosis, it is still growing and he wants treatment; observation is for a proven Warthin tumour in a patient at high surgical risk."}},
        {"id": "total-sacrifice", "correct": false, "text": {"zh": "全腮腺切除并切除面神经", "en": "Total parotidectomy with sacrifice of the facial nerve"},
         "feedback": {"zh": "不对：没有恶性证据、面神经功能未受累，牺牲面神经是严重的过度治疗。", "en": "No: with no evidence of malignancy and no nerve involvement, sacrificing the facial nerve is gross overtreatment."}},
-       {"id": "enucleation-blind", "correct": false, "text": {"zh": "小切口直接剜除肿瘤，不显露面神经", "en": "Shell the tumour out through a small cut without finding the nerve"},
+       {"id": "enucleation-blind", "correct": false, "text": {"zh": "经耳前小切口直接把整个肿瘤剜除，术中不去寻找和显露面神经", "en": "Shell the whole tumour out through a small cut in front of the ear, without looking for the facial nerve"},
         "feedback": {"zh": "不对：单纯剜除易破坏包膜、增加复发，不辨认面神经就在其附近操作有损伤风险。", "en": "No: shelling out risks breaching the capsule and recurrence, and working near the facial nerve without identifying it risks injuring it."}}
      ]},
     {"id": "risk", "phase": "preop", "kind": "multiple",
@@ -213,7 +212,7 @@
         "feedback": {"zh": "不对：本例为非充气建腔，由专用牵开器撑起皮瓣。", "en": "No: this is a gasless space held open by the dedicated retractor."}},
        {"id": "paralyse", "correct": false, "text": {"zh": "追加长效肌松药，防止患者体动", "en": "A dose of long-acting relaxant to stop him moving"},
         "feedback": {"zh": "不对：长效肌松会使面神经监测失去反应；防止体动靠足够的麻醉深度。", "en": "No: a long-acting relaxant silences the facial nerve monitor; adequate depth of anaesthesia prevents movement."}},
-       {"id": "remove-monitor", "correct": false, "text": {"zh": "撤掉神经监测电极，给机械臂腾空间", "en": "Take the nerve electrodes out to make room for the arms"},
+       {"id": "remove-monitor", "correct": false, "text": {"zh": "撤掉面神经监测电极，给机械臂腾出空间", "en": "Take the nerve electrodes out to make room for the arms"},
         "feedback": {"zh": "不对：神经监测正是为了随后在肿瘤深面辨认面神经。", "en": "No: the monitoring is there to identify the facial nerve deep to the tumour."}}
      ]},
     {"id": "nerve-id", "phase": "operation", "after": "facial-nerve",
@@ -223,7 +222,7 @@
      "options": [
        {"id": "stimulate-protect", "correct": true, "text": {"zh": "神经监测钳刺激确认，再用马里兰钳分离保护", "en": "Stimulate it to confirm, then free it with the Maryland forceps"},
         "feedback": {"zh": "正确：下颌缘支常横跨下颌后静脉；刺激出现口轮匝肌反应即确认，随后钝性分离保护。", "en": "Correct: the marginal mandibular branch often crosses the retromandibular vein; an orbicularis oris response confirms it, and it is then freed bluntly and kept."}},
-       {"id": "seal-it", "correct": false, "text": {"zh": "当作小血管用超声刀凝闭离断", "en": "Treat it as a small vessel and seal it with the shears"},
+       {"id": "seal-it", "correct": false, "text": {"zh": "当作一根横跨的小血管，直接用超声刀凝闭后离断", "en": "Treat it as a small crossing vessel and seal and divide it with the ultrasonic shears"},
         "feedback": {"zh": "危险：这正是面神经下颌缘支，离断会导致口角歪斜。", "en": "Dangerous: this is the marginal mandibular branch, and dividing it leaves a crooked mouth."}},
        {"id": "convert-now", "correct": false, "text": {"zh": "立即撤机中转开放手术", "en": "Undock at once and convert to open"},
         "feedback": {"zh": "不必：术野清楚、神经可以辨认，镜下即可安全分离；中转留给出血或无法辨认神经时。", "en": "Not needed: the view is clear and the nerve can be identified, so it can be freed robotically; conversion is for bleeding or a nerve that cannot be found."}},
@@ -254,7 +253,7 @@
         "feedback": {"zh": "不对：单例没有对照，无法比较安全性。", "en": "No: one case without a comparison cannot compare safety."}},
        {"id": "for-malignancy", "correct": false, "text": {"zh": "这一入路同样适合恶性腮腺肿瘤", "en": "The same approach suits malignant parotid tumours"},
         "feedback": {"zh": "不对：作者明确指出更大的良性肿瘤或恶性肿瘤仍需进一步验证。", "en": "No: the authors say larger benign or malignant tumours still need to be studied."}},
-       {"id": "no-monitor-needed", "correct": false, "text": {"zh": "有了机器人放大视野就不需要神经监测", "en": "With the robot's magnified view, nerve monitoring is unnecessary"},
+       {"id": "no-monitor-needed", "correct": false, "text": {"zh": "有了机器人的三维放大视野，就不再需要面神经监测", "en": "With the robot's magnified 3D view, facial nerve monitoring is no longer needed"},
         "feedback": {"zh": "不对：本例正是靠神经监测确认了下颌缘支。", "en": "No: in this very case the monitor confirmed the marginal mandibular branch."}}
      ]}
   ],

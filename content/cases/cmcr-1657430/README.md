@@ -99,11 +99,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** implants and back-up sizes on site, tourniquet and cement ready; bone cement implantation syndrome risk assessed.
-- **Time Out:** implant sizes and side checked against the plan and the full-length films displayed; the team told when the tourniquet goes up and when cement goes in (the anaesthetist watches closely then).
-- **Sign Out:** total tourniquet time and implant lot numbers recorded; distal circulation and nerve function of the limb checked.
+- **Sign In:** implants and back-up sizes on site; cement ready for a cemented implant and the tourniquet checked if one is planned; bone cement implantation syndrome risk assessed.
+- **Time Out:** implant sizes and side checked against the plan and the full-length films displayed; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
+- **Sign Out:** implant lot numbers recorded, and the total tourniquet time if one was used; distal circulation and nerve function of the limb checked.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started.
+- **Teaching point:** Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time, when one is used, recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started.
 - **Colleagues correct:** No need to tell the anaesthetist before cementing.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)

@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 左钰虹, 丁家望. 无症状Brugada综合征患者植入心律转复除颤器1例. 中国临床案例成果数据库. 2026;8(1):.
+1. 左钰虹, 丁家望. 无症状Brugada综合征患者植入心律转复除颤器1例. 中国临床案例成果数据库. 2026;8(1).
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

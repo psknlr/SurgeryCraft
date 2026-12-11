@@ -42,11 +42,11 @@ These are authoring objectives, not validated competency measures.
 - `reliever-response` — The nebulisers don't make much difference — the wheeze stays the same.
 - `development` — He's growing like other children his age, and he's had his jabs as the local schedule says. He's never had a blood transfusion.
 - `wellbeing` — His energy, appetite and sleep are all right, and his bowels and wee are normal.
-- `pmh` — My past illnesses... I couldn't list them for you; it would be in my notes, I suppose. *(unrecorded: the patient cannot say)*
+- `pmh` — What illnesses my child has had before — I couldn't list them; it would be in the notes. *(unrecorded: the companion cannot say)*
 - `psh` — On 24 February 2021 he had a keyhole operation here under an anaesthetic for fluid round the right testicle and a hernia; it went smoothly and he recovered well.
 - `medications` — Prednisone 7.5 mg twice a day; nebulised budesonide 2 ml with terbutaline 1 ml twice a day; montelukast 4 mg every night; vitamin D drops 400 IU once a day; and calcium carbonate with D3, 600 mg once a day.
 - `allergies` — No allergies that we know of.
-- `fasting` — When I last ate or drank — I don't remember exactly. *(unrecorded: the patient cannot say)*
+- `fasting` — When my child last ate or drank — I don't remember exactly. *(unrecorded: the companion cannot say)*
 - `family` — His dad is 38 and his mum 36, both healthy; nobody in the family has asthma.
 
 **Examination.**
@@ -150,7 +150,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 徐建强, 王卫, 符娟. 支气管镜钳夹再通术和球囊扩张成形术治疗闭塞性支气管炎1例. 中国临床案例成果数据库. 2025;7(1):.
+1. 徐建强, 王卫, 符娟. 支气管镜钳夹再通术和球囊扩张成形术治疗闭塞性支气管炎1例. 中国临床案例成果数据库. 2025;7(1).
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

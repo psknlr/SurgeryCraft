@@ -160,6 +160,40 @@ STD_UNKNOWN = {
 }
 
 
+def proxy_unknown(sid, b):
+    """The answer to an unrecorded standard item when the companion speaks for the patient (a child's parent, the
+    relative of a patient who cannot talk): the same 'don't know', in the companion's own voice."""
+    p = b["patient"]
+    child = p.get("companion", {}).get("role") == "parent"
+    he = {"male": ("他", "he", "him"), "female": ("她", "she", "her")}.get(p.get("sex"), ("患者", "they", "them"))
+    zh, en, obj = ("孩子", "my child", "my child") if child else he
+    texts = {
+        "pmh": (f"{zh}以前得过什么病，我说不全，您看看病历吧。", f"What illnesses {en} has had before — I couldn't list them; it would be in the notes."),
+        "psh": (f"{zh}以前做没做过别的手术，我说不清。", f"Whether {en} has had other operations — I can't say for certain."),
+        "medications": (f"{zh}平时吃什么药，我说不准，药名记不住。", f"I couldn't tell you what {en} takes — I don't remember the names."),
+        "allergies": (f"{zh}有没有药物过敏，我说不准。", f"Whether {en} is allergic to any medicine — I honestly couldn't say."),
+        "fasting": (f"{zh}最后一次吃东西、喝水是什么时候，我记不清了。", f"When {en} last ate or drank — I don't remember exactly."),
+        "family": ("家里人的病我不太清楚。", "I don't really know about illness in the family."),
+        "social": (f"{zh}抽烟喝酒这些……我说不好。", f"Smoking and drinking... I couldn't say for {obj}."),
+    }
+    zh_t, en_t = texts[sid]
+    if not child and en == "they":
+        en_t = en_t.replace(" has had", " have had").replace(" takes", " take").replace(" is allergic", " are allergic")
+    return L(zh_t, en_t[0].upper() + en_t[1:])
+
+
+def age_years(p):
+    """The patient's age in years, whatever unit the brief gives it in."""
+    per_year = {"years": 1, "months": 12, "weeks": 52, "days": 365}[p.get("ageUnit", "years")]
+    return p["age"] / per_year
+
+
+def companion_speaks(b):
+    """True when the companion answers the history: the patient cannot talk, or a child's parent answers for them."""
+    p = b["patient"]
+    return bool(p.get("nonVerbal") or (p.get("companion") or {}).get("answersHistory"))
+
+
 def history(b):
     out = []
     utts = []
@@ -183,7 +217,7 @@ def history(b):
     for sid, spec in STD_HISTORY.items():
         if sid in ids:
             continue
-        if sid == "social" and b["patient"]["age"] < 12 and b["patient"].get("ageUnit", "years") == "years":
+        if sid == "social" and age_years(b["patient"]) < 12:
             continue  # no adult social history of a child (content lint)
         given = (b.get("std") or {}).get(sid)
         item = {"id": sid, "topic": spec["topic"], "question": spec["q"], "keywords": spec["kw"]}
@@ -196,7 +230,7 @@ def history(b):
                 item["keywords"] = {k: spec["kw"][k] + TL(given["kw"])[k] for k in ("zh-CN", "en")}
             item["source"] = T(given["source"]) if given.get("source") else source_note(b)
         else:
-            item["answer"] = STD_UNKNOWN[sid]
+            item["answer"] = proxy_unknown(sid, b) if companion_speaks(b) else STD_UNKNOWN[sid]
             item["disclosure"] = "unknown"
             item["source"] = L("原报告没有记录，不能据此认定正常或不存在。", "Not recorded in the source; this does not establish normality or absence.")
         if spec.get("safety"):
@@ -259,7 +293,8 @@ def build(b):
         if r.get("note"):
             res["note"] = T(r["note"])
         if r.get("date"):
-            res["date"] = T(r["date"])
+            # a date reads the same in both languages: a plain string is both
+            res["date"] = L(r["date"], r["date"]) if isinstance(r["date"], str) else T(r["date"])
         res["source"] = T(r["source"]) if r.get("source") else source_note(b)
         item = {"id": r["id"], "name": T(r["name"]), "category": r.get("category", "record"), "aliases": TL(r.get("aliases")), "requires": ["records"],
                 "turnaroundMinutes": 0, "risk": "none", "performedAt": "records", "value": r.get("value", "useful"), "alternativeTo": r.get("alternativeTo", []),
@@ -389,6 +424,11 @@ def build(b):
         dose = {"amount": abx["amount"], "unit": abx["unit"], "route": abx.get("route", "IV")}
         if abx.get("upTo"):
             dose["upTo"] = abx["upTo"]
+        # a weight-based dose has no preset for a patient whose weight the report does not record: the order is checked
+        # against the dose text instead (a preset in g would not say the same dose as "30 mg/kg")
+        per_kg = "/kg" in abx["unit"] or any("/kg" in t for t in T(abx["dose"]).values())
+        if per_kg and not b["patient"].get("weightKg"):
+            dose = None
         I.append(dict(
             id="antibiotic", name=T(abx["name"]), kind="medication",
             aliases=TL(abx.get("aliases")) if abx.get("aliases") else L(["预防性抗菌药", "术前抗生素"], ["antibiotic prophylaxis", "prophylactic antibiotic"]),
@@ -428,6 +468,8 @@ def build(b):
             **({"scope": s["scope"]} if s.get("scope") else {}),
             requires=s.get("requires", op.get("requires", ["surgery"])), risk=s.get("risk", "moderate"), maxDoses=1, checklist=True,
             **({"setFlags": s["setFlags"]} if s.get("setFlags") else {}),
+            # out of order it is scored by the case's r-sop-order item (critical); the step itself only when the brief says so
+            **({"critical": bool(s.get("critical"))} if s.get("risk", "moderate") == "high" else {}),
             response=T(s["response"]),
             indicatedWhen={"all": pre} if len(pre) > 1 else pre[0], contraindicatedWhen={"not": {"all": pre} if len(pre) > 1 else pre[0]},
             harm=T(s["harm"]) if s.get("harm") else join(L("这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。", "This step's preceding steps are not done — out of SOP order: recorded as invalid. "),
@@ -492,6 +534,8 @@ def build(b):
         for k in ("indicatedWhen", "contraindicatedWhen"):
             if p.get(k):
                 x[k] = all_of(p[k]) if isinstance(p[k], list) else p[k]
+        if x.get("risk") == "high" and x.get("contraindicatedWhen") and "critical" not in x:
+            x["critical"] = False
         I.append(x)
 
     # ---------------------------------------------------------------- objectives
@@ -695,8 +739,13 @@ def build(b):
     for h in b["history"]:
         if h.get("required"):
             S.append({"type": "ask", "itemId": h["id"]})
-    for sid in ("pmh", "medications", "allergies"):
-        if sid not in [h["id"] for h in b["history"]]:
+    # every required standard item the brief does not ask itself: pmh, medications, allergies, and any it marks required
+    std_given = b.get("std") or {}
+    asked_items = {h["id"] for h in hist}
+    for sid in STD_HISTORY:
+        if sid in [h["id"] for h in b["history"]] or sid not in asked_items:
+            continue
+        if sid in ("pmh", "medications", "allergies") or (std_given.get(sid) or {}).get("required"):
             S.append({"type": "ask", "itemId": sid})
     for e in exam:
         if e.get("required"):
@@ -725,7 +774,8 @@ def build(b):
         if d["phase"] == "assessment":
             pre_steps(d)
             answer(d)
-    S.append({"type": "ask", "itemId": "fasting"})
+    if {"type": "ask", "itemId": "fasting"} not in S:
+        S.append({"type": "ask", "itemId": "fasting"})
     for d in b["decisions"]:
         if d["phase"] == "preop":
             pre_steps(d)
@@ -912,8 +962,10 @@ def lab_value(v):
 def citation(b, with_doi):
     s = b["source"]
     authors = ", ".join(s["authors"][:6]) + (", 等" if len(s["authors"]) > 6 else "")
-    vol = f"{s['year']};{s['volume']}" + (f"({s['issue']})" if s.get("issue") else "")
-    text = f"{authors}. {s['titleZh']}. {s['journal']}. {vol}:{s['pages']}."
+    # an entry of an online case repository can have a volume but no issue or pages: print only what the source gives
+    vol = f"{s['year']}" + (f";{s['volume']}" if s.get("volume") else "") + (f"({s['issue']})" if s.get("issue") else "") \
+        + (f":{s['pages']}" if s.get("pages") else "")
+    text = f"{authors}. {s['titleZh']}. {s['journal']}. {vol}."
     doi = verified_doi(b) if with_doi else None
     return text + (f" doi:{doi}" if doi else "")
 

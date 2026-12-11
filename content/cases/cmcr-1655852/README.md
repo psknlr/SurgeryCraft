@@ -41,6 +41,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `first-admission` Summary of the first admission (July 2017) (useful): Admitted on 12 July 2017 one hour after a sudden frontal headache. Head CT: extensive subarachnoid haemorrhage. Admission diagnosis: spontaneous subarachnoid haemorrhage, aneurysm or moyamoya to be excluded. Because CT angiography can miss a tiny aneurysm, DSA was done: no intracranial aneurysm, vascular malformation or moyamoya; a non-aneurysmal perimesencephalic haemorrhage was thought likely, and he was discharged after conservative treatment.

@@ -91,11 +91,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** side and renal function (including a solitary kidney) checked, blood cross-matched, warm or cold ischaemia plan and equipment ready.
-- **Time Out:** side (imaging displayed), hilar control and ischaemia time target, collecting-system repair and conversion plan confirmed.
-- **Sign Out:** ischaemia time, blood loss, drains and catheter recorded; specimen with margins; renal function and urine output monitored afterwards.
+- **Sign In:** organ and side (kidney, ureter, bladder, prostate, testis or scrotum) and renal function (including a solitary kidney) checked; the urine culture known and any urinary infection treated before the urinary tract is instrumented; blood cross-matched where major bleeding is possible; for endoscopic surgery the irrigation fluid and resection equipment checked.
+- **Time Out:** organ and side (imaging displayed); for kidney surgery the hilar control, ischaemia time target and collecting-system repair; for endoscopic resection the energy matched to the irrigant (bipolar with saline; monopolar with a non-conductive fluid, watching for absorption syndrome); the conversion plan confirmed.
+- **Sign Out:** blood loss, drains and catheter recorded (ischaemia time for kidney surgery, irrigation fluid balance for endoscopic resection); specimen (margins or resected tissue) labelled; renal function, urine output and haematuria monitored afterwards.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Urology SOP: kidney surgery starts with the side and the other kidney's function; warm ischaemia time recorded and kept short (nephron-sparing surgery); the collecting system repaired and haemostasis checked before closing.
+- **Teaching point:** Urology SOP: the organ and side first; in kidney surgery the other kidney's function, a short and recorded warm ischaemia time (nephron-sparing surgery), the collecting system repaired and haemostasis checked before closing; before endoscopic surgery a sterile urine or a treated infection, an irrigant matched to the energy and a recorded fluid balance.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -143,8 +143,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
 9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 10. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024.
+11. European Association of Urology. EAU Guidelines on Non-muscle-invasive Bladder Cancer. Arnhem: EAU Guidelines Office; 2024.
+12. European Association of Urology. EAU Guidelines on Urological Infections. Arnhem: EAU Guidelines Office; 2024.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2024); IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections (2014 update); EAU Guidelines on Urological Infections (2024).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2024); EAU Guidelines on Non-muscle-invasive Bladder Cancer (2024); EAU Guidelines on Urological Infections (2024); IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections (2014 update).
 
 ## Run it
 

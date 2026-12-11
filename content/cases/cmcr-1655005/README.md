@@ -42,6 +42,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `ctpa` CT pulmonary angiogram (report) (essential): Filling defects in the right main pulmonary artery and the right upper, middle and lower lobe branches, with no filling distally (axial: a filling defect in the right main pulmonary artery with no clear opacification beyond it); coronal: marked narrowing of the right main pulmonary artery.
@@ -106,7 +107,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, what does this biopsy most need guarding against? **Key:** Dissection, rupture or a pseudoaneurysm of the pulmonary artery from the bite
 - **`biopsy-position`** — Before the forceps take a bite, what must be confirmed? **Key:** Angiography shows the tip at the defect, the forceps supported by the catheter
 - **`postop`** — In the first hours after the procedure, what are the priorities? (Select all that apply) **Key:** Watch for chest pain, tightness, haemoptysis and falls in BP or saturation / Check the right groin dressing for oozing or haematoma / Chase the histology and immunohistochemistry and plan a team review
-- **`evidence`** — What does this case show best? **Key:** When 'embolism' does not fit and anticoagulation fails, think of sarcoma and get tissue early
+- **`evidence`** — What does this case show best? **Key:** When 'embolism' doesn't fit and anticoagulation fails, think sarcoma; get tissue early
 
 ## The reported course (opened in the review phase)
 

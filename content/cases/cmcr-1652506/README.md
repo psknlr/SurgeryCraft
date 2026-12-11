@@ -96,11 +96,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** donor and recipient sites marked, microscope and microsurgical set, warming and fluid plan, blood.
-- **Time Out:** donor and recipient sites, sides, flap design and anastomotic plan, expander or implant if any confirmed.
-- **Sign Out:** flap colour, temperature, capillary refill and Doppler signal, monitoring frequency and escalation; donor site, specimens, counts.
+- **Sign In:** donor and recipient sites of the flap or graft marked; for a free flap the microscope and microsurgical set; warming and fluid plan, blood.
+- **Time Out:** donor and recipient sites, sides, flap design and its blood supply (a pedicled flap's pedicle and arc of rotation, a free flap's recipient vessels and anastomotic plan), expander or implant if any confirmed.
+- **Sign Out:** flap colour, temperature and capillary refill (and the Doppler signal of a free flap), the pedicle free of pressure, monitoring frequency and escalation; donor site, specimens, counts.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Microsurgical reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; patency confirmed after the anastomosis; the flap is checked at fixed intervals afterwards and any change means an immediate return to theatre.
+- **Teaching point:** Flap reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 秦傲霜, 李越, 李沁卓, 马戈甲, 郭小伟, 刘宾. 单侧DIEP乳房重建联合VLNT及腹壁整形术1例. 中国临床案例成果数据库. 2026;8:.
+1. 秦傲霜, 李越, 李沁卓, 马戈甲, 郭小伟, 刘宾. 单侧DIEP乳房重建联合VLNT及腹壁整形术1例. 中国临床案例成果数据库. 2026;8.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

@@ -139,7 +139,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 秦炜颜, 蒋高慧, 史小青, 成希, 陈锦鹏. Luminal A型乳腺癌病理学完全缓解假体延迟重建1例. 中国临床案例成果数据库. 2025;7:.
+1. 秦炜颜, 蒋高慧, 史小青, 成希, 陈锦鹏. Luminal A型乳腺癌病理学完全缓解假体延迟重建1例. 中国临床案例成果数据库. 2025;7.
 2. 中国抗癌协会乳腺癌专业委员会, 中华医学会肿瘤学分会乳腺肿瘤学组. 中国抗癌协会乳腺癌诊治指南与规范（2024年版）. 中国癌症杂志. 2023;33(12):1092-1187.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

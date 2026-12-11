@@ -67,9 +67,10 @@ def render(b, case, sop):
     ivs = {i["id"]: i for i in case["interventions"]}
     names = {k: en(v["name"]) for k, v in ivs.items()}
     sex = {"male": "man", "female": "woman"}.get(p["sex"], "patient")
+    speaks = bool(b["patient"].get("nonVerbal") or (b["patient"].get("companion") or {}).get("answersHistory"))
     unit = p.get("ageUnit", "years")
     age = f"{p['age']}-year-old" if unit == "years" else f"{p['age']}-{unit[:-1]}-old"
-    if unit == "years" and p["age"] < 16:
+    if unit != "years" or p["age"] < 16:  # an age in months, weeks or days is always a child's
         sex = {"male": "boy", "female": "girl"}.get(p["sex"], "child")
     rev = case["provenance"]["review"]
     loc = next(ph for ph in case["phases"] if ph["id"] == "theatre")["location"]
@@ -112,13 +113,16 @@ def render(b, case, sop):
     w(f"**Presentation.** {en(p['triageNote'])} Chief complaint: {en(p['chiefComplaint']).rstrip('.')}.")
     w("")
     w("**History (as the patient gives it).**")
+    who = "the companion" if speaks else "the patient"
     for h in case["history"]:
-        mark = " *(unrecorded: the patient cannot say)*" if h["disclosure"] == "unknown" else ""
+        mark = f" *(unrecorded: {who} cannot say)*" if h["disclosure"] == "unknown" else ""
         w(f"- `{h['id']}` — {en(h['answer'])}{mark}")
     w("")
     w("**Examination.**")
     for e in case["exam"]:
         w(f"- `{e['id']}` {en(e['maneuver'])}: {en(e['finding'])}")
+    if not case["exam"]:
+        w("- The report records no examination, so the case has none: no finding is invented.")
     w("")
     w("**Records (available from the start).**")
     for r in case["investigations"]:

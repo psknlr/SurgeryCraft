@@ -33,8 +33,7 @@
     "speechStyle": {"zh": "简短口语；记得扩张器注水的事，别的细节说不清就直说。", "en": "Short and plain; remembers the expander injections, and says so when he can't recall other details."},
     "affect": "calm",
     "fallbackUnknown": {"zh": "这个我记不清了，医生。", "en": "I don't remember that, doctor."},
-    "appearance": {"hairStyle": "short", "hair": "#2a2520", "build": "slim"},
-    "concerns": [{"zh": "希望鼻子修好后能看得过去。", "en": "He wants his nose to look right once it is repaired."}]
+    "appearance": {"hairStyle": "short", "hair": "#2a2520", "build": "slim"}
   },
   "vitals": {"recorded": {}},
   "history": [
@@ -151,11 +150,11 @@
      "prompt": {"zh": "这台修复手术要解决的问题是什么？", "en": "What problem does this repair have to solve?"},
      "need": {"zh": "先检查鼻翼与额部，阅读入院记录和扩张记录。", "en": "Examine the ala and the forehead and read the admission and expansion records first."},
      "options": [
-       {"id": "full-thickness", "correct": true, "text": {"zh": "右侧鼻翼全层缺损：需要衬里、软骨支架和皮肤覆盖三层修复", "en": "A full-thickness right alar defect needing lining, cartilage support and skin cover"},
+       {"id": "full-thickness", "correct": true, "text": {"zh": "右鼻翼全层缺损，需衬里、支架与覆盖三层修复", "en": "A full-thickness right alar defect needing lining, cartilage support and skin cover"},
         "feedback": {"zh": "正确：入院时为0.8 cm×1.0 cm全层缺损、鼻翼软骨外露，缺损缘瘢痕挛缩；修复既要覆盖与衬里（折叠的扩张皮瓣），又要支架（耳软骨），否则鼻翼塌陷、挛缩。", "en": "Correct: a 0.8 × 1.0 cm full-thickness defect with exposed alar cartilage and a contracted scar edge; the repair must supply cover and lining (the folded expanded flap) and support (ear cartilage), or the ala collapses and retracts."}},
        {"id": "skin-only", "correct": false, "text": {"zh": "单纯皮肤缺损，植皮即可", "en": "A skin-only defect that a skin graft would cover"},
         "feedback": {"zh": "不对：缺损为全层，软骨外露，单纯植皮既无衬里也无支架，会挛缩成切迹。", "en": "No: the defect is full thickness with exposed cartilage; a graft alone gives neither lining nor support and contracts into a notch."}},
-       {"id": "infection", "correct": false, "text": {"zh": "咬伤后活动性感染，先长期抗感染", "en": "An active bite infection needing a long course of antibiotics first"},
+       {"id": "infection", "correct": false, "text": {"zh": "咬伤后活动性感染，需先长期使用抗菌药控制感染再说", "en": "An active bite-wound infection that needs a long course of antibiotics before any repair"},
         "feedback": {"zh": "不对：没有记录活动性感染的表现；缺损缘已瘢痕挛缩，问题是组织缺失。", "en": "No: no active infection is recorded; the edge has scarred, and the problem is missing tissue."}},
        {"id": "total-nose", "correct": false, "text": {"zh": "全鼻缺损，需要全鼻再造", "en": "Loss of the whole nose, needing total reconstruction"},
         "feedback": {"zh": "不对：只是右侧鼻翼约1 cm大小的局部缺损。", "en": "No: it is a partial defect of about 1 cm in the right ala."}}
@@ -165,11 +164,11 @@
      "prompt": {"zh": "本次手术怎么做？", "en": "What will this operation be?"},
      "need": {"zh": "先作出判断，问清受伤经过和上次手术。", "en": "Make the judgement and ask about the injury and the last operation first."},
      "options": [
-       {"id": "flap-cartilage", "correct": true, "text": {"zh": "扩创后转移额部扩张皮瓣，耳软骨作支架，约1个月后断蒂", "en": "Debride, transfer the expanded forehead flap with an ear cartilage framework, divide the pedicle a month later"},
+       {"id": "flap-cartilage", "correct": true, "text": {"zh": "扩创、转移扩张额瓣加耳软骨支架，1个月后断蒂", "en": "Debride; transfer the expanded forehead flap over an ear cartilage frame; divide a month later"},
         "feedback": {"zh": "符合本例：Ⅱ期耳软骨移植＋额部扩张皮瓣转移，1个月后Ⅲ期断蒂，再约1个月Ⅳ期修整。", "en": "As in this case: stage II ear cartilage graft and expanded forehead flap, stage III pedicle division a month later, and stage IV revision about a month after that."}},
        {"id": "flap-only", "correct": false, "text": {"zh": "只转移扩张皮瓣，不植软骨", "en": "Transfer the expanded flap without cartilage"},
         "feedback": {"zh": "不对：没有软骨支架，再造鼻翼易塌陷、挛缩，两侧不对称。", "en": "No: without a cartilage framework the new ala collapses and retracts, and the sides do not match."}},
-       {"id": "divide-now", "correct": false, "text": {"zh": "转移皮瓣并在同一次手术中断蒂", "en": "Transfer the flap and divide the pedicle in the same operation"},
+       {"id": "divide-now", "correct": false, "text": {"zh": "转移扩张额瓣并在同一次手术中断蒂，一次完成修复", "en": "Transfer the expanded forehead flap and divide its pedicle in the same operation, finishing in one stage"},
         "feedback": {"zh": "不对：皮瓣需要蒂部供血，直到与受区建立血运（本例间隔1个月）。", "en": "No: the flap needs its pedicle until the recipient bed has revascularised it (a month here)."}},
        {"id": "expand-more", "correct": false, "text": {"zh": "再继续扩张3个月", "en": "Expand for another three months"},
         "feedback": {"zh": "不对：已扩张3个月、累计120 ml，足够修复约1 cm的缺损；本例即按期转移。", "en": "No: three months and 120 ml are enough for a defect of about 1 cm, and the flap was transferred on schedule."}}
@@ -193,11 +192,11 @@
      "prompt": {"zh": "扩创后缺损约1.0 cm×1.2 cm。皮瓣怎么设计？", "en": "After debridement the defect is about 1.0 × 1.2 cm. How do you design the flap?"},
      "need": {"zh": "先完成扩创，量出缺损大小。", "en": "Debride the defect and measure it first."},
      "options": [
-       {"id": "thirty-percent", "correct": true, "text": {"zh": "透光法定位血管，以滑车上血管为蒂的斜形单叶皮瓣，比缺损大约30%", "en": "Trace the vessels; an oblique single-lobe flap on the supratrochlear vessels, about 30% larger than the defect"},
+       {"id": "thirty-percent", "correct": true, "text": {"zh": "定位滑车上血管为蒂，斜形单叶皮瓣，比缺损大约30%", "en": "An oblique single-lobe flap on the traced supratrochlear vessels, about 30% larger than the defect"},
         "feedback": {"zh": "正确：本例设计面积大于缺损约30%，留出折叠与回缩的余量；斜形设计延长蒂部、减少远端张力。", "en": "Correct: the flap here was about 30% larger than the defect, allowing for folding and contraction; an oblique design lengthens the pedicle and eases tension at the tip."}},
        {"id": "exact-size", "correct": false, "text": {"zh": "皮瓣大小与缺损完全一致", "en": "Make it exactly the size of the defect"},
         "feedback": {"zh": "不对：扩张皮瓣取下后会回缩，还要折叠形成衬里，等大设计会不够、带张力。", "en": "No: an expanded flap shrinks once raised and must fold for lining, so a same-size flap falls short and ends under tension."}},
-       {"id": "ignore-vessels", "correct": false, "text": {"zh": "扩张后血运好，不必定位血管", "en": "Expanded skin is well perfused — no need to find the vessels"},
+       {"id": "ignore-vessels", "correct": false, "text": {"zh": "扩张后皮瓣血运丰富，不必定位任何血管，直接设计切开即可", "en": "Expanded skin is so well perfused that there is no need to find the vessels — just design and cut the flap"},
         "feedback": {"zh": "不对：皮瓣靠滑车上血管为蒂，设计不当会切断供血。", "en": "No: the flap lives on the supratrochlear vessels, and a careless design can cut them."}},
        {"id": "graft-instead", "correct": false, "text": {"zh": "改为耳后全厚皮片移植", "en": "Use a full-thickness graft from behind the ear instead"},
         "feedback": {"zh": "不对：全层缺损需要有血供的组织承载软骨并提供衬里，皮片做不到。", "en": "No: a full-thickness defect needs vascularised tissue to carry the cartilage and line the nose, which a graft cannot do."}}
@@ -211,7 +210,7 @@
         "feedback": {"zh": "正确：耳软骨替代鼻翼软骨作支架，塑造鼻翼外形、防止塌陷，对两侧对称至关重要。", "en": "Correct: the ear cartilage stands in for the alar cartilage, shaping the ala, preventing collapse and matching the other side."}},
        {"id": "leave-out", "correct": false, "text": {"zh": "皮瓣够厚，不用软骨", "en": "The flap is thick enough — leave the cartilage out"},
         "feedback": {"zh": "不对：修薄的皮瓣没有支撑，鼻翼会塌陷。", "en": "No: a thinned flap has no support, and the ala will collapse."}},
-       {"id": "septal-strut", "correct": false, "text": {"zh": "缝到鼻中隔上作鼻小柱支撑", "en": "Suture it to the septum as a columellar strut"},
+       {"id": "septal-strut", "correct": false, "text": {"zh": "缝到鼻中隔前端，作为鼻小柱支撑移植物", "en": "Suture it to the caudal septum as a columellar strut graft"},
         "feedback": {"zh": "不对：缺损在右侧鼻翼，支架要放在鼻翼内。", "en": "No: the defect is in the right ala, and the framework belongs there."}},
        {"id": "bank", "correct": false, "text": {"zh": "埋在额部皮下留待以后用", "en": "Bank it under the forehead skin for later"},
         "feedback": {"zh": "不对：本次重建就需要支架；软骨已切取，应当即使用。", "en": "No: the framework is needed now, in this reconstruction."}}
@@ -234,11 +233,11 @@
      "prompt": {"zh": "这一例能说明什么？", "en": "What does this one case show?"},
      "need": {"zh": "先阅读原报告的随访记录。", "en": "Read the reported follow-up first."},
      "options": [
-       {"id": "worked-here", "correct": true, "text": {"zh": "分四期的扩张皮瓣加耳软骨修复在这位患者取得满意效果", "en": "A four-stage expanded flap and ear cartilage repair gave this patient a satisfying result"},
+       {"id": "worked-here", "correct": true, "text": {"zh": "四期扩张皮瓣加耳软骨修复使这位患者满意", "en": "Four staged operations with an expanded flap and ear cartilage satisfied this patient"},
         "feedback": {"zh": "正确：Ⅳ期术后3个月外观及通气功能良好、无并发症，患者满意；但只是一例，没有客观测量和长期随访。", "en": "Correct: three months after stage IV his appearance and airflow were good with no complications and he was satisfied; but it is one patient, with no objective measures or long-term follow-up."}},
        {"id": "one-stage", "correct": false, "text": {"zh": "扩张皮瓣可以一次手术完成修复", "en": "An expanded flap finishes the repair in one operation"},
         "feedback": {"zh": "不对：本例共四期手术，作者也指出一次手术无法完全达到修复效果。", "en": "No: it took four stages, and the authors say one operation cannot complete the repair."}},
-       {"id": "cartilage-permanent", "correct": false, "text": {"zh": "移植软骨在后期修整中都不需要处理", "en": "The grafted cartilage never needs touching at revision"},
+       {"id": "cartilage-permanent", "correct": false, "text": {"zh": "移植的耳软骨在后期修整中都不需要再做任何处理", "en": "The grafted ear cartilage never needs to be trimmed or touched at any later revision stage"},
         "feedback": {"zh": "不对：作者指出为追求两侧对称，后期修整常需去除部分移植软骨。", "en": "No: the authors note that part of the graft often has to be removed at revision to match the other side."}},
        {"id": "better-than-others", "correct": false, "text": {"zh": "这种方法优于其他鼻翼修复方法", "en": "This method is better than other alar repairs"},
         "feedback": {"zh": "不对：单例没有对照，不能比较。", "en": "No: a single case without a comparison cannot show that."}}

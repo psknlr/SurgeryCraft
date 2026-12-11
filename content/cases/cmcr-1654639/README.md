@@ -42,6 +42,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `markers-sep` Tumour markers at first presentation (17 September 2021) (essential): CEA 23.39 μg/L, CA 19-9 227.30 kU/L (reference: CEA 0.00–5.00 μg/L, CA 19-9 0.00–37.00 kU/L, from the report's Figure 6).

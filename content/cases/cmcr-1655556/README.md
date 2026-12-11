@@ -34,12 +34,12 @@ These are authoring objectives, not validated competency measures.
 - `hpi` — A month ago, for no reason we could see, her chest got tight and she got short of breath — worse when she did anything, easing slowly when she rested. We didn't think much of it and she didn't see anyone.
 - `acute` — About two hours before we got here she suddenly couldn't breathe, so we rushed her in.
 - `weight` — She's lost weight — about 4 kg in a month.
-- `pmh` — My past illnesses... I couldn't list them for you; it would be in my notes, I suppose. *(unrecorded: the patient cannot say)*
-- `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
-- `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
-- `allergies` — Whether I'm allergic to any medicine — I honestly couldn't say. *(unrecorded: the patient cannot say)*
-- `fasting` — When I last ate or drank — I don't remember exactly. *(unrecorded: the patient cannot say)*
-- `family` — I don't really know about illness in my family. *(unrecorded: the patient cannot say)*
+- `pmh` — What illnesses she has had before — I couldn't list them; it would be in the notes. *(unrecorded: the companion cannot say)*
+- `psh` — Whether she has had other operations — I can't say for certain. *(unrecorded: the companion cannot say)*
+- `medications` — I couldn't tell you what she takes — I don't remember the names. *(unrecorded: the companion cannot say)*
+- `allergies` — Whether she is allergic to any medicine — I honestly couldn't say. *(unrecorded: the companion cannot say)*
+- `fasting` — When she last ate or drank — I don't remember exactly. *(unrecorded: the companion cannot say)*
+- `family` — I don't really know about illness in the family. *(unrecorded: the companion cannot say)*
 - `social` — She works in a chemical factory. Whether she smokes or drinks — I couldn't say for sure.
 
 **Examination.**
@@ -94,7 +94,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and the lung down before the first port.
+- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).

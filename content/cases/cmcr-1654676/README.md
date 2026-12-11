@@ -104,10 +104,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Decisions and their keys
 
-- **`diagnosis`** — What is the most accurate pre-operative judgement of this lump? **Key:** A giant cyst at the right lower thyroid pole — thyroid or parathyroid — behind the sternum, compressing the trachea, hormones normal
-- **`plan`** — Which treatment do you plan? **Key:** Complete surgical excision under general anaesthesia, endoscopically via the chest-breast approach
+- **`diagnosis`** — What is the most accurate pre-operative judgement of this lump? **Key:** A giant thyroid-or-parathyroid cyst at the right lower pole, retrosternal, compressing the trachea, hormones normal
+- **`plan`** — Which treatment do you plan? **Key:** Complete excision under general anaesthesia, endoscopically via the chest-breast approach
 - **`risk`** — Beyond the routine, what needs specific planning? (Select all that apply) **Key:** An airway plan: the CT shows tracheal compression — assess its degree and deviation; smaller tube and difficult-airway kit ready / Protect the recurrent laryngeal nerve: record voice and vocal cord function first
-- **`decompress`** — The cyst is large with a thin wall that tears easily, and it will not come out whole through the working space. What now? **Key:** Aspirate most of the fluid in a controlled way, clamp the opening, then dissect out the whole wall
+- **`decompress`** — The cyst is large with a thin wall that tears easily, and it will not come out whole through the working space. What now? **Key:** Aspirate most of the fluid in a controlled way, clamp the hole, then dissect out the whole wall
 - **`frozen`** — Frozen section: parathyroid cyst (right). What next? **Key:** Leave the thyroid; secure haemostasis, irrigate, drain and close
 - **`postop`** — What do you watch and do early after the operation? (Select all that apply) **Key:** Watch for a neck haematoma and her breathing, and the drain / Check her voice for recurrent laryngeal nerve injury / Recheck calcium and parathyroid hormone
 - **`evidence`** — What does this one case show? **Key:** A giant parathyroid cyst can be removed whole endoscopically via the chest-breast route

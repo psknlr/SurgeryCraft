@@ -95,7 +95,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked.
-- **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), nearby critical structures (mandibular canal, maxillary sinus) confirmed.
+- **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
 - **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted; post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
 - **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.

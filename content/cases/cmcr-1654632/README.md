@@ -105,7 +105,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Complex intra- and extrahepatic stones with cholangitis and an abscess after a bilioenteric anastomosis
-- **`plan`** — What treatment do you choose? **Key:** Elective surgery: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy with a jejunostomy
+- **`plan`** — What treatment do you choose? **Key:** Elective: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy and jejunostomy
 - **`risk`** — What does the pre-operative preparation focus on? **Key:** Control the infection and abscess, build up nutrition, correct the anaemia, cross-match
 - **`clearance`** — Forceps and irrigation have brought out about 50 stones. What before the anastomosis? **Key:** Choledochoscopy of each segment for residual stones and strictures
 - **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch the drains for bile or anastomotic leak / Follow temperature and white count; adjust antimicrobial treatment / Build up nutrition: plasma, albumin, diuresis for oedema

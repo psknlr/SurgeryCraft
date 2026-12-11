@@ -89,11 +89,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** donor and recipient sites marked, microscope and microsurgical set, warming and fluid plan, blood.
-- **Time Out:** donor and recipient sites, sides, flap design and anastomotic plan, expander or implant if any confirmed.
-- **Sign Out:** flap colour, temperature, capillary refill and Doppler signal, monitoring frequency and escalation; donor site, specimens, counts.
+- **Sign In:** donor and recipient sites of the flap or graft marked; for a free flap the microscope and microsurgical set; warming and fluid plan, blood.
+- **Time Out:** donor and recipient sites, sides, flap design and its blood supply (a pedicled flap's pedicle and arc of rotation, a free flap's recipient vessels and anastomotic plan), expander or implant if any confirmed.
+- **Sign Out:** flap colour, temperature and capillary refill (and the Doppler signal of a free flap), the pedicle free of pressure, monitoring frequency and escalation; donor site, specimens, counts.
 - **Counted items:** needles, sharps, swabs, instruments, the removed expander and its port, and the cotton balls of the ear bolster
-- **Teaching point:** Microsurgical reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; patency confirmed after the anastomosis; the flap is checked at fixed intervals afterwards and any change means an immediate return to theatre.
+- **Teaching point:** Flap reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -103,12 +103,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Decisions and their keys
 
 - **`diagnosis`** — What problem does this repair have to solve? **Key:** A full-thickness right alar defect needing lining, cartilage support and skin cover
-- **`plan`** — What will this operation be? **Key:** Debride, transfer the expanded forehead flap with an ear cartilage framework, divide the pedicle a month later
+- **`plan`** — What will this operation be? **Key:** Debride; transfer the expanded forehead flap over an ear cartilage frame; divide a month later
 - **`risk`** — Beyond the routine, what needs specific planning? (Select all that apply) **Key:** Mark both sites: the right ala and the right ear donor / Protect the supratrochlear pedicle: locate the vessels, no vasoconstrictor or pressure on the pedicle
-- **`flap-design`** — After debridement the defect is about 1.0 × 1.2 cm. How do you design the flap? **Key:** Trace the vessels; an oblique single-lobe flap on the supratrochlear vessels, about 30% larger than the defect
+- **`flap-design`** — After debridement the defect is about 1.0 × 1.2 cm. How do you design the flap? **Key:** An oblique single-lobe flap on the traced supratrochlear vessels, about 30% larger than the defect
 - **`cartilage`** — The thinned flap is ready to fold into the ala. What do you do with the 0.5 × 0.8 cm ear cartilage? **Key:** Set it inside the folded flap as an arched framework
 - **`postop`** — What do you watch and do early after the operation? (Select all that apply) **Key:** Check the flap regularly, especially the folded part for blisters and colour / A soft rubber tube in the nostril for support / Keep the pedicle free of pressure and twisting, with no dressing pressing on it
-- **`evidence`** — What does this one case show? **Key:** A four-stage expanded flap and ear cartilage repair gave this patient a satisfying result
+- **`evidence`** — What does this one case show? **Key:** Four staged operations with an expanded flap and ear cartilage satisfied this patient
 
 ## The reported course (opened in the review phase)
 

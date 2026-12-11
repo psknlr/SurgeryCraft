@@ -7,6 +7,7 @@
  *     critical rubric items and the safety gate on an early anaesthetic;
  *   - the way through the hospital: a ward case that starts in pre-op holding, goes to the operating room by room
  *     kind and on to the PACU — never to a room picked by capability;
+ *   - decisions: no length cue (the key the longest option in more than one decision per language);
  *   - grounding labels: a pseudonym, an editorial provenance that claims no clinician review, a DOI only when
  *     verified, unrecorded allergy and fasting data managed as unknown, prophylaxis the report does not record
  *     labelled as teaching design, simulated monitor values labelled as such;
@@ -108,6 +109,25 @@ describe("SOP cases · the protocol of every case", () => {
       expect(c.phases!.find((p) => p.id === "theatre")!.location, at).toEqual({ roomKind: "operating-room" });
       expect(c.phases!.find((p) => p.id === "recovery")!.location, at).toEqual({ roomKind: "icu" });
       expect(c.phases!.filter((p) => p.location).map((p) => p.id), at).toEqual(["theatre", "recovery"]);
+    }
+  });
+});
+
+/** The key of a single-best decision when it is the uniquely longest option in `locale` (ClinicalCraft's length cue). */
+function keyLongest(d: Json, locale: string): boolean {
+  const keyed = (d.options as Json[]).filter((o) => o.correct);
+  if ((d.kind ?? "single") !== "single" || keyed.length !== 1) return false;
+  const len = (o: Json) => [...String(o.text[locale] ?? "").trim()].length;
+  return (d.options as Json[]).every((o) => o === keyed[0] || len(o) < len(keyed[0]!));
+}
+
+describe("SOP cases · decisions", () => {
+  it("the correct option is the longest in at most one decision per language (no length cue)", async () => {
+    for (const c of (await content()).cases) {
+      for (const locale of ["zh-CN", "en"]) {
+        const cued = (c.decisions as Json[]).filter((d) => keyLongest(d, locale)).map((d) => d.id);
+        expect(cued.length, `${item(c)} ${c.id} ${locale}: ${cued.join(", ")}`).toBeLessThanOrEqual(1);
+      }
     }
   });
 });

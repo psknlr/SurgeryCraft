@@ -155,7 +155,7 @@
         "feedback": {"zh": "不是首要诊断：影像显示的是多发结石与充盈缺损；但长期肝内胆管结石是胆管癌的危险因素，术中应留意（原报告未记录肿瘤标志物或活检）。", "en": "Not the leading diagnosis: the imaging shows multiple stones and filling defects. Long-standing hepatolithiasis is a risk factor for cholangiocarcinoma, though, so it is kept in mind at operation (no tumour markers or biopsy are recorded)."}},
        {"id": "abscess-only", "correct": false, "text": {"zh": "单纯细菌性肝脓肿，与胆道无关", "en": "A simple pyogenic liver abscess unrelated to the bile ducts"},
         "feedback": {"zh": "不对：脓肿是梗阻、感染的胆管所致；只治脓肿不解除胆道梗阻，感染会反复。", "en": "No: the abscess comes from obstructed, infected ducts; treating it without relieving the obstruction lets the infection return."}},
-       {"id": "reflux-only", "correct": false, "text": {"zh": "旧吻合口反流性胆管炎，并无结石", "en": "Reflux cholangitis through the old anastomosis, with no stones"},
+       {"id": "reflux-only", "correct": false, "text": {"zh": "原胆肠吻合口反流引起的反流性胆管炎，胆管内并无结石", "en": "Reflux cholangitis from bowel contents refluxing through the old anastomosis, with no stones in the ducts at all"},
         "feedback": {"zh": "不对：CT与MRCP都显示多发结石；反流可以参与感染，但这里有大量结石需要清除。", "en": "No: both CT and MRCP show many stones; reflux may add to the infection, but the stones must be cleared."}}
      ]},
     {"id": "plan", "phase": "assessment",
@@ -163,13 +163,13 @@
      "prompt": {"zh": "选择什么治疗？", "en": "What treatment do you choose?"},
      "need": {"zh": "先作出诊断，并阅读胃镜报告。", "en": "Make the diagnosis and read the gastroscopy first."},
      "options": [
-       {"id": "pelvis-hj", "correct": true, "text": {"zh": "择期手术：切开原吻合口取石，肝胆管盆式胆肠吻合加空肠造瘘", "en": "Elective surgery: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy with a jejunostomy"},
+       {"id": "pelvis-hj", "correct": true, "text": {"zh": "择期切开原吻合口取石，行盆式胆肠吻合加空肠造瘘", "en": "Elective: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy and jejunostomy"},
         "feedback": {"zh": "符合本例：左右叶都充满结石，单靠肝段或肝叶切除无法取净；盆式吻合把切开的1～3级胆管拼成宽大的出口，取净结石、通畅引流，空肠造瘘留作日后取残石的通路。胃镜未见曲张静脉，不支持胆汁性肝硬化门脉高压。", "en": "As in this case: stones fill both lobes, so no segmental or lobar resection can clear them; a pelvis anastomosis joins the opened first- to third-order ducts into a wide outlet that allows clearance and free drainage, and the jejunostomy leaves a route for later removal of residual stones. The gastroscopy shows no varices, arguing against biliary cirrhosis with portal hypertension."}},
        {"id": "hepatectomy-alone", "correct": false, "text": {"zh": "切除萎缩的肝叶，结石随肝组织一并切除", "en": "Resect the atrophic lobe and take the stones out with it"},
         "feedback": {"zh": "不对：结石遍布左右叶，任何一次肝段或肝叶切除都不能除净，且仍需处理扩张、积石的旧吻合口。", "en": "No: the stones are spread through both lobes, so no single resection clears them, and the dilated, stone-filled old anastomosis would still need dealing with."}},
        {"id": "endoscopic-only", "correct": false, "text": {"zh": "内镜下取石，避免再次开腹", "en": "Endoscopic stone extraction, avoiding another laparotomy"},
         "feedback": {"zh": "不现实：旧吻合口内有约6 cm的巨大结石，二、三级胆管广泛充满结石，内镜难以取净；本例选择开腹手术。", "en": "Not realistic: there is a stone of about 6 cm in the old anastomosis and the second- and third-order ducts are packed; endoscopy cannot clear this, and an open operation was chosen."}},
-       {"id": "emergency-now", "correct": false, "text": {"zh": "胆管炎正活动，今晚急诊手术一并解决", "en": "Operate tonight as an emergency while the cholangitis is active"},
+       {"id": "emergency-now", "correct": false, "text": {"zh": "胆管炎正在活动，今晚就急诊手术，把取石和吻合一并解决", "en": "Operate tonight as an emergency while the cholangitis is active, clearing the stones and joining up in one go"},
         "feedback": {"zh": "不对：作者强调盆式吻合应择期进行，先控制感染、改善营养与贫血；急性胆管炎需要的是抗菌药与必要时的胆道引流。", "en": "No: the authors stress that a pelvis anastomosis is an elective operation, after infection, nutrition and anaemia are brought under control; active cholangitis needs antibiotics and, if necessary, biliary drainage."}}
      ]},
     {"id": "risk", "phase": "preop",
@@ -183,7 +183,7 @@
         "feedback": {"zh": "不对：再次手术粘连重，她又有贫血和营养不良，准备不足会增加出血、感染和吻合口漏的风险。", "en": "No: a redo operation through dense adhesions in an anaemic, malnourished patient carries more bleeding, infection and leak risk if she is not prepared."}},
        {"id": "stop-antibiotics", "correct": false, "text": {"zh": "术前一周停用抗菌药，以便术中胆汁培养", "en": "Stop antibiotics a week before so the bile culture is clean"},
         "feedback": {"zh": "不对：在活动性胆管炎和肝脓肿时停药会让感染加重；胆汁可在用药情况下送培养。", "en": "No: stopping antibiotics with active cholangitis and an abscess lets the infection flare; bile can be cultured while she is on treatment."}},
-       {"id": "drain-abscess-first", "correct": false, "text": {"zh": "必须先经皮引流脓肿，其他准备都可以省略", "en": "Percutaneous drainage of the abscess first; nothing else matters"},
+       {"id": "drain-abscess-first", "correct": false, "text": {"zh": "必须先经皮穿刺引流肝脓肿，其他术前准备都可以省略", "en": "Percutaneous drainage of the liver abscess comes first; no other preparation is needed at all"},
         "feedback": {"zh": "不全面：脓肿是否需要单独引流应结合大小与感染控制情况决定（原报告未记录处理方式）；营养、贫血与感染控制同样关键。", "en": "Too narrow: whether the abscess needs drainage of its own depends on its size and how the infection responds (the report does not say how it was managed); nutrition, anaemia and infection control matter just as much."}}
      ]},
     {"id": "clearance", "phase": "operation", "after": "choledochoscopy",
@@ -197,7 +197,7 @@
         "feedback": {"zh": "不对：空肠造瘘是对残石的后备通路，不是不检查的理由；术中能取净的应当场取净。", "en": "No: the jejunostomy is a back-up route for residual stones, not a reason to skip the check; what can be cleared now should be."}},
        {"id": "resect-atrophic", "correct": false, "text": {"zh": "趁现在把萎缩的左叶和右后叶都切掉", "en": "Take out the atrophic left lobe and right posterior section now"},
         "feedback": {"zh": "不对：萎缩为轻度，结石分布于多个肝段，切除不能替代取石，只会增加出血与手术时间。", "en": "No: the atrophy is mild and the stones lie in many segments; resection does not replace clearance and only adds bleeding and time."}},
-       {"id": "palpation-enough", "correct": false, "text": {"zh": "再摸一遍肝脏，摸不到滑珠样结石就算取净", "en": "Feel the liver again; no more bead-like stones means it's clear"},
+       {"id": "palpation-enough", "correct": false, "text": {"zh": "再仔细摸一遍肝脏，摸不到滑珠样结石就算已经取净", "en": "Feel the whole liver again; if no more bead-like stones are felt, it is clear"},
         "feedback": {"zh": "不对：触诊只能发现表浅的较大结石，深部和小结石摸不到，需要胆道镜直视确认。", "en": "No: palpation finds only large superficial stones; deep and small ones need the choledochoscope."}}
      ]},
     {"id": "postop", "phase": "recovery", "kind": "multiple",
@@ -222,7 +222,7 @@
      "options": [
        {"id": "early-feasible", "correct": true, "text": {"zh": "一例术后14天平稳，远期结石复发情况未知", "en": "One patient smooth at 14 days; long-term stone recurrence unknown"},
         "feedback": {"zh": "正确：报告只随访到术后14天，未见反流性胆管炎、桥袢结石等并发症；能否减少复发需要长期随访与对照研究，作者也承认获益仍有争议。", "en": "Correct: the report follows her only to day 14, without reflux cholangitis or loop stones; whether recurrence is reduced needs long follow-up and controlled studies, and the authors concede the benefit is still debated."}},
-       {"id": "silk-proven", "correct": false, "text": {"zh": "证明丝线缝合胆肠吻合和可吸收线一样好", "en": "It proves silk is as good as absorbable suture for the anastomosis"},
+       {"id": "silk-proven", "correct": false, "text": {"zh": "证明用丝线缝合胆肠吻合口和用可吸收线一样好", "en": "It proves silk is as good as absorbable suture for the anastomosis"},
         "feedback": {"zh": "不对：丝线是出于费用考虑；作者本身推荐5-0或6-0可吸收线，因为不可吸收线头可成为结石复发的核心。", "en": "No: silk was chosen for cost; the authors themselves recommend 5-0 or 6-0 absorbable suture, because non-absorbable suture can become the nidus of new stones."}},
        {"id": "better-than-resection", "correct": false, "text": {"zh": "证明盆式吻合优于肝切除", "en": "It proves the pelvis anastomosis beats liver resection"},
         "feedback": {"zh": "不对：单例无对照；盆式吻合适用于无法靠肝切除除净的结石，两者不是直接比较的对象。", "en": "No: one uncontrolled case; the pelvis anastomosis is for stones that resection cannot clear, so the two are not compared here."}},

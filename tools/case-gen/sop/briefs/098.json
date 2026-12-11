@@ -157,7 +157,7 @@
         "feedback": {"zh": "不对：CT示腓骨瓣连接良好、无明显骨吸收，没有复发的证据。", "en": "No: the CT shows the flap well united without resorption — no sign of recurrence."}},
        {"id": "non-union", "correct": false, "text": {"zh": "腓骨与下颌骨断端不愈合", "en": "Non-union between fibula and native mandible"},
         "feedback": {"zh": "不对：CT示腓骨瓣连接良好，咬合关系良好。", "en": "No: the CT shows good union and a good bite."}},
-       {"id": "plate-infection", "correct": false, "text": {"zh": "钛板外露感染，必须先取板控制感染", "en": "An exposed, infected plate that must come out first"},
+       {"id": "plate-infection", "correct": false, "text": {"zh": "钛板外露并感染，必须先取出钛板、控制感染再说", "en": "An exposed, infected plate that must come out and the infection settle before anything else"},
         "feedback": {"zh": "不对：口内黏膜愈合良好，未记录钛板外露或感染；取板是种植修复计划的一部分。", "en": "No: the mucosa has healed well and no exposure or infection is recorded; removing the plates is part of the implant plan."}}
      ]},
     {"id": "plan", "phase": "assessment",
@@ -183,7 +183,7 @@
         "feedback": {"zh": "正确：本例术前数字化设计、虚拟截骨，在3D打印颌骨模型上安装2枚牵张器，调整位置与角度，使牵张方向适合后期种植、两段互不干扰并避开原钉道。", "en": "Correct: the osteotomies were planned virtually and the two distractors mounted on a 3D-printed mandible, adjusting position and angle so the vectors suit the implants, the two segments do not collide and the old screw holes are avoided."}},
        {"id": "tracheostomy", "correct": false, "text": {"zh": "预防性气管切开", "en": "An elective tracheostomy"},
         "feedback": {"zh": "不需要：颌下入路、不涉及口底大范围切除，气道可经插管管理（原报告未记录气管切开）。", "en": "Not needed: a submandibular approach with no large floor-of-mouth resection — the airway is managed by intubation (no tracheostomy is recorded)."}},
-       {"id": "angiography", "correct": false, "text": {"zh": "先做血管造影确认腓动脉吻合仍通畅", "en": "Angiography first to prove the peroneal anastomosis is open"},
+       {"id": "angiography", "correct": false, "text": {"zh": "先做血管造影，确认腓动脉吻合口和腓骨血供仍然通畅", "en": "Angiography first to prove the peroneal anastomosis is open"},
         "feedback": {"zh": "不是本例的做法：重建已1年半，骨瓣愈合良好，周围软组织血供丰富；关键是术中少剥离肌袖。", "en": "Not what was done: 18 months on, the flap has united and the surrounding soft tissue supplies it well; what matters is stripping as little cuff as possible."}},
        {"id": "pet-ct", "correct": false, "text": {"zh": "全身PET-CT排除转移", "en": "Whole-body PET-CT to exclude metastases"},
         "feedback": {"zh": "不对：成釉细胞瘤为局部侵袭性良性肿瘤，CT未见复发，没有指征。", "en": "No: ameloblastoma is a locally aggressive benign tumour and the CT shows no recurrence; there is no indication."}}
@@ -193,13 +193,13 @@
      "prompt": {"zh": "水平截骨已完成。为什么上段要截成前后两个牵引盘？", "en": "The horizontal split is done. Why cut the upper half into two transport discs?"},
      "need": {"zh": "先完成水平截骨。", "en": "Make the horizontal cut first."},
      "options": [
-       {"id": "different-heights", "correct": true, "text": {"zh": "前后段需要的牵张高度不同（后段11 mm、前段16 mm）", "en": "Front and back need different lifts (11 mm behind, 16 mm in front)"},
+       {"id": "different-heights", "correct": true, "text": {"zh": "前后段所需牵张高度不同：后段11 mm、前段16 mm", "en": "Front and back need different lifts (11 mm behind, 16 mm in front)"},
         "feedback": {"zh": "正确：后牙区与前部颌龈距离不同，计划后段牵张11 mm、前段16 mm，一个整体骨块做不到。", "en": "Correct: the gap to the bite differs front and back, so the plan lifts the back 11 mm and the front 16 mm — one block could not do both."}},
        {"id": "faster", "correct": false, "text": {"zh": "两块同时牵张，总时间减半", "en": "Two discs halve the total distraction time"},
         "feedback": {"zh": "不对：牵张速度受成骨规律限制，与分几段无关；本例后段14 d、前段16 d。", "en": "No: the rate is limited by bone formation, not the number of discs; here 14 days behind and 16 in front."}},
-       {"id": "remove-bone", "correct": false, "text": {"zh": "中间截下的骨块可以取出作植骨材料", "en": "The piece between them can be harvested as graft"},
+       {"id": "remove-bone", "correct": false, "text": {"zh": "两刀之间截下的那块骨可以取出来，当作植骨材料用到别的部位", "en": "The piece between them can be harvested as graft"},
         "feedback": {"zh": "不对：截开是为了形成可移动的骨块，不是取骨。", "en": "No: the cuts make movable segments; nothing is harvested."}},
-       {"id": "avoid-nerve", "correct": false, "text": {"zh": "为了避开下牙槽神经", "en": "To keep clear of the inferior alveolar nerve"},
+       {"id": "avoid-nerve", "correct": false, "text": {"zh": "为了避开下牙槽神经", "en": "To keep the osteotomies well clear of the inferior alveolar nerve canal"},
         "feedback": {"zh": "不对：重建段的下牙槽神经已随肿瘤切除（右下唇麻木），分段与神经无关。", "en": "No: the inferior alveolar nerve went with the resection (his right lower lip is numb); the segments have nothing to do with it."}}
      ]},
     {"id": "postop", "phase": "recovery", "kind": "multiple",
@@ -222,7 +222,7 @@
      "options": [
        {"id": "height-gained", "correct": true, "text": {"zh": "分段垂直牵张可提升腓骨高度并完成种植", "en": "Segmental distraction can raise a fibula enough for implants"},
         "feedback": {"zh": "正确：新生骨质坚硬完整，3枚种植体初期稳定性良好；但这是单例，原报告未报告最终修复与远期种植体存留。", "en": "Correct: the new bone was hard and complete and three implants had good primary stability; but it is one case, and the final prosthesis and long-term implant survival are not reported."}},
-       {"id": "soft-tissue-follows", "correct": false, "text": {"zh": "牵张后软组织和唇颊沟会自然形成", "en": "Distraction rebuilds the vestibule by itself"},
+       {"id": "soft-tissue-follows", "correct": false, "text": {"zh": "牵张之后，软组织和唇颊沟都会随之自然形成", "en": "Distraction rebuilds the soft tissue and the vestibule by itself, with no further surgery"},
         "feedback": {"zh": "不对：口底黏膜随骨块整体上提，唇颊沟依然不明显，种植时需同期前庭沟加深术。", "en": "No: the floor-of-mouth mucosa rose with the bone and the vestibule stayed shallow — a vestibuloplasty was needed with the implants."}},
        {"id": "always-plan-reached", "correct": false, "text": {"zh": "计划的牵张高度总能完全达到", "en": "The planned lift is always reached"},
         "feedback": {"zh": "不对：前段计划牵张20 d，实际16 d因阻力较大（牙龈附着处软组织阻力）而停止。", "en": "No: the front was planned for 20 days and stopped at 16 because of resistance from the attached gingiva."}},

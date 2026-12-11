@@ -43,6 +43,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `echo` Transthoracic echocardiogram (pre-operative report) (essential): Aortic valve velocity 3.1 m/s, mean gradient 21 mmHg; LVEF 32 %. Degenerative aortic valve with moderate stenosis and severe regurgitation; severe mitral and severe tricuspid regurgitation; reduced left ventricular systolic and diastolic function.

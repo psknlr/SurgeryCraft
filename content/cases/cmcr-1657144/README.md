@@ -42,6 +42,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
+- The report records no examination, so the case has none: no finding is invented.
 
 **Records (available from the start).**
 - `holter` 24-hour Holter ECG report (another hospital, 23 June 2023) (essential): Chronic atrial fibrillation with third-degree atrioventricular block; maximum heart rate 72/min, minimum 35/min, mean 45/min. Permanent pacemaker recommended.

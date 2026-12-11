@@ -140,7 +140,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 张海平, 李娓. 手术治疗左侧板障型脑膜瘤1例. 中国临床案例成果数据库. 2025;7:.
+1. 张海平, 李娓. 手术治疗左侧板障型脑膜瘤1例. 中国临床案例成果数据库. 2025;7.
 2. Hartle A, McCormack T, Carlisle J, et al. The measurement of adult blood pressure and management of hypertension before elective surgery: Joint Guidelines from the Association of Anaesthetists of Great Britain and Ireland and the British Hypertension Society. Anaesthesia. 2016;71(3):326-337.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
