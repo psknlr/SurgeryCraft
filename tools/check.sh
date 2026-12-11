@@ -4,10 +4,11 @@
 #      are what the generator writes, with this ClinicalCraft's built-in catalogs), then `clinicalcraft facilities
 #      validate --all` with the pack in contentDirs (schemas, compiled facility, room templates, catalogs, overlaps,
 #      levels/connectors/zones, case capability gaps);
-#   2. the navigation & zoning test (tools/navcheck.test.ts), the operating-room interaction test
-#      (tools/orflow.test.ts) and the thoracoscopy test — the thoracic theatre's rules on a patient in OR 5, the whole
-#      sequence on the training station in the simulation OR (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on
-#      ClinicalCraft's world model;
+#   2. the navigation & zoning test — the theatre teams' posts reachable, a full sterile team within reach of OR 7's
+#      and OR 5's tables (tools/navcheck.test.ts) —, the operating-room interaction test — the wound during the
+#      operation the surgeons' to check (tools/orflow.test.ts) — and the thoracoscopy test — the thoracic theatre's
+#      rules on a patient in OR 5, the whole sequence on the training station in the simulation OR, the faculty by the
+#      controls of their positions (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on ClinicalCraft's world model;
 #   3. the project skills (.clinicalcraft/skills) and "pass me …" in an embodied session (tools/skills.test.ts);
 #   4. every equipment type has a model, and every model (content/assets/models) is checked against its catalog
 #      reference: `clinicalcraft assets inspect --type` (licence, use status, pinned hash, size against the footprint,
@@ -31,11 +32,16 @@
 #      (tools/case126-release.test.ts) — and staff working on their own: the ECG's work and the responsible
 #      anaesthetist answering a hypotension alarm on the staff's own clock (tools/case126-staff.test.ts) — and the
 #      final acceptance scenario in one session, from the pre-operative ECG to the conversion (tools/case126-final.test.ts)
-#      — and every character's own role: positions, role cards, model-driven team members (tools/case126-characters.test.ts);
+#      — and every character's own role: positions, role cards, model-driven team members (tools/case126-characters.test.ts)
+#      — and the learner's places in the care team: the first assistant, the second assistant (three surgeons) and the
+#      scrub nurse while the stand-in surgeon operates, the places offered and refused, each place's rubric items
+#      crediting the place's own part (tools/case126-seats.test.ts);
 #   6. the operative benchmark suite of Case 126 (content/operative/case126-v1): generated files up to date
 #      (tools/operative/build_suite_case126.py --check), then `clinicalcraft bench operative` with the reference and
 #      scripted-llm agents, both at 100 % with no hidden-state leak.
-#   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`.
+#   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`;
+#      then by place (`--seat`): the first assistant's and the scrub nurse's with the needle holder, the second
+#      assistant's with three surgeons and a correct count — each at 100 % with the operation closed.
 #   0. first, the regression list (tools/regressions.tsv): every fixed interaction failure keeps its test.
 # CI (.github/workflows/integration.yml) runs this against the ClinicalCraft revision pinned in tools/clinicalcraft.rev.
 # Usage: tools/check.sh [path/to/ClinicalCraft]   (default: ../ClinicalCraft next to this repository)
@@ -58,9 +64,10 @@ RELEASE="$CC/packages/agent/src/zz-surgerycraft-case126-release.test.ts"
 STAFF="$CC/packages/agent/src/zz-surgerycraft-case126-staff.test.ts"
 FINAL="$CC/packages/agent/src/zz-surgerycraft-case126-final.test.ts"
 CHARS="$CC/packages/agent/src/zz-surgerycraft-case126-characters.test.ts"
+SEATS="$CC/packages/agent/src/zz-surgerycraft-case126-seats.test.ts"
 ROOT="$(cd "$HERE/.." && pwd)"
 SETTINGS_HOME="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS"' EXIT
+trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS"' EXIT
 printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 
 echo "== regression list (tools/regressions.tsv): every listed test present"
@@ -151,14 +158,34 @@ cp "$HERE/case126-final.test.ts" "$FINAL"
 # card; with `characters.engine: "llm"` the nurses' moves decided by their models, grounded (tools/case126-characters.test.ts)
 cp "$HERE/case126-characters.test.ts" "$CHARS"
 (cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-characters.test.ts")
+# the learner's places in the care team (ClinicalCraft docs/TEAM.md §1): the first assistant, the second assistant
+# (three surgeons) and the scrub nurse while the stand-in surgeon operates; the places offered and refused; each
+# place's rubric items crediting the place's own part (tools/case126-seats.test.ts)
+cp "$HERE/case126-seats.test.ts" "$SEATS"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-seats.test.ts")
 
 echo "== Case 126: operative benchmark suite (reference and scripted-llm must be 100 %)"
 python3 "$HERE/operative/build_suite_case126.py" --check
 OUT="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS"' EXIT
+trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS"' EXIT
 for agent in reference scripted-llm; do
   (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench operative --suite case126-v1 --agent "$agent" --seeds 1-8 --out "$OUT/$agent" --lang en 2>/dev/null)
 done
 
 echo "== Case 126: team benchmark (every team scenario must pass)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --out "$OUT/team" --lang en)
+
+echo "== Case 126: team benchmark by place (each run at 100 % with the operation closed)"
+# seat:line-up:scenario — the place's own policy plays it while the stand-in surgeon operates
+for run in "first-assistant::needle-holder" "scrub-nurse::needle-holder" "second-assistant:three-surgeons:count-correct"; do
+  IFS=: read -r seat lineup scenario <<< "$run"
+  (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --seat "$seat" ${lineup:+--lineup "$lineup"} --scenario "$scenario" --out "$OUT/seat-$seat" --lang en)
+  python3 -I - "$OUT/seat-$seat/team-report.json" <<'PY'
+import json, sys
+report = json.load(open(sys.argv[1], encoding="utf-8"))
+runs = report["runs"]
+closed = [r for r in runs if r["operation"]["closed"]]
+print(f"{report['seat']}: {report['passed']} of {report['total']} passed, the operation closed in {len(closed)}")
+sys.exit(0 if runs and not report["skipped"] and report["passed"] == report["total"] == len(closed) == len(runs) else 1)
+PY
+done

@@ -3,6 +3,11 @@
  * world model. `tools/check.sh` copies this file into `<ClinicalCraft>/packages/world/src/` for the run and
  * removes it afterwards (ClinicalCraft's vitest only includes `packages/*\/src/**`).
  *
+ * The theatre teams' posts (the operating surgeon, the first and second assistants, by the wall of OR 5 and the
+ * simulation OR, by the scrub bay in OR 7) are reachable, and the four sterile bodies of a full team — the surgeon,
+ * both assistants and the scrub nurse — find places of their own within the operate range of OR 7's and OR 5's tables
+ * (ClinicalCraft docs/EMBODIED.md §8.5: within 1.5 m of the patient, no body on another's place).
+ *
  * The pack directory comes from $SURGERYCRAFT_CONTENT.
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -11,6 +16,7 @@ import { compileFacility, parseCase, parseCatalog, parseFacility, parseRoomTempl
 import { buildCollisionModel } from "./collision.js";
 import type { NavGoal, NavPlan, Pose } from "./contracts.js";
 import { GridAStarBackend } from "./nav/backend.js";
+import { distanceToArea, footprintArea } from "./raster.js";
 import { buildRegistry } from "./registry.js";
 
 const CC = new URL("../../content/", import.meta.url).pathname;
@@ -43,13 +49,15 @@ const cr = parseCase(json(`${CC}cases/cmcr-1653406/case.json`));
 if (!cr.ok) throw new Error("case");
 const caseDef = cr.value;
 
+/** A body's role, as a walk is planned for it. */
+type Role = Parameters<GridAStarBackend["plan"]>[0]["role"];
 const world = (slotId = F.patientSlots[0].id) => {
   const collision = buildCollisionModel(F, catalogs, { patients: [{ slotId, posture: "lying" }] });
   const registry = buildRegistry(F, catalogs, { caseDef, slotId, locale: "en" }, collision);
   const backend = new GridAStarBackend({ facility: F, collision, registry, locale: "en" });
   const spawn: Pose = { x: F.spawn.x, y: 0, z: F.spawn.z, yaw: 0, pitch: 0, level: "L0" };
-  const plan = (goal: NavGoal, opts: { from?: Pose; role?: Parameters<typeof backend.plan>[0]["role"]; accessibleOnly?: boolean } = {}) =>
-    backend.plan({ actorId: "actor:clinician", from: opts.from ?? spawn, goal, role: opts.role ?? "clinician", ...(opts.accessibleOnly ? { accessibleOnly: true } : {}) });
+  const plan = (goal: NavGoal, opts: { from?: Pose; role?: Role; accessibleOnly?: boolean; occupied?: { level: string; x: number; z: number }[] } = {}) =>
+    backend.plan({ actorId: "actor:clinician", from: opts.from ?? spawn, goal, role: opts.role ?? "clinician", ...(opts.accessibleOnly ? { accessibleOnly: true } : {}), ...(opts.occupied ? { occupied: opts.occupied } : {}) });
   return { registry, plan };
 };
 const ok = (p: NavPlan) => {
@@ -86,6 +94,41 @@ describe("IMPF Surgery Hospital", () => {
     expect(F.patientSlots).toHaveLength(21);
     const fails = F.patientSlots.filter((s) => !world(s.id).plan({ kind: "interact", id: "patient" }).ok).map((s) => s.id);
     expect(fails).toEqual([]);
+  });
+
+  it("the theatre teams' posts are reachable: OR 7's surgeon and second assistant, OR 5's and the simulation OR's surgeon, first and second assistants", () => {
+    const posts = ["or-7-surgeon", "or-7-camera", "or-5.surgeon", "or-5.first-assistant", "or-5.second-assistant", "l0-sim-or.surgeon", "l0-sim-or.first-assistant", "l0-sim-or.second-assistant"];
+    for (const id of posts) {
+      const staff = F.staff.find((x) => x.id === id);
+      expect(staff, id).toMatchObject({ role: "attending" });
+      ok(w.plan({ kind: "interact", id: `staff:${id}` }));
+      // and from the post, the patient's table (OR 7 and OR 5) or the training station (the simulation OR)
+      const from: Pose = { x: staff!.x, y: 0, z: staff!.z, yaw: 0, pitch: 0, level: w.registry.entity(`staff:${id}`)!.level };
+      const target = id.startsWith("l0-sim-or") ? "eq:l0-sim-vats-trainer" : "patient";
+      ok((id.startsWith("or-5") ? world("or-5.slot") : w).plan({ kind: "interact", id: target }, { from, role: "attending" }));
+    }
+  });
+
+  it("a full team fits at the table: the surgeon, both assistants and the scrub nurse each find a place of their own within the operate range, at OR 7 and at OR 5", () => {
+    const teams: [string, string[]][] = [
+      ["or-7.slot", ["or-7-surgeon", "or-7-assistant", "or-7-camera", "or-7.scrub-nurse"]],
+      ["or-5.slot", ["or-5.surgeon", "or-5.first-assistant", "or-5.second-assistant", "or-5.scrub-nurse"]],
+    ];
+    for (const [slot, members] of teams) {
+      const here = world(slot);
+      const patient = here.registry.ofKind("patient")[0]!;
+      const occupied: { level: string; x: number; z: number }[] = [];
+      for (const id of members) {
+        const staff = F.staff.find((x) => x.id === id)!;
+        const from: Pose = { x: staff.x, y: 0, z: staff.z, yaw: 0, pitch: 0, level: patient.level };
+        // (a walk to the patient ending within the operate range, on a cell no body placed before stands on)
+        const p = ok(here.plan({ kind: "entity", id: patient.id, range: 1.5 }, { from, role: staff.role as Role, occupied }));
+        // within the operate range (the spatial policy's at-patient 1.5 m), on a place nobody else stands on
+        expect(distanceToArea(p.target.x, p.target.z, footprintArea(patient)), `${slot} ${id}`).toBeLessThanOrEqual(1.5);
+        occupied.push({ level: p.target.level, x: p.target.x, z: p.target.z });
+      }
+      expect(occupied).toHaveLength(4);
+    }
   });
 
   it("zoning: porters stay out of the sterile core, non-clinical roles out of the ORs, radiology only in the hybrid OR", () => {

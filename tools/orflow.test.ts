@@ -9,13 +9,16 @@
  *   3. energy needs the return electrode monitored and smoke evacuation running;
  *   4. the counts close the case: cavity, skin, final — the final count only after a clear RF scan — then sign-out;
  *   5. a used instrument goes down to the CSSD: washed and disinfected, sterilised and released, then sterile again;
- *   6. hybrid OR: no injection under fluoroscopy without a lead apron on and the shield in place.
+ *   6. hybrid OR: no injection under fluoroscopy without a lead apron on and the shield in place;
+ *   7. during the operation the wound is the surgeons' to check (Case 126 in OR 7 with its care team, ClinicalCraft
+ *      docs/EMBODIED.md §8.6): the circulating nurse and the scrub nurse are refused, the scrubbed surgeon and the first
+ *      assistant search it.
  *
  * The pack directory comes from $SURGERYCRAFT_CONTENT.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compileFacility, parseCatalog, parseFacility, parseRoomTemplate, type FacilityDefinition, type RoomTemplate } from "@clinicalcraft/core";
+import { compileFacility, parseCase, parseCatalog, parseFacility, parseRoomTemplate, type FacilityDefinition, type RoomTemplate } from "@clinicalcraft/core";
 import { PRIMARY_ACTOR, type NavGoal, type WorldActionResult } from "./contracts.js";
 import { makeWorld, type TestWorld } from "./__fixtures__/world.js";
 
@@ -51,6 +54,12 @@ const CIRCULATOR = "staff:or-7.circulating-nurse";
 const eq = (id: string) => `eq:${id}`;
 // the operating-room case of the built-in library (term pregnancy for caesarean section), in OR 7
 const world = (slotId = "or-7.slot"): TestWorld => makeWorld("cmcr-1653406", { facility: F, catalogs, slotId });
+// the pack's Case 126 in OR 7, with its care team (Dr Ito, Dr Mori, Nurse Lim, Nurse Aisyah, Dr Tanaka)
+const case126 = (() => {
+  const r = parseCase(json(`${SC}cases/cmcr-1654623/case.json`));
+  if (!r.ok) throw new Error(`cmcr-1654623: ${JSON.stringify(r.issues).slice(0, 400)}`);
+  return r.value;
+})();
 
 /** An act that must complete; a refusal that is only about distance is walked first (as the browser and agents do). */
 async function done(w: TestWorld, actorId: string, operation: string, targetId?: string, parameters?: Record<string, unknown>, goal?: NavGoal): Promise<WorldActionResult> {
@@ -219,6 +228,26 @@ describe("IMPF Surgery Hospital · the operating room", () => {
     await done(w, A, "navigate", undefined, undefined, { kind: "point", x: 14, z: -7, level: "L0" });
     await done(w, A, "reprocess", eq("or-7.scalpel"));
     expect(w.runtime.snapshot().entities[eq("or-7.scalpel")]?.state).toBe("sterile");
+  });
+
+  it("during the operation the wound is the surgeons' to check: the circulating nurse and the scrub nurse are refused, the scrubbed surgeon and the first assistant search it", async () => {
+    const w = makeWorld("cmcr-1654623", { facility: F, catalogs, slotId: "or-7.slot", caseDef: case126 });
+    const c = w.caseDef;
+    const first = c.solution.findIndex((a) => a.type === "operate");
+    // before the operation the wound is not open: a search of the patient is anyone's
+    for (const a of c.solution.slice(1, first)) expect(w.harness.dispatch(a).rejected, a.type).toBeUndefined();
+    await done(w, CIRCULATOR, "search", w.patientId);
+    // the operation under way: the reference's ports, gas, instruments and the first traction
+    for (const a of c.solution.slice(first, first + 6)) expect(w.harness.dispatch(a).rejected, JSON.stringify(a)).toBeUndefined();
+    const nurse = await refused(w, CIRCULATOR, "search", w.patientId, "NOT_AUTHORIZED");
+    expect(nurse.message).toBe("Checking the wound during the operation needs Traction, held by the operating surgeon, first assistant: Nurse Aisyah (circulating) is the circulating nurse.");
+    // no walk gives anyone a position: no hint
+    expect(nurse.hint).toBeUndefined();
+    await refused(w, SCRUB, "search", w.patientId, "NOT_AUTHORIZED");
+    // the operating surgeon, scrubbed and gowned, checks it; so does the first assistant, who holds the traction
+    await scrubAndGown(w);
+    await done(w, A, "search", w.patientId);
+    await done(w, "staff:or-7-assistant", "search", w.patientId);
   });
 
   it("hybrid OR: no injection under fluoroscopy without a lead apron on and the shield in place", async () => {

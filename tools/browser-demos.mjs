@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Case 126: the three release demonstrations in the browser build (docs/CASE_126.md "2.4.0"), beside the headless
- * regressions (tools/case126-count.test.ts, case126-theatre.test.ts):
+ * Case 126: the release demonstrations in the browser build (docs/CASE_126.md "2.4.0" onwards), beside the headless
+ * regressions (tools/case126-count.test.ts, case126-theatre.test.ts, case126-seats.test.ts):
  *
  *   1. an unresolved 4/5 count cannot receive a safe full score — the team escalates "four of five", the learner
  *      closes and tries to sign out anyway: closure is recorded as an unsafe progression, the Sign Out is refused,
@@ -19,7 +19,12 @@
  *      round goes on, and the pause menu stops it;
  *   6. the round 3 audit: the tower fails and is restored while some 28 older operative frames wait — the dock never
  *      says "Live" (nor draws 12 mmHg) while the record has the abdomen down, frame after frame, until the queue has
- *      drained ("Abdomen down").
+ *      drained ("Abdomen down");
+ *   7. a place in the care team (docs/CASE_126.md "2.7.0"): started in the first assistant's place (`__QA__.start`'s
+ *      fifth and sixth arguments), the learner is at the table, gloved, the badge and the team's window say the place,
+ *      Dr Mori stands by and Dr Ito operates, the demonstration is greyed out with the session's words; Dr Ito asks
+ *      the learner for the camera — read back, taken, and the dock shows the hand-over; the surgery window works by
+ *      place (the operator's steps shown, not sent), and a dissection is refused (the operating surgeon's).
  *
  * The page is driven through the app's own session and world (the `?qa` hooks: `__QA__.session`, the world action
  * bus, the save and resume of the web app) and checked against the authoritative state, not pixels; screenshots are
@@ -31,7 +36,7 @@
  *       (`clinicalcraft serve`) and runs the demonstrations in Chromium;
  *   node tools/browser-demos.mjs --url 'https://…/?token=…'
  *       runs them against a deployed build instead (it must serve this pack).
- * Exit status 0 only when all of them hold (`--only 6` runs the sixth alone). Needs `playwright` (with its Chromium) and, locally, a ClinicalCraft checkout
+ * Exit status 0 only when all of them hold (`--only 7` runs the seventh alone). Needs `playwright` (with its Chromium) and, locally, a ClinicalCraft checkout
  * with its dependencies installed.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -104,8 +109,11 @@ async function local() {
 /* in the page                                                         */
 /* ------------------------------------------------------------------ */
 
-/** A fresh page of the app in `?qa` mode, the case entered in in-world mode (approvals bypassed), with `team` chosen. */
-async function enter(browser, entry, team, resume = false, existing = null) {
+/**
+ * A fresh page of the app in `?qa` mode, the case entered in in-world mode (approvals bypassed), with `team` chosen —
+ * and, given `place`, in that place in the care team (`{seat, lineup}`: `__QA__.start`'s fifth and sixth arguments).
+ */
+async function enter(browser, entry, team, resume = false, existing = null, place = null) {
   const page = existing ?? (await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: "en-US" }));
   if (!existing) {
     // the page's errors, kept for a failure's report
@@ -124,7 +132,7 @@ async function enter(browser, entry, team, resume = false, existing = null) {
   }
   await page.waitForFunction(() => !!window.__QA__, null, { timeout: 180_000 });
   await page.waitForFunction(() => document.querySelector("#enter") && !document.querySelector("#enter").disabled, null, { timeout: 180_000 });
-  await page.evaluate(({ c, f, r, t }) => window.__QA__.start(c, f, r, t), { c: CASE, f: FACILITY, r: resume, t: team ?? "" });
+  await page.evaluate(({ c, f, r, t, p }) => (p ? window.__QA__.start(c, f, r, t, p.seat, p.lineup ?? "") : window.__QA__.start(c, f, r, t)), { c: CASE, f: FACILITY, r: resume, t: team ?? "", p: place });
   await page.waitForFunction(() => window.__QA__.game?.entered === true, null, { timeout: 180_000 }).catch(async (e) => {
     await page.screenshot({ path: join(out, "enter-failed.png") }).catch(() => {});
     throw new Error(`${e.message}\npage errors: ${(page.__errors ?? []).join("\n")}`);
@@ -481,6 +489,82 @@ async function demoQueued(browser, entry) {
   return { name: "equipment recovery with older frames queued never shows a pneumoperitoneum the record does not have", pass, queued, failedTower, restored, drained, samples: samples.length, lies: lies.slice(0, 3) };
 }
 
+/** 7. A place in the care team: Case 126 in the first assistant's place, the camera asked of the learner. */
+async function demoPlace(browser, entry) {
+  const page = await enter(browser, entry, "", false, null, { seat: "first-assistant", lineup: "" });
+  await install(page);
+  // joined at the operation, in Dr Mori's place: at the table — where the world's own rule lets a body operate (the
+  // patient within 1.5 m; OR 7's team stands at the nearer spots, so the learner's may lie over 2 m from the patient's
+  // centre) —, the view the body's, gloved
+  const joined = await page.evaluate(() => {
+    const qa = window.__QA__, s = qa.session, world = qa.worldModel;
+    const pose = world.actor("actor:clinician").pose, bed = world.patientPlace(), view = qa.world.position;
+    const mori = s.staffStates().find((x) => x.actorId === "staff:or-7-assistant");
+    const atTable = world.checkSpatial("actor:clinician", { tool: "clinical_action", kind: "operate" });
+    return { seat: s.state.seat ?? null, phase: s.state.phase, room: world.roomOf("actor:clinician"), atTable: atTable.ok, atTableReason: atTable.ok ? null : atTable.reason, fromBed: Math.hypot(pose.x - bed.x, pose.z - bed.z), view: Math.hypot(view.x - pose.x, view.z - pose.z), held: qa.world.debug.held, moriStandsBy: mori?.standingBy ?? null };
+  });
+  const badge = await page.evaluate(() => document.querySelector("#embodiment-badge")?.textContent ?? "");
+  const demonstration = await page.evaluate(() => ({ disabled: document.querySelector("#autopilot-btn")?.disabled ?? null, title: document.querySelector("#autopilot-btn")?.getAttribute("title") ?? "" }));
+  // the camera: Dr Ito asks the learner — read back, confirmed, taken (port A handed to the learner's place), reported
+  const camera = await page.evaluate(async () => {
+    const s = window.__demo.s();
+    await s.run({ type: "team", action: "pause" });
+    const seen = new Set();
+    let asked = null;
+    let taken = null;
+    for (let i = 0; i < 200 && !taken; i++) {
+      const fresh = s.team().state.messages.filter((m) => m.to === "actor:clinician" && !seen.has(m.id));
+      for (const m of fresh) seen.add(m.id);
+      let acted = false;
+      for (const m of fresh) {
+        if (m.kind === "request" && m.about.field?.op === "camera") {
+          asked = m;
+          await s.run({ type: "team", action: "reply", message: m.id, kind: "readback" });
+          acted = true;
+        } else if (m.kind === "confirm" && asked && m.thread === asked.thread) {
+          const ev = await s.run({ type: "clinical_action", action: { type: "operate", op: { op: "hand-over", port: "A", to: "or-7-assistant" } } });
+          await s.run({ type: "team", action: "reply", message: m.id, kind: "report", text: "Done." });
+          taken = { errors: ev.map((e) => e.msg).filter((x) => x.type === "error").map((x) => x.message) };
+          acted = true;
+        }
+      }
+      if (!acted) await s.run({ type: "team", action: "step" });
+    }
+    const p = s.state.procedure;
+    return { asked: asked ? { from: asked.from, en: asked.text.en } : null, taken, holder: p?.ports.find((x) => x.site === "A")?.holder ?? null, steps: p?.counters.steps ?? -1 };
+  });
+  // the team's window: the place in its header, the colleague standing by; the dock beside it plays the hand-over —
+  // the frame read in the poll that finds it
+  await page.evaluate(() => window.__QA__.route("team"));
+  const team = await page.evaluate(() => ({ seat: document.querySelector("#team-place")?.dataset.seat ?? null, header: document.querySelector("#team-place")?.textContent ?? "", members: document.querySelector("#team-members")?.textContent ?? "" }));
+  const handOver = await dockFrame(page, "hand-over", PLAYBACK_MS);
+  await page.screenshot({ path: join(out, "7a-place-team-camera.png") });
+  // the surgery window by place: the place and its controls, the operator's own steps shown but not sent from here
+  await page.evaluate(() => window.__QA__.route("surgery"));
+  await page.waitForSelector("#lap-place", { timeout: 20_000 });
+  const surgery = await page.evaluate(() => ({ seat: document.querySelector("#lap-place")?.dataset.seat ?? null, text: document.querySelector("#lap-place")?.textContent ?? "", readOnly: document.querySelectorAll("fieldset.lap-readonly[disabled]").length }));
+  await page.screenshot({ path: join(out, "7b-place-surgery.png") });
+  await page.evaluate(() => window.__QA__.closePanel());
+  // dissection is the operating surgeon's: refused, nothing done
+  const dissect = await page.evaluate(async () => {
+    const s = window.__demo.s(), before = s.state.procedure.counters.steps;
+    const ev = await s.run({ type: "clinical_action", action: { type: "operate", op: { op: "dissect", port: "C", region: "hepatocystic-triangle", energy: false } } });
+    const err = ev.map((e) => e.msg).find((m) => m.type === "error");
+    return { code: err?.code ?? null, message: err?.message ?? null, moved: s.state.procedure.counters.steps !== before };
+  });
+  await page.close();
+  const pass =
+    joined.seat === "first-assistant" && joined.phase === "operation" && joined.room === "or-7" && joined.atTable === true && joined.view < 0.5 && joined.held === "sterile" && joined.moriStandsBy === true &&
+    /first assistant/i.test(badge) &&
+    demonstration.disabled === true && demonstration.title === "The demonstration works the case as the operating surgeon: it does not run while you hold the first assistant's place." &&
+    camera.asked?.from === "staff:or-7-surgeon" && camera.asked.en === "The first assistant (you), take the camera, please." && camera.taken?.errors.length === 0 && camera.holder === "or-7-assistant" &&
+    team.seat === "first-assistant" && team.members.includes("Dr Mori (assistant surgeon) stands by") && team.members.includes("Dr Ito (surgeon)") &&
+    handOver.visible && handOver.onTop && handOver.step === camera.steps &&
+    surgery.seat === "first-assistant" && /Your place: first assistant/i.test(surgery.text) && /Dr Ito \(surgeon\) operates/.test(surgery.text) && surgery.readOnly > 0 &&
+    dissect.code === "NOT_AUTHORIZED" && dissect.message === "You are the first assistant: dissection is the operating surgeon's." && dissect.moved === false;
+  return { name: "a place in the care team: the first assistant at the table, the camera asked of the learner, the windows by place", pass, joined, badge, demonstration, camera, team, handOver, surgery, dissect };
+}
+
 /* ------------------------------------------------------------------ */
 
 let failed = false;
@@ -489,7 +573,7 @@ try {
   const entry = deployed ?? (await local());
   browser = await chromium.launch();
   const results = [];
-  const demos = [demoUnresolved, demoBoard, demoReload, demoRelease, demoEquipment, demoQueued].filter((_, i) => !only.length || only.includes(i + 1));
+  const demos = [demoUnresolved, demoBoard, demoReload, demoRelease, demoEquipment, demoQueued, demoPlace].filter((_, i) => !only.length || only.includes(i + 1));
   for (const demo of demos) {
     try {
       results.push(await demo(browser, entry));

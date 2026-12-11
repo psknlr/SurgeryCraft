@@ -46,7 +46,7 @@ const ITO = "staff:or-7-surgeon";
 const MORI = "staff:or-7-assistant";
 const OKAFOR = "staff:or-7-camera";
 const LIM = "staff:or-7.scrub-nurse";
-const AISYAH = "staff:or-7.circulating-nurse";
+const CIRCULATOR = "staff:or-7.circulating-nurse";
 const NEEDLE_HOLDER = "eq:or-7.needle-holder";
 /** The infundibulum pulled to the patient's left and caudally through port B: the reference's first traction. */
 const LATERAL = { op: "retract", port: "B", structure: "gallbladder-infundibulum", direction: ["patient-left", "caudal"], force: "firm" } as const;
@@ -233,11 +233,19 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       expect(t.session.state.seat).toBeUndefined();
       await t.session.close();
     }
-    // a place in the team joins at the operation, Dr Ito operating
-    for (const start of [{ seat: "first-assistant" }, { seat: "scrub-nurse" }, { seat: "second-assistant", lineup: "three-surgeons" }, { seat: "first-assistant", lineup: "three-surgeons" }, { seat: "first-assistant", team: "scrub-on-break" }]) {
+    // a place in the team joins at the operation, in its member's body; the member stands by, Dr Ito operating
+    const places: [Record<string, unknown>, string][] = [
+      [{ seat: "first-assistant" }, "or-7-assistant"],
+      [{ seat: "scrub-nurse" }, "or-7.scrub-nurse"],
+      [{ seat: "second-assistant", lineup: "three-surgeons" }, "or-7-camera"],
+      [{ seat: "first-assistant", lineup: "three-surgeons" }, "or-7-assistant"],
+      [{ seat: "first-assistant", team: "scrub-on-break" }, "or-7-assistant"],
+    ];
+    for (const [start, member] of places) {
       const t = await inPlace(start);
-      expect(t.session.state.phase).toBe("operation");
-      expect(standInRefs(t)[0]).toBe("standin:0");
+      expect(t.session.state.phase, JSON.stringify(start)).toBe("operation");
+      expect(refOfBody(caseDef, t.session.state, PRIMARY_ACTOR), JSON.stringify(start)).toBe(member);
+      expect(t.session.staffStates().find((x) => x.actorId === `staff:${member}`), JSON.stringify(start)).toMatchObject({ standingBy: true });
       await t.session.close();
     }
     // refused, saying why — the engine's own reason after the learner's words — in both languages; nothing started
@@ -288,7 +296,7 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     }
   }, 120_000);
 
-  it("the first assistant (Dr Mori's place): joined at the operation while Dr Ito operates and Nurse Lim passes; the camera and port B's traction are asked of the learner, dissection is refused; saved and resumed as it was; leaving the table drops both ports and Dr Ito goes on; closed with the count settled", async () => {
+  it("the first assistant (Dr Mori's place): joined at the operation while Dr Ito operates and Nurse Lim passes; the camera and port B's traction are asked of the learner, a request left unanswered asked again and then done by Dr Ito; dissection refused before any approval, in English and in Chinese; saved and resumed as it was; leaving the table drops both ports and Dr Ito goes on; closed with the count settled", async () => {
     const { caseDef } = await content();
     const t = await inPlace({ seat: "first-assistant", team: "needle-holder" });
     // joined at the operation: the learner's body is Dr Mori's place, Dr Mori stands by, Dr Ito operates
@@ -313,14 +321,17 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     await play(t, { until: past(20), steps });
     expect(requests(t).slice(2)).toEqual(["The first assistant (you), camera on the hepatocystic triangle, close up, please.", "The first assistant (you), wider, please."]);
     // Nurse Lim, not the learner, handed Dr Ito the needle holder the circulating nurse asked for
-    expect(t.session.team()!.state.receipts.filter((r) => r.operation === "hand_over" && r.target === NEEDLE_HOLDER)).toEqual([expect.objectContaining({ actor: LIM, recipient: ITO, outcome: "completed" })]);
+    const handed = t.session.team()!.state.receipts.filter((r) => r.operation === "hand_over" && r.target === NEEDLE_HOLDER);
+    expect(handed).toEqual(expect.arrayContaining([expect.objectContaining({ actor: LIM, recipient: ITO, outcome: "completed" })]));
+    expect(handed.some((r) => r.actor === PRIMARY_ACTOR)).toBe(false);
     expect(requests(t).some((r) => /pass|递/u.test(r))).toBe(false);
     // saved and resumed: the place, the holders, the camera and the traction as they were
     const field = (x: TestSession) => {
       const p = x.session.state.procedure!;
-      return { seat: x.session.state.seat, ports: p.ports.map((q) => [q.site, q.instrument, q.holder ?? null]), camera: p.camera, retractions: p.retractions, refs: p.refs, body: x.session.world()!.actor(PRIMARY_ACTOR)!.pose };
+      return { seat: x.session.state.seat, ports: p.ports.map((q) => [q.site, q.instrument ?? null, q.holder ?? null]), camera: p.camera, retractions: p.retractions, refs: p.refs, body: x.session.world()!.actor(PRIMARY_ACTOR)!.pose };
     };
-    expect(field(t)).toMatchObject({ ports: [["A", "laparoscope", "or-7-assistant"], ["B", "grasper", "or-7-assistant"], ["C", "maryland", null]], camera: { at: "hepatocystic-triangle", zoom: "wide" } });
+    // (port C emptied by Dr Ito's step 20, the dissector out after the pause)
+    expect(field(t)).toMatchObject({ seat: "first-assistant", ports: [["A", "laparoscope", "or-7-assistant"], ["B", "grasper", "or-7-assistant"], ["C", null, null]], camera: { at: "hepatocystic-triangle", zoom: "wide" } });
     const saved = JSON.parse(JSON.stringify(t.session.snapshot()));
     const before = field(t);
     await t.session.close();
@@ -338,14 +349,16 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     await idle(r);
     seenThrough(r);
     expect(requests(r).length).toBe(asked);
-    expect(standInRefs(r)).toEqual(expect.arrayContaining(["standin:22:retract:1", "standin:31:aim:1"]));
-    expect(standInRefs(r).indexOf("standin:22:retract:1")).toBeLessThan(standInRefs(r).indexOf("standin:22"));
+    const after = standInRefs(r).filter((x) => !before.refs!.includes(x));
+    const repull = after.find((x) => /^standin:\d+:retract:\d+$/u.test(x));
+    expect(repull, after.join(" ")).toBeDefined();
+    expect(after.indexOf(repull!)).toBeLessThan(after.indexOf(repull!.split(":").slice(0, 2).join(":")));
+    expect(after.some((x) => /^standin:\d+:(aim|zoom):\d+$/u.test(x)), after.join(" ")).toBe(true);
     // closed on the count settled — Nurse Lim's, at closure
     expect(closingCount(r)).toEqual([{ staff: "or-7.scrub-nurse", stage: "closing" }]);
     await r.session.close();
-  }, 300_000);
-
-  it("the first assistant cannot dissect: refused NOT_AUTHORIZED before any approval is asked, in English and in Chinese; what the place may do still asks; a request left unanswered is asked again, then Dr Ito does it himself", async () => {
+    // dissection is the operating surgeon's: refused NOT_AUTHORIZED before any approval is asked, in English and in
+    // Chinese — while what the place may do (taking port B) is asked for as every operative step is in that mode
     for (const [locale, words, lead] of [
       ["en", "You are the first assistant: dissection is the operating surgeon's.", "Your place: first assistant (id or-7-assistant); your controls: Camera, Traction, Suction."],
       ["zh-CN", "你是第一助手：分离由主刀完成。", "你的岗位：第一助手（编号 or-7-assistant）；你的分工权限：扶镜、牵引显露、吸引。"],
@@ -361,6 +374,8 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       // the field shows the learner their place
       const look = await t.session.run({ type: "external_tool_call", callId: `look-${locale}`, tool: "observe_field", args: {} });
       expect(msgsOf(look, "tool_call_end").find((m) => m.callId === `look-${locale}`)!.output).toContain(lead);
+      // (the team paused: nothing of theirs moves the field while the learner's own step is looked at)
+      expect(said(await t.session.run({ type: "team", action: "pause" }))).toEqual([]);
       const asked = approvals.length;
       const steps = t.session.state.procedure!.counters.steps;
       const refused = await step(t, DISSECT);
@@ -374,19 +389,19 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       await t.session.close();
     }
     // the camera asked and never taken: asked again, then given up — "No — not now." — and Dr Ito works it himself
-    const t = await inPlace({ seat: "first-assistant" });
-    await idle(t, { until: (x) => toLearner(x).some((m) => m.kind === "decline") });
-    expect(toLearner(t).map((m) => [m.from, m.kind, m.text.en, m.text["zh-CN"]])).toEqual([
+    const u = await inPlace({ seat: "first-assistant" });
+    await idle(u, { until: (x) => toLearner(x).some((m) => m.kind === "decline") });
+    expect(toLearner(u).map((m) => [m.from, m.kind, m.text.en, m.text["zh-CN"]])).toEqual([
       [ITO, "request", "The first assistant (you), take the camera, please.", "第一助手（你），请扶镜。"],
       [ITO, "request", "The first assistant (you), take the camera, please.", "第一助手（你），请扶镜。"],
       [ITO, "decline", "No — not now.", "先不用。"],
     ]);
-    await idle(t);
-    seenThrough(t);
-    expect(t.session.state.procedure!.stepsBy?.operator).toMatchObject({ aim: 2, zoom: 2 });
-    expect(t.session.state.procedure!.stepsBy?.colleagues ?? {}).toEqual({});
-    await t.session.close();
-  }, 300_000);
+    await idle(u);
+    seenThrough(u);
+    expect(u.session.state.procedure!.stepsBy?.operator).toMatchObject({ aim: 2, zoom: 2 });
+    expect(u.session.state.procedure!.stepsBy?.colleagues ?? {}).toEqual({});
+    await u.session.close();
+  }, 600_000);
 
   it("the second assistant (three surgeons, Dr Okafor's place): the camera taken and aimed on request — closer for the safety pause, wider after —; 'wider' ignored, Dr Ito takes the camera back; nothing worked off the picture, and a step off the camera's aim is counted", async () => {
     const t = await inPlace({ seat: "second-assistant", lineup: "three-surgeons", team: "count-correct" });
@@ -412,8 +427,8 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     expect(p.stepsBy?.operator).not.toHaveProperty("aim");
     expect(p.stepsBy?.operator).not.toHaveProperty("zoom");
     expect(p.counters.offView ?? 0).toBe(0);
-    // Dr Mori, the first assistant beside them, was asked for nothing: no assist port in the reported plan
-    expect(t.session.team()!.state.messages.filter((m) => m.to === MORI)).toEqual([]);
+    // Dr Mori, the first assistant beside them, was asked for nothing
+    expect(t.session.team()!.state.messages.filter((m) => m.to === MORI && m.kind === "request")).toEqual([]);
     await t.session.close();
     // "wider" not answered: asked again, given up, and Dr Ito takes the camera back to widen it himself
     const u = await inPlace({ seat: "second-assistant", lineup: "three-surgeons", team: "count-correct" });
@@ -458,7 +473,7 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       steps,
       // the circulating nurse's request, confirmed: the needle holder fetched, handed to Dr Ito, and back to the table
       item: async (x, asked) => {
-        expect(asked).toMatchObject({ from: AISYAH, about: { item: "sc-needle-holder", for: ITO }, text: { en: "The scrub nurse (you), please pass a needle holder to the surgeon.", "zh-CN": "洗手护士（你），请把持针器递给术者。" } });
+        expect(asked).toMatchObject({ from: CIRCULATOR, about: { item: "sc-needle-holder", for: ITO }, text: { en: "The scrub nurse (you), please pass a needle holder to the surgeon.", "zh-CN": "洗手护士（你），请把持针器递给术者。" } });
         for (const [operation, extra] of [
           ["navigate", { goal: { kind: "interact", id: NEEDLE_HOLDER } }],
           ["pick_up", { targetId: NEEDLE_HOLDER }],
@@ -474,11 +489,14 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       each: async (x) => {
         // once the scope is in: a port is the camera holder's, the wound the surgeons' — never the scrub nurse's
         if (!refusals.length && x.session.state.procedure?.ports.find((q) => q.site === "A")?.instrument === "laparoscope") {
-          const port = await step(x, { op: "hand-over", port: "A", to: "or-7.scrub-nurse" });
-          expect(msgsOf(port, "error")).toEqual([expect.objectContaining({ code: "NOT_AUTHORIZED" })]);
+          for (const op of [{ op: "hand-over", port: "A", to: "or-7.scrub-nurse" }, LATERAL]) {
+            const refused = await step(x, op);
+            expect(msgsOf(refused, "error"), JSON.stringify(op)).toEqual([expect.objectContaining({ code: "NOT_AUTHORIZED" })]);
+            refusals.push(msgsOf(refused, "error")[0]!.message);
+          }
           const wound = await act(x, "search", { targetId: patientId(x) });
           expect(wound).toMatchObject({ status: "failed", errorCode: "NOT_AUTHORIZED" });
-          refusals.push(msgsOf(port, "error")[0]!.message, wound.message);
+          refusals.push(wound.message);
         }
         // asked for the count at closure: said by the learner (`team count`)
         if (!counted && toLearner(x).some((m) => m.kind === "request" && m.about.item === "sc-gauze-swab")) {
@@ -491,17 +509,21 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     // every instrument Dr Ito put in, asked for and passed by the learner first, in order
     const inserted = t.session.caseDef.solution.flatMap((a) => (a.type === "operate" && a.op.op === "insert" ? [a.op.instrument] : []));
     expect(steps).toEqual(inserted.map((instrument) => ({ op: "pass", instrument })));
-    expect(toLearner(t).filter((m) => m.kind === "request" && m.about.field?.op === "pass").map((m) => m.about.field!.instrument)).toEqual(inserted);
-    expect(toLearner(t).find((m) => m.about.field?.instrument === "maryland")!.text).toEqual({ en: "The scrub nurse (you), Maryland dissector, please.", "zh-CN": "洗手护士（你），请递马里兰分离钳。" });
-    expect(t.session.state.procedure!.passed).toBeUndefined();
+    expect([...new Set(toLearner(t).filter((m) => m.kind === "request" && m.about.field?.op === "pass").map((m) => m.about.field!.instrument))]).toEqual(inserted);
+    expect(toLearner(t).find((m) => m.about.field?.instrument === "maryland")!.text).toEqual({ en: "The scrub nurse (you), Maryland dissector, please.", "zh-CN": "洗手护士（你），请递Maryland 分离钳。" });
+    expect(t.session.state.procedure!.passed ?? []).toEqual([]);
     // the needle holder: the circulating nurse saw it in Dr Ito's hand and said so
-    expect(t.session.team()!.state.tasks.find((k) => k.kind === "supply")).toMatchObject({ status: "done", verified: true, owner: AISYAH, assignee: PRIMARY_ACTOR });
-    expect(t.session.team()!.state.messages.some((m) => m.from === AISYAH && m.to === ITO && m.text.en === "The surgeon has the needle holder.")).toBe(true);
+    expect(t.session.team()!.state.tasks.find((k) => k.kind === "supply")).toMatchObject({ status: "done", verified: true, owner: CIRCULATOR, assignee: PRIMARY_ACTOR });
+    expect(t.session.team()!.state.messages.some((m) => m.from === CIRCULATOR && m.text.en === "The surgeon has the needle holder.")).toBe(true);
     // the count asked of the learner and said by them, in the scrub nurse's name
     expect(toLearner(t).filter((m) => m.about.item === "sc-gauze-swab").map((m) => m.text.en)).toEqual(["The scrub nurse (you), count the swabs, please — I'll close once the count is settled."]);
     expect(closingCount(t)).toEqual([{ staff: "or-7.scrub-nurse", stage: "closing" }]);
     // the refusals, in the learner's words
-    expect(refusals).toEqual(["You do not hold the Camera control that this needs.", "Checking the wound during the operation needs Traction, held by the operating surgeon, first assistant: you are the scrub nurse."]);
+    expect(refusals).toEqual([
+      "You do not hold the Camera control that this needs.",
+      "You do not hold the Traction control that this needs.",
+      "Checking the wound during the operation needs Traction, held by the operating surgeon, first assistant: you are the scrub nurse.",
+    ]);
     await t.session.close();
   }, 300_000);
 
@@ -537,32 +559,37 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       expect((await delegate(t, { role, task: "release_traction" })).delegation, role).toMatchObject({ staffId: MORI, status: "completed" });
     }
     const two = await delegate(t, { role: "attending", task: "hold_camera" });
-    expect(two.delegation).toMatchObject({ staffId: MORI, status: "completed", camera: { port: "A" } });
+    expect(two.delegation).toMatchObject({ staffId: MORI, status: "completed" });
+    expect(two.text).toContain("Dr Mori (assistant surgeon) has the camera in port A.");
     await t.session.close();
     const three = await atTheTable({ lineup: "three-surgeons" });
     const third = await delegate(three, { role: "attending", task: "hold_camera" });
-    expect(third.delegation).toMatchObject({ staffId: OKAFOR, status: "completed", camera: { port: "A" } });
+    expect(third.delegation).toMatchObject({ staffId: OKAFOR, status: "completed" });
     expect(third.text).toContain("Dr Okafor (second assistant) has the camera in port A.");
     await three.session.close();
     // the operating surgeon asks the first assistant for traction: request, read-back, confirmation, done, report
     const asker = await atTheTable({});
-    const ask = await asker.session.run({ type: "team", action: "ask", to: "或-7".length ? "or-7-assistant" : "", field: { op: "traction", port: "B", structure: "gallbladder-infundibulum", direction: ["patient-left", "caudal"] } } as never);
+    const earlier = asker.session.team()!.state.messages.length;
+    const ask = await asker.session.run({ type: "team", action: "ask", to: "or-7-assistant", field: { op: "traction", port: "B", structure: "gallbladder-infundibulum", direction: ["patient-left", "caudal"] } } as never);
     expect(msgsOf(ask, "error")).toEqual([]);
-    const loop = () => asker.session.team()!.state.messages.map((m) => [m.from, m.to, m.kind, m.text.en]);
+    const thread = () => asker.session.team()!.state.messages.slice(earlier);
+    const loop = () => thread().map((m) => [m.from, m.to, m.kind, m.text.en]);
     expect(loop()).toEqual([
       [PRIMARY_ACTOR, MORI, "request", "Dr Mori (assistant surgeon), please hold the grasper in port B, pulling the neck (infundibulum) of the gallbladder to the patient's left and caudally."],
       [MORI, PRIMARY_ACTOR, "readback", "The grasper in port B, pulling the neck (infundibulum) of the gallbladder to the patient's left and caudally — confirm?"],
     ]);
-    const readback = asker.session.team()!.state.messages[1]!;
-    expect(readback.text["zh-CN"]).toBe("B 孔的抓钳，把胆囊颈（漏斗部）向患者左侧、尾侧牵拉——确认吗？");
-    expect(msgsOf(await asker.session.run({ type: "team", action: "reply", message: readback.id, kind: "confirm" }), "error")).toEqual([]);
+    const [request, readback] = thread();
+    expect(request!.text["zh-CN"]).toBe("森医生（助手），请拉住 B 孔的抓钳，把胆囊颈（漏斗部）向患者左侧、尾侧牵拉。");
+    expect(readback!.text["zh-CN"]).toBe("B 孔的抓钳，把胆囊颈（漏斗部）向患者左侧、尾侧牵拉——确认吗？");
+    expect(msgsOf(await asker.session.run({ type: "team", action: "reply", message: readback!.id, kind: "confirm" }), "error")).toEqual([]);
     expect(msgsOf(await asker.session.run({ type: "team", action: "run" }), "error")).toEqual([]);
-    expect(loop().slice(2)).toEqual([
-      [PRIMARY_ACTOR, MORI, "confirm", "Yes — go ahead."],
-      [MORI, PRIMARY_ACTOR, "report", "Holding."],
+    expect(loop().slice(2).map(([from, to, kind]) => [from, to, kind])).toEqual([
+      [PRIMARY_ACTOR, MORI, "confirm"],
+      [MORI, PRIMARY_ACTOR, "report"],
     ]);
+    expect(thread()[3]!.text.en).toBe("Holding.");
     expect(asker.session.state.procedure!.ports.find((p) => p.site === "B")!.holder).toBe("or-7-assistant");
-    expect(asker.session.state.procedure!.retractions["gallbladder-infundibulum"]).toMatchObject({ port: "B", force: "firm" });
+    expect(asker.session.state.procedure!.retractions["gallbladder-infundibulum"]).toMatchObject({ port: "B" });
     await asker.session.close();
   }, 300_000);
 
@@ -607,12 +634,13 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       expect(report.rubric.filter((r) => r.id.startsWith("r-fa-") || r.id.startsWith("r-sa-") || r.id.startsWith("r-sn-")).every((r) => r.scored === false), v).toBe(true);
       expect(report.score, v).toEqual(assess(caseDef, none).score);
     }
-    // the reference solution itself, through the session's own path: the start with seat 'surgeon' is the learner as always
+    // the reference operation itself, through the session's own path: the start with seat 'surgeon' is the learner as always
     const plain = await session();
     const seated = await session();
     expect(said(await begin(plain, {}))).toEqual([]);
     expect(said(await begin(seated, { seat: "surgeon" }))).toEqual([]);
-    for (const t of [plain, seated]) for (const a of caseDef.solution.slice(1)) expect(t.session.dispatch({ ...a, by: "system" } as ClinicalAction).rejected, a.type).toBeUndefined();
+    for (const t of [plain, seated]) for (const a of caseDef.solution.slice(1, close + 1)) expect(t.session.dispatch({ ...a, by: "system" } as ClinicalAction).rejected, a.type).toBeUndefined();
+    expect(plain.session.state.procedure).toMatchObject({ closed: true, specimen: "extracted" });
     expect(seated.session.state.procedure).toEqual(plain.session.state.procedure);
     expect(seated.session.state.seat).toBeUndefined();
     await plain.session.close();

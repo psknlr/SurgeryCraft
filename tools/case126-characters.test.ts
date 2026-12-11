@@ -89,6 +89,8 @@ describe("Case 126 · every character has a role of its own", () => {
       "staff:or-7.scrub-nurse": "scrub-nurse",
       "staff:or-7.anaesthetist": "anaesthetist",
       "staff:or-7-assistant": "assistant-surgeon",
+      "staff:or-7-surgeon": "surgeon",
+      "staff:or-7-camera": "second-assistant",
       "staff:l1-anaesthetist": "anaesthetist",
       "staff:l1-coordinator": "theatre-coordinator",
       "staff:pacu.nurse": "recovery-nurse",
