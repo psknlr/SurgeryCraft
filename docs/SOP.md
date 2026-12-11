@@ -179,6 +179,14 @@ The specialty ids `dentistry`, `oral-maxillofacial-surgery`, `plastic-surgery` a
 are canonical in ClinicalCraft from the commit that added them. The pinned engine does not check
 specialty ids.
 
+## Loading cost
+
+The collection makes the pack about 90 cases. Loading the pack with its cases (`loadContent`) parses
+each one against the case schema. That took about 20 s with the pinned engine on a cloud development
+container. `clinicalcraft serve` indexes cases and validates each one only when it is first
+requested. The Case 126 tests load the pack with `cases: false` and parse
+Case 126 alone. A new test that needs one case should do the same.
+
 ## Authoring and checks
 
 Everything is in `tools/case-gen/sop/`:
