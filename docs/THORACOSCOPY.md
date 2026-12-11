@@ -23,9 +23,10 @@ displays on their booms, all on one camera; lung isolation and the airway trolle
 | Instruments | 30° thoracoscope, thoracic port, lung forceps, right-angle dissector, clip applier, ultrasonic shears, cutter-stapler, specimen bag, chest tube — nine handheld types on their own sterile table |
 | Devices | lung-isolation cart (double-lumen tubes, bronchoscope), lateral-positioning aids, chest drainage unit |
 | Training station | a patient simulator in the lateral position — one of the world's own figures, drawn as its people are — on which the three incisions of the standardized three-port anterior approach are made; 17 steps from the position check to the closure, and what is drawn of it follows each one: under a blanket, then draped and on one lung; the marks, the ports, the scope, the lung held, the specimen, the drain, the dressings; the monitor dark or showing the picture |
-| Rules | the tube confirmed before turning and again after; no port before the time-out and the lung down; no picture before the white balance; energy with smoke evacuation; the drain primed, connected, and on its seal before the lung is re-expanded |
+| Rules | the tube confirmed before turning and again after; no port before the time-out and the lung down; no picture before the white balance; energy with smoke evacuation; the drain primed, connected, and on its seal before the lung is re-expanded; each theatre operation by its control — the surgeon's, the camera's, the scrub nurse's, the circulating nurse's, the anaesthetist's |
+| Team | OR 5 and the simulation OR: a scrub and a circulating nurse, an anaesthetist, and three surgeons — the operating surgeon, the first and the second assistant — waiting scrubbed by the scrub door |
 | Skill | `impf_thoracoscopy_setup`: tower on and white-balanced, smoke evacuator on, drainage unit primed |
-| Checked by | `tools/thoracoscopy.test.ts` (10 tests), the gate and navigation tests, `tools/skills.test.ts`, `tools/figure-fit.mts --check`, the station's model against its looks (`assets inspect --type`) — all run by `tools/check.sh` |
+| Checked by | `tools/thoracoscopy.test.ts` (11 tests), the gate and navigation tests, `tools/skills.test.ts`, `tools/figure-fit.mts --check`, the station's model against its looks (`assets inspect --type`) — all run by `tools/check.sh` |
 
 ## 中文概要
 
@@ -48,6 +49,13 @@ IMPF 外科医院新增了胸腔镜（VATS）肺手术所需的全部内容：**
   经观察孔切口的胸管依次出现；膨肺后恢复双肺通气；关胸后贴好敷料、撤去手术巾、重新盖上毯子。只有胸腔镜
   在胸腔内时，床头显示器才显示画面。无论是学员、同事还是智能体推进步骤，用的都是同一个操作，画面跟随训练台
   在世界中的状态——以后由大模型驱动的团队成员或带教老师介入时也一样。
+* **手术团队与分工权限**：5 号手术间和模拟手术室除洗手护士、巡回护士和麻醉医生外，还各有三名手术医生
+  （主刀医生、第一助手、第二助手），刷好手在刷手门旁的墙边待命。手术间的操作按分工权限进行：置入套管、
+  切割缝合器击发、分离和取标本由主刀医生（主刀操作）；入镜探查由主刀医生或扶镜的助手（扶镜：有第二助手时
+  由第二助手扶镜，否则由第一助手扶镜）；肺钳牵开由手术医生（牵引显露）；装钉仓由洗手护士（器械台）；胸腔镜塔
+  和烟雾排除器的开关、引流装置的预充和连接由巡回护士（设备）；插管定位、单肺通气和膨肺由麻醉医生（麻醉）。
+  其他岗位的人去做会被拒绝，并说明由谁负责。学员不担任岗位时拥有全部分工权限，训练台的 17 个步骤一个人就能
+  做完——没有哪一步需要第二个人。
 * 参考用的手术画面、器械和手术室图片只用于建模和绘制时对照，**没有任何一张收入本仓库**。
 * 尚未包含胸腔镜手术的临床病例；病例中的卧位患者仍画成仰卧（侧卧位目前只画在训练台的模拟人身上）；
   训练台旁没有画出术者——操作的人是学员自己。详见[局限](#9-limits)。
@@ -55,10 +63,13 @@ IMPF 外科医院新增了胸腔镜（VATS）肺手术所需的全部内容：**
 ## 1. Where it is
 
 * **OR 5** (first floor, the west end of the south row) is the thoracic theatre. Its team is Nurse
-  Wong (scrub), Nurse O'Connor (circulating) and Dr Suzuki (anaesthesia). General and colorectal
-  minimally invasive surgery, which had OR 5, shares OR 6.
+  Wong (scrub), Nurse O'Connor (circulating), Dr Suzuki (anaesthesia) and three surgeons: Dr
+  Hashimoto (operating surgeon), Dr Novak (first assistant) and Dr Mensah (second assistant).
+  General and colorectal minimally invasive surgery, which had OR 5, shares OR 6.
 * **The simulation OR** (ground floor, surgical skills & simulation centre) is equipped as the
   thoracic theatre. It has no patient place; the training station stands where the table would.
+  Its faculty are the same team: a scrub and a circulating nurse, an anaesthetist, and three
+  surgeons (operating, first assistant, second assistant).
 * **OR 2** (robotic) is where robot-assisted thoracic surgery would be done; nothing was changed
   there.
 
@@ -78,7 +89,12 @@ added or moved:
 * the **lung-isolation cart** at the north wall towards the anaesthetic end, beside the
   difficult-airway trolley and the ultrasound machine (for nerve blocks and lines);
 * the **lateral-positioning aids** on their trolley at the west wall;
-* the **chest drainage unit** on the floor at the foot of the table.
+* the **chest drainage unit** on the floor at the foot of the table;
+* three **posts for the surgeons** — the operating surgeon, the first and the second assistant —
+  by the south wall beside the scrub door, off the clinical island and out of the way to the
+  table, where they wait scrubbed; at the table the four sterile bodies (the three surgeons and
+  the scrub nurse) each find a place of their own within reach of the patient
+  (`tools/navcheck.test.ts`).
 
 ![The two sterile tables](img/thoracoscopy-instruments.jpg)
 *The scrub nurse between the two tables: on the left the thoracoscopy table — stapler,
@@ -96,21 +112,25 @@ state machine.
 
 | type | states | operations (who) | needs |
 |---|---|---|---|
-| `sc-thoracoscopy-tower` · 4K 胸腔镜系统 | off → on → white-balanced | power on, white balance, power off (team) | — (off, it supplies no picture) |
+| `sc-thoracoscopy-tower` · 4K 胸腔镜系统 | off → on → white-balanced | power on, power off (Equipment: the circulating nurse); white balance (no control) | — (off, it supplies no picture) |
 | `sc-scope-display` · 吊臂式内镜显示器 | — | — | shows the camera's picture |
-| `sc-thoracoscope` · 30° 胸腔镜 (10 mm) | sterile → in use → used → (CSSD) sterile | insert and look round (scrub team) | in hand, scrubbed, gowned and gloved, at the patient; **the tower white-balanced** |
-| `sc-thoracoport` · 胸腔穿刺套管 (10.5 mm, blunt) | same | place the camera port (surgeon) | in hand, scrubbed …, at the patient; **the WHO time-out done; one-lung ventilation** |
-| `sc-lung-forceps` · 腔镜肺钳 | same | hold the lung for exposure | in hand, scrubbed …, at the patient |
-| `sc-endo-dissector` · 腔镜直角分离钳 | same | dissect a hilar structure and pass a loop (surgeon) | in hand, scrubbed …, at the patient |
-| `sc-clip-applier` · 腔镜施夹钳 | same | clip a vessel branch (surgeon) | in hand, scrubbed …, at the patient |
-| `sc-ultrasonic-shears` · 超声刀 (single use) | sterile → in use → discarded | cut / seal (surgeon), discard | in hand, scrubbed …, at the patient; **the tower on; the smoke evacuator running** |
-| `sc-endo-stapler` · 腔镜直线切割缝合器 (single use) | sterile → reload in → fired → discarded | load a reload (scrub team), fire (surgeon), discard | load: in hand, scrubbed …; fire: also at the patient — **one firing for each reload** |
-| `sc-specimen-bag` · 标本袋 (single use) | sterile → used | bag the specimen and bring it out (surgeon) | in hand, scrubbed …, at the patient |
-| `sc-chest-tube` · 胸腔引流管 (28 Fr, single use) | sterile → placed | place through the camera port (surgeon) | in hand, scrubbed …, at the patient; **the drainage unit primed** |
-| `sc-chest-drainage-unit` · 胸腔闭式引流装置 | in its pack → primed → on water seal ↔ on suction → used | prime, connect, apply suction, back to water seal, dispose (team) | connect: **a chest tube that is placed** |
-| `sc-lung-isolation-cart` · 肺隔离用具车 | both lungs → tube placed → position confirmed → one lung → re-expanded | place the tube, confirm with the bronchoscope, isolate, re-expand (anaesthetist) | all at the patient's head; isolate: **the position check done**; re-expand: **the drain on its seal** |
-| `sc-lateral-positioning-set` · 侧卧位体位用具车 | stowed → turned → table flexed → checked | turn, flex the table, check the position, turn back supine (team) | at the patient; turn: **the tube's position confirmed** |
-| `sc-vats-trainer` · 胸腔镜手术模拟训练台 | 18 states, §6 | 17 steps and a reset | §6 |
+| `sc-thoracoscope` · 30° 胸腔镜 (10 mm) | sterile → in use → used → (CSSD) sterile | insert and look round (Camera: the operating surgeon or the camera assistant) | in hand, scrubbed, gowned and gloved, at the patient; **the tower white-balanced** |
+| `sc-thoracoport` · 胸腔穿刺套管 (10.5 mm, blunt) | same | place the camera port (Operate: the operating surgeon) | in hand, scrubbed …, at the patient; **the WHO time-out done; one-lung ventilation** |
+| `sc-lung-forceps` · 腔镜肺钳 | same | hold the lung for exposure (Traction: the surgeon or an assistant) | in hand, scrubbed …, at the patient |
+| `sc-endo-dissector` · 腔镜直角分离钳 | same | dissect a hilar structure and pass a loop (Operate) | in hand, scrubbed …, at the patient |
+| `sc-clip-applier` · 腔镜施夹钳 | same | clip a vessel branch (Operate) | in hand, scrubbed …, at the patient |
+| `sc-ultrasonic-shears` · 超声刀 (single use) | sterile → in use → discarded | cut / seal (Operate), discard | in hand, scrubbed …, at the patient; **the tower on; the smoke evacuator running** |
+| `sc-endo-stapler` · 腔镜直线切割缝合器 (single use) | sterile → reload in → fired → discarded | load a reload (Instrument table: the scrub nurse), fire (Operate: the operating surgeon), discard | load: in hand, scrubbed …; fire: also at the patient — **one firing for each reload** |
+| `sc-specimen-bag` · 标本袋 (single use) | sterile → used | bag the specimen and bring it out (Operate) | in hand, scrubbed …, at the patient |
+| `sc-chest-tube` · 胸腔引流管 (28 Fr, single use) | sterile → placed | place through the camera port (Operate) | in hand, scrubbed …, at the patient; **the drainage unit primed** |
+| `sc-chest-drainage-unit` · 胸腔闭式引流装置 | in its pack → primed → on water seal ↔ on suction → used | prime, connect (Equipment: the circulating nurse); apply suction, back to water seal, dispose (no control: also the ward's and the recovery room's work) | connect: **a chest tube that is placed** |
+| `sc-lung-isolation-cart` · 肺隔离用具车 | both lungs → tube placed → position confirmed → one lung → re-expanded | place the tube, confirm with the bronchoscope, isolate, re-expand (Anaesthesia: the anaesthetist) | all at the patient's head; isolate: **the position check done**; re-expand: **the drain on its seal** |
+| `sc-lateral-positioning-set` · 侧卧位体位用具车 | stowed → turned → table flexed → checked | turn, flex the table, check the position, turn back supine (the whole team: no control) | at the patient; turn: **the tube's position confirmed** |
+| `sc-vats-trainer` · 胸腔镜手术模拟训练台 | 18 states, §6 | 17 steps, each by its control (§6), and a reset | §6 |
+
+In brackets, the **control** an operation is tagged with: only a body holding it does it, and the
+world refuses anyone else, naming who holds it — in both languages ([INTERACTIONS.md](INTERACTIONS.md)
+"Controls"). The learner without a place holds every control; a faculty member, their position's.
 
 ## 4. The rules
 
@@ -237,25 +257,25 @@ Its steps are those of a lower lobectomy in that approach — the vein, the arte
 — and each is offered only after the one before. A step that needs an instrument is refused
 until that instrument is in the hand, and says so.
 
-| # | step | in the hand · in the room | what it rehearses |
-|---|---|---|---|
-| 1 | Check the position | — | operated side up, the axillary roll below the armpit, the arms forward, the table flexed to widen the intercostal spaces, pressure points padded |
-| 2 | Let the lung down (simulated anaesthesia) | — | the tube confirmed again with the bronchoscope now that the manikin is on its side, then one-lung ventilation |
-| 3 | Camera port | thoracic port | low and anterior; in over the upper border of the lower rib, because the vessels and the nerve run in the groove under the rib above; a finger sweep before the port |
-| 4 | Scope in, look round | thoracoscope · tower white-balanced | pleura, lung, diaphragm, mediastinum: adhesions, fluid, anything unexpected |
-| 5 | Working incisions | — | the utility incision and the third port, each watched from inside as it comes through |
-| 6 | Free adhesions, divide the pulmonary ligament | ultrasonic shears · smoke evacuator running | the lung made mobile |
-| 7 | Dissect the hilum | right-angle dissector | the vein, the arterial branches and the bronchus freed and a loop passed round each |
-| 8 | Divide the inferior pulmonary vein | stapler | a vascular reload; only the vein in the jaws, the tip clear beyond it |
-| 9 | Divide the arterial branches | stapler, or the clip applier | vascular reloads; clips for small branches |
-| 10 | Divide the lower lobe bronchus | stapler | the stapler closed where it is to fire, the lung inflated to see that the lobe that stays ventilates, then fired |
-| 11 | Complete the fissure | stapler | the lobe free |
-| 12 | Specimen out | specimen bag | bagged inside the chest and out through the utility incision, so that no tumour cells are left in the wound |
-| 13 | Take the lymph nodes | ultrasonic shears · smoke evacuator running | hilar and mediastinal nodes |
-| 14 | Test under water | — | the stump covered with warm saline, the lung inflated to a sustained 20–30 cmH₂O: no bubbles |
-| 15 | Chest tube | chest tube · drainage unit primed | one tube through the camera port, its position confirmed under vision |
-| 16 | Re-expand the lung (simulated anaesthesia) | — | slowly, under vision, every lobe seen to come up |
-| 17 | Close | · the count before closing done | the count first, then the layers |
+| # | step | in the hand · in the room | what it rehearses | whose (control) |
+|---|---|---|---|---|
+| 1 | Check the position | — | operated side up, the axillary roll below the armpit, the arms forward, the table flexed to widen the intercostal spaces, pressure points padded | the whole team (no control) |
+| 2 | Let the lung down (simulated anaesthesia) | — | the tube confirmed again with the bronchoscope now that the manikin is on its side, then one-lung ventilation | the anaesthetist (Anaesthesia) |
+| 3 | Camera port | thoracic port | low and anterior; in over the upper border of the lower rib, because the vessels and the nerve run in the groove under the rib above; a finger sweep before the port | the operating surgeon (Operate) |
+| 4 | Scope in, look round | thoracoscope · tower white-balanced | pleura, lung, diaphragm, mediastinum: adhesions, fluid, anything unexpected | the operating surgeon or the camera assistant (Camera) |
+| 5 | Working incisions | — | the utility incision and the third port, each watched from inside as it comes through | the operating surgeon (Operate) |
+| 6 | Free adhesions, divide the pulmonary ligament | ultrasonic shears · smoke evacuator running | the lung made mobile | the operating surgeon (Operate) |
+| 7 | Dissect the hilum | right-angle dissector | the vein, the arterial branches and the bronchus freed and a loop passed round each | the operating surgeon (Operate) |
+| 8 | Divide the inferior pulmonary vein | stapler | a vascular reload; only the vein in the jaws, the tip clear beyond it | the operating surgeon (Operate) |
+| 9 | Divide the arterial branches | stapler, or the clip applier | vascular reloads; clips for small branches | the operating surgeon (Operate) |
+| 10 | Divide the lower lobe bronchus | stapler | the stapler closed where it is to fire, the lung inflated to see that the lobe that stays ventilates, then fired | the operating surgeon (Operate) |
+| 11 | Complete the fissure | stapler | the lobe free | the operating surgeon (Operate) |
+| 12 | Specimen out | specimen bag | bagged inside the chest and out through the utility incision, so that no tumour cells are left in the wound | the operating surgeon (Operate) |
+| 13 | Take the lymph nodes | ultrasonic shears · smoke evacuator running | hilar and mediastinal nodes | the operating surgeon (Operate) |
+| 14 | Test under water | — | the stump covered with warm saline, the lung inflated to a sustained 20–30 cmH₂O: no bubbles | the operating surgeon (Operate) |
+| 15 | Chest tube | chest tube · drainage unit primed | one tube through the camera port, its position confirmed under vision | the operating surgeon (Operate) |
+| 16 | Re-expand the lung (simulated anaesthesia) | — | slowly, under vision, every lobe seen to come up | the anaesthetist (Anaesthesia) |
+| 17 | Close | · the count before closing done | the count first, then the layers | the operating surgeon (Closure) |
 
 The order of the hilar steps is the source's for a lower lobe; it is different for the other
 lobes (right upper: vein, anterior trunk, the remaining arteries, bronchus; middle: vein,
@@ -302,12 +322,17 @@ state does, and the world draws the station as the state is.
 
 **Who moves it on.** Whoever does a step does it by the station's operation, under the same
 rules — the instrument in the hand, the tower white-balanced, smoke evacuation running, the
-count done: the learner at the station, a colleague (the simulation OR's faculty nurse or
-anaesthetist, `tools/thoracoscopy.test.ts` has them check the position and let the lung down),
-an agent through `interact_object`. The world records the state, and every scene follows it
-(ClinicalCraft docs/EMBODIED.md §8.1). A model-driven member of the team or a facilitator
-stepping in later needs no path of their own: they act through the same operations, and the
-station shows what they did.
+count done — and by the step's control (the last column above): the learner at the station, who
+without a place holds every control; a colleague, by their position's controls — the faculty
+nurse checks the position and the faculty anaesthetist lets the lung down, the faculty second
+assistant looks round with the scope while the first assistant does not (the camera is the
+second assistant's when one is present), the faculty scrub nurse loads a reload but neither
+fires the stapler nor divides, and the anaesthetist does not divide (`tools/thoracoscopy.test.ts`,
+the refusals word for word in both languages); an agent through `interact_object`, as the
+learner. The world records the state, and every scene follows it (ClinicalCraft docs/EMBODIED.md
+§8.1). A model-driven member of the team or a facilitator stepping in later needs no path of
+their own: they act through the same operations, within their controls, and the station shows
+what they did.
 
 **When the workflow changes.** The station is data: a step is a state and an operation in
 `tools/content-gen/thoracoscopy.py`, its look an entry of `TRAINER_LOOKS`, and anything new on
@@ -368,6 +393,12 @@ Three things they show are named here but not built:
 * **Nobody is drawn operating.** The learner is the operator and sees their own hand; the scope
   stands in its port on a holder and the grasper in the third port. The simulation OR's
   faculty stand at their own places, and walk to the station only when asked to do a step.
+* **No step needs a second person.** Each step is one operation done by one body: the scope
+  holder, the traction on the lung and the instrument passed are not separate acts on the
+  station, and the learner, holding every control, drives all 17 steps alone. The faculty do a
+  step only when asked, each within their controls. The station offers no places in the team: a
+  place (the first assistant's, the scrub nurse's) is a case's, and no case here is
+  thoracoscopic (the next point).
 * **A step is drawn when it is done, not while it is done.** Each look appears at once with its
   state: nothing is animated going in or coming out, the dissection inside the chest is not
   drawn, and the six steps from freeing the lung to the free lobe look alike on the table (the
@@ -401,11 +432,16 @@ tools/check.sh ../ClinicalCraft
   no shape of the model; a look for each of its 18 states and the model's twelve layers exactly
   the ones the looks show, the story of the looks (cover, breathing, monitor, what each step
   puts on the table and takes away); a colleague moving it on the same way as the learner; the
-  whole sequence on the station with every refusal along the way, each state reached in turn.
+  faculty working it by their controls — the camera assistant looks round, the first assistant
+  does not, the scrub nurse loads a reload but neither fires nor divides, the anaesthetist does
+  not divide —, refused `NOT_AUTHORIZED` in English and in Chinese; the whole sequence on the
+  station by the learner alone, with every refusal along the way, each state reached in turn.
 * `tools/figure-fit.mts --check` — the measurements the station's model was built from are
   what the pinned ClinicalCraft's figure kit says the body is.
 * `tools/orflow.test.ts` — every gate in OR 5 and the simulation OR is met only by its own
-  room's device; `tools/navcheck.test.ts` — everything interactive can be reached.
+  room's device; `tools/navcheck.test.ts` — everything interactive can be reached, the
+  surgeons' posts too, and the operating surgeon, both assistants and the scrub nurse each find
+  a place within reach of the patient at the table.
 * `tools/skills.test.ts` — `impf_thoracoscopy_setup` in OR 5 and in the simulation OR, and
   never in the theatre next door.
 * every model against its catalog reference (licence, hash, size against the footprint; the

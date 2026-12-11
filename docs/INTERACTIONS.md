@@ -38,9 +38,10 @@ and the colleague whose place the learner holds stands by. The team passes, coun
 | OR 8 · isolation | Nurse Takahashi | Nurse García | Dr Menon | — |
 | simulation OR (ground floor) | sim faculty nurse | sim faculty nurse | sim faculty anaesthetist | sim faculty surgeons: operating, first assistant, second assistant |
 
-The surgeons wait scrubbed by the scrub door, off the clinical island and out of the way to the table; four sterile
-bodies — the operating surgeon, both assistants and the scrub nurse — find a place of their own within reach of the
-patient at OR 5's and OR 7's tables (tools/navcheck.test.ts).
+The surgeons who joined with the positions (OR 7's Dr Ito and Dr Okafor, OR 5's and the simulation OR's three) wait
+scrubbed by the scrub door, off the clinical island and out of the way to the table; four sterile bodies — the operating
+surgeon, both assistants and the scrub nurse — find a place of their own within reach of the patient at OR 5's and
+OR 7's tables (tools/navcheck.test.ts).
 
 Talk to them by name (`@Nurse Lim`, or pick them in the conversation) or by position ("first assistant", "一助").
 Besides "pass me …" they do what ClinicalCraft colleagues do: monitor, ECG, IV access, fetch, give within scope, come,
@@ -125,13 +126,6 @@ cycle and a released steriliser load nearby.
 | WHO checklist board · WHO 核查板 | pending → signed in → timed out → signed out | Sign in · Time out · Sign out · next case (the whole team's: no control) | Time out needs the **baseline count**; Sign out needs the **reconciled final count** (or, after an escalated discrepancy, a clear scan excluding a retained swab) |
 | Surgical count board · 清点板 | not started → baseline → cavity → closing → reconciled (· discrepancy → escalated → excluded) | baseline count, hand-over count, cavity count, closing count, final count, escalate a discrepancy, recount after the search, next case (no control: the board's own rule) | final count needs a **clear RF scan** (wand within 6 m); counting from the board (2.5 m) |
 | RF wand · RF 检测棒 | ready → scan clear / retained item detected | scan the patient (in hand, at the table) | — |
-
-In a case that keeps a count (Case 126) the count board and the RF wand are **views of the case's count record**
-(ClinicalCraft docs/TEAM.md §4.3), kept item by item: a count records which swabs the team in the room can account
-for — every swab by its identity, against the swabs opened onto the field — never a number typed in; six of five, or
-five of five made up with another room's swab, is a discrepancy; the wand records what it finds inside the patient.
-Closing while the count is not settled is recorded as an unsafe progression (it caps the score and is never erased);
-the Sign Out reads the same record. Only the boards in the patient's own room show or write the record.
 | Smoke evacuator · 烟雾排除器 | off ↔ running | switch on / off (Equipment: the circulating nurse) | — |
 | Surgical pendant (generator / insufflator) · 外科吊塔 | standby → monitored → ready | place the return electrode and confirm REM/CQM (at the patient), enable output, standby, remove the electrode (Equipment: the circulating nurse) | enable output needs the **smoke evacuator running** within 4 m |
 | OR control panel · 环境控制面板 | operating ↔ set-back | check the room, set-back, operating mode (15 min) | the scalpel needs **operating mode** |
@@ -140,6 +134,13 @@ the Sign Out reads the same record. Only the boards in the patient's own room sh
 | Contrast injector · 高压注射器 (hybrid) | empty → loaded → armed → empty | load (aseptic), purge and arm, inject | load: hand hygiene; inject: **lead apron worn and the shield in place** within 4 m |
 | Washer-disinfector · 清洗消毒器 (CSSD) | idle → loaded → complete | load, run the cycle (10 min), unload | — |
 | Steam steriliser · 压力蒸汽灭菌器 (CSSD) | idle → tested → cycle complete → released | Bowie-Dick test, 134 °C cycle (15 min), release, unload | — |
+
+In a case that keeps a count (Case 126) the count board and the RF wand are **views of the case's count record**
+(ClinicalCraft docs/TEAM.md §4.3), kept item by item: a count records which swabs the team in the room can account
+for — every swab by its identity, against the swabs opened onto the field — never a number typed in; six of five, or
+five of five made up with another room's swab, is a discrepancy; the wand records what it finds inside the patient.
+Closing while the count is not settled is recorded as an unsafe progression (it caps the score and is never erased);
+the Sign Out reads the same record. Only the boards in the patient's own room show or write the record.
 
 Gates are scoped so that a device in the neighbouring room never satisfies them: tools/orflow.test.ts
 checks every gate in every OR resolves only to its own room's device.
@@ -154,6 +155,10 @@ white balance, energy with smoke evacuation, the drain primed and connected befo
 in [THORACOSCOPY.md](THORACOSCOPY.md).
 
 ## A case, start to finish
+
+The learner operating (no place in the team) holds every control and may take each step below; a colleague takes the
+steps their position's controls cover when asked (the circulating nurse the generator, the smoke evacuator and the
+tower, the scrub nurse loading the needle).
 
 1. Change, cap and mask; **wash your hands** at the scrub bay's trough (valid 30 simulated min).
 2. At the set-up table: **pick up and equip** the gown and gloves (or ask: "Pass me the gown").

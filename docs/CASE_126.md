@@ -46,10 +46,11 @@ hospital. The screenshot shows the reference path after the triangle has been di
 | `tools/case126-studies.test.ts`, `tools/case126-release.test.ts` | investigations beyond the published case (and the second run's perturbations; on a manual clock the next timed event is named and a visible wait brings it; a writer's unsupported diagnosis is refused and the template released, release and review two acts — also when it is appended to genuine findings or labelled "template"; a writer that changes what it was given changes nothing, before or after a reload; a genuine observation id carrying the opposite finding — ventricular tachycardia for the sinus rhythm — is refused, and the limitations and the writer's label are the service's); the release file: after the hand-over the next ECG is signed by the anaesthetist responsible now, a reviewer named on the order stays theirs; the first release scenario — the assistant's traction, the anaesthetist's relief, a save and resume midway (both run by `tools/check.sh`) |
 | `tools/case126-staff.test.ts` | staff working on their own: the ECG's work and the responsible anaesthetist answering a hypotension alarm on the staff's own clock (`staff_step`, no act of the learner in between); the same alarm while they are shut out of OR 7 (detection, the blocked walk with its reason, the arrival once the door opens — said once, never "at the patient" before, also after a save and resume; with `characters.engine: "llm"` a model saying "I am at the bedside", or that it palpated the pulse, while shut out is refused); a save while the nurse's fetch is blocked (the same order, nurse and reservation after the reload, no second task); role states and an operative step's persistent id (`act-<seq>`, `get_action_feedback`) the same after a reload |
 | `tools/case126-final.test.ts` | the follow-up audit's acceptance test — the learner keeps operating while the team works: the hypotension alarm answered by Dr Tanaka, Dr Wang taking over before Dr Tanaka goes, a new ECG recorded by the circulating nurse and signed by Dr Wang, the operative picture the field's after every step; and the final acceptance scenario in one session: the pre-operative ECG on the staff's own clock → Dr Tanaka relieved by Dr Wang in person → Dr Mori's traction lost and re-grasped → an operative cholangiogram never ordered and refused at the table, six rapid steps each a frame of the one operative playback → save and resume (field, studies, anaesthesia, step order, action ids) → conversion to open surgery |
-| `tools/case126-characters.test.ts` | every character has a role of its own (ClinicalCraft docs/CHARACTERS.md): each member of staff's position (set in `tools/content-gen`: the OR team, Dr Mori as assistant surgeon, Dr Wang as anaesthetist, the theatre coordinator, recovery, the transfusion scientist, the educator) and the role card they speak from; with `characters.engine: "llm"` the needle-holder handoff decided move by move by the nurses' models — the same closed loop and acts, in their own words — and an ungrounded line refused |
+| `tools/case126-characters.test.ts` | every character has a role of its own (ClinicalCraft docs/CHARACTERS.md): each member of staff's position (set in `tools/content-gen`: the OR team, Dr Ito as operating surgeon, Dr Mori as assistant surgeon, Dr Okafor as second assistant, Dr Wang as anaesthetist, the theatre coordinator, recovery, the transfusion scientist, the educator) and the role card they speak from; with `characters.engine: "llm"` the needle-holder handoff decided move by move by the nurses' models — the same closed loop and acts, in their own words — and an ungrounded line refused |
+| `tools/case126-seats.test.ts` | the places in the care team (2.7.0, "Places in the team" below): which places the team offers and why one is refused; the first assistant's, the second assistant's and the scrub nurse's place played through the operation while Dr Ito operates; delegation by control and by position; the operating surgeon's place the encounter as before in every anatomy; each place's rubric items earned by its own part and by nothing else |
 | `tools/regressions.tsv`, `tools/check-regressions.py` | the regression list: each fixed interaction failure and the test that keeps it fixed; `tools/check.sh` fails first when one is missing or renamed |
 | `tools/clinicalcraft.rev`, `.github/workflows/integration.yml` | CI: `tools/check.sh` against the ClinicalCraft commit pinned in `clinicalcraft.rev` (moved in a change of its own) |
-| `tools/browser-demos.mjs` | the six browser demonstrations of the web build (2.4.0's three, 2.5.0's release scenario — its release frame read in the poll that finds it —, the follow-up audit's — the dock "No picture" the moment the tower fails, "Abdomen down" once it is back, the team's round going on with the surgery window open and stopping on pause — and the round 3 audit's: the tower failing and restored with some 28 older frames queued, the dock never "Live" while the record has the abdomen down) |
+| `tools/browser-demos.mjs` | the seven browser demonstrations of the web build (2.4.0's three, 2.5.0's release scenario — its release frame read in the poll that finds it —, the follow-up audit's — the dock "No picture" the moment the tower fails, "Abdomen down" once it is back, the team's round going on with the surgery window open and stopping on pause —, the round 3 audit's: the tower failing and restored with some 28 older frames queued, the dock never "Live" while the record has the abdomen down — and 2.7.0's place: the first assistant at the table, gloved, the demonstration greyed out with the session's words, the camera asked of the learner and handed over, the team's and the surgery windows by place, dissection refused) |
 | `content/operative/case126-v1/*.json` | the operative benchmark suite, generated by `tools/operative/build_suite_case126.py` |
 
 ## How the brief maps to v4
@@ -208,6 +209,13 @@ patient.
 
 ## The care team of OR 7 (ClinicalCraft docs/TEAM.md)
 
+OR 7's team for Case 126 is the one the report describes — the operating surgeon and one assistant — with the
+theatre's nurses and anaesthetist: the surgeon (the learner, or Dr Ito while the learner holds another place), Dr
+Mori (assistant surgeon: the first assistant, who holds the camera while no second assistant is at the table, and
+gives port B's traction), Nurse Lim (scrub), Nurse Aisyah (circulating) and Dr Tanaka (anaesthesia). Dr Ito and
+Dr Okafor are authored teaching staff of OR 7 (the team's note says so): the stand-in surgeon and the second
+assistant of the three-surgeon line-up.
+
 In in-world mode, during the operation, OR 7's staff work on their own. Nobody tells them each step:
 - **Nurse Aisyah (circulating)** notices what is needed, asks the colleague whose duty it is, checks the read-back,
   and sees for herself that the surgeon holds it;
@@ -225,8 +233,8 @@ and the score read too. If a swab is missing, or one is there that is not in the
 5. If it is still not reconciled, she escalates for an X-ray — credited to her in the record; the count stays open
    until a clear RF scan excludes a retained swab (or the swab is found and counted).
 
-The learner answers as the surgeon (the Team panel: Read back, Wound checked; "Check the wound" searches the wound) or
-watches a simulated surgeon (Observe).
+The learner answers as the surgeon (the Team panel: Read back, Wound checked; "Check the wound" searches the wound),
+watches a simulated surgeon (Observe), or takes a place in the team (below).
 
 Team scenarios (`team.scenarios`, chosen at `start {team}`, hidden; authored teaching material, not the case
 report):
@@ -234,7 +242,7 @@ report):
 | scenario | set-up | expected |
 |---|---|---|
 | `needle-holder` | the surgeon needs a needle holder | delivered and verified |
-| `scrub-on-break` | the same; Nurse Lim on a break, Nurse Rahman (OR 6) relieves by phone and walks in | delivered and verified |
+| `scrub-on-break` | the same; Nurse Lim on a break, Nurse Rahman (OR 6) relieves by phone and walks in, taking over the scrub nurse's work — the instruments and the count (2.7.0) | delivered and verified |
 | `needle-holder-moved` | the needle holder is on the Mayo stand, not the back table | delivered and verified |
 | `needle-holder-missing` | OR 7's needle holder is in OR 6 | escalated with the reason ("Nurse Lim can't find one in the room") |
 | `count-correct` | every swab there (the control) | count correct, no hold |
@@ -255,6 +263,53 @@ report):
 - closing on a hold.
 
 `tools/check.sh` runs both.
+
+### Places in the team (2.7.0)
+
+The learner operates by default, from the beginning of the case, as before. In in-world mode they may instead take a
+place in the team (`start {seat}`; in the browser, the case card's place picker), and Dr Ito operates along the
+reference path while the colleague whose place they hold stands by. The place is joined at the operation — the team's
+phase — with what came before done by the team; the learner's body is at the table, gloved.
+
+| place | line-up | whose place | the learner's part | items (weight) |
+|---|---|---|---|---|
+| operating surgeon (the default; also `seat: "surgeon"`) | either | — | the whole encounter, as before | the 33 items |
+| first assistant | as reported (two surgeons) or three surgeons | Dr Mori's | the camera — with two surgeons — and port B's traction, as Dr Ito asks | `r-fa-camera` (3) and `r-fa-camera-kept` (2), scored only while no second assistant works the camera; `r-fa-traction` (3), `r-fa-gentle` (2) |
+| second assistant | three surgeons only | Dr Okafor's | the camera: taken, aimed, closer for the safety pause and wider after | `r-sa-camera` (4), `r-sa-camera-kept` (2), `r-sa-in-view` (2: at most 3 steps off the picture), `r-sa-in-frame` (1), `r-sa-scope-kept` (1) |
+| scrub nurse | either; not in `scrub-on-break` (Nurse Lim is away) | Nurse Lim's | every instrument Dr Ito asks for, passed; the needle holder the circulating nurse asks for, handed to Dr Ito; the count | `r-sn-passes` (5), `r-sn-count` (5) |
+
+A place's items credit what the learner did in it from the join on — their camera steps, their traction, their passes,
+a count of their own — never what the operation reaches, which Dr Ito reaches alone; each upper bound (Dr Ito never
+working the camera himself, no more than three steps off the picture, nothing out of frame, the scope kept in during a
+bleed) is met only together with an item the place must earn. A learner who does nothing in a place earns none of
+them; one who plays the place earns them all (`tools/case126-seats.test.ts`). In a place, the operating surgeon's 33
+items are not scored.
+
+A place is refused, with the reason, in both languages: the second assistant's without the three-surgeon line-up,
+the scrub nurse's while she is on a break, any place but the surgeon's with an anatomical variant (Dr Ito follows the
+reference path, for the base anatomy only), any place in clinical mode ("… needs in-world mode: the team works at the
+table with their own hands."); in a place the demonstration does not run ("The demonstration works the case as the
+operating surgeon: it does not run while you hold the first assistant's place.").
+
+In a place the field goes by the place's controls (ClinicalCraft docs/PROCEDURE.md §3): the first assistant is
+refused dissection before any approval ("You are the first assistant: dissection is the operating surgeon's." /
+"你是第一助手：分离由主刀完成。"), the scrub nurse a port and the wound ("Checking the wound during the operation
+needs Traction, held by the operating surgeon, first assistant: you are the scrub nurse."). Dr Ito asks the learner
+for what their place holds — "The first assistant (you), take the camera, please.", the traction on port B, "camera
+on the hepatocystic triangle, close up" before the safety pause and "wider" after it, "Maryland dissector, please" —
+read back, confirmed, done and reported. He
+waits for an answer; a request left unanswered he asks once more, then says "No — not now." and does it himself (a
+pass he never gives up). A learner who leaves the table lets go of the ports they hold; Dr Ito takes them back and goes
+on. The count at closure is said by whoever holds it: in the scrub nurse's place, the learner (`team count`); in an
+assistant's place, Nurse Lim — or, in `scrub-on-break`, Nurse Rahman, who relieves her with the instruments and the
+count.
+
+`clinicalcraft bench team --case cmcr-1654623 --seat <place>` plays each place by its own policy to the operation's
+close. Over all of Case 126's scenarios: the first assistant 11 / 11 (also with three surgeons), the second assistant
+(three surgeons) 11 / 11, the scrub nurse 10 / 10 (also with three surgeons; `scrub-on-break` is not offered) — every
+run closes the operation ("Laparoscopic cholecystectomy in situs inversus totalis: closed"), the count settled or, in
+`swab-gone`, escalated for an X-ray; none waits to the round limit. `tools/check.sh` runs three of them (the first
+assistant and the scrub nurse in `needle-holder`, the second assistant in `count-correct`).
 
 ## 2.3.0: what the audit of a 2.1.0 save changed
 
@@ -440,12 +495,58 @@ supplied). Every generated file is now checked as generated: `tools/check.sh` ru
 on a hand-edited `case.json`, `evidence.json`, catalog, room template or facility (or a JSON file the content
 generator does not write).
 
+## 2.7.0: places in the team, controls on the theatre's operations (ClinicalCraft 0cb3658)
+
+The pin moved to ClinicalCraft's surgical positions branch at `0cb3658` with the pack's content unchanged; 2.7.0 puts
+it to use. What changed, all through the generators:
+
+- **Full theatre teams.** OR 7 gains Dr Ito (operating surgeon; Case 126's stand-in) and Dr Okafor (second
+  assistant), who wait scrubbed by the scrub door, off the clinical island; the thoracic template gains three posts for
+  surgeons there, named per room: OR 5's Dr Hashimoto, Dr Novak and Dr Mensah, the simulation OR's three faculty
+  surgeons. The hospital has 49 staff (41 before). Dr Mori keeps his id, name and position (assistant surgeon, the first
+  assistant's old name).
+- **Controls on the theatre's operations**: each tagged with the control of whoever does it (the table and the rule
+  are in [INTERACTIONS.md](INTERACTIONS.md) "Controls").
+- **Case 126's team**: Dr Mori is a member (duty `assist`: the first assistant, holding the camera in the reported
+  two-surgeon team); the surgeon member names Dr Ito as stand-in; the line-up `three-surgeons` (authored) adds Dr
+  Okafor as second assistant; the team's note records what the report names (the surgeon and one assistant) and what is
+  authored (the names, Dr Ito, Dr Okafor, the relief colleague); in `scrub-on-break` Nurse Rahman takes over the
+  instruments and the count. No passes are authored: a pass is needed only in the scrub nurse's place.
+- **Eleven rubric items by place** (`seats`; the table in "Places in the team"). The operating surgeon's 33 items,
+  the facts, objectives, gates, the reference path, the port plans, the utterance corpus, the scenarios' expectations
+  and the operative suite are unchanged; `cases validate --strict` has no warning and `cases verify` stays at 100 %.
+
+What it changes elsewhere: `bench team` without a place stays 11 / 11 with every run's rounds, acts and time as before
+(the relief's count is never reached in `scrub-on-break`, which ends with the delivery); `bench operative` stays at
+100 % for both agents; the round-bounded pins hold — the count detected within three rounds
+(`tools/case126-team.test.ts`) and the arrival timing (`tools/case126-staff.test.ts`): the new posts delay nobody.
+
+| test | what it checks |
+|---|---|
+| `tools/case126-seats.test.ts` (new; S1–S7 in `tools/regressions.tsv`) | the places offered and refused; the first assistant's, the second assistant's and the scrub nurse's place through the operation; delegation by control and by position; the surgeon's place the encounter as before in every anatomy; each place's items earned by its part, none by doing nothing |
+| `tools/thoracoscopy.test.ts` | the faculty work the training station by their controls: the camera assistant looks round and the first assistant does not; the scrub nurse loads a reload but neither fires nor divides; the anaesthetist does not divide — refused in both languages. The learner alone still takes all 17 steps |
+| `tools/orflow.test.ts` | during the operation the wound is checked by those who hold Traction: the circulating nurse and the scrub nurse are refused, the scrubbed surgeon and the first assistant search it |
+| `tools/navcheck.test.ts` | the surgeons' posts reachable in OR 7, OR 5 and the simulation OR; the surgeon, both assistants and the scrub nurse each find a place of their own within the operate range at OR 7's and OR 5's tables |
+| `tools/case126-characters.test.ts` | Dr Ito's and Dr Okafor's positions beside the others |
+| `tools/check.sh` | runs the seats tests and three `bench team --seat` runs (the first assistant and the scrub nurse in `needle-holder`, the second assistant with three surgeons in `count-correct`), each at 100 % with the operation closed |
+| `tools/browser-demos.mjs` | a seventh demonstration: the first assistant's place in the browser |
+
+Where ClinicalCraft behaves otherwise than the work package for 2.7.0 put it, the tests follow ClinicalCraft (its
+docs are the contract): a request the learner leaves unanswered is asked once more, then given up ("No — not now.")
+and done by Dr Ito; a learner who leaves the table drops the ports they hold and Dr Ito works the camera and pulls on
+port B again himself, without asking again; Dr Ito's own steps on tissue wait for the camera on their region, so
+steps off the picture are counted when a step is taken off the camera's aim (tested on the field itself); the scrub
+nurse is refused the stapler's firing by her role before her controls; four sterile bodies fit within the operate
+range of 1.5 m at the tables, not within 1.4 m; and in OR 7 the place's body is put where the world's own walk to the
+patient ends on a free spot, some 2.3 m from the patient's centre (the nearer spots are the team's) — at the table by
+the world's own rule, which the browser demonstration checks.
+
 ## Validation still required (not done)
 
 - **Measured in a browser, not only headless.** The final scenario (`tools/case126-final.test.ts`) runs headless
   against the web's own operative playback; the six browser demonstrations (`tools/browser-demos.mjs`) passed for 2.6.0
-  against ClinicalCraft 9ac803a (2026-11-20) and 0cb3658 (2026-12-11) on a local build (Chromium with SwiftShader), not
-  yet on the deployed build. Frame rate and input latency of the scope dock and the surgery window have not been
+  against ClinicalCraft 9ac803a (2026-11-20) and 0cb3658 (2026-12-11), and the seven, the place included, for 2.7.0
+  against 0cb3658 (2026-12-11), on a local build (Chromium with SwiftShader), not yet on the deployed build. Frame rate and input latency of the scope dock and the surgery window have not been
   measured.
 - **CI.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft commit; for 2.6.0
   it ran green on GitHub against ClinicalCraft 9ac803a (integration run 49, 2026-11-20) and 79bed5c (run 50,
@@ -477,5 +578,8 @@ generator does not write).
   - the count's hold and escalation.
 
   The policies are rules, and not any institution's count policy.
+- **The places.** Surgeons and theatre nurses should review what Dr Ito asks of a place and how (the words, asking
+  once more before doing it himself), the division of work by controls (who may take the camera, give traction,
+  pass, count), and the items by place (their weights; the bound of three steps off the picture).
 - **Browser testing of the surgery window** on the target hardware, with Chrome and Edge over local
   HTTP. The single-file `file://` demo of v3 is not part of v4.

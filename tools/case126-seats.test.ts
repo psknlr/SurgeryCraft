@@ -1,6 +1,6 @@
 /**
  * Case 126 in OR 7, embodied: the learner's places in the care team (ClinicalCraft docs/TEAM.md §1 and §4.5, docs/CASE_126.md
- * "The places"). The learner operates by default; in the reported two-surgeon team they may take Dr Mori's place (the
+ * "Places in the team"). The learner operates by default; in the reported two-surgeon team they may take Dr Mori's place (the
  * first assistant) or Nurse Lim's (the scrub nurse), and with the authored three-surgeon line-up Dr Okafor's (the second
  * assistant) — while Dr Ito, the stand-in, operates along the reference path. Every act is the learner's own (the start,
  * `team reply`, the learner's steps in the field as their place, world actions); nothing is put into the record for them.

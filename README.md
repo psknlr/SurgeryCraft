@@ -21,8 +21,11 @@ acceptance run (history to recovery handover, with a reload before the board's T
 WHO board and the score in agreement. **2.6.0** meets ClinicalCraft's content standard (`cases validate --strict`
 with no warning): no key is cued by its length, the patient answers in character (what the report does not record he
 is not sure of), no decision waits on a question the report cannot answer, and the utterance corpus is paraphrases a
-learner would type. See [docs/CASE_126.md](docs/CASE_126.md) for
-what is implemented, its sources and the validation still owed.
+learner would type. **2.7.0** offers places in the care team, in in-world mode: besides operating, the learner may
+take the first assistant's place (the camera and the traction), the scrub nurse's (the passes and the count) or, with
+three surgeons at the table, the second assistant's (the camera), while Dr Ito, a surgeon of OR 7, operates along the
+reference path and asks the learner for their part; each place has rubric items that credit its own part only. See
+[docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still owed.
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:
@@ -67,8 +70,10 @@ models (the robot, the angiography C-arm, the heart-lung machine…) need the Cl
 ClinicalCraft's surgical positions branch at `0cb3658`: positions (surgeon, first assistant, second assistant, scrub
 nurse) with the controls each holds, places a learner can take in the care team, the stand-in surgeon (who waits for
 the learner's answer, restores the traction a step needs and never closes on an open count) and rubric conditions
-that credit a place's own part, with ClinicalCraft's main `b6247a3` merged in. Nothing in this pack uses the positions
-yet, and its content is unchanged by the move. Before the positions branch, the pin was ClinicalCraft's main at
+that credit a place's own part, with ClinicalCraft's main `b6247a3` merged in. The pack's content was unchanged by the
+move; since Case 126 2.7.0 it uses them — full theatre teams in OR 7, OR 5 and the simulation OR, controls on the
+theatre's operations ([docs/INTERACTIONS.md](docs/INTERACTIONS.md) "Controls") and Case 126's places. Before the
+positions branch, the pin was ClinicalCraft's main at
 `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
 [#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
 it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`
@@ -128,7 +133,8 @@ US and Japanese requirements for each topic ([docs/STANDARDS.md](docs/STANDARDS.
   the sterile store; plus admissions, day surgery, the perioperative lab, blood bank and a
   surgical skills & simulation centre;
 * **interactive people, instruments and devices**: an OR team in every OR who pass what you
-  call for ("Scalpel.", "把手术刀递给我") and are dressed for their position — the scrub nurse
+  call for ("Scalpel.", "把手术刀递给我"), with three surgeons in OR 7, OR 5 and the simulation OR, each
+  working the theatre's operations by the controls of their position, and dressed for it — the scrub nurse
   in cap, mask, sterile gown and gloves with one hand held over the other in front, the circulating nurse
   and the anaesthetist in theatre scrubs, cap and mask (ClinicalCraft draws a `position`'s
   attire; nobody stands in theatre in a white coat); instruments, gowns, gloves and lead aprons you pick up,

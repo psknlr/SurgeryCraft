@@ -40,7 +40,7 @@ def st(zh, en, available=None, supplies=None):
 def op(zh, en, frm, to=None, requires=(), roles=None, seconds=None, control=None):
     """One device operation. `control`: the surgical control it is part of (ClinicalCraft docs/EMBODIED.md §8.2) — the
     world refuses it to a body that does not hold the control, after `roles`. Tag only a theatre operation, and only
-    when everyone who should do it holds the control (docs/INTERACTIONS.md "Controls on the operations")."""
+    when everyone who should do it holds the control (docs/INTERACTIONS.md "Controls")."""
     o = {"name": L(zh, en), "from": frm}
     if to:
         o["to"] = to
