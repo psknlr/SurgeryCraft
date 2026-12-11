@@ -444,10 +444,12 @@ generator does not write).
 
 - **Measured in a browser, not only headless.** The final scenario (`tools/case126-final.test.ts`) runs headless
   against the web's own operative playback; the six browser demonstrations (`tools/browser-demos.mjs`) passed for 2.6.0
-  against ClinicalCraft 9ac803a on a local build (Chromium with SwiftShader, 2026-11-20), not yet on the deployed
-  build. Frame rate and input latency of the scope dock and the surgery window have not been measured.
+  against ClinicalCraft 9ac803a (2026-11-20) and 0cb3658 (2026-12-11) on a local build (Chromium with SwiftShader), not
+  yet on the deployed build. Frame rate and input latency of the scope dock and the surgery window have not been
+  measured.
 - **CI.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft commit; for 2.6.0
-  against ClinicalCraft 9ac803a it ran green on GitHub (integration run 49, 2026-11-20).
+  it ran green on GitHub against ClinicalCraft 9ac803a (integration run 49, 2026-11-20) and 79bed5c (run 50,
+  2026-11-26).
 
 - **Clinical review.** Two hepatobiliary or experienced laparoscopic surgeons, one anaesthetist and
   one abdominal radiologist must review:
