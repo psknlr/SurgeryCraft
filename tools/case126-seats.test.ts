@@ -6,8 +6,9 @@
  * `team reply`, the learner's steps in the field as their place, world actions); nothing is put into the record for them.
  *
  *   (a) the places offered and refused, said why: the operating surgeon's by default, the second assistant's only with
- *       three surgeons, the scrub nurse's not while she is on a break, none with an anatomical variant, none in clinical
- *       mode; the demonstration refused in a place;
+ *       three surgeons, the first assistant's not with three surgeons (nothing on this path is asked of it: refused
+ *       `place-no-part`), the scrub nurse's not while she is on a break, none with an anatomical variant, none in
+ *       clinical mode; the demonstration refused in a place;
  *   (b) the first assistant: joined at the operation while Dr Ito operates and Nurse Lim passes; the camera asked of the
  *       learner, and port B's traction only once they hold the port and let it go (Dr Ito pulls port B himself: a
  *       working port, docs/TEAM.md §4.5, 6.), dissection refused (NOT_AUTHORIZED, before any approval, in both
@@ -21,9 +22,9 @@
  *   (f) the surgeon's place is the encounter as before: the same field with no place and with `seat: "surgeon"`, for the
  *       base anatomy and every variant;
  *   and each place's rubric items credit the place's own part: nothing for a learner who does nothing, every item scored
- *   for one who does what the place is asked — with three surgeons nothing is asked of the first assistant on this path
- *   and nothing in that place is scored; with a swab gone the scrub nurse's count cannot come out correct or reconciled
- *   and is not scored.
+ *   for one who does what the place is asked — with three surgeons nothing is asked of the first assistant on this path,
+ *   so that place is not offered (refused `place-no-part`); with a swab gone the scrub nurse's count cannot come out
+ *   correct or reconciled and is not scored.
  *
  * Where the engine as committed differs from the work package's wording (ClinicalCraft docs win), these tests follow the
  * engine: a request the learner leaves unanswered is asked twice, then "No — not now." and Dr Ito does it himself (A17);
@@ -216,10 +217,12 @@ async function idle(t: TestSession, o: { until?: (t: TestSession) => boolean; ro
 const said = (events: readonly AgentEvent[]) => [...msgsOf(events, "error").map((e) => e.message), ...msgsOf(events, "warning").map((w) => w.message)];
 
 describe("Case 126 in OR 7 · the learner's places in the care team", () => {
-  it("the places are offered and refused as the team allows: the surgeon's by default, the first assistant's and the scrub nurse's in the reported team, the second assistant's only with three surgeons; refused, saying why, for a member on a break, an anatomical variant or clinical mode; no demonstration in a place", async () => {
+  it("the places are offered and refused as the team allows: the surgeon's by default, the first assistant's and the scrub nurse's in the reported team, the second assistant's only with three surgeons — and then not the first assistant's, nothing in the operation being asked of it —; refused, saying why in the learner's words, for a place the team lacks, a member on a break, a place with no part, an anatomical variant or clinical mode; no demonstration in a place", async () => {
     const { caseDef } = await content();
     expect(seatsOf(caseDef)).toEqual(["surgeon", "first-assistant", "scrub-nurse"]);
-    expect(seatsOf(caseDef, { lineup: "three-surgeons" })).toEqual(["surgeon", "first-assistant", "second-assistant", "scrub-nurse"]);
+    // with three surgeons the second assistant holds the camera and the reference has no assist port: nothing in the
+    // operation is asked of the first assistant, so the place is not offered with that line-up
+    expect(seatsOf(caseDef, { lineup: "three-surgeons" })).toEqual(["surgeon", "second-assistant", "scrub-nurse"]);
     expect(seatsOf(caseDef, { teamScenario: "scrub-on-break" })).toEqual(["surgeon", "first-assistant"]);
     // by default — and in the surgeon's place — the learner operates from the beginning of the case, as always
     for (const start of [{}, { seat: "surgeon" }, { seat: "surgeon", variant: "hostile-triangle" }, { lineup: "three-surgeons" }]) {
@@ -234,7 +237,6 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       [{ seat: "first-assistant" }, "or-7-assistant"],
       [{ seat: "scrub-nurse" }, "or-7.scrub-nurse"],
       [{ seat: "second-assistant", lineup: "three-surgeons" }, "or-7-camera"],
-      [{ seat: "first-assistant", lineup: "three-surgeons" }, "or-7-assistant"],
       [{ seat: "first-assistant", team: "scrub-on-break" }, "or-7-assistant"],
     ];
     for (const [start, member] of places) {
@@ -244,18 +246,28 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
       expect(t.session.staffStates().find((x) => x.actorId === `staff:${member}`), JSON.stringify(start)).toMatchObject({ standingBy: true });
       await t.session.close();
     }
-    // refused, saying why — the engine's own reason after the learner's words — in both languages; nothing started
+    // refused, saying why in the learner's words alone — the engine's English stays in its event — in both languages;
+    // nothing started
     const refusals: [Record<string, unknown>, string, string][] = [
-      [{ seat: "second-assistant" }, "Not possible: Invalid action. this case's team has no second-assistant: there is no such place", "无法执行：无效操作。 this case's team has no second-assistant: there is no such place"],
+      [
+        { seat: "second-assistant" },
+        "Not possible: The case's own team has no second assistant: choose the line-up “Three surgeons: a second assistant holds the camera” to take that place.",
+        "无法执行：病例原有团队中没有第二助手：选择团队配置“三名医生：二助扶镜”才能担任该岗位。",
+      ],
       [
         { seat: "scrub-nurse", team: "scrub-on-break" },
-        'Not possible: Nurse Lim (scrub) is not here in this encounter: they take no part in the operation. "or-7.scrub-nurse" is absent in team scenario "scrub-on-break": the scrub-nurse place is not offered',
-        '无法执行：本次接诊中林护士（洗手）不在场：不参与手术操作。 "or-7.scrub-nurse" is absent in team scenario "scrub-on-break": the scrub-nurse place is not offered',
+        "Not possible: Nurse Lim (scrub) is not here in this encounter: the scrub nurse's place is not offered.",
+        "无法执行：本次接诊中林护士（洗手）不在场：不提供洗手护士岗位。",
       ],
       [
         { seat: "first-assistant", variant: "hostile-triangle" },
-        "Not possible: Invalid action. the first-assistant place is offered with the base anatomy only: the stand-in surgeon follows the reference path",
-        "无法执行：无效操作。 the first-assistant place is offered with the base anatomy only: the stand-in surgeon follows the reference path",
+        "Not possible: The first assistant's place is offered with the case's own anatomy only, not with an anatomical variant.",
+        "无法执行：第一助手岗位只在本病例原有解剖下提供，解剖变异时不提供。",
+      ],
+      [
+        { seat: "first-assistant", lineup: "three-surgeons" },
+        "Not possible: With the line-up “Three surgeons: a second assistant holds the camera”, nothing in this operation is asked of the first assistant: choose the case's own team to take that place.",
+        "无法执行：团队配置“三名医生：二助扶镜”下，本手术中没有需要第一助手做的事：选择病例原有团队才能担任该岗位。",
       ],
     ];
     for (const [start, en, zh] of refusals) {
@@ -647,7 +659,7 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     await seated.session.close();
   }, 300_000);
 
-  it("each place's rubric items credit the place's own part: a learner who does nothing earns none of them, one who does what the place is asked earns every item scored in it; with three surgeons nothing is asked of the first assistant and nothing in that place is scored, and with a swab gone the scrub nurse's count is not scored", async () => {
+  it("each place's rubric items credit the place's own part: a learner who does nothing earns none of them, one who does what the place is asked earns every item scored in it; with three surgeons nothing is asked of the first assistant, so that place is not offered, and with a swab gone the scrub nurse's count is not scored", async () => {
     const FA = ["r-fa-camera", "r-fa-camera-kept"];
     const SA = ["r-sa-camera", "r-sa-camera-kept", "r-sa-in-view", "r-sa-in-frame", "r-sa-scope-kept"];
     const SN = ["r-sn-passes", "r-sn-count"];
@@ -673,13 +685,15 @@ describe("Case 126 in OR 7 · the learner's places in the care team", () => {
     expect(score(faIdle).percent).toBe(0);
     await faIdle.session.close();
     // with three surgeons the camera is the second assistant's and the reference has no assist port to hand on: nothing
-    // is asked of the first assistant, and nothing in the place is scored (the engine reports 0 of 0)
-    const fa3 = await inPlace({ seat: "first-assistant", lineup: "three-surgeons", team: "count-correct" });
-    await play(fa3);
-    seenThrough(fa3);
-    expect(requests(fa3)).toEqual([]);
-    expect(rubricOf(fa3, FA)).toEqual(all(FA, false, false));
-    expect(score(fa3)).toMatchObject({ earned: 0, possible: 0 });
+    // is asked of the first assistant, so the place is not offered there — in no team scenario — and its start is refused
+    for (const teamScenario of [undefined, ...cached!.caseDef.team!.scenarios.map((x) => x.id)]) {
+      expect(seatsOf(cached!.caseDef, { lineup: "three-surgeons", ...(teamScenario ? { teamScenario } : {}) }), teamScenario).not.toContain("first-assistant");
+    }
+    const fa3 = await session();
+    expect(said(await begin(fa3, { seat: "first-assistant", lineup: "three-surgeons", team: "count-correct" }))).toEqual([
+      "Not possible: With the line-up “Three surgeons: a second assistant holds the camera”, nothing in this operation is asked of the first assistant: choose the case's own team to take that place.",
+    ]);
+    expect(fa3.session.state.started).toBe(false);
     await fa3.session.close();
     // the second assistant: the camera as asked
     const sa = await inPlace({ seat: "second-assistant", lineup: "three-surgeons", team: "count-correct" });

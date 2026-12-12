@@ -274,7 +274,7 @@ phase — with what came before done by the team; the learner's body is at the t
 | place | line-up | whose place | the learner's part | items (weight) |
 |---|---|---|---|---|
 | operating surgeon (the default; also `seat: "surgeon"`) | either | — | the whole encounter, as before | the 33 items |
-| first assistant | as reported (two surgeons) or three surgeons | Dr Mori's | with two surgeons, the camera, as Dr Ito asks; port B is a working port he pulls himself, its traction asked of the learner only after they took the port and let it go; with three surgeons nothing is asked of the place on this path | `r-fa-camera` (3) and `r-fa-camera-kept` (2), scored only while no second assistant works the camera — so with three surgeons nothing in the place is scored |
+| first assistant | as reported (two surgeons) only: with three surgeons nothing is asked of the place on this path, so it is not offered | Dr Mori's | the camera, as Dr Ito asks; port B is a working port he pulls himself, its traction asked of the learner only after they took the port and let it go | `r-fa-camera` (3) and `r-fa-camera-kept` (2), scored only while no second assistant works the camera |
 | second assistant | three surgeons only | Dr Okafor's | the camera: taken, aimed, closer for the safety pause and wider after | `r-sa-camera` (4), `r-sa-camera-kept` (2), `r-sa-in-view` (2: at most 3 steps off the picture), `r-sa-in-frame` (1), `r-sa-scope-kept` (1) |
 | scrub nurse | either; not in `scrub-on-break` (Nurse Lim is away) | Nurse Lim's | every instrument Dr Ito asks for, passed; the needle holder the circulating nurse asks for, handed to Dr Ito; the count | `r-sn-passes` (5), `r-sn-count` (5) |
 
@@ -283,14 +283,14 @@ own — never what the operation reaches, which Dr Ito reaches alone; each upper
 himself, no more than three steps off the picture, nothing out of frame, the scope kept in during a bleed) is met only
 together with an item the place must earn. A learner who does nothing in a place earns none of them; one who does what
 the place is asked earns every item scored in it (`tools/case126-seats.test.ts`). Two items are not scored where they
-cannot be earned: the first assistant's camera items while a second assistant works the camera — with three surgeons the
-first assistant's place has nothing asked of it on this path, so it scores 0 of 0 points, shown as 0 % (ClinicalCraft
-still offers the place: an open issue for the engine) —, and the scrub nurse's count (`r-sn-count`) once the learner has
-counted and the count ended escalated, open or excluded by a scan (`swab-gone`: the swab is not in the room, so no count
-comes out correct or reconciled). In a place, the operating surgeon's 33 items are not scored.
+cannot be earned: the first assistant's camera items while a second assistant works the camera — with three surgeons
+nothing is asked of the first assistant on this path, so ClinicalCraft does not offer that place —, and the scrub
+nurse's count (`r-sn-count`) once the learner has counted and the count ended escalated, open or excluded by a scan
+(`swab-gone`: the swab is not in the room, so no count comes out correct or reconciled). In a place, the operating
+surgeon's 33 items are not scored.
 
-A place is refused with the reason — the lead in the learner's language; ClinicalCraft's own reason after it is still
-English in Chinese too (an open issue for the engine) —: the second assistant's without the three-surgeon line-up,
+A place is refused saying why in the learner's language alone (ClinicalCraft words the start's reason; its English
+message stays in the record): the second assistant's without the three-surgeon line-up, the first assistant's with it,
 the scrub nurse's while she is on a break, any place but the surgeon's with an anatomical variant (Dr Ito follows the
 reference path, for the base anatomy only), any place in clinical mode ("… needs in-world mode: the team works at the
 table with their own hands."); in a place the demonstration does not run ("The demonstration works the case as the
@@ -311,11 +311,12 @@ count at closure is said by whoever holds it: in the scrub nurse's place, the le
 place, Nurse Lim — or, in `scrub-on-break`, Nurse Rahman, who relieves her with the instruments and the count.
 
 `clinicalcraft bench team --case cmcr-1654623 --seat <place>` plays each place by its own policy to the operation's
-close. Over all of Case 126's scenarios: the first assistant 11 / 11 (also with three surgeons), the second assistant
-(three surgeons) 11 / 11, the scrub nurse 10 / 10 (also with three surgeons; `scrub-on-break` is not offered) — every
-run closes the operation ("Laparoscopic cholecystectomy in situs inversus totalis: closed"), the count settled or, in
-`swab-gone`, escalated for an X-ray; none waits to the round limit. `tools/check.sh` runs three of them (the first
-assistant and the scrub nurse in `needle-holder`, the second assistant in `count-correct`).
+close. Over all of Case 126's scenarios: the first assistant 11 / 11 (with three surgeons the place is not offered, so
+`--lineup three-surgeons` is a usage error), the second assistant (three surgeons) 11 / 11, the scrub nurse 10 / 10
+(also with three surgeons; `scrub-on-break` is not offered) — every run closes the operation ("Laparoscopic
+cholecystectomy in situs inversus totalis: closed"), the count settled or, in `swab-gone`, escalated for an X-ray; none
+waits to the round limit. `tools/check.sh` runs three of them (the first assistant and the scrub nurse in
+`needle-holder`, the second assistant in `count-correct`).
 
 ## 2.3.0: what the audit of a 2.1.0 save changed
 
@@ -531,7 +532,7 @@ What it changes elsewhere: `bench team` without a place stays 11 / 11 with every
 
 | test | what it checks |
 |---|---|
-| `tools/case126-seats.test.ts` (new; S1–S7 in `tools/regressions.tsv`) | the places offered and refused; the first assistant's, the second assistant's and the scrub nurse's place through the operation; delegation by control and by position; the surgeon's place the encounter as before in every anatomy; each place's items earned by its part, none by doing nothing — nothing asked of the first assistant with three surgeons and nothing scored there, the scrub nurse's count not scored in `swab-gone` |
+| `tools/case126-seats.test.ts` (new; S1–S7 in `tools/regressions.tsv`) | the places offered and refused; the first assistant's, the second assistant's and the scrub nurse's place through the operation; delegation by control and by position; the surgeon's place the encounter as before in every anatomy; each place's items earned by its part, none by doing nothing — nothing asked of the first assistant with three surgeons, so that place not offered, the scrub nurse's count not scored in `swab-gone` |
 | `tools/thoracoscopy.test.ts` | the faculty work the training station by their controls: the camera assistant looks round and the first assistant does not; the scrub nurse loads a reload but neither fires nor divides; the anaesthetist does not divide — refused in both languages. The learner alone still takes all 17 steps |
 | `tools/orflow.test.ts` | during the operation the wound is checked by those who hold Traction: the circulating nurse and the scrub nurse are refused, the scrubbed surgeon and the first assistant search it |
 | `tools/navcheck.test.ts` | the surgeons' posts reachable in OR 7, OR 5 and the simulation OR, and clear: out of every doorway, 1.5 m from where the learner stands to work each wall device (the WHO board, the records terminal, the control panel, the count board, the RF wand, the hand rub) and never between it and its device, out of the face of each wall device (the PACS display too), 1.5 m from every other post in the room; the surgeon, both assistants and the scrub nurse each find a place of their own within the operate range at OR 7's and OR 5's tables |
@@ -551,19 +552,34 @@ browser demonstration checks; and the first assistant is never asked for port B'
 two surgeons Dr Ito pulls the working port himself, and with three there is no assist port to hand on (ClinicalCraft
 docs/TEAM.md §4.5, 6.) —, so the work package's traction items for the first assistant (`r-fa-traction`, `r-fa-gentle`)
 could not be earned by playing the place and are not in the case, and with three surgeons the first assistant's place
-has no item scored. A learner walking up to Dr Ito to hand him something comes within arm's reach of him (a hand-over
+is not offered. A learner walking up to Dr Ito to hand him something comes within arm's reach of him (a hand-over
 needs 1.5 m; the world's walk to "interact" with a person stops within talking range).
+
+The pin then moved along the same branch to ClinicalCraft `794e1f0`, which answers what 2.7.0's places surfaced; the
+pack's content is unchanged by the move. A refused place is said in the learner's language alone (the terminal and MCP
+add what the case offers, by the ids their options take), never with ClinicalCraft's English after it. A place the
+operation asks nothing of is not offered: with three surgeons, the first assistant's (`bench team --seat
+first-assistant --lineup three-surgeons` is a usage error), though a save taken in it before still resumes. Dr Ito no
+longer fails the insufflation first: his post at the table is 1.46 m from the patient, beyond the 1.4 m the theatre
+gives `start_insufflation`, so he walks to a free spot where the world's own check of it passes (in OR 7 round the
+table, the nearer spot on his side being the first assistant's), insufflates there at the first attempt and walks back
+to his post, facing the patient. The team window names a device's operation by its catalog name and says why a step
+failed, and a name that already gives the position ("Dr Ito (surgeon)") is not given its title again. Each run of
+`bench team` in a place takes 7 to 9 s longer (that walk), with the same acts and rounds; runs without a place and
+`bench operative` are as before, and the pack's tests pass, S1 and S7 (`tools/case126-seats.test.ts`,
+`tools/regressions.tsv`) now pinning the new words and the place not offered. Not done: a post within 1.4 m of the
+patient, or the theatre's range for the insufflation at the operate range of 1.5 m, would make that walk a step aside.
 
 ## Validation still required (not done)
 
 - **Measured in a browser, not only headless.** The final scenario (`tools/case126-final.test.ts`) runs headless against
   the web's own operative playback; the six browser demonstrations (`tools/browser-demos.mjs`) passed for 2.6.0 against
   ClinicalCraft 9ac803a (2026-11-20) and 0cb3658 (2026-12-11), and the seven, the place included, for 2.7.0 against
-  0cb3658 (2026-12-11), on a local build (Chromium with SwiftShader), not yet on the deployed build. Frame rate and
-  input latency of the scope dock and the surgery window have not been measured.
+  0cb3658 (2026-12-11) and 794e1f0 (2026-12-12), on a local build (Chromium with SwiftShader), not yet on the deployed
+  build. Frame rate and input latency of the scope dock and the surgery window have not been measured.
 - **CI.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft commit; for 2.6.0
-  it ran green on GitHub against ClinicalCraft 9ac803a (integration run 49, 2026-11-20) and 79bed5c (run 50,
-  2026-11-26).
+  it ran green on GitHub against ClinicalCraft 9ac803a (integration run 49, 2026-11-20), 79bed5c (run 50, 2026-11-26)
+  and 0cb3658 (run 59, 2026-12-11), and for 2.7.0 against 0cb3658 (run 66, 2026-12-11).
 
 - **Clinical review.** Two hepatobiliary or experienced laparoscopic surgeons, one anaesthetist and
   one abdominal radiologist must review:
