@@ -12,8 +12,8 @@ tools/case-gen/sop/check_brief.sh -C ../ClinicalCraft 061                       
 
 A brief is done when `check_brief.sh` passes: `cases validate --strict` with no error and no warning, `cases verify`
 at 100 % with the whole utterance corpus, and the in-world run (`exec --embodied --autopilot` in the IMPF Surgery
-Hospital) at 100 % with a clear safety verdict. Never edit the generator, the SOP library, another brief or a generated
-file by hand: if the brief cannot say something the case needs, say so in your report.
+Hospital) at 100 % with a clear safety verdict and the safety outcome passed. Never edit the generator, the SOP library,
+another brief or a generated file by hand: if the brief cannot say something the case needs, say so in your report.
 
 ## What the generator adds (do not write it in the brief)
 
@@ -115,8 +115,9 @@ the standard one for the operation labelled as teaching design), `antibiotic` (`
 ASHP/IDSA/SIS/SHEA 2013: e.g. cefazolin 2 g IV, 30 mg/kg for a child; clindamycin or vancomycin for a β-lactam allergy.
 `amount`, `unit`, `route` and `upTo` (the top of a range) are the preset dose (`doseSpec`) an order's dose is checked
 against, so they state the first dose of the `dose` text; there is no preset when the `unit` or the regimen — the dose
-text before its first semicolon, ahead of redosing or an alternative for an allergy — states a dose per kg and the
-patient has no `weightKg`) **or**
+text before its first semicolon (`；`, `;`) — states a dose per kg and the patient has no `weightKg`. Write redosing and
+an alternative for an allergy after that semicolon, as `briefs/072.json` and `briefs/090.json` do: before it they are
+part of the regimen, in parentheses or not, and a dose per kg in them leaves the antibiotic without a preset) **or**
 `{"notIndicated": {zh, en}}` with the reason (a clean procedure with no implant, a dental procedure, an endoscopic
 resection…), optional `specimen` (`after`: the step that removes it, `text`), `requires` (default `["surgery"]`; a
 laparoscopic step may add `endoscopic-camera`, `light-source`, `insufflator`; never `fluoroscopy` — OR 7 has no C-arm;

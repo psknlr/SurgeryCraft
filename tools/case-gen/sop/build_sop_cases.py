@@ -429,8 +429,9 @@ def build(b):
             dose["upTo"] = abx["upTo"]
         # a regimen with a dose by weight has no preset for a patient whose weight the report does not record (a preset in
         # g would not say the same dose as "30 mg/kg"): the dose an order states is then kept as written, unchecked. The
-        # regimen is the dose text before its first semicolon; redosing and an alternative for an allergy come after it
-        # (090's "vancomycin 15 mg/kg for a β-lactam allergy" leaves its cefazolin 2 g a preset)
+        # regimen is the dose text before its first semicolon: 090 writes its "vancomycin 15 mg/kg for a β-lactam allergy"
+        # after it, which leaves its cefazolin 2 g a preset; an alternative in parentheses before it (098, 132) is part of
+        # the regimen. BRIEF.md asks for redosing and an alternative for an allergy after the semicolon
         per_kg = "/kg" in abx["unit"] or any("/kg" in re.split("[;；]", t, maxsplit=1)[0] for t in T(abx["dose"]).values())
         if per_kg and not b["patient"].get("weightKg"):
             dose = None

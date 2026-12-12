@@ -172,8 +172,10 @@ and `ENGINE_HAS_DOSE_SPEC` in `build_sop_cases.py` are on, so the generator writ
 - the antibiotic's dose is a preset (`doseSpec`), and the dose an order states is checked against
   it. A regimen with a dose by weight has no preset when the report gives no weight: the order's
   dose is then kept as written, unchecked. The regimen is what the dose text states before its
-  first semicolon; redosing and an alternative for an allergy come after it, so item 090's
-  vancomycin 15 mg/kg for a β-lactam allergy leaves its cefazolin 2 g a preset.
+  first semicolon. Item 090 writes its vancomycin 15 mg/kg for a β-lactam allergy after it, so its
+  cefazolin 2 g keeps a preset; an alternative in parentheses before it, as items 098 and 132
+  name clindamycin, is part of the regimen (theirs states no dose, so their presets stand).
+  `BRIEF.md` asks a brief to write redosing and an alternative for an allergy after the semicolon.
 
 On the pinned engine every SOP case validates under `--strict` with no error and no warning. That
 includes the engine's length-cue lint and its lint that a high-risk intervention that can be
@@ -212,7 +214,7 @@ Everything is in `tools/case-gen/sop/`:
 | `briefs/NNN.json` | one brief per dataset item: what the report says, the operation's steps, decisions, hazards, utterances |
 | `BRIEF.md` | how to write a brief: fields, non-negotiables, the matcher's pitfalls |
 | `verify_dois.py` | checks each brief's DOI at doi.org and writes `dois.json` |
-| `check_brief.sh` | one or more briefs: generate, `cases validate --strict`, `cases verify`, the in-world autopilot at 100 % with safety clear |
+| `check_brief.sh` | one or more briefs: generate, `cases validate --strict`, `cases verify`, the in-world autopilot at 100 % with safety clear and the safety outcome passed |
 
 To rebuild the cases:
 

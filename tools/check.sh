@@ -46,7 +46,8 @@
 #   8. the perioperative SOP cases (dataset items 061–150 but 126; docs/SOP.md): generated files up to date
 #      (tools/case-gen/sop/build_sop_cases.py --check), `cases validate --strict` and `cases verify` of every one, and
 #      the collection test (tools/sop-cases.test.ts): the protocol, the route through the hospital and the grounding
-#      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear.
+#      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear
+#      and the safety outcome passed.
 #   0. first, the regression list (tools/regressions.tsv): every fixed interaction failure keeps its test.
 # CI (.github/workflows/integration.yml) runs this against the ClinicalCraft revision pinned in tools/clinicalcraft.rev.
 # Usage: tools/check.sh [path/to/ClinicalCraft]   (default: ../ClinicalCraft next to this repository)

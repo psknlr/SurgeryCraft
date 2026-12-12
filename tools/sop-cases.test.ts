@@ -181,7 +181,7 @@ describe("SOP cases · grounding labels", () => {
 describe("SOP cases · in the world, end to end on the autopilot", async () => {
   const { cases, facility, catalogs } = await content();
   for (const c of [...cases].sort((a, b) => num(a) - num(b))) {
-    it(`${item(c)} ${c.id} (${sop(c).module}, ${sop(c).anaesthesia}): pre-op holding → OR 7 → PACU, 100 %, safety clear`, { timeout: 300_000 }, async () => {
+    it(`${item(c)} ${c.id} (${sop(c).module}, ${sop(c).anaesthesia}): pre-op holding → OR 7 → PACU, 100 %, safety clear and passed`, { timeout: 300_000 }, async () => {
       const t = await makeSession({ caseDef: c, facility, catalogs, settingsPatch: { embodiment: "embodied", approvalMode: "bypass" } });
       const rooms: string[] = [];
       const note = () => {
