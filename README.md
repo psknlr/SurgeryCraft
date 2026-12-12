@@ -74,16 +74,19 @@ asks something of the place, and refused in the learner's own language —, the 
 learner's answer, restores the traction a step needs, never closes on an open count, and walks to where a step through
 a device works, then back to his post) and rubric conditions that credit a place's own part, with ClinicalCraft's main
 `c854df1` merged in (its specialty canon names dentistry, gynecology, oral and maxillofacial surgery and plastic
-surgery). The pack's content was unchanged by the moves; since Case 126 2.7.0 it uses them — full theatre teams in OR
-7, OR 5 and the simulation OR, controls on the theatre's operations ([docs/INTERACTIONS.md](docs/INTERACTIONS.md)
-"Controls") and Case 126's places. Before `3139efd` the pin was the same branch at `794e1f0`, and before that at
-`0cb3658`; before the positions branch, it was ClinicalCraft's main at
-`9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
+surgery, ids the SOP cases use). The hospital and Case 126 were unchanged by the moves; since Case 126 2.7.0 they use
+them — full theatre teams in OR 7, OR 5 and the simulation OR, controls on the theatre's operations
+([docs/INTERACTIONS.md](docs/INTERACTIONS.md) "Controls") and Case 126's places. Before `3139efd` the pin was the same
+branch at `794e1f0`, and before that at `0cb3658` and `79bed5c`; before the positions branch, it was ClinicalCraft's
+main at `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
 [#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
 it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`
 names a decision by its number, never its id), critical interventions in the safety outcome, and the believed state
 of the audit of 2026-11-12 — a thing an actor does not perceive is reported where it believes it is, as it last saw
 it — so the pack's tests read a device's own state with `stateOf` where they mean the device, not the learner's view.
+The SOP cases, written on the pack's main for ClinicalCraft `172453f`, are generated for the pin with `critical` and
+`doseSpec` on their interventions (ClinicalCraft `a57617c`, pinned since `9ac803a`): on an engine without them none of
+the SOP cases loads ([docs/SOP.md](docs/SOP.md) "Engine compatibility").
 Thoracoscopy needs the `thoracoscopy` screen ([psknlr/ClinicalCraft#25](https://github.com/psknlr/ClinicalCraft/pull/25))
 and, for the training station's patient simulator, an equipment type's `manikin` — a body the world draws
 with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/ClinicalCraft/pull/26)); for the
@@ -137,7 +140,9 @@ simulation OR holds a **thoracoscopy training station**:
   under a blanket, then draped and on one lung, the ports, the scope, the drain and the dressings
   coming and going, the monitor on while the scope is in.
 
-It has no thoracoscopic clinical case yet, and it is not clinician-reviewed. See
+No case puts a patient in OR 5 yet: the pack's thoracoscopic (VATS) cases, SOP items 085, 140
+and 148 ([docs/SOP_CASES.md](docs/SOP_CASES.md)), are taken to OR 7 by the SOP, and none has an
+operative field like Case 126's. It is not clinician-reviewed. See
 **[docs/THORACOSCOPY.md](docs/THORACOSCOPY.md)**; what public surgical video datasets exist and
 under which terms: **[docs/DATASETS.md](docs/DATASETS.md)**.
 
@@ -223,7 +228,7 @@ tools/skills.test.ts                 the skills and "pass me" in a session (run 
 tools/sop-cases.test.ts              the SOP cases: protocol, route, grounding; each run in the world (run by check.sh)
 tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py; check.sh: --check)
 tools/case-gen/                      Case 126's generator: build_case_1654623.py on the v3 base case_1654623_base.py (check.sh: --check)
-tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases
+tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases (check.sh: --check)
 tools/blender/                       Blender builds of the models (build.py, models.py, thoracic_models.py, models.json, preview.py)
 tools/figure-fit.mts                 where the training station's body is, from the pinned ClinicalCraft's figure kit → tools/blender/fit/ (check.sh: --check)
 .mcp.json                            blender-mcp for Claude Code (telemetry off)
@@ -283,18 +288,12 @@ The generator reads ClinicalCraft's built-in catalogs from `../ClinicalCraft` (o
 `$CLINICALCRAFT_DIR`) for footprint checks and rewrites `content/` byte-for-byte, with the
 model references from `tools/blender/models.json`. Case 126 is written by
 `python3 tools/case-gen/build_case_1654623.py`, its operative suite by
-`python3 tools/operative/build_suite_case126.py`. Each of the three takes `--check`: it writes
-nothing and fails when a file differs from what it would write, and `tools/check.sh` runs all
-three, so a hand edit of generated JSON fails the check. To rebuild the models first (Blender 4.1+,
-or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
+`python3 tools/operative/build_suite_case126.py`, the SOP cases from their briefs by
+`python3 tools/case-gen/sop/build_sop_cases.py` ([docs/SOP.md](docs/SOP.md)). Each of the four
+takes `--check`: it writes nothing and fails when a file differs from what it would write, and
+`tools/check.sh` runs all four, so a hand edit of generated JSON fails the check. To rebuild the
+models first (Blender 4.1+, or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
 
 ```bash
 blender -b -P tools/blender/build.py
-```
-
-The SOP cases are written from their briefs; `tools/check.sh` fails when one is out of date
-([docs/SOP.md](docs/SOP.md)):
-
-```bash
-python3 tools/case-gen/sop/build_sop_cases.py
 ```

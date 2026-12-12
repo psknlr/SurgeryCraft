@@ -27,8 +27,8 @@ const ROOT = process.env.SURGERYCRAFT_ROOT ?? "";
 const CASE = "cmcr-1654623";
 
 /**
- * Case 126 alone. The pack is loaded without its cases, because parsing every case of the SOP collection
- * (docs/SOP.md) takes longer than a test may; the case file is parsed by the schema the loader parses it with.
+ * Case 126 alone. The pack is loaded without its cases, as docs/SOP.md "Loading cost" asks of a test that needs one
+ * case; the case file is parsed by the schema the loader parses it with.
  */
 function case126() {
   return CaseSchema.parse(JSON.parse(readFileSync(`${ROOT}/content/cases/${CASE}/case.json`, "utf8")));

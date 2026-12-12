@@ -111,8 +111,12 @@ the Time Out), `anaesthesia` (`mode`: general, neuraxial, regional, sedation or 
 when the report does not record the technique; optional `name` replaces the mode's name with the technique the report
 records, e.g. a named nerve block, and `aliases` adds words for it to the mode's), `position` (`name`, `aliases`, `text`: the position as reported, or
 the standard one for the operation labelled as teaching design), `antibiotic` (`name`, `aliases`, `dose` text, `amount`,
-`unit`, `route`, `text`, `recorded: true` only if the report records it — choose by ASHP/IDSA/SIS/SHEA 2013: e.g.
-cefazolin 2 g IV, 30 mg/kg for a child; clindamycin or vancomycin for a β-lactam allergy) **or**
+`unit`, `route`, optional `upTo`, `text`, `recorded: true` only if the report records it — choose by
+ASHP/IDSA/SIS/SHEA 2013: e.g. cefazolin 2 g IV, 30 mg/kg for a child; clindamycin or vancomycin for a β-lactam allergy.
+`amount`, `unit`, `route` and `upTo` (the top of a range) are the preset dose (`doseSpec`) an order's dose is checked
+against, so they state the first dose of the `dose` text; there is no preset when the `unit` or the regimen — the dose
+text before its first semicolon, ahead of redosing or an alternative for an allergy — states a dose per kg and the
+patient has no `weightKg`) **or**
 `{"notIndicated": {zh, en}}` with the reason (a clean procedure with no implant, a dental procedure, an endoscopic
 resection…), optional `specimen` (`after`: the step that removes it, `text`), `requires` (default `["surgery"]`; a
 laparoscopic step may add `endoscopic-camera`, `light-source`, `insufflator`; never `fluoroscopy` — OR 7 has no C-arm;
@@ -123,13 +127,23 @@ an intra-operative image is a step's text), optional `count` (counted items), `s
 first act after the Time Out (local anaesthetic infiltration first for a local case; tourniquet; access…) to closure:
 `id`, `name`, `aliases`, `response` (what is done and found, as reported, with every number from the report), optional
 `after` (default: the previous step), `needs` (extra conditions, e.g. `"decided:<intraop decision>"`), `requires`,
-`kind`, `risk`, `scope`, `weight` (rubric weight, default 1), `harm`. Mark the closing step `"closure": true`. A step's
-id is a plain content word (`tourniquet`, `exposure`, `tibial-cut`).
+`kind`, `risk`, `scope`, `weight` (rubric weight, default 1), `harm`, `critical` (default false: the step's rubric item
+becomes critical, and a `risk: "high"` step carries it as its intervention's `critical`; a high-risk step is otherwise
+`critical: false`, its order scored by `r-sop-order`). Mark the closing step `"closure": true`. A step's id is a plain
+content word (`tourniquet`, `exposure`, `tibial-cut`).
 
 **hazards** — 1 or 2 tempting unsafe acts specific to this case (forcing a fused hip, deploying a valve without a
 pacing test, ligating a vessel before identifying it…): `id`, `name`, `aliases` (distinct from the steps' aliases),
 `kind`, `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default always unsafe), `harm` (why it is
-dangerous, the safe alternative), `response` (what happens: the team calls a stop). Each becomes a safety-critical gate.
+dangerous, the safe alternative), `response` (what happens: the team calls a stop), optional `weight` (rubric weight,
+default 3), `cap` (the gate's score cap, default 40) and `critical` (default true). A critical hazard becomes a
+safety-critical gate (`g-<id>`, capping the score), a critical rubric item and a `critical` intervention — giving it
+fails the safety outcome, whatever the score; `"critical": false` makes it none of the three.
+
+**extraInterventions** — optional, more interventions for the case, each a ClinicalCraft intervention whose `name`,
+`dose`, `response` and `harm` are `{zh, en}` texts, `aliases` a list per language, and `indicatedWhen` /
+`contraindicatedWhen` a condition or a shorthand list. A high-risk one that can be contraindicated is
+`critical: false` unless it says otherwise.
 
 **decisions** — 5 to 7, each with 4 options (one key, or `"kind": "multiple"` with several), feedback for every option
 (each different), option ids naming the content (`tka-alone`, never `correct`/`a`/`option-1`):

@@ -12,7 +12,8 @@
  *     verified, unrecorded allergy and fasting data managed as unknown, prophylaxis the report does not record
  *     labelled as teaching design, simulated monitor values labelled as such;
  *   - in the world: every case run end to end by the headless autopilot — from the holding bay through OR 7 to the
- *     PACU, the case finished at 100 % with safety clear.
+ *     PACU, the case finished at 100 % with safety clear and the safety outcome passed (no critical failure, no
+ *     critical dose error).
  *
  * Run by tools/check.sh (copied into packages/agent/src); the repository root comes from $SURGERYCRAFT_ROOT.
  */
@@ -200,6 +201,7 @@ describe("SOP cases · in the world, end to end on the autopilot", async () => {
       const a = assess(c, s);
       expect(s.finished).toBe(true);
       expect(a.safety.verdict).toBe("clear");
+      expect(a.safety.passed).toBe(true);
       expect(a.score.percent).toBe(100);
       expect(rooms).toEqual(["preop", "or-7", "pacu"]);
       await t.session.close();

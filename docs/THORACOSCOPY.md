@@ -57,8 +57,9 @@ IMPF 外科医院新增了胸腔镜（VATS）肺手术所需的全部内容：**
   连接由巡回护士（设备）；插管定位、单肺通气和膨肺由麻醉医生（麻醉）。其他岗位的人去做会被拒绝，并说明由谁
   负责。学员不担任岗位时拥有全部分工权限，训练台的 17 个步骤一个人就能做完——没有哪一步需要第二个人。
 * 参考用的手术画面、器械和手术室图片只用于建模和绘制时对照，**没有任何一张收入本仓库**。
-* 尚未包含胸腔镜手术的临床病例；病例中的卧位患者仍画成仰卧（侧卧位目前只画在训练台的模拟人身上）；
-  训练台旁没有画出术者——操作的人是学员自己。详见[局限](#9-limits)。
+* 5 号手术间尚无病例：三个 SOP 病例（085、140、148）是胸腔镜手术，但按 SOP 在 7 号手术间进行；病例中的
+  卧位患者仍画成仰卧（侧卧位目前只画在训练台的模拟人身上）；训练台旁没有画出术者——操作的人是学员自己。
+  详见[局限](#9-limits)。
 
 ## 1. Where it is
 
@@ -384,11 +385,13 @@ Three things they show are named here but not built:
 
 ## 9. Limits
 
-* **No clinical case yet.** No case in the pack is a thoracoscopic operation, so in a session no
-  patient lies in OR 5. Its rules are checked with the built-in operating-room case's patient
-  placed on its table. The pack's `dataset/` holds published reports that could become such a
-  case (a thoracoscopic segmentectomy, a wedge resection, a uniportal operation); each would
-  have to be authored and grounded like Case 126.
+* **No case in OR 5 yet.** Three SOP cases are thoracoscopic operations — items 085 (a
+  segmentectomy with a lobectomy), 140 (a wedge resection) and 148 (a uniportal resection of a
+  mediastinal tumour) — but the SOP takes every case to OR 7, the first operating room by room
+  kind ([SOP.md](SOP.md) "In the world"), and plays the operation as the case's steps in SOP
+  order: in a session no patient lies in OR 5. Its rules are checked with the built-in
+  operating-room case's patient placed on its table. A thoracoscopic case played in OR 5, with
+  an operative field like Case 126's, would still have to be authored.
 * **A case's patient is drawn supine.** ClinicalCraft draws a patient who lies down on their
   back. In OR 5 the lateral position is a state of the positioning aids; it is seen as a body
   only on the training station, whose simulator the world draws on its side.
@@ -399,8 +402,8 @@ Three things they show are named here but not built:
   holder, the traction on the lung and the instrument passed are not separate acts on the
   station, and the learner, holding every control, drives all 17 steps alone. The faculty do a
   step only when asked, each within their controls. The station offers no places in the team: a
-  place (the first assistant's, the scrub nurse's) is a case's, and no case here is
-  thoracoscopic (the next point).
+  place (the first assistant's, the scrub nurse's) is a case's, and no case is played in OR 5
+  or on the station (the first point).
 * **A step is drawn when it is done, not while it is done.** Each look appears at once with its
   state: nothing is animated going in or coming out, the dissection inside the chest is not
   drawn, and the six steps from freeing the lung to the free lobe look alike on the table (the

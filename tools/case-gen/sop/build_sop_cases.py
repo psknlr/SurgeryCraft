@@ -427,9 +427,11 @@ def build(b):
         dose = {"amount": abx["amount"], "unit": abx["unit"], "route": abx.get("route", "IV")}
         if abx.get("upTo"):
             dose["upTo"] = abx["upTo"]
-        # a weight-based dose has no preset for a patient whose weight the report does not record (a preset in g would
-        # not say the same dose as "30 mg/kg"): the dose an order states is then kept as written, unchecked
-        per_kg = "/kg" in abx["unit"] or any("/kg" in t for t in T(abx["dose"]).values())
+        # a regimen with a dose by weight has no preset for a patient whose weight the report does not record (a preset in
+        # g would not say the same dose as "30 mg/kg"): the dose an order states is then kept as written, unchecked. The
+        # regimen is the dose text before its first semicolon; redosing and an alternative for an allergy come after it
+        # (090's "vancomycin 15 mg/kg for a β-lactam allergy" leaves its cefazolin 2 g a preset)
+        per_kg = "/kg" in abx["unit"] or any("/kg" in re.split("[;；]", t, maxsplit=1)[0] for t in T(abx["dose"]).values())
         if per_kg and not b["patient"].get("weightKg"):
             dose = None
         I.append(dict(
@@ -863,7 +865,8 @@ def build(b):
     case = {
         "schema": "clinicalcraft/case@1",
         "id": cid,
-        "version": b.get("version", "1.0.0"),
+        # 1.0.1 (2026-12-12): `critical` and `doseSpec` written for the pinned engine; 1.0.0 had neither (docs/SOP.md)
+        "version": b.get("version", "1.0.1"),
         "title": T(b["meta"]["title"]),
         "summary": T(b["meta"]["summary"]),
         "specialty": b["meta"]["specialty"],

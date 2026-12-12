@@ -218,7 +218,9 @@ three dedicated AHUs.
 ## 6. Gameplay
 
 * **Hosting cases.** All 21 patient slots accept the `operating-room` setting and OR 7's slot
-  comes first, so an operating-room case starts in the emergency & obstetric theatre. The
+  comes first, so an operating-room case starts in the emergency & obstetric theatre. The five
+  pre-op holding bays also accept the `ward` setting, so a ward case starts in pre-op holding:
+  every SOP case ([SOP.md](SOP.md)) starts there and is taken to OR 7, then the PACU. The
   built-in operating-room case (`cmcr-1653406`, term pregnancy awaiting caesarean section) can
   be completed here: every capability it needs is on the floor (anaesthesia, airway,
   ventilator, monitoring, infusion, echo at the bedside; blood bank, blood gas and haematology
