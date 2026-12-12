@@ -606,6 +606,9 @@ template(
 # Pre-operative holding (9 × 12): 5 bays; local west door leads to the patient transfer zone
 WQ, DQ = 9, 12
 preop = []
+# a bay takes a patient wheeled in for theatre (an operating-room case) and the elective in-patient of a ward case
+# (setting "ward"): the SOP cases (tools/case-gen/sop) start here and go to the OR, then the PACU (docs/SOP.md)
+PREOP_ACCEPTS = ("operating-room", "ward")
 preop_slots = []
 for i, bx in enumerate((-3.0, 0.0, 3.0), start=1):
     preop += [
@@ -613,7 +616,7 @@ for i, bx in enumerate((-3.0, 0.0, 3.0), start=1):
         P(f"monitor-{i}", "patient-monitor", bx - 0.95, -5.3, label=L(f"{i} 床监护仪", f"Bay {i} monitor")),
         on_n(f"oxygen-{i}", "oxygen-outlet", bx, DQ),
     ]
-    preop_slots.append(slot(f"bed-{i}", f"monitor-{i}", bx, -4.425, 0, id=f"bay-{i}"))
+    preop_slots.append(slot(f"bed-{i}", f"monitor-{i}", bx, -4.425, 0, accepts=PREOP_ACCEPTS, id=f"bay-{i}"))
 preop += [P("curtain-1", "privacy-curtain", -1.5, -4.4, 90), P("curtain-2", "privacy-curtain", 1.5, -4.4, 90)]
 for k, zb in enumerate((-0.6, 2.6)):
     i = 4 + k
@@ -622,7 +625,7 @@ for k, zb in enumerate((-0.6, 2.6)):
         P(f"monitor-{i}", "patient-monitor", 3.8, zb - 1.15, label=L(f"{i} 床监护仪", f"Bay {i} monitor")),
         on_e(f"oxygen-{i}", "oxygen-outlet", zb, WQ),
     ]
-    preop_slots.append(slot(f"bed-{i}", f"monitor-{i}", 2.925, zb, 270, id=f"bay-{i}"))
+    preop_slots.append(slot(f"bed-{i}", f"monitor-{i}", 2.925, zb, 270, accepts=PREOP_ACCEPTS, id=f"bay-{i}"))
 preop += [
     P("curtain-3", "privacy-curtain", 2.9, 1.0),
     on_w("desk", "desk", -0.6, WQ, L("核对台", "Check-in desk")),

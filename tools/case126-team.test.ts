@@ -21,14 +21,24 @@
  * The repository root comes from $SURGERYCRAFT_ROOT.
  */
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { PRIMARY_ACTOR } from "@clinicalcraft/world";
 import type { CaseDefinition, ClinicalAction } from "@clinicalcraft/core";
+import { CaseSchema } from "@clinicalcraft/core";
 import type { AgentEvent, TeamEvent } from "./protocol.js";
 import { makeSession, msgsOf, type TestSession } from "./__fixtures__/harness.js";
 import { loadContent } from "./node/content.js";
 
 const ROOT = process.env.SURGERYCRAFT_ROOT ?? "";
 const CASE = "cmcr-1654623";
+
+/**
+ * Case 126 alone. The pack is loaded without its cases, because parsing every case of the SOP collection
+ * (docs/SOP.md) takes longer than a test may; the case file is parsed by the schema the loader parses it with.
+ */
+function case126() {
+  return CaseSchema.parse(JSON.parse(readFileSync(`${ROOT}/content/cases/${CASE}/case.json`, "utf8")));
+}
 const SCRUB = "staff:or-7.scrub-nurse";
 const CIRCULATOR = "staff:or-7.circulating-nurse";
 const RELIEF = "staff:or-6.scrub-nurse";
@@ -37,8 +47,8 @@ const NEEDLE_HOLDER = "eq:or-7.needle-holder";
 type Content = { caseDef: CaseDefinition; facility: NonNullable<Parameters<typeof makeSession>[0]>["facility"]; catalogs: NonNullable<Parameters<typeof makeSession>[0]>["catalogs"] };
 
 async function content(): Promise<Content> {
-  const pack = await loadContent({ dirs: [`${ROOT}/content`] });
-  const caseDef = pack.cases.get(CASE)?.def;
+  const pack = await loadContent({ dirs: [`${ROOT}/content`], cases: false });
+  const caseDef = case126();
   const facility = pack.facilities.get("impf-surgery-hospital")?.def;
   if (!caseDef || !facility) throw new Error(`content missing: ${JSON.stringify(pack.issues).slice(0, 400)}`);
   return { caseDef, facility, catalogs: facility.catalogs.map((id) => pack.catalogs.get(id)!.def) };
