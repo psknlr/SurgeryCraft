@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1655794",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "活动后气促6个月，加重20天",
     "en": "Breathlessness on exertion for six months, worse for twenty days"
@@ -1356,6 +1356,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1520,6 +1521,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），穿刺前60分钟内输完",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before access"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2377,6 +2383,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "本例以反流为主、钙化少、流出道比瓣环宽，瓣膜锚定本已很差：不快速起搏，强有力的心搏和反流会把半释放的瓣膜推入左心室或冲向主动脉（移位、栓塞）。释放前先测试起搏夺获，在快速起搏、脉压消失时释放。",
         "en": "With regurgitation, little calcium and an outflow tract wider than the annulus, anchoring is already poor: without rapid pacing a vigorous beat and the regurgitant jet can push the half-released valve into the ventricle or out into the aorta (migration, embolisation). Test capture first and release during rapid pacing with the pulse pressure gone."
@@ -2409,6 +2416,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "完全释放后就不能再回收：深度不佳的瓣膜在锚定差的反流瓣环上易移位、产生瓣周漏或压迫传导束。可回收系统的意义就在于此时回收、重新定位。",
         "en": "Once fully released the valve cannot be recaptured: at the wrong depth on a poorly anchoring regurgitant annulus it may migrate, leak around its edge or compress the conduction system. A recapturable system exists for exactly this moment — recapture and reposition."

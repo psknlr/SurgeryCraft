@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654992",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "右侧腹痛2年余，介入治疗后返院复查",
     "en": "Right-sided abdominal pain for over two years, back for review after an intervention"
@@ -1709,6 +1709,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1877,6 +1878,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; repeated if the operation passes 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2887,6 +2893,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "肝静脉分支开放时，高气腹压可把CO₂压入静脉造成气体栓塞，并减少静脉回流、使血压下降。渗血应靠低中心静脉压、肝门间歇阻断和直接止血解决，气腹保持12–14 mmHg。",
         "en": "With hepatic vein branches open, a high pressure can drive CO₂ into them as a gas embolism, and it cuts venous return and blood pressure. Oozing is controlled by a low central venous pressure, intermittent Pringle clamping and direct haemostasis, with the pressure kept at 12–14 mmHg."
@@ -2921,6 +2928,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "治疗后坏死的肿瘤质地脆，钳夹可撕破包膜，引起出血和肿瘤细胞播散；术中无法确认肿瘤内已无存活细胞。应牵拉正常肝组织或在切除侧缝牵引线，不直接触碰肿瘤。",
         "en": "A tumour necrotic after treatment is friable: a grasper can tear its capsule, causing bleeding and seeding tumour cells, and no one can tell during the operation that no viable cells remain. Retract normal liver or place a stay suture on the specimen side, and keep off the tumour."

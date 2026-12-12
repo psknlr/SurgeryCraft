@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1652531",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "发现心电图异常一个月",
     "en": "An abnormal ECG found a month ago"
@@ -1760,6 +1760,11 @@
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision"
       },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
+      },
       "requires": [
         "iv-access"
       ],
@@ -2566,6 +2571,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "他已有自发性Ⅰ型Brugada心电图，诊断已经成立；钠通道阻滞剂激发试验不会增加诊断信息，却可能诱发室性心律失常，指南不推荐用于已有Ⅰ型图形的患者。",
         "en": "He already has a spontaneous type 1 Brugada ECG, so the diagnosis stands; a sodium-channel blocker challenge adds nothing and can provoke ventricular arrhythmia — guidance advises against it in a patient with a type 1 pattern."
@@ -2600,6 +2606,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "诱发室颤是可致命的操作：清醒患者会经历除颤，ICD若未能转复必须立即体外除颤。经静脉左侧ICD已不常规做除颤阈值测试；如需测试，须由麻醉医生镇静，体外除颤器连接并充电备用。",
         "en": "Inducing VF can kill: an awake patient would feel the shock, and if the ICD fails an external shock is needed at once. Defibrillation testing is no longer routine for a left-sided transvenous ICD; if it is done, the anaesthetist sedates and an external defibrillator is connected and charged."

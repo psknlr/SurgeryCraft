@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654686",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "直肠癌术后10个月，造口旁肿物3个月",
     "en": "Ten months after rectal cancer surgery, a lump beside the stoma for three months"
@@ -1190,6 +1190,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1356,6 +1357,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; repeated if the operation passes 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2309,6 +2315,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "电钩的热损伤可在术后数天才表现为迟发性肠穿孔，在补片旁形成污染、补片感染甚至肠瘘。应在直视下用剪刀或超声刀远离肠壁分离，本例用超声刀。",
         "en": "A diathermy burn may only perforate days later, contaminating the field beside the mesh and causing mesh infection or a fistula. Divide adhesions under vision with scissors or ultrasonic shears kept off the bowel wall — ultrasonic shears were used here."
@@ -2343,6 +2350,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "缺损缝得太紧会压迫造口肠管及其系膜血管，导致造口缺血坏死或梗阻。缝合缺损时要保留造口肠管通过的空间，本例即保留了造口结肠的空间。",
         "en": "Closing too tightly compresses the stoma colon and its mesenteric vessels, causing stoma ischaemia, necrosis or obstruction. The closure must leave a channel for the colon, as it did here."

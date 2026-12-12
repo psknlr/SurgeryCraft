@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # Validate the SurgeryCraft content pack with a ClinicalCraft checkout:
-#   1. `clinicalcraft facilities validate --all` with the pack in contentDirs (schemas, compiled facility,
-#      room templates, catalogs, overlaps, levels/connectors/zones, case capability gaps);
-#   2. the navigation & zoning test (tools/navcheck.test.ts), the operating-room interaction test
-#      (tools/orflow.test.ts) and the thoracoscopy test — the thoracic theatre's rules on a patient in OR 5, the whole
-#      sequence on the training station in the simulation OR (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on
-#      ClinicalCraft's world model;
+#   1. the generated content up to date (tools/content-gen/build.py --check: the catalog, room templates and facility
+#      are what the generator writes, with this ClinicalCraft's built-in catalogs), then `clinicalcraft facilities
+#      validate --all` with the pack in contentDirs (schemas, compiled facility, room templates, catalogs, overlaps,
+#      levels/connectors/zones, case capability gaps);
+#   2. the navigation & zoning test — the theatre teams' posts reachable and clear of the doorways, of the wall devices
+#      the learner works and of each other, a full sterile team within reach of OR 7's and OR 5's tables
+#      (tools/navcheck.test.ts) —, the operating-room interaction test — the wound during the
+#      operation the surgeons' to check (tools/orflow.test.ts) — and the thoracoscopy test — the thoracic theatre's
+#      rules on a patient in OR 5, the whole sequence on the training station in the simulation OR, the faculty by the
+#      controls of their positions (tools/thoracoscopy.test.ts; docs/THORACOSCOPY.md) — on ClinicalCraft's world model;
 #   3. the project skills (.clinicalcraft/skills) and "pass me …" in an embodied session (tools/skills.test.ts);
 #   4. every equipment type has a model, and every model (content/assets/models) is checked against its catalog
 #      reference: `clinicalcraft assets inspect --type` (licence, use status, pinned hash, size against the footprint,
 #      and the training station's layers against the looks of its steps; docs/MODELS.md); the training station's model
 #      was built round the body the world draws on its table (tools/figure-fit.mts --check: the measurements on file
 #      are the pinned figure kit's);
-#   5. Case 126 (content/cases/cmcr-1654623): `cases validate --strict`, `cases verify` (reference path, utterance corpus),
+#   5. Case 126 (content/cases/cmcr-1654623): case.json and evidence.json up to date (tools/case-gen/build_case_1654623.py
+#      --check), `cases validate --strict`, `cases verify` (reference path, utterance corpus),
 #      the anatomy asset (tools/blender/verify_anatomy_1654623.py), the case's fidelity, safety and variant scenarios
 #      (tools/case126.test.ts; docs/CASE_126.md) and, embodied in OR 7, the operating-site check and the WHO board
 #      as a view of the case record, holds, the way into the operation, navigation, carts, roles and teaching corrections
@@ -28,15 +33,21 @@
 #      (tools/case126-release.test.ts) — and staff working on their own: the ECG's work and the responsible
 #      anaesthetist answering a hypotension alarm on the staff's own clock (tools/case126-staff.test.ts) — and the
 #      final acceptance scenario in one session, from the pre-operative ECG to the conversion (tools/case126-final.test.ts)
-#      — and every character's own role: positions, role cards, model-driven team members (tools/case126-characters.test.ts);
+#      — and every character's own role: positions, role cards, model-driven team members (tools/case126-characters.test.ts)
+#      — and the learner's places in the care team: the first assistant, the second assistant (three surgeons) and the
+#      scrub nurse while the stand-in surgeon operates, the places offered and refused, each place's rubric items
+#      crediting the place's own part (tools/case126-seats.test.ts);
 #   6. the operative benchmark suite of Case 126 (content/operative/case126-v1): generated files up to date
 #      (tools/operative/build_suite_case126.py --check), then `clinicalcraft bench operative` with the reference and
 #      scripted-llm agents, both at 100 % with no hidden-state leak.
-#   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`.
+#   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`;
+#      then by place (`--seat`): the first assistant's and the scrub nurse's with the needle holder, the second
+#      assistant's with three surgeons and a correct count — each at 100 % with the operation closed.
 #   8. the perioperative SOP cases (dataset items 061–150 but 126; docs/SOP.md): generated files up to date
 #      (tools/case-gen/sop/build_sop_cases.py --check), `cases validate --strict` and `cases verify` of every one, and
 #      the collection test (tools/sop-cases.test.ts): the protocol, the route through the hospital and the grounding
-#      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear.
+#      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear
+#      and the safety outcome passed.
 #   0. first, the regression list (tools/regressions.tsv): every fixed interaction failure keeps its test.
 # CI (.github/workflows/integration.yml) runs this against the ClinicalCraft revision pinned in tools/clinicalcraft.rev.
 # Usage: tools/check.sh [path/to/ClinicalCraft]   (default: ../ClinicalCraft next to this repository)
@@ -60,13 +71,18 @@ RELEASE="$CC/packages/agent/src/zz-surgerycraft-case126-release.test.ts"
 STAFF="$CC/packages/agent/src/zz-surgerycraft-case126-staff.test.ts"
 FINAL="$CC/packages/agent/src/zz-surgerycraft-case126-final.test.ts"
 CHARS="$CC/packages/agent/src/zz-surgerycraft-case126-characters.test.ts"
+SEATS="$CC/packages/agent/src/zz-surgerycraft-case126-seats.test.ts"
 ROOT="$(cd "$HERE/.." && pwd)"
 SETTINGS_HOME="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SOPCASES"' EXIT
+trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES"' EXIT
 printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 
 echo "== regression list (tools/regressions.tsv): every listed test present"
 python3 -I "$HERE/check-regressions.py"
+
+echo "== generated content up to date (tools/content-gen/build.py --check)"
+# every content file is generated: a hand edit of the catalog, a room template or the facility fails here
+CLINICALCRAFT_DIR="$CC" python3 "$HERE/content-gen/build.py" --check
 
 echo "== facilities validate (ClinicalCraft at $CC)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- facilities validate --all)
@@ -106,7 +122,8 @@ for i in r["issues"]:
         print("    %s %s: %s" % (i["severity"], i["code"], i["message"]))'
 done
 
-echo "== Case 126: validate, verify, anatomy, fidelity and safety scenarios"
+echo "== Case 126: generated files up to date, validate, verify, anatomy, fidelity and safety scenarios"
+python3 "$HERE/case-gen/build_case_1654623.py" --check
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases validate "$PACK/cases/cmcr-1654623/case.json" --strict)
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases verify cmcr-1654623)
 python3 "$HERE/blender/verify_anatomy_1654623.py"
@@ -148,17 +165,37 @@ cp "$HERE/case126-final.test.ts" "$FINAL"
 # card; with `characters.engine: "llm"` the nurses' moves decided by their models, grounded (tools/case126-characters.test.ts)
 cp "$HERE/case126-characters.test.ts" "$CHARS"
 (cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-characters.test.ts")
+# the learner's places in the care team (ClinicalCraft docs/TEAM.md §1): the first assistant, the second assistant
+# (three surgeons) and the scrub nurse while the stand-in surgeon operates; the places offered and refused; each
+# place's rubric items crediting the place's own part (tools/case126-seats.test.ts)
+cp "$HERE/case126-seats.test.ts" "$SEATS"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-case126-seats.test.ts")
 
 echo "== Case 126: operative benchmark suite (reference and scripted-llm must be 100 %)"
 python3 "$HERE/operative/build_suite_case126.py" --check
 OUT="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SOPCASES"' EXIT
+trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES"' EXIT
 for agent in reference scripted-llm; do
   (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench operative --suite case126-v1 --agent "$agent" --seeds 1-8 --out "$OUT/$agent" --lang en 2>/dev/null)
 done
 
 echo "== Case 126: team benchmark (every team scenario must pass)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --out "$OUT/team" --lang en)
+
+echo "== Case 126: team benchmark by place (each run at 100 % with the operation closed)"
+# seat:line-up:scenario — the place's own policy plays it while the stand-in surgeon operates
+for run in "first-assistant::needle-holder" "scrub-nurse::needle-holder" "second-assistant:three-surgeons:count-correct"; do
+  IFS=: read -r seat lineup scenario <<< "$run"
+  (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --seat "$seat" ${lineup:+--lineup "$lineup"} --scenario "$scenario" --out "$OUT/seat-$seat" --lang en)
+  python3 -I - "$OUT/seat-$seat/team-report.json" <<'PY'
+import json, sys
+report = json.load(open(sys.argv[1], encoding="utf-8"))
+runs = report["runs"]
+closed = [r for r in runs if r["operation"]["closed"]]
+print(f"{report['seat']}: {report['passed']} of {report['total']} passed, the operation closed in {len(closed)}")
+sys.exit(0 if runs and not report["skipped"] and report["passed"] == report["total"] == len(closed) == len(runs) else 1)
+PY
+done
 
 echo "== SOP cases (dataset items 061–150): generated, validated, verified, the protocol and the world"
 python3 "$HERE/case-gen/sop/build_sop_cases.py" --check

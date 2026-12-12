@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1656715",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "肉眼血尿再次加重",
     "en": "Visible blood in the urine, worse again"
@@ -1791,6 +1791,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1961,6 +1962,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），置镜前60分钟内输完；有尿培养结果时按药敏选择",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within the 60 minutes before the scope goes in; chosen by sensitivities when a urine culture is available"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2829,6 +2835,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "看不见膀胱壁和输尿管口就通电切割，容易切穿放疗后的膀胱壁、损伤输尿管口，也找不到真正的出血点；必须先把血块全部清除、冲洗到视野清晰再切。",
         "en": "Cutting without seeing the bladder wall and the ureteric orifices risks perforating an irradiated bladder and injuring an orifice, and misses the real bleeding point; all the clot comes out and the view is clear before any resection."
@@ -2863,6 +2870,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "放疗后的膀胱壁顺应性差（MR示充盈欠佳），过度充盈时膀胱壁变薄，电切易穿孔，冲洗液吸收也增加；应保持低压冲洗、间断排空膀胱。",
         "en": "After radiotherapy the bladder is stiff (poorly filled on MR); over-distension thins the wall so the loop perforates more easily and more irrigant is absorbed; keep the pressure low and empty the bladder often."

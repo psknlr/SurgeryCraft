@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654306",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "体检发现左肾占位半年",
     "en": "A left kidney mass found at a health check six months ago"
@@ -1370,6 +1370,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1536,6 +1537,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed after 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2574,6 +2580,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "瘤栓近心端距下腔静脉入口仅约1 cm，质地脆；不定位就上阻断夹可能夹断瘤栓，碎块进入下腔静脉造成肺栓塞。先用术中超声定位，挤回肾侧，再在其近端阻断。",
         "en": "The friable thrombus tip is about 1 cm from the cava; a clamp placed blind can cut through it and send fragments into the IVC and the lungs. Locate it with ultrasound, milk it back, then clamp proximal to it."
@@ -2608,6 +2615,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "剜除肿瘤、取栓、静脉镜检和缝合需要较长阻断（本例41 min）；常温下长时间缺血会造成不可逆的肾损伤，而她双肾都有病变。应先用冰屑降温再阻断，并记录阻断时间。",
         "en": "Enucleation, thrombectomy, venoscopy and repair need a long clamp (41 min here); that long without cooling risks irreversible kidney damage, in a woman with disease in both kidneys. Cool with ice slush before clamping and record the clamp time."

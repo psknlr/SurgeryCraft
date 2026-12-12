@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654623",
-  "version": "2.5.1",
+  "version": "2.7.0",
   "title": {
     "zh-CN": "上腹痛伴发热 · 84岁男性",
     "en": "Upper abdominal pain and fever · 84-year-old man"
@@ -77,7 +77,7 @@
     },
     "review": {
       "status": "editorial",
-      "reviewedAt": "2026-11-10",
+      "reviewedAt": "2026-11-20",
       "reviewers": [
         "AI-assisted technical/editorial review"
       ],
@@ -120,12 +120,12 @@
     },
     "persona": {
       "personality": {
-        "zh-CN": "教学人物设定：配合、回答简短。",
-        "en": "Authored persona: cooperative and concise."
+        "zh-CN": "84岁，上腹痛、发热十多天，住院中；配合，回答简短。知道的照实说，不知道的就说说不上来，从不猜测。",
+        "en": "An 84-year-old man in hospital with upper abdominal pain and fever for more than ten days; cooperative and brief. What he knows he says plainly; what he does not know he says he cannot tell, and he never guesses."
       },
       "speechStyle": {
-        "zh-CN": "简短口语，仅复述有依据的资料；缺失项明确说未记录。",
-        "en": "Brief lay speech grounded in available facts; missing items explicitly remain unrecorded."
+        "zh-CN": "简短的日常口语，不用医学术语，只说医生告诉过他的病名（慢阻肺、脑梗）。",
+        "en": "Brief everyday speech without medical terms beyond the names his doctors have used (COPD, stroke)."
       },
       "healthLiteracy": "medium",
       "affect": "calm",
@@ -134,8 +134,8 @@
         "en": "I have had upper abdominal pain and fever for more than ten days."
       },
       "fallbackUnknown": {
-        "zh-CN": "这份病例没有记录，不能替我补写。",
-        "en": "That is not recorded in this case; please do not fill it in."
+        "zh-CN": "这个我说不上来，医生。",
+        "en": "I'm not sure, doctor."
       }
     },
     "nonVerbalWhen": {
@@ -285,11 +285,40 @@
       "keywords": {
         "zh-CN": [
           "哪里不舒服，持续多久了",
-          "上腹疼和发烧有多少天了"
+          "上腹疼和发烧有多少天了",
+          "哪里不舒服",
+          "发烧",
+          "发热",
+          "肚子疼",
+          "腹痛",
+          "上腹痛",
+          "哪里疼",
+          "开始疼",
+          "还疼",
+          "多久了"
         ],
         "en": [
           "What brought you in and for how long",
-          "Tell me about the abdominal pain and fever"
+          "Tell me about the abdominal pain and fever",
+          "fever",
+          "temperature",
+          "tummy pain",
+          "belly pain",
+          "stomach pain",
+          "abdominal pain",
+          "tummy ache",
+          "stomach ache",
+          "wheredoesithurt",
+          "whereisthepain",
+          "whendiditstart",
+          "pain start",
+          "pain begin",
+          "tellmeaboutthepain",
+          "stillhurt",
+          "bringsyouin",
+          "broughtyouin",
+          "whatswrong",
+          "goingon"
         ]
       },
       "disclosure": "volunteer",
@@ -297,6 +326,46 @@
       "source": {
         "zh-CN": "原报告第180页“病例”；以原文记载为限。",
         "en": "Source report p. 180, Case; limited to recorded information."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "家族",
+          "家里",
+          "家人",
+          "父母",
+          "爸妈",
+          "亲戚",
+          "药",
+          "几分",
+          "评分",
+          "吃饭",
+          "饭后",
+          "吃东西",
+          "吃过东西",
+          "油腻",
+          "以前",
+          "禁食",
+          "没吃",
+          "抽烟",
+          "吸烟",
+          "喝酒",
+          "慢阻肺",
+          "脑梗"
+        ],
+        "en": [
+          "family",
+          "relatives",
+          "parents",
+          "out of ten",
+          "score",
+          "meal",
+          "fatty",
+          "eating",
+          "took",
+          "take anything",
+          "antibiotic",
+          "paracetamol"
+        ]
       }
     },
     {
@@ -307,17 +376,25 @@
         "en": "What medical conditions have you had?"
       },
       "answer": {
-        "zh-CN": "病历记载有慢阻肺和脑梗死病史，具体时间没有记录。",
-        "en": "The record lists COPD and a previous cerebral infarction; dates are not recorded."
+        "zh-CN": "我有慢阻肺，以前还得过脑梗。具体是哪年得的，我说不准，医生。",
+        "en": "I have COPD, and I had a stroke before. Exactly when — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "以前诊断过哪些疾病",
-          "说一下您的既往病史。"
+          "说一下您的既往病史。",
+          "得过什么病",
+          "以前有什么病",
+          "有什么病",
+          "慢性病",
+          "基础病",
+          "病史"
         ],
         "en": [
           "What medical conditions have you had",
-          "Tell me your past medical history"
+          "Tell me your past medical history",
+          "health problems",
+          "medical problems"
         ]
       },
       "disclosure": "on-ask",
@@ -325,6 +402,23 @@
       "source": {
         "zh-CN": "原报告第180页“病例”；以原文记载为限。",
         "en": "Source report p. 180, Case; limited to recorded information."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "家族",
+          "家里",
+          "家人",
+          "父母",
+          "爸妈",
+          "亲戚",
+          "过敏"
+        ],
+        "en": [
+          "family",
+          "relatives",
+          "parents",
+          "allerg"
+        ]
       }
     },
     {
@@ -335,17 +429,28 @@
         "en": "Any similar congenital condition in the family?"
       },
       "answer": {
-        "zh-CN": "原报告未发现相关家族史，其他家族病史没有记录。",
-        "en": "No related family history was found in the report; other family history is not recorded."
+        "zh-CN": "家里没发现谁内脏是反着长的。家里人别的病，我说不上来，医生。",
+        "en": "Nobody in my family has been found with their organs the other way round. Anything else in the family — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "家族里有相似的先天情况吗",
-          "家里人有同样的先天异常吗"
+          "家里人有同样的先天异常吗",
+          "镜面人",
+          "内脏反",
+          "反着长",
+          "反位",
+          "先天"
         ],
         "en": [
           "Any similar congenital condition in the family",
-          "Does this congenital condition run in the family"
+          "Does this congenital condition run in the family",
+          "situs inversus",
+          "organs reversed",
+          "reversed organs",
+          "mirror image",
+          "other way round",
+          "opposite side"
         ]
       },
       "disclosure": "on-ask",
@@ -353,6 +458,85 @@
       "source": {
         "zh-CN": "原报告第180页“病例”；以原文记载为限。",
         "en": "Source report p. 180, Case; limited to recorded information."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "自己",
+          "您是不是",
+          "你是不是"
+        ],
+        "en": [
+          "your organs"
+        ]
+      }
+    },
+    {
+      "id": "family-other",
+      "topic": "family",
+      "question": {
+        "zh-CN": "家里人有什么病吗？",
+        "en": "Does any illness run in your family?"
+      },
+      "answer": {
+        "zh-CN": "家里人得过什么病，我说不上来，医生。",
+        "en": "Illnesses in my family — I'm not sure, doctor."
+      },
+      "keywords": {
+        "zh-CN": [
+          "家里人有什么病吗",
+          "家族史",
+          "家族",
+          "家里人",
+          "家人",
+          "父母",
+          "爸妈",
+          "兄弟姐妹",
+          "亲戚",
+          "遗传"
+        ],
+        "en": [
+          "Does any illness run in your family",
+          "family history",
+          "family",
+          "relatives",
+          "parents",
+          "siblings",
+          "hereditary",
+          "inherited"
+        ]
+      },
+      "disclosure": "unknown",
+      "required": false,
+      "source": {
+        "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
+        "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "镜面",
+          "反位",
+          "内脏反",
+          "反着",
+          "先天",
+          "知道",
+          "来看",
+          "来了",
+          "陪",
+          "在哪",
+          "电话",
+          "担心"
+        ],
+        "en": [
+          "situs",
+          "reversed",
+          "mirror",
+          "other way round",
+          "opposite side",
+          "here today",
+          "visit",
+          "phone",
+          "worr"
+        ]
       }
     },
     {
@@ -363,17 +547,22 @@
         "en": "Do you have any drug allergies?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "对药过不过敏，我说不上来，医生。",
+        "en": "Whether I'm allergic to any medicine — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "有没有药物过敏",
-          "吃药会不会过敏"
+          "吃药会不会过敏",
+          "过敏",
+          "过敏史"
         ],
         "en": [
           "Do you have any drug allergies",
-          "Any medication allergies"
+          "Any medication allergies",
+          "allergic",
+          "allergy",
+          "allergies"
         ]
       },
       "disclosure": "unknown",
@@ -394,13 +583,14 @@
         "en": "Which medicines do you take?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "平时吃不吃药，我说不上来，医生。",
+        "en": "Whether I take anything regularly — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "平时服用哪些药",
-          "每天吃的药有哪些"
+          "每天吃的药有哪些",
+          "在吃什么药"
         ],
         "en": [
           "Which medicines do you take",
@@ -412,6 +602,24 @@
       "source": {
         "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
         "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "过敏",
+          "入院前",
+          "医院之前",
+          "来之前",
+          "退烧",
+          "发烧",
+          "慢阻肺",
+          "脑梗"
+        ],
+        "en": [
+          "allerg",
+          "fever",
+          "before you came",
+          "before coming"
+        ]
       }
     },
     {
@@ -422,13 +630,15 @@
         "en": "What operations have you had?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "以前做没做过手术，我说不上来，医生。",
+        "en": "Operations before — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "以前做过哪些手术",
-          "有没有既往手术史"
+          "有没有既往手术史",
+          "开过刀",
+          "动过手术"
         ],
         "en": [
           "surgicalhistory",
@@ -452,17 +662,25 @@
         "en": "When did you last eat?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "上一顿是什么时候吃的，我说不上来，医生。",
+        "en": "When I last ate — I couldn't tell you, doctor."
       },
       "keywords": {
         "zh-CN": [
           "最后一次进食是什么时候",
-          "术前禁食多久了"
+          "术前禁食多久了",
+          "上一顿",
+          "吃过东西",
+          "早饭",
+          "午饭",
+          "晚饭"
         ],
         "en": [
           "When did you last eat",
-          "How long have you been fasting"
+          "How long have you been fasting",
+          "eaten",
+          "last meal",
+          "nil by mouth"
         ]
       },
       "disclosure": "unknown",
@@ -470,6 +688,16 @@
       "source": {
         "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
         "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "疼",
+          "痛"
+        ],
+        "en": [
+          "pain",
+          "hurt"
+        ]
       },
       "safety": {
         "datum": "fasting"
@@ -483,17 +711,20 @@
         "en": "What is your current weight?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "现在多重，我说不上来，医生。",
+        "en": "My weight now — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "目前体重是多少",
-          "请问体重多少公斤"
+          "请问体重多少公斤",
+          "体重",
+          "多重"
         ],
         "en": [
           "What is your current weight",
-          "How many kilograms do you weigh"
+          "How many kilograms do you weigh",
+          "weigh"
         ]
       },
       "disclosure": "unknown",
@@ -511,13 +742,15 @@
         "en": "Do you smoke or have you smoked?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "抽烟的事，我说不上来，医生。",
+        "en": "Smoking — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "现在或以前吸烟吗",
-          "您抽不抽烟"
+          "您抽不抽烟",
+          "抽烟",
+          "吸烟"
         ],
         "en": [
           "Do you smoke or have you smoked",
@@ -539,13 +772,14 @@
         "en": "Do you drink alcohol?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "喝酒的事，我说不上来，医生。",
+        "en": "Drinking — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "平时饮酒吗",
-          "喝不喝酒"
+          "喝不喝酒",
+          "喝酒"
         ],
         "en": [
           "Do you drink alcohol",
@@ -567,13 +801,15 @@
         "en": "What is your pain score out of ten?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "疼到几分，我说不上来，医生。",
+        "en": "How bad out of ten — I can't really say, doctor."
       },
       "keywords": {
         "zh-CN": [
           "疼痛从零到十分是几分",
-          "给疼痛打个分。"
+          "给疼痛打个分。",
+          "疼几分",
+          "疼痛评分"
         ],
         "en": [
           "What is your pain score out of ten",
@@ -595,17 +831,23 @@
         "en": "Have you had nausea or vomiting?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "恶心、吐没吐过，我说不上来，医生。",
+        "en": "Feeling sick or being sick — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "有恶心或呕吐吗",
-          "最近吐过没有"
+          "最近吐过没有",
+          "恶心",
+          "呕吐",
+          "吐过",
+          "想吐"
         ],
         "en": [
           "Have you had nausea or vomiting",
-          "Any episodes of emesis"
+          "Any episodes of emesis",
+          "nausea",
+          "throwingup"
         ]
       },
       "disclosure": "unknown",
@@ -623,13 +865,15 @@
         "en": "Have your eyes or skin turned yellow?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "眼睛、皮肤黄没黄，我说不上来，医生。",
+        "en": "Whether my eyes or skin have gone yellow — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "眼睛或皮肤变黄了吗",
-          "有没有黄疸表现"
+          "有没有黄疸表现",
+          "发黄",
+          "黄疸"
         ],
         "en": [
           "Have your eyes or skin turned yellow",
@@ -651,17 +895,20 @@
         "en": "How is your usual mobility and independence?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "平时活动、自己照顾自己怎么样，我说不上来，医生。",
+        "en": "How I get about day to day — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
           "平时活动和生活自理情况怎样",
-          "日常能自己走路和照顾自己吗"
+          "日常能自己走路和照顾自己吗",
+          "自理",
+          "照顾自己"
         ],
         "en": [
           "How is your usual mobility and independence",
-          "Can you manage daily activities independently"
+          "Can you manage daily activities independently",
+          "independent"
         ]
       },
       "disclosure": "unknown",
@@ -679,17 +926,19 @@
         "en": "What are you hoping we can help with?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录这项信息，需要另行核实。",
-        "en": "This information is not recorded and needs separate verification."
+        "zh-CN": "最希望你们帮什么，我一下子说不上来，医生。",
+        "en": "What I'm hoping for — I can't really say, doctor."
       },
       "keywords": {
         "zh-CN": [
           "您最希望我们帮助什么",
-          "这次就诊最想解决什么"
+          "这次就诊最想解决什么",
+          "期望"
         ],
         "en": [
           "What are you hoping we can help with",
-          "What matters most to you in this visit"
+          "What matters most to you in this visit",
+          "expectations"
         ]
       },
       "disclosure": "unknown",
@@ -707,8 +956,8 @@
         "en": "Since the stroke, do you take aspirin, clopidogrel or a blood thinner?"
       },
       "answer": {
-        "zh-CN": "这份病例没有记录用药，包括抗血小板或抗凝药，不能替我补写。",
-        "en": "The case does not record medicines, including antiplatelets or anticoagulants; please do not fill it in."
+        "zh-CN": "阿司匹林、抗凝药这些吃没吃，我说不上来，医生。",
+        "en": "Aspirin or a blood thinner — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
@@ -745,8 +994,8 @@
         "en": "How is the COPD — breathless day to day, inhalers, any recent flare-ups?"
       },
       "answer": {
-        "zh-CN": "原报告只写了有慢阻肺病史，没有记录症状、吸入药、加重或肺功能。",
-        "en": "The source records only a history of COPD — no symptoms, inhalers, exacerbations or lung function."
+        "zh-CN": "慢阻肺我是有。平时喘不喘、用不用吸入药、最近有没有加重，我说不上来，医生。",
+        "en": "I do have COPD. Whether I get breathless, whether I use an inhaler, whether it has flared up lately — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
@@ -754,14 +1003,19 @@
           "吸入药",
           "喘得厉害",
           "慢阻肺加重",
-          "肺功能"
+          "肺功能",
+          "慢阻肺",
+          "肺不好"
         ],
         "en": [
           "inhaler",
           "copdflare",
           "breathlessdaytoday",
           "lungfunction",
-          "copdcontrol"
+          "copdcontrol",
+          "copd",
+          "lungproblems",
+          "breathingproblems"
         ]
       },
       "disclosure": "unknown",
@@ -769,6 +1023,21 @@
       "source": {
         "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
         "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "家族",
+          "家里",
+          "家人",
+          "父母",
+          "爸妈",
+          "亲戚"
+        ],
+        "en": [
+          "family",
+          "relatives",
+          "parents"
+        ]
       }
     },
     {
@@ -779,8 +1048,8 @@
         "en": "Did the stroke leave weakness, speech or swallowing problems?"
       },
       "answer": {
-        "zh-CN": "原报告只写了既往脑梗死，没有记录后遗症、时间或吞咽情况。",
-        "en": "The source records only a previous cerebral infarction — not its date, residual deficits or swallowing."
+        "zh-CN": "以前是得过脑梗。留没留下什么毛病，我说不上来，医生。",
+        "en": "I did have a stroke. Whether it left me with anything — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
@@ -788,14 +1057,17 @@
           "手脚无力",
           "吞咽",
           "说话不清",
-          "脑梗死后"
+          "脑梗死后",
+          "脑梗",
+          "中风"
         ],
         "en": [
           "strokeleftweakness",
           "swallowing",
           "residualdeficit",
           "speechproblems",
-          "aftertheastroke"
+          "aftertheastroke",
+          "stroke"
         ]
       },
       "disclosure": "unknown",
@@ -803,6 +1075,27 @@
       "source": {
         "zh-CN": "原报告没有记录，不能据此认定正常或不存在。",
         "en": "Not recorded in the source; this does not establish normality or absence."
+      },
+      "excludeKeywords": {
+        "zh-CN": [
+          "家族",
+          "家里",
+          "家人",
+          "父母",
+          "爸妈",
+          "亲戚",
+          "药"
+        ],
+        "en": [
+          "family",
+          "relatives",
+          "parents",
+          "medic",
+          "tablet",
+          "pill",
+          "aspirin",
+          "thinner"
+        ]
       }
     },
     {
@@ -813,8 +1106,8 @@
         "en": "Before you came in, did you take anything for the fever — paracetamol or antibiotics?"
       },
       "answer": {
-        "zh-CN": "原报告没有记录入院前的用药，包括退热药或抗生素；也没有家属陈述的记录。",
-        "en": "The source records no treatment before admission — no antipyretic, no antibiotic — and no account from the family."
+        "zh-CN": "来医院之前吃没吃过退烧药、消炎药，我说不上来，医生。",
+        "en": "Whether I took anything for the fever before I came in — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
@@ -822,14 +1115,16 @@
           "抗生素",
           "入院前用药",
           "来之前吃药",
-          "消炎药"
+          "消炎药",
+          "之前吃过什么药"
         ],
         "en": [
           "antipyretic",
           "antibiotic",
           "paracetamolbefore",
           "treatmentbeforeadmission",
-          "tookforthefever"
+          "tookforthefever",
+          "forthefever"
         ]
       },
       "disclosure": "unknown",
@@ -847,8 +1142,8 @@
         "en": "Is the pain related to meals — worse after fatty food?"
       },
       "answer": {
-        "zh-CN": "原报告只写了上腹痛，没有记录疼痛与进食的关系。",
-        "en": "The source records upper abdominal pain only; it does not say whether the pain is related to meals."
+        "zh-CN": "肚子是疼。跟吃饭有没有关系，我说不上来，医生。",
+        "en": "My upper belly does hurt. Whether it's to do with meals — I'm not sure, doctor."
       },
       "keywords": {
         "zh-CN": [
@@ -856,14 +1151,19 @@
           "进食后",
           "油腻",
           "饭后疼",
-          "餐后"
+          "餐后",
+          "吃东西以后",
+          "吃了东西",
+          "吃东西会疼",
+          "吃完饭"
         ],
         "en": [
           "aftermeals",
           "fattyfood",
           "aftereating",
           "postprandial",
-          "relatedtomeals"
+          "relatedtomeals",
+          "afteryoueat"
         ]
       },
       "disclosure": "unknown",
@@ -1584,7 +1884,8 @@
       "harm": {
         "zh-CN": "未完成麻醉前核查就诱导：过敏、气道和部位风险未经团队确认。",
         "en": "Induction before the Sign In: allergy, airway and site risks were not confirmed by the team."
-      }
+      },
+      "critical": true
     },
     {
       "id": "time-out",
@@ -2069,8 +2370,8 @@
         {
           "id": "mirror",
           "text": {
-            "zh-CN": "肝胆左侧、胃脾右侧，并明确记录解剖反位。",
-            "en": "Liver/gallbladder left, stomach/spleen right; explicitly document inversion."
+            "zh-CN": "肝胆记在患者左侧、胃脾记在右侧，并明确记录解剖反位。",
+            "en": "Record the liver and gallbladder on the patient's left and the stomach and spleen on the right, and document the inversion."
           },
           "correct": true,
           "feedback": {
@@ -2081,25 +2382,25 @@
         {
           "id": "usual",
           "text": {
-            "zh-CN": "按通常位置记录肝胆在右侧。",
-            "en": "Record the usual right-sided liver and gallbladder."
+            "zh-CN": "CT图像上患者的右侧显示在左边，报告的“左侧”应是患者右侧：照常记录肝胆在右侧。",
+            "en": "CT shows the patient's right on the left of the image, so the report's left is his right: record the usual right-sided liver and gallbladder."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "忽略了本例已经提供的影像证据。",
-            "en": "This disregards the supplied imaging evidence."
+            "zh-CN": "报告里的左右就是患者自己的左右；读片的显示方向只决定图像怎么摆，不会把报告记载的侧别反过来——冠状位CT的心尖同样指向右侧。照常记录等于忽略了本例已经提供的影像证据。",
+            "en": "A report's left and right are the patient's own: the display convention decides how an image is laid out, never the side a report records — the coronal CT has the apex pointing right too. Recording the usual sides disregards the supplied imaging evidence."
           }
         },
         {
           "id": "unknown",
           "text": {
-            "zh-CN": "已经阅读CT，但仍记录为完全未知。",
-            "en": "Record all positions as unknown despite reading CT."
+            "zh-CN": "没有原始DICOM可以核实，位置就一律记为未知。",
+            "en": "No original DICOM images are supplied to check them against, so record every position as unknown."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "对于原文明确记录的左右位置，应准确记录；未知仅适用于未记载事项。",
-            "en": "Explicitly recorded laterality is known; reserve unknown for unrecorded facts."
+            "zh-CN": "没有原始图像，CT报告仍是本例的影像证据：报告明确记录的左右位置应准确记录；未知只用于未记载的事项。",
+            "en": "Without the original images the CT report is still this case's imaging evidence: laterality it records explicitly is known; reserve unknown for unrecorded facts."
           }
         }
       ]
@@ -2120,49 +2421,49 @@
             "asked": "pmh"
           },
           {
-            "asked": "allergies"
+            "read": "laboratory-record"
           }
         ]
       },
       "need": {
-        "zh-CN": "先核实既往病史、过敏资料和影像位置。",
-        "en": "Review comorbidities, allergy information and imaging first."
+        "zh-CN": "先了解既往病史、确定影像中的脏器位置，并查阅化验记录。",
+        "en": "Take the medical history, settle the organ positions from the imaging and read the laboratory record first."
       },
       "options": [
         {
           "id": "individualised",
           "text": {
-            "zh-CN": "提示高龄、合并症及反位；由团队结合影像、术者经验确定站位和布局，补核缺失资料。",
-            "en": "Flag age, comorbidities and inversion; the team individualises positioning/layout using imaging and experience, and verifies missing information."
+            "zh-CN": "提示高龄、合并症和反位，由团队个体化确定站位与布孔，并核实缺失资料。",
+            "en": "Flag age, comorbidities and inversion, let the team individualise stance and ports, and verify missing information."
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "原报告讨论承认站位与布孔并无唯一模式；本样例不把作者采用的布孔方式当作唯一标准。",
-            "en": "The source discusses more than one positioning/port approach; its particular choice is not the sole accepted standard."
+            "zh-CN": "正确。站位与布孔由团队结合影像和术者经验确定；报告的讨论承认站位与布孔并无唯一模式，作者采用的布孔方式不是唯一标准。",
+            "en": "Correct. The team sets stance and ports from the imaging and the surgeon's experience; the report's discussion accepts more than one positioning and port approach, and its particular choice is not the sole accepted standard."
           }
         },
         {
           "id": "fixed",
           "text": {
-            "zh-CN": "对所有反位患者强制采用一个固定站位和布孔方案。",
-            "en": "Require one fixed positioning and port layout for every patient with inversion."
+            "zh-CN": "镜像解剖在每个反位患者身上都一样：对所有反位患者强制采用同一套镜像站位和布孔方案。",
+            "en": "Mirror-image anatomy is the same mirror in every patient: require one fixed mirrored stance and port layout for all patients with inversion."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "将个案做法推广为普遍规则，超出了原文支持范围。",
-            "en": "Generalising one report into a universal rule exceeds the evidence."
+            "zh-CN": "器官是镜像的，但术者的惯用手和经验、炎症与粘连程度因人而异；报告讨论也承认布孔并无固定模式。把一种做法定为所有患者的规则，超出了证据。",
+            "en": "The organs are mirrored, but the surgeon's handedness and experience and the degree of inflammation and adhesion differ; the report's discussion accepts no fixed port pattern. Making one layout a rule for every patient exceeds the evidence."
           }
         },
         {
           "id": "assume",
           "text": {
-            "zh-CN": "未记录的过敏和用药一律补成无异常。",
-            "en": "Fill unrecorded allergies and medicines in as normal or absent."
+            "zh-CN": "过敏和用药都没人报告有问题，未记录的就按“无”填写。",
+            "en": "Nobody has reported a problem with allergies or medicines, so fill the unrecorded ones in as none."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "缺失信息不等于阴性结果，需要另行核实。",
-            "en": "Missing information is not a negative finding and needs verification."
+            "zh-CN": "没有记录不等于没有：没人记录的过敏和用药是未知，要另行核实，不能补成“无”。",
+            "en": "Not recorded is not \"none\": allergies and medicines nobody has recorded are unknown, to be verified, never filled in as absent."
           }
         }
       ]
@@ -2192,8 +2493,8 @@
         {
           "id": "verify",
           "text": {
-            "zh-CN": "核对患者、拟行操作和解剖侧别；不因镜像经验而省略结构辨认，不确定时暂停并寻求协助。",
-            "en": "Confirm patient, planned procedure and anatomical laterality; identify structures and pause for help when uncertain."
+            "zh-CN": "核对患者、拟行操作和解剖侧别，不因镜像经验而省略结构辨认，不确定时暂停并寻求协助。",
+            "en": "Confirm patient, planned procedure and anatomical laterality, identify structures, and pause for help when uncertain."
           },
           "correct": true,
           "feedback": {
@@ -2204,25 +2505,25 @@
         {
           "id": "blind",
           "text": {
-            "zh-CN": "只凭通常位置和外观直接处理管状结构。",
-            "en": "Act on tubular structures using usual position and appearance alone."
+            "zh-CN": "把左右换成镜像之后，解剖就和教科书一样了：按通常的位置和外观直接处理胆囊管、胆囊动脉等管状结构。",
+            "en": "Once the sides are mirrored the anatomy is the textbook's: act on the tubular structures by their usual position and appearance."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "既不尊重反位证据，也未完成解剖辨认。",
-            "en": "This ignores inversion and omits anatomical identification."
+            "zh-CN": "左右换成镜像之后，解剖也不会就和教科书一样：变异和炎症在镜像解剖里同样存在，管状结构要逐一游离辨认，建立关键安全视野后才能夹闭或离断。位置和外观，镜像与否，都代替不了解剖辨认。",
+            "en": "Mirroring the sides does not make the anatomy the textbook's: variants and inflammation occur in mirror-image anatomy too, so each tubular structure is freed and identified, with a critical view of safety, before anything is clipped or divided. Position and appearance, mirrored or not, are no identification."
           }
         },
         {
           "id": "clearance",
           "text": {
-            "zh-CN": "因原文概述检验正常，就宣布已经完成全部麻醉风险评估。",
-            "en": "Treat the normal laboratory summary as completed anaesthetic clearance."
+            "zh-CN": "血常规、生化和凝血概述均正常，据此认定麻醉风险评估已经全部完成。",
+            "en": "His blood count, biochemistry and coagulation are summarised as normal, so count that as anaesthetic clearance."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "原文未给出完整麻醉评估、禁食、气道及用药资料。",
-            "en": "A full anaesthetic assessment, fasting, airway and medication record are not supplied."
+            "zh-CN": "化验概述正常只是一项资料：完整的麻醉评估、禁食、气道和用药资料都没有记录，84岁、慢阻肺、既往脑梗死带来的风险仍需评估。",
+            "en": "A normal laboratory summary is one item: a full anaesthetic assessment, fasting, airway and medication record are not supplied, and the risks of 84 years, COPD and a previous stroke still need assessing."
           }
         }
       ]
@@ -2252,8 +2553,8 @@
         {
           "id": "bounded",
           "text": {
-            "zh-CN": "本例1个月随访恢复良好；不能据此估计长期结局或普遍手术成功率。",
-            "en": "Recovery was good at one month in this case; long-term outcome and population success rates cannot be inferred."
+            "zh-CN": "一例患者，出院后1个月复查时恢复良好：不能据此推断长期结局或普遍成功率。",
+            "en": "One case, well a month after discharge: long-term outcome and population success rates cannot be inferred from it."
           },
           "correct": true,
           "feedback": {
@@ -2264,13 +2565,13 @@
         {
           "id": "guarantee",
           "text": {
-            "zh-CN": "本模拟器证明同类患者手术都能成功。",
-            "en": "The simulator proves surgery succeeds in all similar patients."
+            "zh-CN": "即使84岁、合并慢阻肺和脑梗死，他也恢复良好：这份报告和模拟器证明同类患者手术都能成功。",
+            "en": "Even at 84, with COPD and a previous stroke, he recovered well: this report and the simulator prove surgery succeeds in all similar patients."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "单例报告与脚本执行均不能证明普遍疗效。",
-            "en": "Neither a single report nor a scripted simulation establishes general efficacy."
+            "zh-CN": "一例的良好结局和一次脚本模拟都证明不了普遍疗效：没有对照，随访只有1个月，模拟也不预测真实患者的结局。",
+            "en": "One good outcome and a scripted simulation prove no general efficacy: there is no comparison, follow-up is one month, and the simulation does not predict real patients."
           }
         }
       ]
@@ -3715,6 +4016,296 @@
           }
         ]
       }
+    },
+    {
+      "id": "r-fa-camera",
+      "domain": "management",
+      "weight": 3,
+      "text": {
+        "zh-CN": "按术者的要求扶镜：镜头对准、推近、拉远",
+        "en": "The camera worked as the surgeon asked: aimed, closer, wider"
+      },
+      "met": {
+        "procedure": {
+          "steps": [
+            "aim",
+            "zoom"
+          ],
+          "by": "first-assistant",
+          "gte": 1
+        }
+      },
+      "scoredWhen": {
+        "not": {
+          "procedure": {
+            "steps": [
+              "aim",
+              "zoom"
+            ],
+            "by": "second-assistant",
+            "gte": 1
+          }
+        }
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-fa-camera-kept",
+      "domain": "communication",
+      "weight": 2,
+      "text": {
+        "zh-CN": "一直扶着镜头：术者没有自己去调镜头",
+        "en": "The camera kept: the surgeon never had to work it"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "first-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "operator",
+              "lte": 0
+            }
+          }
+        ]
+      },
+      "scoredWhen": {
+        "not": {
+          "procedure": {
+            "steps": [
+              "aim",
+              "zoom"
+            ],
+            "by": "second-assistant",
+            "gte": 1
+          }
+        }
+      },
+      "seats": [
+        "first-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-camera",
+      "domain": "management",
+      "weight": 4,
+      "text": {
+        "zh-CN": "按术者的要求扶镜：镜头对准、推近、拉远",
+        "en": "The camera worked as the surgeon asked: aimed, closer, wider"
+      },
+      "met": {
+        "procedure": {
+          "steps": [
+            "aim",
+            "zoom"
+          ],
+          "by": "second-assistant",
+          "gte": 1
+        }
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-camera-kept",
+      "domain": "communication",
+      "weight": 2,
+      "text": {
+        "zh-CN": "一直扶着镜头：术者没有自己去调镜头",
+        "en": "The camera kept: the surgeon never had to work it"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "operator",
+              "lte": 0
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-in-view",
+      "domain": "efficiency",
+      "weight": 2,
+      "text": {
+        "zh-CN": "镜头跟着术者的操作：偏离视野的步骤不超过 3 步",
+        "en": "The camera followed the work: no more than 3 steps off the picture"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "procedure": {
+              "counter": "offView",
+              "lte": 3
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-in-frame",
+      "domain": "safety",
+      "weight": 1,
+      "text": {
+        "zh-CN": "推近时没有在画面外操作",
+        "en": "No step out of frame in a close view"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "unsafe": "out-of-frame"
+              }
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sa-scope-kept",
+      "domain": "safety",
+      "weight": 1,
+      "text": {
+        "zh-CN": "出血未控制时没有撤出腹腔镜",
+        "en": "The laparoscope not withdrawn while a bleed was uncontrolled"
+      },
+      "met": {
+        "all": [
+          {
+            "procedure": {
+              "steps": [
+                "aim",
+                "zoom"
+              ],
+              "by": "second-assistant",
+              "gte": 1
+            }
+          },
+          {
+            "not": {
+              "procedure": {
+                "unsafe": "scope-withdrawn-in-bleeding",
+                "by": "second-assistant"
+              }
+            }
+          }
+        ]
+      },
+      "seats": [
+        "second-assistant"
+      ]
+    },
+    {
+      "id": "r-sn-passes",
+      "domain": "management",
+      "weight": 5,
+      "text": {
+        "zh-CN": "按术者的要求递器械",
+        "en": "Instruments passed as the surgeon asked"
+      },
+      "met": {
+        "procedure": {
+          "steps": "pass",
+          "by": "scrub-nurse",
+          "gte": 1
+        }
+      },
+      "seats": [
+        "scrub-nurse"
+      ]
+    },
+    {
+      "id": "r-sn-count",
+      "domain": "safety",
+      "weight": 5,
+      "text": {
+        "zh-CN": "亲自清点纱布，清点相符或复点相符",
+        "en": "The swabs counted by the scrub nurse: correct, or reconciled after a recount"
+      },
+      "met": {
+        "count": {
+          "by": "scrub-nurse",
+          "status": [
+            "correct",
+            "reconciled"
+          ]
+        }
+      },
+      "scoredWhen": {
+        "not": {
+          "count": {
+            "status": [
+              "unresolved",
+              "excluded"
+            ],
+            "by": "scrub-nurse"
+          }
+        }
+      },
+      "seats": [
+        "scrub-nurse"
+      ]
     }
   ],
   "npcs": [
@@ -4437,210 +5028,224 @@
     "historicalReview": true,
     "testUtterances": [
       {
-        "text": "上腹疼和发烧有多少天了？",
+        "text": "这次哪里不舒服，有几天了？",
         "locale": "zh-CN",
         "expect": [
           "presentation"
         ]
       },
       {
-        "text": "Tell me about the abdominal pain and fever.",
+        "text": "How long have you had the tummy pain and the fever?",
         "locale": "en",
         "expect": [
           "presentation"
         ]
       },
       {
-        "text": "说一下您的既往病史。",
+        "text": "您以前得过什么病？",
         "locale": "zh-CN",
         "expect": [
           "pmh"
         ]
       },
       {
-        "text": "Tell me your past medical history.",
+        "text": "Do you have any ongoing medical conditions?",
         "locale": "en",
         "expect": [
           "pmh"
         ]
       },
       {
-        "text": "家里人有同样的先天异常吗？",
+        "text": "这种先天情况，家里人也有吗？",
         "locale": "zh-CN",
         "expect": [
           "family"
         ]
       },
       {
-        "text": "Does this congenital condition run in the family?",
+        "text": "Does anyone else in your family have their organs on the opposite side?",
         "locale": "en",
         "expect": [
           "family"
         ]
       },
       {
-        "text": "吃药会不会过敏？",
+        "text": "家里人有没有得过什么大病？",
+        "locale": "zh-CN",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "Is there any family history of illness?",
+        "locale": "en",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "您有药物过敏史吗？",
         "locale": "zh-CN",
         "expect": [
           "allergies"
         ]
       },
       {
-        "text": "Any medication allergies?",
+        "text": "Have you ever had an allergic reaction to a drug?",
         "locale": "en",
         "expect": [
           "allergies"
         ]
       },
       {
-        "text": "每天吃的药有哪些？",
+        "text": "您平时在吃什么药？",
         "locale": "zh-CN",
         "expect": [
           "medications"
         ]
       },
       {
-        "text": "List your regular medicines.",
+        "text": "Are you taking any regular medication?",
         "locale": "en",
         "expect": [
           "medications"
         ]
       },
       {
-        "text": "有没有既往手术史？",
+        "text": "您以前开过刀吗？",
         "locale": "zh-CN",
         "expect": [
           "psh"
         ]
       },
       {
-        "text": "Any previous surgery?",
+        "text": "Have you ever had an operation before?",
         "locale": "en",
         "expect": [
           "psh"
         ]
       },
       {
-        "text": "术前禁食多久了？",
+        "text": "您上一顿饭是什么时候吃的？",
         "locale": "zh-CN",
         "expect": [
           "fasting"
         ]
       },
       {
-        "text": "How long have you been fasting?",
+        "text": "What time did you last have something to eat?",
         "locale": "en",
         "expect": [
           "fasting"
         ]
       },
       {
-        "text": "请问体重多少公斤？",
+        "text": "您现在大概多重？",
         "locale": "zh-CN",
         "expect": [
           "weight"
         ]
       },
       {
-        "text": "How many kilograms do you weigh?",
+        "text": "How much do you weigh these days?",
         "locale": "en",
         "expect": [
           "weight"
         ]
       },
       {
-        "text": "您抽不抽烟？",
+        "text": "有没有抽烟的习惯？",
         "locale": "zh-CN",
         "expect": [
           "smoking"
         ]
       },
       {
-        "text": "Any tobacco use?",
+        "text": "Are you a smoker?",
         "locale": "en",
         "expect": [
           "smoking"
         ]
       },
       {
-        "text": "喝不喝酒？",
+        "text": "您平常喝酒吗？一次喝多少？",
         "locale": "zh-CN",
         "expect": [
           "alcohol"
         ]
       },
       {
-        "text": "Any alcohol intake?",
+        "text": "How much alcohol do you drink in a week?",
         "locale": "en",
         "expect": [
           "alcohol"
         ]
       },
       {
-        "text": "给疼痛打个分。",
+        "text": "0到10分的话，现在疼几分？",
         "locale": "zh-CN",
         "expect": [
           "pain-score"
         ]
       },
       {
-        "text": "Rate the pain severity.",
+        "text": "On a scale of zero to ten, how bad is the pain?",
         "locale": "en",
         "expect": [
           "pain-score"
         ]
       },
       {
-        "text": "最近吐过没有？",
+        "text": "这几天有没有恶心或者吐？",
         "locale": "zh-CN",
         "expect": [
           "vomiting"
         ]
       },
       {
-        "text": "Any episodes of emesis?",
+        "text": "Have you been feeling sick or throwing up?",
         "locale": "en",
         "expect": [
           "vomiting"
         ]
       },
       {
-        "text": "有没有黄疸表现？",
+        "text": "最近眼白有没有发黄？",
         "locale": "zh-CN",
         "expect": [
           "jaundice"
         ]
       },
       {
-        "text": "Any yellow discolouration?",
+        "text": "Have you noticed any yellowing of your skin or eyes?",
         "locale": "en",
         "expect": [
           "jaundice"
         ]
       },
       {
-        "text": "日常能自己走路和照顾自己吗？",
+        "text": "平时生活能自理吗？",
         "locale": "zh-CN",
         "expect": [
           "functional"
         ]
       },
       {
-        "text": "Can you manage daily activities independently?",
+        "text": "Are you independent at home, or does someone help you?",
         "locale": "en",
         "expect": [
           "functional"
         ]
       },
       {
-        "text": "这次就诊最想解决什么？",
+        "text": "您对这次住院有什么期望？",
         "locale": "zh-CN",
         "expect": [
           "expectations"
         ]
       },
       {
-        "text": "What matters most to you in this visit?",
+        "text": "What are your expectations for this admission?",
         "locale": "en",
         "expect": [
           "expectations"
@@ -4724,6 +5329,222 @@
         "locale": "en",
         "expect": [
           "pain-meals"
+        ]
+      },
+      {
+        "text": "家里人也有胆结石吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "Any family history of gallstones?",
+        "locale": "en",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "家里人得过什么病？",
+        "locale": "zh-CN",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "Has anyone in your family had heart disease?",
+        "locale": "en",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "您父母以前有什么病？",
+        "locale": "zh-CN",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "家族里有人得过什么病吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "family-other"
+        ]
+      },
+      {
+        "text": "家里有没有人也是镜面人？",
+        "locale": "zh-CN",
+        "expect": [
+          "family"
+        ]
+      },
+      {
+        "text": "您知道自己内脏是反的吗？",
+        "locale": "zh-CN",
+        "expect": []
+      },
+      {
+        "text": "Do you know your organs are on the opposite side?",
+        "locale": "en",
+        "expect": []
+      },
+      {
+        "text": "家里人也知道吗？",
+        "locale": "zh-CN",
+        "expect": []
+      },
+      {
+        "text": "家里人今天来看您了吗？",
+        "locale": "zh-CN",
+        "expect": []
+      },
+      {
+        "text": "有没有发烧？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Have you had a fever?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "肚子疼吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "When did your pain start?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "您有慢阻肺吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "copd-status"
+        ]
+      },
+      {
+        "text": "Do you have COPD?",
+        "locale": "en",
+        "expect": [
+          "copd-status"
+        ]
+      },
+      {
+        "text": "以前得过脑梗吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "stroke-deficit"
+        ]
+      },
+      {
+        "text": "Have you ever had a stroke?",
+        "locale": "en",
+        "expect": [
+          "stroke-deficit"
+        ]
+      },
+      {
+        "text": "慢阻肺平时吃什么药？",
+        "locale": "zh-CN",
+        "expect": [
+          "copd-status"
+        ]
+      },
+      {
+        "text": "来医院之前吃过什么药吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "prior-treatment"
+        ]
+      },
+      {
+        "text": "入院前吃过什么药？",
+        "locale": "zh-CN",
+        "expect": [
+          "prior-treatment"
+        ]
+      },
+      {
+        "text": "吃了什么药退烧？",
+        "locale": "zh-CN",
+        "expect": [
+          "prior-treatment"
+        ]
+      },
+      {
+        "text": "Did you take anything for the fever before you came in?",
+        "locale": "en",
+        "expect": [
+          "prior-treatment"
+        ]
+      },
+      {
+        "text": "对什么药过敏吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "您吃什么药过敏吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "有没有对什么药过敏？",
+        "locale": "zh-CN",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "Are you allergic to penicillin?",
+        "locale": "en",
+        "expect": [
+          "allergies"
+        ]
+      },
+      {
+        "text": "吃过东西以后肚子会更疼吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "pain-meals"
+        ]
+      },
+      {
+        "text": "吃过东西会疼吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "pain-meals"
+        ]
+      },
+      {
+        "text": "今天吃过东西吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "fasting"
+        ]
+      },
+      {
+        "text": "肚子疼几分？",
+        "locale": "zh-CN",
+        "expect": [
+          "pain-score"
         ]
       }
     ],
@@ -7197,9 +8018,35 @@
         ]
       },
       {
+        "staff": "or-7-assistant",
+        "duties": [
+          "assist"
+        ]
+      },
+      {
         "staff": "surgeon",
         "duties": [
           "surgeon"
+        ],
+        "standIn": "or-7-surgeon"
+      }
+    ],
+    "lineups": [
+      {
+        "id": "three-surgeons",
+        "name": {
+          "zh-CN": "三名医生：二助扶镜",
+          "en": "Three surgeons: a second assistant holds the camera"
+        },
+        "provenance": "authored",
+        "members": [
+          {
+            "staff": "or-7-camera",
+            "duties": [
+              "assist"
+            ],
+            "position": "second-assistant"
+          }
         ]
       }
     ],
@@ -7212,8 +8059,8 @@
       }
     ],
     "note": {
-      "zh-CN": "团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。",
-      "en": "Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps."
+      "zh-CN": "原病例报告记载术者和一名助手（森医生的岗位）；人员姓名、主刀同事伊藤医生、三名医生配置中的二助奥卡福医生和顶班同事都是编写的教学人员。团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。",
+      "en": "The case report describes the operating surgeon and one assistant (Dr Mori's place); the names, the stand-in surgeon Dr Ito, the second assistant of the three-surgeon line-up Dr Okafor and the relief colleague are authored teaching staff. Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps."
     },
     "scenarios": [
       {
@@ -7249,8 +8096,8 @@
           "en": "Scrub nurse on a break, a colleague from next door"
         },
         "summary": {
-          "zh-CN": "同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她要先走进7号手术间，再找持针器并递交。",
-          "en": "The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who has to walk into OR 7, find the needle holder and hand it over."
+          "zh-CN": "同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她接替洗手护士的工作（器械台和清点），要先走进7号手术间，再找持针器并递交。",
+          "en": "The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who takes over the scrub nurse's work (the instruments and the count): she has to walk into OR 7, find the needle holder and hand it over."
         },
         "provenance": "authored",
         "needs": [
@@ -7271,7 +8118,8 @@
           {
             "staff": "or-6.scrub-nurse",
             "duties": [
-              "instruments"
+              "instruments",
+              "count"
             ]
           }
         ],

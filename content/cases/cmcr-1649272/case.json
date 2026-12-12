@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1649272",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "发现右乳肿块",
     "en": "A lump in the right breast"
@@ -1699,6 +1699,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1865,6 +1866,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注，切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV, finished within 60 minutes before the incision; redosed after 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2647,6 +2653,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "化疗后患者，扩张器周围感染常导致取出植入物、重建失败。植入前更换手套、冲洗囊袋、尽量减少触碰扩张器。",
         "en": "After chemotherapy, infection around an expander often means taking it out and losing the reconstruction. Gloves are changed, the pocket irrigated and the expander handled as little as possible."
@@ -2681,6 +2688,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "乳头乳晕靠皮下血管网供血，贴着乳头大范围电凝会造成乳头坏死、重建外形受损。乳头后方组织应锐性切取送冰冻，保留皮下血管网。",
         "en": "The nipple and areola live on the subdermal vessels; broad diathermy right under the nipple kills it and spoils the reconstruction. The tissue behind the nipple is cut sharply for frozen section, sparing those vessels."

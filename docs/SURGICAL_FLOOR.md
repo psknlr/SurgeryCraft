@@ -28,12 +28,12 @@ and patient bay can be walked to and that every workflow runs (see [§8](#8-vali
 | Perioperative | 8-bay PACU, 5-bay pre-op holding, patient transfer zone (换床间), theatre control desk |
 | OR support | 6 scrub bays, 6 sterile set-up (lay-up) rooms, 58 × 8 m sterile core with clean lift, hybrid control room, anaesthesia workroom (satellite blood fridge, blood gas), frozen-section lab, theatre pharmacy, equipment store, soiled utility with dirty lift |
 | Staff areas | one-way changing rooms (women / men) with step-over benches and scrub dispensers, staff lounge, staff corridor |
-| OR teams | a scrub nurse, a circulating nurse and an anaesthetist in each OR and the simulation OR, by name |
+| OR teams | a scrub nurse, a circulating nurse and an anaesthetist in each OR and the simulation OR, by name; surgeons in OR 7 (the operating surgeon who operates while the learner takes a place in the team, an assistant surgeon, a second assistant), OR 5 and the simulation OR (an operating surgeon, a first and a second assistant); each works the theatre's operations by the controls of their position ([INTERACTIONS.md](INTERACTIONS.md)) |
 | Interactions | 21 handheld instruments and wearables with lifecycles; 33 state machines in all (120 operations) gated by hand hygiene, worn apparel, roles and the state of nearby devices; "pass me …" to any colleague; 4 workflow skills |
 | Ground floor | main hall & admissions, family lounge, day surgery, 2 pre-anaesthesia clinics, perioperative lab, blood bank, CSSD (decontamination → packing & sterilising → sterile store), skills lab, OR live-video room, simulation OR with the thoracoscopy training station + debrief, AHU plant room, stores |
 | Vertical links | 2 bed lifts, clean lift (CSSD → sterile core), dirty lift (soiled utility → decontamination), main stairs, escape stairs |
 | Exterior | white rainscreen volume with ribbon glazing, a double-height glass lantern at the entrance, timber-look fin screen on the operating floor, floating canopy with the IMPF letters and a covered walkway, granite arrival plaza with a reflecting pool and tree bosque, rooftop helipad, PV, plant screen and staff gardens ([EXTERIOR.md](EXTERIOR.md)) |
-| Size | building 64 × 44 m, two 5 m storeys; 69 rooms (46 on L1), 918 placements (610 on L1; 125 handheld, 63 exterior), 21 patient slots, 41 staff, 22 access zones |
+| Size | building 64 × 44 m, two 5 m storeys; 69 rooms (46 on L1), 918 placements (610 on L1; 125 handheld, 63 exterior), 21 patient slots, 49 staff, 22 access zones |
 | Content | 1 facility, 16 room templates, 1 catalog with 90 equipment types and 37 materials, 4 skills (all bilingual zh-CN / en) |
 
 ## 中文概要
@@ -42,7 +42,9 @@ IMPF 外科医院按新加坡、欧洲、美国和日本规范中每一项最严
 每间手术室 ≥ 25 次/h 换气，超净手术室手术区 ISO 5、浮游菌设计均值 ≤ 5 CFU/m³，相邻区域压差 15 ± 5 Pa，
 净面积 ≥ 55.74 m²，≥ 36 个插座与 IT 隔离电源，无影灯不间断电源，医用气体 400 ± 40 kPa。
 
-人、器械和设备可以交互（见 [INTERACTIONS.md](INTERACTIONS.md)）：每间手术室有洗手护士、巡回护士和麻醉医生；
+人、器械和设备可以交互（见 [INTERACTIONS.md](INTERACTIONS.md)）：每间手术室有洗手护士、巡回护士和麻醉医生，
+7 号、5 号手术间和模拟手术室另有三名手术医生（主刀医生、第一助手、第二助手），手术操作按各岗位的分工权限进行，
+病例提供岗位时，学员也可以在团队中担任第一助手、第二助手或洗手护士，由主刀同事主刀；
 说“把手术刀递给我”或“纱布”，洗手护士就会拿起器械走过来递给你；器械有“无菌 → 使用中 → 待再处理”的
 生命周期，用过的器械必须送到一层消毒供应中心清洗消毒、灭菌放行后才能再次使用；切皮前必须完成手卫生、
 穿无菌手术衣戴手套、WHO 暂停核查（需先完成切皮前清点）；电刀需要烟雾排除器运行；离室前核查需要最终
@@ -216,16 +218,20 @@ three dedicated AHUs.
 ## 6. Gameplay
 
 * **Hosting cases.** All 21 patient slots accept the `operating-room` setting and OR 7's slot
-  comes first, so an operating-room case starts in the emergency & obstetric theatre. The
+  comes first, so an operating-room case starts in the emergency & obstetric theatre. The five
+  pre-op holding bays also accept the `ward` setting, so a ward case starts in pre-op holding:
+  every SOP case ([SOP.md](SOP.md)) starts there and is taken to OR 7, then the PACU. The
   built-in operating-room case (`cmcr-1653406`, term pregnancy awaiting caesarean section) can
   be completed here: every capability it needs is on the floor (anaesthesia, airway,
   ventilator, monitoring, infusion, echo at the bedside; blood bank, blood gas and haematology
   in the suite and the lab). `facilities validate` reports no capability gap.
-* **Staff** (41): an OR team — scrub nurse, circulating nurse, anaesthetist — in each of the 8
-  ORs and the simulation OR; charge nurse (theatre coordinator) and duty anaesthetist at the
-  control desk, porter in the lobby, PACU and pre-op nurses, interventional radiologist,
-  pathologist, theatre pharmacist; on the ground floor the admissions receptionist, day-surgery
-  nurse, transfusion scientist, lab technician and the surgical educator.
+* **Staff** (49): an OR team — scrub nurse, circulating nurse, anaesthetist — in each of the 8
+  ORs and the simulation OR, with three surgeons in OR 7 (operating surgeon, assistant surgeon,
+  second assistant), OR 5 and the simulation OR (operating surgeon, first and second assistant);
+  charge nurse (theatre coordinator) and duty anaesthetist at the control desk, porter in the
+  lobby, PACU and pre-op nurses, interventional radiologist, pathologist, theatre pharmacist; on
+  the ground floor the admissions receptionist, day-surgery nurse, transfusion scientist, lab
+  technician and the surgical educator.
 * **Interactions**: pick up, wear, pass and use instruments; call for them by name ("Scalpel.",
   "把手术刀递给我"); run the WHO checklist, the counts, energy, radiation protection and CSSD
   reprocessing as gated operations or as the pack's skills — see [INTERACTIONS.md](INTERACTIONS.md).

@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1607665",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "心脏介入术后胸闷、气短近半年",
     "en": "Chest tightness and breathlessness for nearly six months after a heart procedure"
@@ -1377,6 +1377,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1543,6 +1544,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed if the operation passes 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -1745,6 +1751,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：胸骨正中切口，切开并悬吊心包。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Median sternotomy; open and sling the pericardium."
@@ -1808,6 +1815,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：全身肝素化，ACT达标后插管建立体外循环。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Heparinise and, once the ACT is on target, cannulate and go on bypass."
@@ -1940,6 +1948,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：切开右房，经卵圆孔处房间隔小切口置左心引流，探查缺损。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Open the right atrium, vent the left heart through a small incision at the fossa ovalis and inspect the defect."
@@ -2003,6 +2012,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：切开主肺动脉，心包补片以5-0聚丙烯线修补缺损。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Open the main pulmonary artery and close the defect with a pericardial patch and 5-0 polypropylene."
@@ -2192,6 +2202,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：注水试验检查三尖瓣，前、后瓣交界处缝合环缩成形。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Saline-test the tricuspid valve and do a suture annuloplasty at the anteroposterior commissure."
@@ -2537,6 +2548,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "封堵器已与右室心尖心内膜粘连、融合：暴力牵拉可撕裂右室心肌甚至穿孔，损伤三尖瓣腱索与乳头肌。应在直视下沿粘连面小心锐性分离后取出。",
         "en": "The occluder is stuck and fused to the endocardium at the right ventricular apex: forcing it out can tear or perforate the ventricle and damage the tricuspid chords and papillary muscles. Free it carefully along the adhesions under vision before removing it."
@@ -2571,6 +2583,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "肝素化后ACT未达目标就转机，体外循环管路和氧合器可能形成血栓，危及生命；必须测ACT并达到单位方案目标后才插管转机。",
         "en": "Going on bypass before the ACT reaches target risks clot in the circuit and oxygenator, which is life-threatening; measure the ACT and reach the unit's target before cannulating and starting bypass."

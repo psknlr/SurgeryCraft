@@ -138,7 +138,7 @@ CORE_CORRECTIONS = [
 ]
 
 # ---------------------------------------------------------------------------------------------------- modules
-# Each module: name; the theatre it runs in (a phase location; docs/SOP.md "Where it happens"); what the WHO checks
+# Each module: name; the theatre it runs in (a phase location; docs/SOP.md "In the world"); what the WHO checks
 # add; the counted items; the specialty's guidance and references; a teaching point; corrections.
 MODULES = {}
 

@@ -18,8 +18,15 @@ the monitor is its own task and the WHO Sign In waits for its checks; an anaesth
 who released it); the agent is told what is still needed and that the operation is done on the field, never with
 a count or a device; colleagues correct unsafe induction, extubation and laterality teaching; and one end-to-end
 acceptance run (history to recovery handover, with a reload before the board's Time Out) keeps the record, the
-WHO board and the score in agreement. See [docs/CASE_126.md](docs/CASE_126.md) for
-what is implemented, its sources and the validation still owed.
+WHO board and the score in agreement. **2.6.0** meets ClinicalCraft's content standard (`cases validate --strict`
+with no warning): no key is cued by its length, the patient answers in character (what the report does not record he
+is not sure of), no decision waits on a question the report cannot answer, and the utterance corpus is paraphrases a
+learner would type. **2.7.0** offers places in the care team, in in-world mode: besides operating, the learner may
+take the first assistant's place (the camera, with two surgeons as reported), the scrub nurse's (the passes and the
+count) or, with three surgeons at the table, the second assistant's (the camera), while Dr Ito, a surgeon of OR 7,
+operates along the reference path and asks the learner for their part; each place has rubric items that credit its own
+part only. See [docs/CASE_126.md](docs/CASE_126.md) for what is implemented, its sources and the validation still
+owed.
 
 **Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
 labelled authored, never the default:
@@ -60,7 +67,26 @@ operative suite also need procedure variants and `bench operative` (the variants
 2.3.0 needs ClinicalCraft's audit round (explicit holds, `clock.worldTime`, `npcs[].corrections`, the
 requirements in `case_status`, the board's prerequisites on `intervene`). The ISO 32 gas colours and the rebuilt
 models (the robot, the angiography C-arm, the heart-lung machine…) need the ClinicalCraft pinned in
-`tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`.
+`tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`. The pin is
+ClinicalCraft's surgical positions branch at `3139efd`: positions (surgeon, first assistant, second assistant, scrub
+nurse) with the controls each holds, places a learner can take in the care team — offered only where the operation
+asks something of the place, and refused in the learner's own language —, the stand-in surgeon (who waits for the
+learner's answer, restores the traction a step needs, never closes on an open count, and walks to where a step through
+a device works, then back to his post) and rubric conditions that credit a place's own part, with ClinicalCraft's main
+`c854df1` merged in (its specialty canon names dentistry, gynecology, oral and maxillofacial surgery and plastic
+surgery, ids the SOP cases use). The hospital and Case 126 were unchanged by the moves; since Case 126 2.7.0 they use
+them — full theatre teams in OR 7, OR 5 and the simulation OR, controls on the theatre's operations
+([docs/INTERACTIONS.md](docs/INTERACTIONS.md) "Controls") and Case 126's places. Before `3139efd` the pin was the same
+branch at `794e1f0`, and before that at `0cb3658` and `79bed5c`; before the positions branch, it was ClinicalCraft's
+main at `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
+[#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
+it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`
+names a decision by its number, never its id), critical interventions in the safety outcome, and the believed state
+of the audit of 2026-11-12 — a thing an actor does not perceive is reported where it believes it is, as it last saw
+it — so the pack's tests read a device's own state with `stateOf` where they mean the device, not the learner's view.
+The SOP cases, written on the pack's main for ClinicalCraft `172453f`, are generated for the pin with `critical` and
+`doseSpec` on their interventions (ClinicalCraft `a57617c`, pinned since `9ac803a`): on an engine without them none of
+the SOP cases loads ([docs/SOP.md](docs/SOP.md) "Engine compatibility").
 Thoracoscopy needs the `thoracoscopy` screen ([psknlr/ClinicalCraft#25](https://github.com/psknlr/ClinicalCraft/pull/25))
 and, for the training station's patient simulator, an equipment type's `manikin` — a body the world draws
 with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/ClinicalCraft/pull/26)); for the
@@ -114,7 +140,9 @@ simulation OR holds a **thoracoscopy training station**:
   under a blanket, then draped and on one lung, the ports, the scope, the drain and the dressings
   coming and going, the monitor on while the scope is in.
 
-It has no thoracoscopic clinical case yet, and it is not clinician-reviewed. See
+No case puts a patient in OR 5 yet: the pack's thoracoscopic (VATS) cases, SOP items 085, 140
+and 148 ([docs/SOP_CASES.md](docs/SOP_CASES.md)), are taken to OR 7 by the SOP, and none has an
+operative field like Case 126's. It is not clinician-reviewed. See
 **[docs/THORACOSCOPY.md](docs/THORACOSCOPY.md)**; what public surgical video datasets exist and
 under which terms: **[docs/DATASETS.md](docs/DATASETS.md)**.
 
@@ -140,7 +168,8 @@ US and Japanese requirements for each topic ([docs/STANDARDS.md](docs/STANDARDS.
   the sterile store; plus admissions, day surgery, the perioperative lab, blood bank and a
   surgical skills & simulation centre;
 * **interactive people, instruments and devices**: an OR team in every OR who pass what you
-  call for ("Scalpel.", "把手术刀递给我") and are dressed for their position — the scrub nurse
+  call for ("Scalpel.", "把手术刀递给我"), with three surgeons in OR 7, OR 5 and the simulation OR, each
+  working the theatre's operations by the controls of their position, and dressed for it — the scrub nurse
   in cap, mask, sterile gown and gloves with one hand held over the other in front, the circulating nurse
   and the anaesthetist in theatre scrubs, cap and mask (ClinicalCraft draws a `position`'s
   attire; nobody stands in theatre in a white coat); instruments, gowns, gloves and lead aprons you pick up,
@@ -197,8 +226,9 @@ tools/orflow.test.ts                 the OR workflows on the world runtime (run 
 tools/thoracoscopy.test.ts           thoracoscopy in OR 5 and on the training station (run by check.sh)
 tools/skills.test.ts                 the skills and "pass me" in a session (run by check.sh)
 tools/sop-cases.test.ts              the SOP cases: protocol, route, grounding; each run in the world (run by check.sh)
-tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases
-tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py)
+tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py; check.sh: --check)
+tools/case-gen/                      Case 126's generator: build_case_1654623.py on the v3 base case_1654623_base.py (check.sh: --check)
+tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases (check.sh: --check)
 tools/blender/                       Blender builds of the models (build.py, models.py, thoracic_models.py, models.json, preview.py)
 tools/figure-fit.mts                 where the training station's body is, from the pinned ClinicalCraft's figure kit → tools/blender/fit/ (check.sh: --check)
 .mcp.json                            blender-mcp for Claude Code (telemetry off)
@@ -256,16 +286,14 @@ python3 tools/content-gen/build.py
 
 The generator reads ClinicalCraft's built-in catalogs from `../ClinicalCraft` (or
 `$CLINICALCRAFT_DIR`) for footprint checks and rewrites `content/` byte-for-byte, with the
-model references from `tools/blender/models.json`. To rebuild the models first (Blender 4.1+,
-or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
+model references from `tools/blender/models.json`. Case 126 is written by
+`python3 tools/case-gen/build_case_1654623.py`, its operative suite by
+`python3 tools/operative/build_suite_case126.py`, the SOP cases from their briefs by
+`python3 tools/case-gen/sop/build_sop_cases.py` ([docs/SOP.md](docs/SOP.md)). Each of the four
+takes `--check`: it writes nothing and fails when a file differs from what it would write, and
+`tools/check.sh` runs all four, so a hand edit of generated JSON fails the check. To rebuild the
+models first (Blender 4.1+, or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
 
 ```bash
 blender -b -P tools/blender/build.py
-```
-
-The SOP cases are written from their briefs; `tools/check.sh` fails when one is out of date
-([docs/SOP.md](docs/SOP.md)):
-
-```bash
-python3 tools/case-gen/sop/build_sop_cases.py
 ```

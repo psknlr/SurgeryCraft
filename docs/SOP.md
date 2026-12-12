@@ -158,34 +158,49 @@ The source PDFs are in `dataset/`. They are not copied into the content pack.
 
 ## Engine compatibility
 
-The cases are generated for the ClinicalCraft revision pinned in `tools/clinicalcraft.rev`. That
-engine does not know two intervention fields that newer ClinicalCraft has: `critical` and
-`doseSpec`. Unknown keys are errors, so the generator leaves both out.
-`ENGINE_HAS_CRITICAL` and `ENGINE_HAS_DOSE_SPEC` in `build_sop_cases.py` put them back once the
-pin moves. The generator already fills them in the way newer engines expect:
+The cases are generated for the ClinicalCraft revision pinned in `tools/clinicalcraft.rev`, the
+engine CI runs `tools/check.sh` against. That engine has two intervention fields that
+ClinicalCraft without `a57617c` does not know: `critical` and `doseSpec`. `ENGINE_HAS_CRITICAL`
+and `ENGINE_HAS_DOSE_SPEC` in `build_sop_cases.py` are on, so the generator writes both:
 
-- each hazard is `critical` unless its brief says otherwise;
+- each hazard is `critical` unless its brief says otherwise: giving it fails the safety outcome,
+  whatever the score;
 - a high-risk operative step is `critical: false` unless its brief marks it critical, because a
   step out of order is scored by the case's `r-sop-order` item;
 - a high-risk anaesthetic is `critical: false`, because its safety verdict comes from the Sign In
   gate;
-- an antibiotic dose by weight has no preset (`doseSpec`) when the report gives no weight, so the
-  order is checked against the dose text.
+- the antibiotic's dose is a preset (`doseSpec`), and the dose an order states is checked against
+  it. A regimen with a dose by weight has no preset when the report gives no weight: the order's
+  dose is then kept as written, unchecked. The regimen is what the dose text states before its
+  first semicolon. Item 090 writes its vancomycin 15 mg/kg for a β-lactam allergy after it, so its
+  cefazolin 2 g keeps a preset; an alternative in parentheses before it, as items 098 and 132
+  name clindamycin, is part of the regimen (theirs states no dose, so their presets stand).
+  `BRIEF.md` asks a brief to write redosing and an alternative for an allergy after the semicolon.
 
-With both flags on, every SOP case validates under `--strict` with no error and no warning on
-ClinicalCraft 4c53c87, including that engine's length-cue lint.
+On the pinned engine every SOP case validates under `--strict` with no error and no warning. That
+includes the engine's length-cue lint and its lint that a high-risk intervention that can be
+contraindicated says whether it is critical; with `ENGINE_HAS_CRITICAL` off, that lint fails
+every case. For an engine without `a57617c`, which rejects either field as an unknown key, turn
+both switches off: the hazards' safety verdict then comes from the case's safety gates alone, and
+no order's dose is checked.
+
+The cases are at version 1.0.1 (2026-12-12), with both fields; version 1.0.0, written on the
+pack's main for ClinicalCraft `172453f`, had neither.
 
 The specialty ids `dentistry`, `oral-maxillofacial-surgery`, `plastic-surgery` and `gynecology`
-are canonical in ClinicalCraft from the commit that added them. The pinned engine does not check
-specialty ids.
+are canonical in the pinned engine, which lints specialty ids: an id outside its canon, or a
+synonym of one, is a warning, so `--strict` fails on it. ClinicalCraft added the four in
+`4c53c87`, which the pin includes.
 
 ## Loading cost
 
 The collection makes the pack about 90 cases. Loading the pack with its cases (`loadContent`) parses
-each one against the case schema. That took about 20 s with the pinned engine on a cloud development
-container. `clinicalcraft serve` indexes cases and validates each one only when it is first
-requested. The Case 126 tests load the pack with `cases: false` and parse
-Case 126 alone. A new test that needs one case should do the same.
+each one against the case schema. On ClinicalCraft `172453f`, which the pack pinned when the
+collection was written, that took about 20 s on a cloud development container, and three Case 126
+theatre tests, which then loaded the whole pack, ran past their 30 s limit; with the pinned engine
+it takes under a second on the same kind of container. `clinicalcraft serve` indexes cases
+and validates each one only when it is first requested. The Case 126 tests load the pack with
+`cases: false` and parse Case 126 alone. A new test that needs one case should do the same.
 
 ## Authoring and checks
 
@@ -199,7 +214,7 @@ Everything is in `tools/case-gen/sop/`:
 | `briefs/NNN.json` | one brief per dataset item: what the report says, the operation's steps, decisions, hazards, utterances |
 | `BRIEF.md` | how to write a brief: fields, non-negotiables, the matcher's pitfalls |
 | `verify_dois.py` | checks each brief's DOI at doi.org and writes `dois.json` |
-| `check_brief.sh` | one or more briefs: generate, `cases validate --strict`, `cases verify`, the in-world autopilot at 100 % with safety clear |
+| `check_brief.sh` | one or more briefs: generate, `cases validate --strict`, `cases verify`, the in-world autopilot at 100 % with safety clear and the safety outcome passed |
 
 To rebuild the cases:
 
@@ -219,5 +234,5 @@ tools/case-gen/sop/check_brief.sh -C ../ClinicalCraft 061
 - `cases validate --strict` and `cases verify` of every SOP case;
 - the collection test (`tools/sop-cases.test.ts`). It checks every case's protocol, routing and
   grounding labels. It checks that no case has a length cue: the correct option may be the uniquely
-  longest in at most one decision per language, which is the newer engines' content lint and is
-  not in the pinned one. It also runs every case in the world on the autopilot.
+  longest in at most one decision per language, which is also the pinned engine's content lint
+  (`cases validate --strict`). It also runs every case in the world on the autopilot.

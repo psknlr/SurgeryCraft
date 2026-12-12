@@ -12,7 +12,10 @@
  *      re-expanded only with the drain on its seal;
  *   4. the training station: every step in order, each with the instrument it needs in the hand, the camera
  *      white-balanced, smoke evacuation running, the drainage unit primed and the count done before closing — and
- *      its patient simulator: the world's own figure on its side, not a shape of the model;
+ *      its patient simulator: the world's own figure on its side, not a shape of the model; the faculty work it by
+ *      the controls of their positions (ClinicalCraft docs/EMBODIED.md §8.2): the camera assistant looks round, the
+ *      scrub nurse loads a reload but neither fires nor divides, the anaesthetist does not divide — while the learner
+ *      alone still drives every step;
  *   5. what is drawn of the station follows the operation (ClinicalCraft docs/FACILITIES.md "A look for each state"):
  *      each step has a look — the simulator under a blanket or draped, ventilated on both lungs or one, the monitor
  *      dark or showing the scope's picture, the layers of the model (marks, ports, scope, drain, dressings) — the
@@ -60,7 +63,7 @@ const eq = (id: string) => `eq:${id}`;
 const or5 = (id: string) => eq(`or-5.${id}`);
 const sim = (id: string) => eq(`l0-sim-or.${id}`);
 // the operating-room case of the built-in library, its patient on the table of the thoracic theatre (or elsewhere)
-const world = (slotId = "or-5.slot"): TestWorld => makeWorld("cmcr-1653406", { facility: F, catalogs, slotId });
+const world = (slotId = "or-5.slot", locale = "en"): TestWorld => makeWorld("cmcr-1653406", { facility: F, catalogs, slotId, locale });
 
 /** An act that must complete; a refusal that is only about distance is walked first (as the browser and agents do). */
 async function done(w: TestWorld, actorId: string, operation: string, targetId?: string, parameters?: Record<string, unknown>, goal?: NavGoal): Promise<WorldActionResult> {
@@ -86,7 +89,11 @@ async function refused(w: TestWorld, actorId: string, operation: string, targetI
   return r;
 }
 
+/** What the learner's inspection says of a device: its state now when they perceive it (or it never moves); a cart they
+ * have not seen is believed where it is kept, its state unknown (ClinicalCraft's believed state, audit 2026-11-12 W1). */
 const state = (w: TestWorld, id: string) => w.runtime.inspect(A, id)?.state;
+/** The state a device is in now, whoever sees it: the world's own (`stateOf`, what the scene draws). */
+const truth = (w: TestWorld, id: string) => w.runtime.stateOf(id);
 const lifecycle = (w: TestWorld, id: string) => w.runtime.snapshot().entities[id]?.state;
 
 async function take(w: TestWorld, id: string, actor = A): Promise<void> {
@@ -120,10 +127,11 @@ async function lungDown(w: TestWorld): Promise<void> {
 describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)", () => {
   it("the theatre is set up for it: the tower white-balanced, the instruments laid out, the drain and the carts in place", () => {
     const w = world();
-    expect(state(w, or5("vats-tower"))).toBe("balanced");
-    expect(state(w, or5("lung-isolation"))).toBe("two-lung");
-    expect(state(w, or5("positioning"))).toBe("stowed");
-    expect(state(w, or5("chest-drain"))).toBe("sealed");
+    // how the theatre was set up, before anyone has looked at it: the devices' own states
+    expect(truth(w, or5("vats-tower"))).toBe("balanced");
+    expect(truth(w, or5("lung-isolation"))).toBe("two-lung");
+    expect(truth(w, or5("positioning"))).toBe("stowed");
+    expect(truth(w, or5("chest-drain"))).toBe("sealed");
     const laid = F.placements.filter((p) => p.room === "or-5" && p.id.startsWith("or-5.vats-")).map((p) => p.type).sort();
     expect(laid).toEqual(["sc-chest-tube", "sc-clip-applier", "sc-endo-dissector", "sc-endo-stapler", "sc-lung-forceps", "sc-specimen-bag", "sc-sterile-setup-table",
       "sc-thoracoport", "sc-thoracoscope", "sc-thoracoscopy-tower", "sc-ultrasonic-shears"]);
@@ -155,8 +163,9 @@ describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)",
     await refused(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
     await done(w, CIRCULATOR, "check_position", or5("positioning"));
     await done(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
-    expect(state(w, or5("lung-isolation"))).toBe("one-lung");
-    expect(state(w, or5("positioning"))).toBe("checked");
+    // the colleagues' acts, where the learner is not: the devices' own states
+    expect(truth(w, or5("lung-isolation"))).toBe("one-lung");
+    expect(truth(w, or5("positioning"))).toBe("checked");
   });
 
   it("no port before the time-out and the lung down; no picture before the white balance", async () => {
@@ -338,6 +347,59 @@ describe("IMPF Surgery Hospital · the thoracoscopy training station (simulation
     await done(w, A, "place_camera_port", T);
     expect(seen.at(-1)).toBe(`${A}: lung-down → camera-port`);
     expect(lookOf(type, w.runtime.stateOf(T)).layers).toContain("camera-port");
+  });
+
+  it("the faculty work it by their controls: the camera assistant looks round, the first assistant does not; the scrub nurse loads a reload but neither fires nor divides; the anaesthetist does not divide — refused NOT_AUTHORIZED, in English and in Chinese", async () => {
+    const FIRST = "staff:l0-sim-or.first-assistant";
+    const CAMERA = "staff:l0-sim-or.second-assistant";
+    const SCRUB = "staff:l0-sim-or.scrub-nurse";
+    const ANAES = "staff:l0-sim-or.anaesthetist";
+    // the world's own sentences: the control and who holds it, the body's position (or, for firing, the role)
+    const words = {
+      en: {
+        look: "Scope in and look round: pleura, lung, diaphragm and mediastinum — adhesions, fluid, anything unexpected is for the operating surgeon, second assistant: Sim faculty surgeon (first assistant) is the first assistant.",
+        fire: 'The role "Nurse" may not "Close, check what is in the jaws, fire" Stapler. Only Clinician, Attending may "Close, check what is in the jaws, fire".',
+        divide: (who: string) => `Divide the inferior pulmonary vein: a vascular reload; fire only with the vein alone in the jaws and the tip clear beyond it is for the operating surgeon: ${who}.`,
+        scrub: "Sim faculty nurse (scrub) is the scrub nurse",
+        anaes: "Sim faculty anaesthetist is the anaesthetist",
+      },
+      "zh-CN": {
+        look: "入镜探查：胸膜、肺、膈肌和纵隔，有无粘连、积液和未预料的病变由主刀医生、第二助手负责：模拟教学医生（一助）是第一助手。",
+        fire: "护士无权对「切割缝合器」执行「夹闭、核对钳口内容后击发」。 只有医生、上级医师可以「夹闭、核对钳口内容后击发」。",
+        divide: (who: string) => `切断下肺静脉：血管钉仓，钳口内只有静脉、尖端完全穿出后击发由主刀医生负责：${who}。`,
+        scrub: "模拟教学护士（洗手）是洗手护士",
+        anaes: "模拟教学麻醉医生是麻醉医生",
+      },
+    } as const;
+    for (const locale of ["en", "zh-CN"] as const) {
+      const say = words[locale];
+      const w = world("or-7.slot", locale);
+      await done(w, "staff:l0-sim-or.circulating-nurse", "check_position", T);
+      await done(w, ANAES, "isolate_lung", T);
+      await take(w, item("port"));
+      await done(w, A, "place_camera_port", T);
+      // the camera: with a second assistant there, not the first assistant's; the camera assistant takes the scope and looks round
+      expect((await refused(w, FIRST, "explore", T, "NOT_AUTHORIZED")).message, locale).toBe(say.look);
+      await take(w, item("scope"), CAMERA);
+      await done(w, CAMERA, "explore", T);
+      expect(w.runtime.stateOf(T), locale).toBe("explored");
+      // the scrub nurse, scrubbed and gowned, loads a reload — the instruments are hers — but neither fires nor divides
+      await done(w, SCRUB, "wash_hands", sim("sanitizer"));
+      for (const id of [sim("gown"), sim("gloves")]) {
+        await take(w, id, SCRUB);
+        await done(w, SCRUB, "equip", id);
+      }
+      await take(w, item("stapler"), SCRUB);
+      await done(w, SCRUB, "load", item("stapler"));
+      expect(lifecycle(w, item("stapler")), locale).toBe("loaded");
+      expect((await refused(w, SCRUB, "fire", item("stapler"), "NOT_AUTHORIZED")).message, locale).toBe(say.fire);
+      expect((await refused(w, SCRUB, "divide_vein", T, "NOT_AUTHORIZED")).message, locale).toBe(say.divide(say.scrub));
+      // the anaesthetist works the lungs, not the hilum
+      expect((await refused(w, ANAES, "divide_vein", T, "NOT_AUTHORIZED")).message, locale).toBe(say.divide(say.anaes));
+      // nothing refused moved it on
+      expect(w.runtime.stateOf(T), locale).toBe("explored");
+      expect(lifecycle(w, item("stapler")), locale).toBe("loaded");
+    }
   });
 
   it("the whole sequence in order — each step with its instrument in hand, the camera ready, smoke evacuated, the drain primed, the count done", async () => {

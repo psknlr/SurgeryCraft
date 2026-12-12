@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1657144",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "反复心悸、乏力2个月",
     "en": "Recurrent palpitations and tiredness for two months"
@@ -1429,6 +1429,11 @@
         "zh-CN": "头孢唑林 2 g 静脉输注，穿刺前60分钟内输完",
         "en": "Cefazolin 2 g IV, finished within 60 minutes before the puncture"
       },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
+      },
       "requires": [
         "iv-access"
       ],
@@ -1745,6 +1750,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：送入Micra输送系统跨三尖瓣入右心室。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Advance the Micra delivery system across the tricuspid valve into the right ventricle."
@@ -1871,6 +1877,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "这一步的前置步骤尚未完成，违反SOP顺序：已记录为无效。需先完成：两个体位造影确认头端稳定贴靠间隔，给予“鹅颈弯”。",
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Confirm stable septal contact by contrast in two views and form the 'gooseneck'."
@@ -2282,6 +2289,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "头端没有稳定、垂直地贴靠间隔时释放，固定翼可能勾挂不牢导致脱位栓塞，或勾挂在薄弱部位导致穿孔；必须在两个体位造影确认贴靠与适当压力后再释放。",
         "en": "Released without a stable, perpendicular contact, the tines may not hold — the device can dislodge and embolise — or may catch in thin wall and perforate it; release only after contrast in two views confirms contact and adequate pressure."
@@ -2316,6 +2324,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "心尖部心肌薄，高龄女性用力顶压容易穿孔并心包填塞；Micra目标是间隔，贴靠困难时应借助辅助工具（如圈套器）提供支撑，而不是加大推力。",
         "en": "The apex is thin, and forceful pressure in an elderly woman can perforate it and cause tamponade; the Micra target is the septum, and when contact is hard to achieve the answer is support from an aid such as a snare, not more force."

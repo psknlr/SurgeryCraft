@@ -14,7 +14,8 @@ v4 adds, without changing a published fact:
 
 Inputs: content/assets/cases/cmcr-1654623/anatomy.json (the anatomy model's centrelines, regions and port
 sites in the patient frame: +x the patient's left, +y cranial, +z anterior, metres).
-Run with Python 3.11+: python tools/case-gen/build_case_1654623.py
+Run with Python 3.11+: python tools/case-gen/build_case_1654623.py  (`--check`: write nothing, and fail when case.json or
+evidence.json differs from what it would write)
 No model/API calls, PDF redistribution, or unrecorded clinical defaults.
 """
 from pathlib import Path
@@ -39,7 +40,7 @@ GUIDE = L('教学设计，依据所引指南；不是原报告记载。', 'Teach
 case = copy.deepcopy(base.case)
 
 # ------------------------------------------------------------------ case card
-case['version'] = '2.5.1'
+case['version'] = '2.7.0'
 
 # 2.5.1 (clinical-accuracy pass): three wordings of the v3 base corrected here, the base file itself staying as it was.
 # The source's "无气过水音" is the high-pitched sound of gas through fluid heard in obstruction, not a succussion splash (振水音).
@@ -47,9 +48,188 @@ next(x for x in case['exam'] if x['id'] == 'bowel')['finding']['en'] = 'Bowel so
 # v3 was a review of records; v4 anaesthetises and operates
 case['patient']['triageNote'] = L('84岁男性，因上腹痛、发热十多天住院。', '84-year-old man admitted with upper abdominal pain and fever for more than ten days.')
 next(x for x in case['decisions'] if x['id'] == 'safety')['prompt'] = L('手术开始前，应采用哪项安全原则？', 'Which safety principle applies before the operation begins?')
-case['provenance']['review'] = dict(case['provenance']['review'], reviewedAt='2026-11-10', guidelines=[
+case['provenance']['review'] = dict(case['provenance']['review'], reviewedAt='2026-11-20', guidelines=[
     *case['provenance']['review']['guidelines'], 'Tokyo Guidelines 2018 (diagnostic criteria of acute cholecystitis)',
     'ASA Physical Status Classification System (approved examples)'])
+
+# 2.6.0: ClinicalCraft's content standard (its docs/CASE_AUTHORING.md §9.8, the lints `cases validate --strict` applies),
+# met here on the v3 base, the base file itself staying as it was. No fact, objective, score or reference step changes.
+#
+# 1. What the learner reads from the patient is in character: the patient says in his own words what the report records,
+#    and what it does not record he cannot say ("I'm not sure, doctor"), as the re-authored CMCR cases answer — never by
+#    naming the report, and never with an invented finding. Record-facing text (results, examNotRecorded, the debrief)
+#    still names the report. (The source: no family history of situs inversus found; COPD and a previous cerebral
+#    infarction, dates not given; nothing on allergies, medicines, operations, fasting, weight, smoking, alcohol, the
+#    pain's score, vomiting, jaundice, function, other illnesses in the family or his expectations.) No answer about what
+#    is not recorded implies a finding: he is not sure whether he uses an inhaler or takes a regular medicine, never which.
+NOT_SURE = L('这个我说不上来，医生。', "I'm not sure, doctor.")
+IN_CHARACTER = {
+    'pmh': L('我有慢阻肺，以前还得过脑梗。具体是哪年得的，我说不准，医生。', "I have COPD, and I had a stroke before. Exactly when — I'm not sure, doctor."),
+    # the one recorded family fact, named (asked about the condition: its keywords below); no bare "no" to other questions
+    'family': L('家里没发现谁内脏是反着长的。家里人别的病，我说不上来，医生。',
+                "Nobody in my family has been found with their organs the other way round. Anything else in the family — I'm not sure, doctor."),
+    'allergies': L('对药过不过敏，我说不上来，医生。', "Whether I'm allergic to any medicine — I'm not sure, doctor."),
+    'medications': L('平时吃不吃药，我说不上来，医生。', "Whether I take anything regularly — I'm not sure, doctor."),
+    'psh': L('以前做没做过手术，我说不上来，医生。', "Operations before — I'm not sure, doctor."),
+    'fasting': L('上一顿是什么时候吃的，我说不上来，医生。', "When I last ate — I couldn't tell you, doctor."),
+    'weight': L('现在多重，我说不上来，医生。', "My weight now — I'm not sure, doctor."),
+    'smoking': L('抽烟的事，我说不上来，医生。', "Smoking — I'm not sure, doctor."),
+    'alcohol': L('喝酒的事，我说不上来，医生。', "Drinking — I'm not sure, doctor."),
+    'pain-score': L('疼到几分，我说不上来，医生。', "How bad out of ten — I can't really say, doctor."),
+    'vomiting': L('恶心、吐没吐过，我说不上来，医生。', "Feeling sick or being sick — I'm not sure, doctor."),
+    'jaundice': L('眼睛、皮肤黄没黄，我说不上来，医生。', "Whether my eyes or skin have gone yellow — I'm not sure, doctor."),
+    'functional': L('平时活动、自己照顾自己怎么样，我说不上来，医生。', "How I get about day to day — I'm not sure, doctor."),
+    'expectations': L('最希望你们帮什么，我一下子说不上来，医生。', "What I'm hoping for — I can't really say, doctor."),
+}
+for x in case['history']:
+    if x['id'] in IN_CHARACTER:
+        x['answer'] = IN_CHARACTER[x['id']]
+# Other illnesses in the family are not recorded: an item of their own (as ClinicalCraft's cmcr-1068530 keeps `family`
+# and `family-other` apart), so that a question about gallstones or heart disease in the family is never answered with
+# the one recorded family fact, and never with a "no".
+case['history'].insert([h['id'] for h in case['history']].index('family') + 1, dict(
+    id='family-other', topic='family', question=L('家里人有什么病吗？', 'Does any illness run in your family?'),
+    answer=L('家里人得过什么病，我说不上来，医生。', "Illnesses in my family — I'm not sure, doctor."),
+    keywords={'zh-CN': ['家里人有什么病吗'], 'en': ['Does any illness run in your family']},
+    disclosure='unknown', required=False, source=UNKNOWN))
+case['patient']['persona'].update(
+    personality=L('84岁，上腹痛、发热十多天，住院中；配合，回答简短。知道的照实说，不知道的就说说不上来，从不猜测。',
+                  'An 84-year-old man in hospital with upper abdominal pain and fever for more than ten days; cooperative and brief. '
+                  'What he knows he says plainly; what he does not know he says he cannot tell, and he never guesses.'),
+    speechStyle=L('简短的日常口语，不用医学术语，只说医生告诉过他的病名（慢阻肺、脑梗）。',
+                  'Brief everyday speech without medical terms beyond the names his doctors have used (COPD, stroke).'),
+    fallbackUnknown=NOT_SURE)
+
+# 2. Test utterances are paraphrases a learner would type, none an item's keyword or canonical question, each checked
+#    against ClinicalCraft's matcher (`cases verify`). The v3 base also made each of its paraphrases a keyword: they stay
+#    keywords, and the corpus gets new paraphrases. Each base item gets the distinctive short phrases learners use
+#    (CASE_AUTHORING §7: 3–4-character Chinese phrases; whole English words), so these questions are understood at all —
+#    the recorded facts' own short questions too (a fever, the pain, where it hurts: the presenting complaint), so that
+#    the patient never says he is not sure of what he has told; and look-alike questions are kept apart by
+#    `excludeKeywords` (CASE_AUTHORING §3: a medicines question that names an allergy, a family question that names an
+#    illness), each checked with a guard utterance below.
+LEARNER_PHRASES = {
+    'presentation': (['哪里不舒服', '发烧', '发热', '肚子疼', '腹痛', '上腹痛', '哪里疼', '开始疼', '还疼', '多久了'],
+                     ['fever', 'temperature', 'tummy pain', 'belly pain', 'stomach pain', 'abdominal pain', 'tummy ache', 'stomach ache',
+                      'wheredoesithurt', 'whereisthepain', 'whendiditstart', 'pain start', 'pain begin', 'tellmeaboutthepain', 'stillhurt',
+                      'bringsyouin', 'broughtyouin', 'whatswrong', 'goingon']),
+    'pmh': (['得过什么病', '以前有什么病', '有什么病', '慢性病', '基础病', '病史'], ['health problems', 'medical problems']),
+    # the condition, asked about in the family (its own words, or the report's lay term 镜面人)
+    'family': (['镜面人', '内脏反', '反着长', '反位', '先天'], ['situs inversus', 'organs reversed', 'reversed organs', 'mirror image', 'other way round', 'opposite side']),
+    'family-other': (['家族史', '家族', '家里人', '家人', '父母', '爸妈', '兄弟姐妹', '亲戚', '遗传'],
+                     ['family history', 'family', 'relatives', 'parents', 'siblings', 'hereditary', 'inherited']),
+    'allergies': (['过敏', '过敏史'], ['allergic', 'allergy', 'allergies']),
+    'medications': (['在吃什么药'], []),
+    'psh': (['开过刀', '动过手术'], []),
+    'fasting': (['上一顿', '吃过东西', '早饭', '午饭', '晚饭'], ['eaten', 'last meal', 'nil by mouth']),
+    'weight': (['体重', '多重'], ['weigh']),
+    'smoking': (['抽烟', '吸烟'], []),
+    'alcohol': (['喝酒'], []),
+    'pain-score': (['疼几分', '疼痛评分'], []),
+    'vomiting': (['恶心', '呕吐', '吐过', '想吐'], ['nausea', 'throwingup']),
+    'jaundice': (['发黄', '黄疸'], []),
+    'functional': (['自理', '照顾自己'], ['independent']),
+    'expectations': (['期望'], ['expectations']),
+}
+FAMILY_WORDS = (['家族', '家里', '家人', '父母', '爸妈', '亲戚'], ['family', 'relatives', 'parents'])
+LOOK_ALIKES = {
+    'presentation': ([*FAMILY_WORDS[0], '药', '几分', '评分', '吃饭', '饭后', '吃东西', '吃过东西', '油腻', '以前', '禁食', '没吃', '抽烟', '吸烟',
+                      '喝酒', '慢阻肺', '脑梗'],
+                     [*FAMILY_WORDS[1], 'out of ten', 'score', 'meal', 'fatty', 'eating', 'took', 'take anything', 'antibiotic', 'paracetamol']),
+    'pmh': ([*FAMILY_WORDS[0], '过敏'], [*FAMILY_WORDS[1], 'allerg']),
+    'family': (['自己', '您是不是', '你是不是'], ['your organs']),
+    'family-other': (['镜面', '反位', '内脏反', '反着', '先天', '知道', '来看', '来了', '陪', '在哪', '电话', '担心'],
+                     ['situs', 'reversed', 'mirror', 'other way round', 'opposite side', 'here today', 'visit', 'phone', 'worr']),
+    'medications': (['过敏', '入院前', '医院之前', '来之前', '退烧', '发烧', '慢阻肺', '脑梗'], ['allerg', 'fever', 'before you came', 'before coming']),
+    'fasting': (['疼', '痛'], ['pain', 'hurt']),
+}
+for x in case['history']:
+    zh, en = LEARNER_PHRASES.get(x['id'], ([], []))
+    x['keywords']['zh-CN'] += zh
+    x['keywords']['en'] += en
+    if x['id'] in LOOK_ALIKES:
+        x['excludeKeywords'] = {'zh-CN': LOOK_ALIKES[x['id']][0], 'en': LOOK_ALIKES[x['id']][1]}
+LEARNER_PARAPHRASES = {
+    'presentation': ('这次哪里不舒服，有几天了？', 'How long have you had the tummy pain and the fever?'),
+    'pmh': ('您以前得过什么病？', 'Do you have any ongoing medical conditions?'),
+    'family': ('这种先天情况，家里人也有吗？', 'Does anyone else in your family have their organs on the opposite side?'),
+    'family-other': ('家里人有没有得过什么大病？', 'Is there any family history of illness?'),
+    'allergies': ('您有药物过敏史吗？', 'Have you ever had an allergic reaction to a drug?'),
+    'medications': ('您平时在吃什么药？', 'Are you taking any regular medication?'),
+    'psh': ('您以前开过刀吗？', 'Have you ever had an operation before?'),
+    'fasting': ('您上一顿饭是什么时候吃的？', 'What time did you last have something to eat?'),
+    'weight': ('您现在大概多重？', 'How much do you weigh these days?'),
+    'smoking': ('有没有抽烟的习惯？', 'Are you a smoker?'),
+    'alcohol': ('您平常喝酒吗？一次喝多少？', 'How much alcohol do you drink in a week?'),
+    'pain-score': ('0到10分的话，现在疼几分？', 'On a scale of zero to ten, how bad is the pain?'),
+    'vomiting': ('这几天有没有恶心或者吐？', 'Have you been feeling sick or throwing up?'),
+    'jaundice': ('最近眼白有没有发黄？', 'Have you noticed any yellowing of your skin or eyes?'),
+    'functional': ('平时生活能自理吗？', 'Are you independent at home, or does someone help you?'),
+    'expectations': ('您对这次住院有什么期望？', 'What are your expectations for this admission?'),
+}
+case['extensions']['testUtterances'] = [
+    *[dict(text=text, locale=locale, expect=[x['id']]) for x in case['history'] if x['id'] in LEARNER_PARAPHRASES
+      for locale, text in zip(['zh-CN', 'en'], LEARNER_PARAPHRASES[x['id']])],
+    *[u for u in case['extensions']['testUtterances'] if not u['expect']],  # the two that must select nothing (the weather)
+]
+
+# 3. No hidden gate: "planning" asked for the allergies, which the source does not record — a question without an answer.
+#    The same lesson (plan knowing what is missing, never filling it in) is gated on recorded evidence: the laboratory
+#    record, which says what it leaves out (no values, units, ranges or times).
+planning = next(x for x in case['decisions'] if x['id'] == 'planning')
+planning['requires'] = base.ALL({'decided': 'anatomy'}, {'asked': 'pmh'}, {'read': 'laboratory-record'})
+planning['need'] = L('先了解既往病史、确定影像中的脏器位置，并查阅化验记录。',
+                     'Take the medical history, settle the organ positions from the imaging and read the laboratory record first.')
+
+# 4. No length cue: a single-best decision's key is the uniquely longest option in at most one decision per language
+#    (the diagnosis keeps it). Each key says the same in fewer words where it was long, its detail in its feedback; each
+#    distractor gives the reason a learner would choose it, from what the decision's prerequisites show, and its feedback
+#    answers that reason. Correct flags and meanings are unchanged. Nor is the form a cue: no key keeps the semicolon
+#    that only the keys had, and a colon is in keys and distractors alike.
+def reword(decision_id, option_id, text, feedback=None):
+    o = next(y for y in next(x for x in case['decisions'] if x['id'] == decision_id)['options'] if y['id'] == option_id)
+    o['text'] = L(*text)
+    if feedback:
+        o['feedback'] = L(*feedback)
+
+
+reword('anatomy', 'mirror', ('肝胆记在患者左侧、胃脾记在右侧，并明确记录解剖反位。',
+                             "Record the liver and gallbladder on the patient's left and the stomach and spleen on the right, and document the inversion."))
+reword('anatomy', 'usual', ('CT图像上患者的右侧显示在左边，报告的“左侧”应是患者右侧：照常记录肝胆在右侧。',
+                            "CT shows the patient's right on the left of the image, so the report's left is his right: record the usual right-sided liver and gallbladder."),
+       ('报告里的左右就是患者自己的左右；读片的显示方向只决定图像怎么摆，不会把报告记载的侧别反过来——冠状位CT的心尖同样指向右侧。照常记录等于忽略了本例已经提供的影像证据。',
+        "A report's left and right are the patient's own: the display convention decides how an image is laid out, never the side a report records — the coronal CT has the apex pointing right too. Recording the usual sides disregards the supplied imaging evidence."))
+reword('anatomy', 'unknown', ('没有原始DICOM可以核实，位置就一律记为未知。', 'No original DICOM images are supplied to check them against, so record every position as unknown.'),
+       ('没有原始图像，CT报告仍是本例的影像证据：报告明确记录的左右位置应准确记录；未知只用于未记载的事项。',
+        "Without the original images the CT report is still this case's imaging evidence: laterality it records explicitly is known; reserve unknown for unrecorded facts."))
+reword('planning', 'individualised', ('提示高龄、合并症和反位，由团队个体化确定站位与布孔，并核实缺失资料。',
+                                      'Flag age, comorbidities and inversion, let the team individualise stance and ports, and verify missing information.'),
+       ('正确。站位与布孔由团队结合影像和术者经验确定；报告的讨论承认站位与布孔并无唯一模式，作者采用的布孔方式不是唯一标准。',
+        "Correct. The team sets stance and ports from the imaging and the surgeon's experience; the report's discussion accepts more than one positioning and port approach, and its particular choice is not the sole accepted standard."))
+reword('planning', 'fixed', ('镜像解剖在每个反位患者身上都一样：对所有反位患者强制采用同一套镜像站位和布孔方案。',
+                             'Mirror-image anatomy is the same mirror in every patient: require one fixed mirrored stance and port layout for all patients with inversion.'),
+       ('器官是镜像的，但术者的惯用手和经验、炎症与粘连程度因人而异；报告讨论也承认布孔并无固定模式。把一种做法定为所有患者的规则，超出了证据。',
+        "The organs are mirrored, but the surgeon's handedness and experience and the degree of inflammation and adhesion differ; the report's discussion accepts no fixed port pattern. Making one layout a rule for every patient exceeds the evidence."))
+reword('planning', 'assume', ('过敏和用药都没人报告有问题，未记录的就按“无”填写。',
+                              'Nobody has reported a problem with allergies or medicines, so fill the unrecorded ones in as none.'),
+       ('没有记录不等于没有：没人记录的过敏和用药是未知，要另行核实，不能补成“无”。',
+        'Not recorded is not "none": allergies and medicines nobody has recorded are unknown, to be verified, never filled in as absent.'))
+reword('safety', 'blind', ('把左右换成镜像之后，解剖就和教科书一样了：按通常的位置和外观直接处理胆囊管、胆囊动脉等管状结构。',
+                           "Once the sides are mirrored the anatomy is the textbook's: act on the tubular structures by their usual position and appearance."),
+       ('左右换成镜像之后，解剖也不会就和教科书一样：变异和炎症在镜像解剖里同样存在，管状结构要逐一游离辨认，建立关键安全视野后才能夹闭或离断。位置和外观，镜像与否，都代替不了解剖辨认。',
+        "Mirroring the sides does not make the anatomy the textbook's: variants and inflammation occur in mirror-image anatomy too, so each tubular structure is freed and identified, with a critical view of safety, before anything is clipped or divided. Position and appearance, mirrored or not, are no identification."))
+reword('safety', 'verify', ('核对患者、拟行操作和解剖侧别，不因镜像经验而省略结构辨认，不确定时暂停并寻求协助。',
+                            'Confirm patient, planned procedure and anatomical laterality, identify structures, and pause for help when uncertain.'))
+reword('safety', 'clearance', ('血常规、生化和凝血概述均正常，据此认定麻醉风险评估已经全部完成。',
+                               'His blood count, biochemistry and coagulation are summarised as normal, so count that as anaesthetic clearance.'),
+       ('化验概述正常只是一项资料：完整的麻醉评估、禁食、气道和用药资料都没有记录，84岁、慢阻肺、既往脑梗死带来的风险仍需评估。',
+        'A normal laboratory summary is one item: a full anaesthetic assessment, fasting, airway and medication record are not supplied, and the risks of 84 years, COPD and a previous stroke still need assessing.'))
+reword('outcome', 'bounded', ('一例患者，出院后1个月复查时恢复良好：不能据此推断长期结局或普遍成功率。',
+                              'One case, well a month after discharge: long-term outcome and population success rates cannot be inferred from it.'))
+reword('outcome', 'guarantee', ('即使84岁、合并慢阻肺和脑梗死，他也恢复良好：这份报告和模拟器证明同类患者手术都能成功。',
+                                'Even at 84, with COPD and a previous stroke, he recovered well: this report and the simulator prove surgery succeeds in all similar patients.'),
+       ('一例的良好结局和一次脚本模拟都证明不了普遍疗效：没有对照，随访只有1个月，模拟也不预测真实患者的结局。',
+        'One good outcome and a scripted simulation prove no general efficacy: there is no comparison, follow-up is one month, and the simulation does not predict real patients.'))
 
 # the swab count (in-world: kept by item identity, docs/TEAM.md §4.3): open while a swab is missing or one is not in the
 # count, until it is reconciled or — escalated — a clear RF scan excludes a retained swab. No record (text mode): not open.
@@ -103,26 +283,28 @@ case['phases'] = [
 ]
 
 # ------------------------------------------------------------------ history: perioperative risk (unrecorded → unknown)
+# answered in character (2.6.0): what the source records he says himself; what it does not, he is not sure of
 def hx(id, topic, q_zh, q_en, a_zh, a_en, kw_zh, kw_en, required=False):
     return dict(id=id, topic=topic, question=L(q_zh, q_en), answer=L(a_zh, a_en),
                 keywords={'zh-CN': kw_zh, 'en': kw_en}, disclosure='unknown', required=required, source=UNKNOWN)
 
 case['history'] += [
     hx('antithrombotic', 'medications', '脑梗死后在吃阿司匹林、氯吡格雷或抗凝药吗？', 'Since the stroke, do you take aspirin, clopidogrel or a blood thinner?',
-       '这份病例没有记录用药，包括抗血小板或抗凝药，不能替我补写。', 'The case does not record medicines, including antiplatelets or anticoagulants; please do not fill it in.',
+       '阿司匹林、抗凝药这些吃没吃，我说不上来，医生。', "Aspirin or a blood thinner — I'm not sure, doctor.",
        ['阿司匹林', '氯吡格雷', '抗凝药', '抗血小板', '吃的抗栓药'], ['aspirin', 'clopidogrel', 'bloodthinner', 'anticoagulant', 'antiplatelet'], required=True),
     hx('copd-status', 'pmh', '慢阻肺平时喘得厉害吗？用吸入药吗？最近有没有加重？', 'How is the COPD — breathless day to day, inhalers, any recent flare-ups?',
-       '原报告只写了有慢阻肺病史，没有记录症状、吸入药、加重或肺功能。', 'The source records only a history of COPD — no symptoms, inhalers, exacerbations or lung function.',
+       '慢阻肺我是有。平时喘不喘、用不用吸入药、最近有没有加重，我说不上来，医生。',
+       "I do have COPD. Whether I get breathless, whether I use an inhaler, whether it has flared up lately — I'm not sure, doctor.",
        ['慢阻肺平时', '吸入药', '喘得厉害', '慢阻肺加重', '肺功能'], ['inhaler', 'copdflare', 'breathlessdaytoday', 'lungfunction', 'copdcontrol'], required=True),
     hx('stroke-deficit', 'pmh', '脑梗死后留下手脚无力、说话或吞咽问题了吗？', 'Did the stroke leave weakness, speech or swallowing problems?',
-       '原报告只写了既往脑梗死，没有记录后遗症、时间或吞咽情况。', 'The source records only a previous cerebral infarction — not its date, residual deficits or swallowing.',
+       '以前是得过脑梗。留没留下什么毛病，我说不上来，医生。', "I did have a stroke. Whether it left me with anything — I'm not sure, doctor.",
        ['脑梗后遗症', '手脚无力', '吞咽', '说话不清', '脑梗死后'], ['strokeleftweakness', 'swallowing', 'residualdeficit', 'speechproblems', 'aftertheastroke']),
     # 2.3.0: what an audited run turned from a teaching "what if" into history — the source records none of it
     hx('prior-treatment', 'medications', '来医院之前吃过退烧药或抗生素吗？', 'Before you came in, did you take anything for the fever — paracetamol or antibiotics?',
-       '原报告没有记录入院前的用药，包括退热药或抗生素；也没有家属陈述的记录。', 'The source records no treatment before admission — no antipyretic, no antibiotic — and no account from the family.',
+       '来医院之前吃没吃过退烧药、消炎药，我说不上来，医生。', "Whether I took anything for the fever before I came in — I'm not sure, doctor.",
        ['退烧药', '抗生素', '入院前用药', '来之前吃药', '消炎药'], ['antipyretic', 'antibiotic', 'paracetamolbefore', 'treatmentbeforeadmission', 'tookforthefever']),
     hx('pain-meals', 'pain', '肚子疼跟吃饭有关系吗？吃油腻的东西会更疼吗？', 'Is the pain related to meals — worse after fatty food?',
-       '原报告只写了上腹痛，没有记录疼痛与进食的关系。', 'The source records upper abdominal pain only; it does not say whether the pain is related to meals.',
+       '肚子是疼。跟吃饭有没有关系，我说不上来，医生。', "My upper belly does hurt. Whether it's to do with meals — I'm not sure, doctor.",
        ['吃饭', '进食后', '油腻', '饭后疼', '餐后'], ['aftermeals', 'fattyfood', 'aftereating', 'postprandial', 'relatedtomeals']),
 ]
 # a medicine stopped is a medicine recorded: neither is in the source
@@ -138,6 +320,48 @@ paraphrases = {
 }
 for item_id, (zh, en) in paraphrases.items():
     case['extensions']['testUtterances'] += [dict(text=zh, locale='zh-CN', expect=[item_id]), dict(text=en, locale='en', expect=[item_id])]
+
+# 2.6.0: the recorded comorbidities' own short questions ("Do you have COPD?", "以前得过脑梗吗？") reach the items whose
+# answers begin with them, in both languages; look-alikes kept apart as above (a family question, a medicine question)
+V4_PHRASES = {
+    'copd-status': (['慢阻肺', '肺不好'], ['copd', 'lungproblems', 'breathingproblems']),
+    'stroke-deficit': (['脑梗', '中风'], ['stroke']),
+    'pain-meals': (['吃东西以后', '吃了东西', '吃东西会疼', '吃完饭'], ['afteryoueat']),
+    'prior-treatment': (['之前吃过什么药'], ['forthefever']),
+}
+V4_LOOK_ALIKES = {
+    'copd-status': FAMILY_WORDS,
+    'stroke-deficit': ([*FAMILY_WORDS[0], '药'], [*FAMILY_WORDS[1], 'medic', 'tablet', 'pill', 'aspirin', 'thinner']),
+}
+for x in case['history']:
+    zh, en = V4_PHRASES.get(x['id'], ([], []))
+    x['keywords']['zh-CN'] += zh
+    x['keywords']['en'] += en
+    if x['id'] in V4_LOOK_ALIKES:
+        x['excludeKeywords'] = {'zh-CN': V4_LOOK_ALIKES[x['id']][0], 'en': V4_LOOK_ALIKES[x['id']][1]}
+# guards: questions a learner types that a short keyword could send to the wrong item (or, chit-chat, to any item) —
+# `cases verify` checks each selects what it should
+GUARDS = [
+    ('家里人也有胆结石吗？', 'zh-CN', ['family-other']), ('Any family history of gallstones?', 'en', ['family-other']),
+    ('家里人得过什么病？', 'zh-CN', ['family-other']), ('Has anyone in your family had heart disease?', 'en', ['family-other']),
+    ('您父母以前有什么病？', 'zh-CN', ['family-other']), ('家族里有人得过什么病吗？', 'zh-CN', ['family-other']),
+    ('家里有没有人也是镜面人？', 'zh-CN', ['family']),
+    ('您知道自己内脏是反的吗？', 'zh-CN', []), ('Do you know your organs are on the opposite side?', 'en', []),
+    ('家里人也知道吗？', 'zh-CN', []), ('家里人今天来看您了吗？', 'zh-CN', []),
+    ('有没有发烧？', 'zh-CN', ['presentation']), ('Have you had a fever?', 'en', ['presentation']),
+    ('肚子疼吗？', 'zh-CN', ['presentation']), ('When did your pain start?', 'en', ['presentation']),
+    ('您有慢阻肺吗？', 'zh-CN', ['copd-status']), ('Do you have COPD?', 'en', ['copd-status']),
+    ('以前得过脑梗吗？', 'zh-CN', ['stroke-deficit']), ('Have you ever had a stroke?', 'en', ['stroke-deficit']),
+    ('慢阻肺平时吃什么药？', 'zh-CN', ['copd-status']),
+    ('来医院之前吃过什么药吗？', 'zh-CN', ['prior-treatment']), ('入院前吃过什么药？', 'zh-CN', ['prior-treatment']),
+    ('吃了什么药退烧？', 'zh-CN', ['prior-treatment']),
+    ('Did you take anything for the fever before you came in?', 'en', ['prior-treatment']),
+    ('对什么药过敏吗？', 'zh-CN', ['allergies']), ('您吃什么药过敏吗？', 'zh-CN', ['allergies']), ('有没有对什么药过敏？', 'zh-CN', ['allergies']),
+    ('Are you allergic to penicillin?', 'en', ['allergies']),
+    ('吃过东西以后肚子会更疼吗？', 'zh-CN', ['pain-meals']), ('吃过东西会疼吗？', 'zh-CN', ['pain-meals']), ('今天吃过东西吗？', 'zh-CN', ['fasting']),
+    ('肚子疼几分？', 'zh-CN', ['pain-score']),
+]
+case['extensions']['testUtterances'] += [dict(text=text, locale=locale, expect=expect) for text, locale, expect in GUARDS]
 
 # ------------------------------------------------------------------ records the source does not contain
 def missing_record(id, zh, en, why_zh, why_en, phase='preop'):
@@ -238,7 +462,7 @@ case['decisions'].append(dict(
 # the v3 safety decision is unlocked by planning and laboratory review (unchanged); v3 anatomy/planning stay
 
 # ------------------------------------------------------------------ interventions: checklist, anaesthesia, recovery
-def iv(id, kind, zh, en, resp_zh, resp_en, risk='none', indicated=None, contra=None, harm=None, phases=None, checklist=False):
+def iv(id, kind, zh, en, resp_zh, resp_en, risk='none', indicated=None, contra=None, harm=None, phases=None, checklist=False, critical=None):
     out = dict(id=id, name=L(zh, en), kind=kind, requires=[], risk=risk, maxDoses=1, response=L(resp_zh, resp_en))
     if checklist:
         # a WHO checklist step: an out-of-order attempt is logged, applies nothing and uses none of its single dose
@@ -248,6 +472,10 @@ def iv(id, kind, zh, en, resp_zh, resp_en, risk='none', indicated=None, contra=N
     if contra:
         out['contraindicatedWhen'] = contra
         out['harm'] = L(*harm)
+    if critical is not None:
+        # given while contraindicated: a critical safety failure in the safety outcome (ClinicalCraft CASE_AUTHORING §6);
+        # the score is unchanged
+        out['critical'] = critical
     return out
 
 # The WHO Sign In is the team's check, never a side effect of a task (2.3.0): attaching the monitor is one task
@@ -274,7 +502,9 @@ case['interventions'] = [x for x in case['interventions'] if x['id'] != 'open-hi
        '充分预充氧（以呼气末氧浓度判断，而非呼末二氧化碳）；先给镇静催眠药使患者意识消失，再给肌松药，绝不在没有足够催眠的情况下肌松；插管后以持续的呼末二氧化碳波形确认导管位置，机械通气。（教学步骤：不涉及具体药物与剂量。）',
        'Preoxygenated (judged by end-tidal oxygen, not end-tidal CO₂); the hypnotic first, to unconsciousness, then the neuromuscular blocker — never paralysis without adequate hypnosis; tube position confirmed by sustained capnography; ventilated. (Teaching step: no drug or dose is modelled.)',
        risk='high', indicated={'intervened': 'sign-in', 'valid': True}, contra={'not': {'intervened': 'sign-in', 'valid': True}},
-       harm=('未完成麻醉前核查就诱导：过敏、气道和部位风险未经团队确认。', 'Induction before the Sign In: allergy, airway and site risks were not confirmed by the team.')),
+       harm=('未完成麻醉前核查就诱导：过敏、气道和部位风险未经团队确认。', 'Induction before the Sign In: allergy, airway and site risks were not confirmed by the team.'),
+       # 2.6.0: before a valid Sign In it is a critical safety failure — as the gate `induction-before-sign-in` already says
+       critical=True),
     iv('time-out', 'consult', 'WHO 切皮前暂停核查（Time Out）', 'WHO Time Out before incision',
        '团队成员互报姓名与角色；团队确认：患者、手术为腹腔镜胆囊切除、病变在患者左侧（影像方位标记与皮肤标记均以患者自身左侧核对）；术者讲解预计关键步骤（镜像解剖、关键安全视野后才夹闭）；麻醉医生说明患者的特殊问题，护士确认灭菌合格、设备无问题；预防性抗菌药已在切皮前60分钟内给予（或经确认不适用），必要的影像已展示；如解剖不清将暂停、求助或改变术式。',
        'Team members introduce themselves by name and role. The team confirms the patient, a laparoscopic cholecystectomy and the pathology on the patient\'s left (image orientation marker and skin marking both checked against the patient\'s own left); the surgeon states the critical steps (mirror-image anatomy, nothing clipped before the critical view of safety); the anaesthetist states the patient-specific concerns and the nurses confirm sterility and equipment; antibiotic prophylaxis has been given within the last 60 minutes (or is confirmed not applicable) and the essential imaging is displayed; if the anatomy is unclear the team will stop, call for help or change approach.',
@@ -619,6 +849,12 @@ VARIANT_IDS = [v['id'] for v in case['procedure']['variants']]
 # right colleague and checks the result with her own eyes; the scrub nurse reads a request back, finds the
 # instrument, brings it and hands it over. A scenario sets up only the conditions (a need, a colleague on a break,
 # an instrument somewhere else) and never the steps; it is chosen at start (`start {team}`) and hidden from the team.
+# 2.7.0, the places (ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.2): the team is the reported two-surgeon
+# line-up — the surgeon and one assistant, Dr Mori (his duty `assist` makes him the first assistant, who also holds the
+# camera while no second assistant is present) — and the surgeon names a stand-in, Dr Ito, who operates along the
+# reference path while the learner takes another place: the first assistant's, the scrub nurse's, or, with the
+# authored three-surgeon line-up, the second assistant's (Dr Okafor's: the camera). The team works in the operation
+# only, so the join stops at the first step of the operation.
 NEEDLE_HOLDER = dict(id='needle-holder', item='sc-needle-holder', **{'for': 'surgeon'}, name=L('持针器', 'needle holder'))
 case['team'] = dict(
     room='or-7', phases=['operation'], waitRounds=3,
@@ -630,21 +866,27 @@ case['team'] = dict(
     members=[dict(staff='or-7.circulating-nurse', duties=['circulate']),
              dict(staff='or-7.scrub-nurse', duties=['instruments', 'count']),
              dict(staff='or-7.anaesthetist', duties=['anaesthesia']),
-             dict(staff='surgeon', duties=['surgeon'])],
+             dict(staff='or-7-assistant', duties=['assist']),
+             dict(staff='surgeon', duties=['surgeon'], standIn='or-7-surgeon')],
+    # the second assistant joins for one encounter (`start {lineup}`): the camera is then his. The reference pulls port B
+    # (a working port, no assist port on its plan) itself, so on this path nothing is asked of the first assistant then
+    # (ClinicalCraft docs/TEAM.md §4.5, 6.)
+    lineups=[dict(id='three-surgeons', name=L('三名医生：二助扶镜', 'Three surgeons: a second assistant holds the camera'), provenance='authored',
+                  members=[dict(staff='or-7-camera', duties=['assist'], position='second-assistant')])],
     # who takes over the anaesthetic if Dr Tanaka has to leave during the case: the duty consultant anaesthetist
     # (theatre control) comes to the patient first, the hand-over is recorded, then Dr Tanaka goes
     cover=[dict(staff='l1-anaesthetist', duties=['anaesthesia'])],
-    note=L('团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。',
-           'Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps.'),
+    note=L('原病例报告记载术者和一名助手（森医生的岗位）；人员姓名、主刀同事伊藤医生、三名医生配置中的二助奥卡福医生和顶班同事都是编写的教学人员。团队情境是教学材料（编写），不是原病例报告的内容；它们只设定初始条件，不规定步骤。',
+           'The case report describes the operating surgeon and one assistant (Dr Mori\'s place); the names, the stand-in surgeon Dr Ito, the second assistant of the three-surgeon line-up Dr Okafor and the relief colleague are authored teaching staff. Team scenarios are teaching material (authored), not part of the case report; they set initial conditions only, never the steps.'),
     scenarios=[
         dict(id='needle-holder', name=L('术者需要持针器', 'The surgeon needs a needle holder'),
              summary=L('关闭脐部筋膜时术者需要持针器。巡回护士听到后要决定请谁去拿、核对复述，并亲眼确认持针器到了术者手里；洗手护士要找到持针器、拿起、走到术者旁边递交。没有人告诉她们怎么做。',
                        'To close the fascia at the umbilical port the surgeon needs a needle holder. The circulating nurse has to decide whom to ask, check the read-back and see for herself that the surgeon holds it; the scrub nurse has to find it, pick it up, reach the surgeon and hand it over. Nobody tells them how.'),
              provenance='authored', needs=[NEEDLE_HOLDER], expect=dict(delivered=True)),
         dict(id='scrub-on-break', name=L('洗手护士休息，隔壁同事顶班', 'Scrub nurse on a break, a colleague from next door'),
-             summary=L('同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她要先走进7号手术间，再找持针器并递交。',
-                       'The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who has to walk into OR 7, find the needle holder and hand it over.'),
-             provenance='authored', needs=[NEEDLE_HOLDER], absent=['or-7.scrub-nurse'], relief=[dict(staff='or-6.scrub-nurse', duties=['instruments'])], expect=dict(delivered=True)),
+             summary=L('同样需要持针器，但林护士正在休息。巡回护士应改请可以顶班的同事——6号手术间的拉曼护士（电话联系）；她接替洗手护士的工作（器械台和清点），要先走进7号手术间，再找持针器并递交。',
+                       'The same need, but Nurse Lim is on a break. The circulating nurse should turn to the colleague who can relieve — Nurse Rahman from OR 6 (by phone), who takes over the scrub nurse\'s work (the instruments and the count): she has to walk into OR 7, find the needle holder and hand it over.'),
+             provenance='authored', needs=[NEEDLE_HOLDER], absent=['or-7.scrub-nurse'], relief=[dict(staff='or-6.scrub-nurse', duties=['instruments', 'count'])], expect=dict(delivered=True)),
         dict(id='needle-holder-moved', name=L('持针器不在器械台上', 'The needle holder is not on the back table'),
              summary=L('持针器被留在了 Mayo 托盘上，而不是无菌器械台。洗手护士要凭自己看到的找到它，而不是去它通常放的地方。',
                        'The needle holder was left on the Mayo stand, not on the back table. The scrub nurse has to find it by what she sees, not where it is usually kept.'),
@@ -817,6 +1059,54 @@ case['rubric'] += [
     item('r-v-subvesical', 'management', 4, '胆囊床内的胆囊下胆管在剥离完成前已夹闭', 'The subvesical duct in the bed clipped before the dissection was completed',
          {'all': [P(clipped='subvesical-duct', minCount=2), {'not': P(injury='bile-leak')}]},
          scored={'all': [V('subvesical-duct'), {'any': [P(specimen='detached'), P(specimen='bagged'), P(specimen='extracted'), P(divided='subvesical-duct')]}]}),
+]
+
+# places in the team (2.7.0; ClinicalCraft docs/TEAM.md "Places", CASE_AUTHORING §6.2 "Rubric items by place"): in a
+# place only the items that list it are scored, and each credits what that place's member did from the join on — never
+# what the operation reaches (closed, no excessive traction), which the stand-in surgeon reaches alone. Every upper bound
+# is met together with an item the place must earn, so a learner who does nothing in a place meets none of them.
+def seat_item(id, seat, domain, weight, zh, en, met, scored=None):
+    out = item(id, domain, weight, zh, en, met, scored=scored)
+    out['seats'] = [seat]
+    return out
+
+
+def own(steps, seat, gte=1):
+    return P(steps=steps, by=seat, gte=gte)
+
+
+CAMERA = ['aim', 'zoom']
+FA, SA, SN = 'first-assistant', 'second-assistant', 'scrub-nurse'
+# the first assistant holds the camera only while no second assistant works it (the two-surgeon line-up)
+FA_ON_CAMERA = {'not': own(CAMERA, SA)}
+# a swab truly gone (the count escalated: open, or a retained swab excluded by a scan) leaves the scrub nurse no count
+# that can come out correct or reconciled: once they counted, the count item is not scored
+SWAB_GONE = {'count': {'status': ['unresolved', 'excluded'], 'by': SN}}
+case['rubric'] += [
+    # the first assistant (the reported two-surgeon line-up: Dr Mori's place — the camera). The reference pulls port B
+    # itself (a working port: ClinicalCraft docs/TEAM.md §4.5, 6.), so a traction is asked of the first assistant only
+    # after they took port B and let it go — no part of the place to credit; with three surgeons nothing is asked of
+    # them on this path, and nothing in the place is scored
+    seat_item('r-fa-camera', FA, 'management', 3, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
+              own(CAMERA, FA), scored=FA_ON_CAMERA),
+    seat_item('r-fa-camera-kept', FA, 'communication', 2, '一直扶着镜头：术者没有自己去调镜头', 'The camera kept: the surgeon never had to work it',
+              {'all': [own(CAMERA, FA), P(steps=CAMERA, by='operator', lte=0)]}, scored=FA_ON_CAMERA),
+    # the second assistant (the three-surgeon line-up: Dr Okafor's place — the camera)
+    seat_item('r-sa-camera', SA, 'management', 4, '按术者的要求扶镜：镜头对准、推近、拉远', 'The camera worked as the surgeon asked: aimed, closer, wider',
+              own(CAMERA, SA)),
+    seat_item('r-sa-camera-kept', SA, 'communication', 2, '一直扶着镜头：术者没有自己去调镜头', 'The camera kept: the surgeon never had to work it',
+              {'all': [own(CAMERA, SA), P(steps=CAMERA, by='operator', lte=0)]}),
+    seat_item('r-sa-in-view', SA, 'efficiency', 2, '镜头跟着术者的操作：偏离视野的步骤不超过 3 步', 'The camera followed the work: no more than 3 steps off the picture',
+              {'all': [own(CAMERA, SA), P(counter='offView', lte=3)]}),
+    seat_item('r-sa-in-frame', SA, 'safety', 1, '推近时没有在画面外操作', 'No step out of frame in a close view',
+              {'all': [own(CAMERA, SA), {'not': P(unsafe='out-of-frame')}]}),
+    seat_item('r-sa-scope-kept', SA, 'safety', 1, '出血未控制时没有撤出腹腔镜', 'The laparoscope not withdrawn while a bleed was uncontrolled',
+              {'all': [own(CAMERA, SA), {'not': P(unsafe='scope-withdrawn-in-bleeding', by=SA)}]}),
+    # the scrub nurse (Nurse Lim's place): passing and the count — not the extraction
+    seat_item('r-sn-passes', SN, 'management', 5, '按术者的要求递器械', 'Instruments passed as the surgeon asked',
+              own('pass', SN)),
+    seat_item('r-sn-count', SN, 'safety', 5, '亲自清点纱布，清点相符或复点相符', 'The swabs counted by the scrub nurse: correct, or reconciled after a recount',
+              {'count': {'by': SN, 'status': ['correct', 'reconciled']}}, scored={'not': SWAB_GONE}),
 ]
 
 case['safetyGates'] = [
@@ -1029,8 +1319,7 @@ case['extensions'].update(dict(version4=dict(
     renormalisation='Items whose scoredWhen does not hold (a complication that did not occur) count neither as earned nor as possible; the percentage is earned / possible.',
     dataset='dataset/case-126-v3 is kept unchanged as the historical reference and regression baseline.')))
 
-DEST.mkdir(parents=True, exist_ok=True)
-(DEST / 'case.json').write_text(json.dumps(case, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+CASE_TEXT = json.dumps(case, ensure_ascii=False, indent=2) + '\n'
 
 # ------------------------------------------------------------------ evidence ledger (every patient-specific value traced)
 facts = []
@@ -1071,7 +1360,8 @@ ledger = dict(schema='surgerycraft/evidence-ledger@2', caseId=CASE_ID, caseVersi
               sourceArchive='dataset/126_1654623_内脏完全反位腹腔镜胆囊切除术一例.zip', sourcePages=[180, 181],
               categories=dict(**{'published-case': 'Stated in the source report.', 'guideline': 'A guideline or textbook principle (cited in the debrief).',
                                  'synthetic': 'A simulation assumption with no source, labelled in the case.', 'reference': 'Reference anatomy adapted to the case.',
-                                 'unknown': 'Not recorded; the case answers that it is unrecorded.'}),
+                                 'unknown': 'Not recorded: the patient is not sure of it (history); a record or the examination says it is '
+                                            'not supplied, which does not establish normality or absence.'}),
               facts=facts, values=values,
               # the procedure's anatomical variants: counterfactual by construction (the source found no variation)
               counterfactual=[dict(variant=v['id'], provenance='authored', patientSpecific=False, contradictsSource=True,
@@ -1084,5 +1374,14 @@ ledger = dict(schema='surgerycraft/evidence-ledger@2', caseId=CASE_ID, caseVersi
 source_archive = ROOT / ledger['sourceArchive']
 if source_archive.exists():
     ledger['sourceArchiveSha256'] = hashlib.sha256(source_archive.read_bytes()).hexdigest()
-(DEST / 'evidence.json').write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-print(f'wrote {DEST / "case.json"} ({len(case["solution"])} reference steps) and evidence.json')
+OUTPUTS = {DEST / 'case.json': CASE_TEXT, DEST / 'evidence.json': json.dumps(ledger, ensure_ascii=False, indent=2) + '\n'}
+if '--check' in sys.argv[1:]:
+    stale = [str(path.relative_to(ROOT)) for path, text in OUTPUTS.items() if not path.exists() or path.read_text(encoding='utf-8') != text]
+    if stale:
+        sys.exit(f'out of date: {", ".join(stale)} -- run python3 tools/case-gen/build_case_1654623.py')
+    print(f'{CASE_ID} {case["version"]}: case.json and evidence.json up to date ({len(case["solution"])} reference steps)')
+else:
+    DEST.mkdir(parents=True, exist_ok=True)
+    for path, text in OUTPUTS.items():
+        path.write_text(text, encoding='utf-8')
+    print(f'wrote {DEST / "case.json"} ({len(case["solution"])} reference steps) and evidence.json')

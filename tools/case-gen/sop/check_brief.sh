@@ -5,7 +5,7 @@
 #   3. `cases verify` (the reference path completes every objective at 100 %, the utterance corpus);
 #   4. the case in the 3D hospital: `exec --embodied --autopilot` in the IMPF Surgery Hospital — the patient goes from
 #      the pre-operative holding bay to OR 7 and on to the PACU, the WHO board and the count board are worked, and the
-#      run must finish at 100 % with a clear safety verdict.
+#      run must finish at 100 % with a clear safety verdict and the safety outcome passed.
 # Usage: tools/case-gen/sop/check_brief.sh [-C path/to/ClinicalCraft] 061 062 …   (no numbers: every brief)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -39,11 +39,11 @@ try:
 except Exception:
     print("   in-world run: no result —", text[-400:]); sys.exit(1)
 r = d.get("assessment", {}).get("report", {})
-pct = r.get("score", {}).get("percent"); verdict = r.get("safety", {}).get("verdict")
+pct = r.get("score", {}).get("percent"); verdict = r.get("safety", {}).get("verdict"); passed = r.get("safety", {}).get("passed")
 missed = [x["id"] for x in r.get("rubric", []) if x.get("met") is False]
 done = d.get("completed")
-print(f"   in-world run: {pct} %, safety {verdict}, completed {done}" + (f", missed {missed}" if missed else ""))
-sys.exit(0 if d.get("completed") and pct == 100 and verdict in ("clear", None) else 1)
+print(f"   in-world run: {pct} %, safety {verdict}, passed {passed}, completed {done}" + (f", missed {missed}" if missed else ""))
+sys.exit(0 if d.get("completed") and pct == 100 and verdict in ("clear", None) and passed is True else 1)
 '; then fail=1; fi
 done
 exit $fail

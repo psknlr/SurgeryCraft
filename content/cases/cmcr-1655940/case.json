@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1655940",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "心悸伴胸闷半年，加重10天",
     "en": "Palpitations and chest tightness for six months, worse for ten days"
@@ -1567,6 +1567,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1731,6 +1732,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed after 4 hours"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2773,6 +2779,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "左心耳已有血栓：阻断前搬动、挤压心脏可使血栓脱落，造成脑卒中或其他体循环栓塞。安全做法是阻断前尽量不触碰心脏，在主动脉阻断、心脏停搏后经心房切口直视下清除血栓。",
         "en": "There is thrombus in the appendage: handling the heart before the cross-clamp can dislodge it and cause a stroke or other systemic embolism. Leave the heart alone until the aorta is clamped and the heart arrested, then remove the thrombus under direct vision through the atrium."
@@ -2807,6 +2814,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "二尖瓣置换打开了左心：未排气就开放阻断，残留在左房、左室的气体会随心跳射入冠状动脉和脑动脉，造成心肌缺血、心室颤动或脑栓塞。开放前应头低位、膨肺、经主动脉根部和左心引流排气，并用经食管超声确认。",
         "en": "Replacing the mitral valve opened the left heart: release the clamp without de-airing and air left in the atrium and ventricle is ejected into the coronary and cerebral arteries — myocardial ischaemia, ventricular fibrillation, cerebral air embolism. De-air first (head down, lungs inflated, aortic root and left heart vents) and check with TOE."

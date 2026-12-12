@@ -27,12 +27,15 @@ CASES = ROOT / "content" / "cases"
 DOIS = HERE / "dois.json"
 COLLECTION = "surgerycraft-sop"
 # The engine the cases are written for is the ClinicalCraft commit pinned in tools/clinicalcraft.rev (CI checks the pack
-# against it). Fields of later engines are emitted only when the pin has them: `critical` on an intervention and
-# `doseSpec` (a preset dose) came after the pinned commit, so the hazards' safety verdict comes from the case's safety
-# gates (which the pinned engine scores) and the antibiotic's dose is stated in its `dose` text. Turn these on in the
-# change that moves the pin past them.
-ENGINE_HAS_CRITICAL = False
-ENGINE_HAS_DOSE_SPEC = False
+# against it). The pinned engine has both intervention fields, so both are emitted: `critical` — a hazard given while it
+# is contraindicated is a critical safety failure (the safety outcome fails) unless its brief says otherwise; a
+# high-risk operative step is not one unless its brief marks it, nor is a high-risk anaesthetic (their order is scored
+# by r-sop-order and the Sign In gate) — and `doseSpec`, the antibiotic's preset dose, against which the dose an order
+# states is checked. A switch turned off leaves its field out, for an engine that does not know it (before ClinicalCraft
+# a57617c, where an unknown key is an error): the hazards' safety verdict then comes from the case's safety gates alone,
+# and the antibiotic's dose is only stated in its `dose` text.
+ENGINE_HAS_CRITICAL = True
+ENGINE_HAS_DOSE_SPEC = True
 SIMULATED = L("（模拟值）", " (simulated value)")
 UNKNOWN_EXAM = L("该项查体原报告没有记录，不能据此认定正常或不存在。", "This examination is not recorded in the source; that does not make it normal or absent.")
 
@@ -424,9 +427,12 @@ def build(b):
         dose = {"amount": abx["amount"], "unit": abx["unit"], "route": abx.get("route", "IV")}
         if abx.get("upTo"):
             dose["upTo"] = abx["upTo"]
-        # a weight-based dose has no preset for a patient whose weight the report does not record: the order is checked
-        # against the dose text instead (a preset in g would not say the same dose as "30 mg/kg")
-        per_kg = "/kg" in abx["unit"] or any("/kg" in t for t in T(abx["dose"]).values())
+        # a regimen with a dose by weight has no preset for a patient whose weight the report does not record (a preset in
+        # g would not say the same dose as "30 mg/kg"): the dose an order states is then kept as written, unchecked. The
+        # regimen is the dose text before its first semicolon: 090 writes its "vancomycin 15 mg/kg for a β-lactam allergy"
+        # after it, which leaves its cefazolin 2 g a preset; an alternative in parentheses before it (098, 132) is part of
+        # the regimen. BRIEF.md asks for redosing and an alternative for an allergy after the semicolon
+        per_kg = "/kg" in abx["unit"] or any("/kg" in re.split("[;；]", t, maxsplit=1)[0] for t in T(abx["dose"]).values())
         if per_kg and not b["patient"].get("weightKg"):
             dose = None
         I.append(dict(
@@ -860,7 +866,8 @@ def build(b):
     case = {
         "schema": "clinicalcraft/case@1",
         "id": cid,
-        "version": b.get("version", "1.0.0"),
+        # 1.0.1 (2026-12-12): `critical` and `doseSpec` written for the pinned engine; 1.0.0 had neither (docs/SOP.md)
+        "version": b.get("version", "1.0.1"),
         "title": T(b["meta"]["title"]),
         "summary": T(b["meta"]["summary"]),
         "specialty": b["meta"]["specialty"],

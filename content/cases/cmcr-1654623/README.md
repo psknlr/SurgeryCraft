@@ -5,8 +5,8 @@
 | Setting / facility | Operating department, IMPF Surgery Hospital (OR 7) |
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | General surgery / zh-CN + en |
-| Review | AI-assisted editorial review, 2026-11-10 (2.5.1: a clinical-accuracy pass over the authored texts, the source report re-read; 2.4.0: the 2.3.0 interaction audit's repairs). **Not clinician-reviewed.** |
-| Scope | Whole encounter: presentation, records, diagnosis, perioperative risk, WHO checklist, the operation itself, recovery, then review of the reported course |
+| Review | AI-assisted editorial review, 2026-12-11 (2.7.0: places in the care team; 2.6.0, 2026-11-20: ClinicalCraft's content standard, the source report re-read; 2.5.1: a clinical-accuracy pass over the authored texts; 2.4.0: the 2.3.0 interaction audit's repairs). **Not clinician-reviewed.** |
+| Scope | Whole encounter: presentation, records, diagnosis, perioperative risk, WHO checklist, the operation itself, recovery, then review of the reported course; in in-world mode, also a place in the care team during the operation (first assistant, second assistant, scrub nurse) |
 | Source | Dataset item 126; published case report, pp. 180–181 (citation below) |
 
 The 3D anatomy is **case-informed reference anatomy, not a reconstruction from the patient's CT**.
@@ -60,7 +60,7 @@ laboratory tests on day 4, discharge on day 5, well at one month.
 | phase | opens when | what happens |
 |---|---|---|
 | `assessment` | start | history, examination, records; decisions `diagnosis`, `anatomy`, `planning` and `safety` |
-| `preop` | objective `plan` | perioperative history; the unrecorded items answer that they are unrecorded: antithrombotics, COPD status, stroke deficits; records not in the source: ECG, lung function, chest X-ray; decision `risk` |
+| `preop` | objective `plan` | perioperative history; the patient is not sure of what is unrecorded: antithrombotics, COPD status, stroke deficits; records not in the source: ECG, lung function, chest X-ray; decision `risk` |
 | `theatre` | decision `risk` | attach the monitor (its own task; dextrocardia: mirror ECG leads and defibrillator pads); Sign In, valid only after its checks (monitor on, allergies and fasting asked); induction, contraindicated before the Sign In and refused while an anaesthesia hold stands; Time Out, valid only after a valid Sign In and induction |
 | `operation` | the Time Out | the operation (`operate`): ports, pneumoperitoneum, instruments, traction, dissection, identification, safety pause, clips, division, bed dissection, inspection, bag, extraction, closure; or a bail-out; then decision `emergence` (extubation apart from oral intake) |
 | `recovery` | the Sign Out | recovery handover; decision `postop` |
@@ -108,7 +108,7 @@ The safety pause records the operator's claims against what the field shows.
 
 ## Decisions and assessment
 
-There are 8 decisions and 33 rubric items (plus one per anatomical variant), weighted by domain (15/10/15/30/15/10/5). Complication
+There are 8 decisions and 33 rubric items (plus one per anatomical variant, and nine for the places in the team, scored only in their place), weighted by domain (15/10/15/30/15/10/5). Complication
 items are scored only when a complication occurs; the percentage is earned divided by possible.
 Critical items are laterality, verify-before-dividing and the true critical view. Safety gates cap
 the score.
@@ -206,6 +206,30 @@ To teach with it, start the encounter with a team scenario (`start {team}`):
 
 The learner answers as the surgeon on the **Team** panel, or chooses **Observe** to watch.
 
+**Places in the team (2.7.0).** The learner may also join at the operation in a place of the team (`start {seat}`;
+the case card's place picker), while Dr Ito, a surgeon of OR 7, operates along the reference path:
+- **the first assistant** (Dr Mori's place): the camera, with two surgeons as reported. Port B is a working port Dr Ito
+  pulls himself; its traction is asked of the learner only after they took the port and let it go. With three surgeons
+  nothing is asked of this place, and nothing in it is scored;
+- **the second assistant** (Dr Okafor's place, with the three-surgeon line-up `three-surgeons`, authored): the camera,
+  aimed and brought closer for the safety pause, wider after;
+- **the scrub nurse** (Nurse Lim's place; not in `scrub-on-break`): every instrument Dr Ito asks for, the needle holder
+  the circulating nurse asks for, and the count.
+
+Dr Ito asks for each part; the learner reads it back, does it and reports. A request about the camera or the traction
+left unanswered he asks once more, then does it himself ("No — not now."); an instrument he waits for until it is
+passed. Each place is scored on its own items only, which credit what the learner did in it (their camera steps,
+their passes, a count of their own), never what the operation reaches on its own; doing nothing earns none of them.
+With a swab gone from the room (`swab-gone`) the count cannot come out correct or reconciled, so the scrub nurse's
+count item is not scored there once they have counted. A place is refused with an anatomical variant (Dr Ito
+follows the reference path), in clinical mode, and for a member who is away; the demonstration does not run in a
+place.
+
+**Debrief questions in a place:**
+- what did you read back, and when did Dr Ito have to ask twice?
+- where was the camera when he dissected, and why does a close view before the safety pause matter?
+- as the scrub nurse, which instrument did he ask for next, and why is the count yours to say?
+
 **Debrief questions:**
 - when the count was short, what did you say back, and did you hold closure until it was reconciled?
 - who searched where, and why does the circulating nurse search the same places whatever happened?
@@ -226,9 +250,15 @@ The learner answers as the surgeon on the **Team** panel, or chooses **Observe**
 
 ## Matcher notes
 
-38 bilingual utterance fixtures (36 positive, 2 negative). Unrecorded items answer that they are
-not recorded. The generator is `tools/case-gen/build_case_1654623.py` (on top of
-`case_1654623_base.py`, the v3 base); change those and rebuild, never the JSON.
+76 bilingual utterance fixtures (70 positive, 6 negative), each a paraphrase a learner would type — none an item's
+keyword or question (2.6.0); 32 of them guard look-alike questions (an allergy named in a medicines question, an
+illness named in a family question, a pain question about meals, chit-chat about the family). The patient answers in
+character: what the report does not record, he is not sure of ("I'm not sure, doctor"); he never says it is
+unrecorded, and the recorded facts' own short questions (a fever, where it hurts, how long, COPD, the stroke) reach
+the items that state them. The family's recorded fact (no situs inversus found) answers a question about the
+condition; other illnesses in the family are `family-other` (unknown). The generator is
+`tools/case-gen/build_case_1654623.py` (on top of `case_1654623_base.py`, the v3 base); change those and rebuild,
+never the JSON (`--check`, run by `tools/check.sh`, fails on a hand edit).
 
 ## References
 
@@ -244,6 +274,39 @@ not recorded. The generator is `tools/case-gen/build_case_1654623.py` (on top of
 
 ## Changelog
 
+- 2026-12-11, 2.7.0 (places in the care team; ClinicalCraft 0cb3658, the surgical positions branch; facts,
+  objectives, the operating surgeon's 33 items, gates, the reference path, the port plans, the utterance corpus, the
+  team scenarios' expectations and the operative suite unchanged; the tables are in docs/CASE_126.md "2.7.0" and
+  "Places in the team"):
+  - the team is the reported two-surgeon line-up with Dr Mori as a member (the first assistant: the camera); the
+    surgeon names a stand-in, Dr Ito, who operates while the learner holds another place; the
+    authored line-up `three-surgeons` adds Dr Okafor as the second assistant (the camera); the team's note says what
+    the report names and what is authored;
+  - nine rubric items by place, each crediting the place's own part from the join on: two for the first assistant
+    (the camera), five for the second, two for the scrub nurse (the count not scored in `swab-gone`);
+  - in `scrub-on-break` Nurse Rahman takes over the scrub nurse's work — the instruments and the count — so that
+    someone counts in every place;
+  - OR 7 gains Dr Ito and Dr Okafor (the hospital: 49 staff), and the theatre's operations are tagged with the
+    controls of whoever does them (docs/INTERACTIONS.md "Controls").
+- 2026-11-20, 2.6.0 (ClinicalCraft's content standard, `cases validate --strict` with no warning; facts, objectives,
+  scores, gates, the reference path, the port plans, the team scenarios and the operative suite unchanged; the tables
+  are in docs/CASE_126.md "2.6.0"):
+  - no length cue: in four of the five single-best decisions the key is no longer the longest option (it stays so in
+    the diagnosis only), nor does a semicolon mark the keys; each distractor gives the reason a learner would choose
+    it, and its feedback answers it;
+  - the patient speaks in character: what the report records he says himself, what it does not he is not sure of — no
+    answer, no fallback names the report any more, and no fact is added (none implies a finding the report lacks: he
+    is not sure whether he uses an inhaler or takes a regular medicine, never which); the family's one recorded fact
+    is named ("organs the other way round") and answers questions about the condition, other illnesses in the family
+    are a new unknown item `family-other`;
+  - decision `planning` is gated on the laboratory record instead of the allergy question, which the report cannot
+    answer;
+  - the utterance corpus is paraphrases a learner would type, none a keyword; the items get the short phrases
+    learners use — the recorded facts' own questions too (a fever, the pain, COPD, the stroke) — and look-alike
+    questions are kept apart by `excludeKeywords`, with 32 guard utterances (76/76);
+  - the outcome's key says "well a month after discharge" (出院后1个月复查), as the report does; the feedback on acting
+    by mirrored position says nothing is clipped or divided before the critical view of safety;
+  - induction is `critical`: before a valid Sign In it is a critical safety failure in the safety outcome.
 - 2026-11-10, 2.5.1 (a clinical-accuracy pass over the authored texts; scores, gates and the operative suite unchanged;
   the table is in docs/CASE_126.md "2.5.1"):
   - bowel sounds in English: "no high-pitched tinkling (gas-through-fluid) sounds", not a succussion splash;
@@ -303,7 +366,8 @@ tools/check.sh ../ClinicalCraft
 It runs `cases validate --strict`, `cases verify`, `verify_anatomy_1654623.py`,
 `tools/case126.test.ts`, the theatre, acceptance and team tests (`tools/case126-theatre.test.ts`,
 `tools/case126-acceptance.test.ts`, `tools/case126-team.test.ts`), the operative suite (generator up to date; reference and scripted-llm
-agents at 100 %) and the team benchmark (every scenario passes).
+agents at 100 %) and the team benchmark (every scenario passes) — by place too: `tools/case126-seats.test.ts`
+and three `bench team --seat` runs, each at 100 % with the operation closed.
 
 ## 中文摘要
 
@@ -318,5 +382,9 @@ agents at 100 %) and the team benchmark (every scenario passes).
 2.3.0 根据一次 2.1.0 存档的审查做了修订：连接监护仪是单独的任务，不再等于完成麻醉前核查；麻醉前核查要在监护、过敏和禁食都落实后才有效，切皮前暂停核查要在有效的麻醉前核查和诱导之后；上级医师或麻醉医生不同意诱导时会记录“暂缓”及理由，只有本人重新评估并记录后才能解除；新增拔管与经口进食分开决定的决策；术中结果（取出标本、关腹）只按术野计分，清点和气腹机不能代替手术；上级医师、麻醉医生和护士会纠正快速顺序诱导、预充氧判断、拔管前吞咽试验、“把左右再反过来”以及把教学假设当成家属陈述等错误。另有一条从问诊到恢复室交接的端到端验收测试。
 
 2.4.0 根据对 2.3.0 的交互审查做了修订：纱布清点成为按纱布身份逐件核对的唯一记录，清点板、RF 检测棒、离室前核查（Sign Out）、团队和评分都读取同一记录；6 块对 5 块、或用 6 号手术间的纱布凑足 5 块都算清点不符；清点未相符时关闭会被记为“不安全推进”，计入复盘且不会被之后的操作抹去；麻醉前核查需要先明确诊断、制定计划并评估风险；原报告回看只能在术后讨论和离室前核查之后有效打开；诱导后到苏醒前患者不能说话，也不计问诊分；只有患者所在手术间的核查板记录本病例。新增 3 个清点情境。
+
+2.6.0 按 ClinicalCraft 的病例内容标准修订（`cases validate --strict` 无警告），事实、目标、评分、参考路径和手术基准不变：单选题的正确选项不再总是最长的一项，每个干扰项写出学员可能选它的理由，反馈逐一回应；患者按人物身份回答，原报告未记录的事项他说“说不上来”，不再提“原报告”，也不补写任何事实（只说“用不用”“吃不吃”，不暗示他在用吸入药或长期服药）；家族史里唯一有记录的事实（家里没发现内脏反位的人）只回答关于这种情况的提问，家里人的其他疾病单列为未记录的问诊项；发烧、哪里疼、多久了、慢阻肺、脑梗这些问法都能找到他已说过的事实；易混的问法（问用药时提到过敏、问家族时提到具体疾病等）用排除词分开，并有 32 条防误配问句；“术前计划”决策改为在查阅化验记录后开放，不再以无法回答的过敏问题为前提；问句语料改为学员会说的问法；未完成麻醉前核查即诱导记为严重安全失误；结局题的正确项写明“出院后1个月复查时恢复良好”。
+
+2.7.0 新增团队中的岗位（实景模式）：除担任术者外，学员可以在手术阶段加入团队，担任第一助手（森医生的岗位：两名医生时扶镜；B 孔是伊藤医生自己牵引的操作孔，三名医生时这个岗位没有要做的事，也不计分）、洗手护士（林护士的岗位：递器械和清点），或在三名医生的配置（编写）中担任第二助手（奥卡福医生的岗位：扶镜，安全暂停前推近、之后拉远），由主刀同事伊藤医生按参考路径主刀，并请学员完成本岗位的工作；学员复述确认、完成后报告；关于扶镜或牵引的请求没有回应时他再问一次，然后自己去做（“先不用。”），器械则一直等到递过来。每个岗位只计本岗位的评分项（共 9 项），只认学员自己完成的部分，什么都不做的学员得不到这些分；纱布确实丢失（一块纱布找不到）时清点不可能相符，洗手护士清点过后，清点一项就不计分；选择解剖变异、临床模式或该岗位的成员不在场时不提供岗位，担任岗位时不能使用示范接诊。洗手护士休息的情境里，顶班的拉曼护士同时接手器械台和清点。7 号手术间新增伊藤医生和奥卡福医生，全院共 49 名员工；手术间的操作按分工权限进行。
 
 三维解剖不是患者CT重建，术中生命体征为模拟值，本病例尚未经临床专家审核。

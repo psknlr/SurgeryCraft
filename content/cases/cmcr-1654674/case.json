@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654674",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "体检发现肝脏占位5年余，近半年上腹不适",
     "en": "Liver lesions found at a check-up five years ago; upper abdominal discomfort for six months"
@@ -1691,6 +1691,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1857,6 +1858,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；手术超过4小时或失血>1500 mL时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed after 4 hours or more than 1500 mL blood loss"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2859,6 +2865,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "肝静脉开口处于开放状态时，过高的气腹压会把二氧化碳压入循环，引起气体栓塞，同时压迫下腔静脉、减少回心血量。肝断面出血靠肝门阻断、夹闭或缝扎控制，维持Time Out时约定的最低有效气腹压；无法控制时中转开腹。",
         "en": "With hepatic veins open on the cut surface, a high insufflation pressure drives CO₂ into the circulation — gas embolism — and compresses the vena cava, cutting venous return. Bleeding from the cut surface is controlled by hilar clamping, clips or sutures at the lowest working pressure agreed at the Time Out; if it cannot be controlled, convert to open."
@@ -2893,6 +2900,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "不计时的连续入肝血流阻断会延长肝脏缺血，加重术后肝功能损害。阻断开始与松开都要口头报告并记录；单次阻断限时（本例阻断1次、20 min），需要更久时采用间歇阻断，中间恢复灌注。",
         "en": "Continuous, untimed inflow occlusion prolongs liver ischaemia and worsens post-operative liver dysfunction. Clamp on and clamp off are announced and recorded; each period is limited (here, once, for 20 minutes) and longer needs are met by intermittent clamping with reperfusion in between."

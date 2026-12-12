@@ -21,24 +21,84 @@ mechanics:
 
 ## The team · 手术团队
 
-Each OR has its own team at their posts (41 staff in the hospital). The learner operates; the
-team passes, counts and anaesthetises.
+Each OR has its own team at their posts (49 staff in the hospital). The learner operates — or, in a case that offers
+it, takes a place in the team: the first assistant's, the second assistant's or the scrub nurse's (ClinicalCraft
+docs/TEAM.md "Places"; Case 126: [CASE_126.md](CASE_126.md) "Places in the team"), while a surgeon of the room operates
+and the colleague whose place the learner holds stands by. The team passes, counts and anaesthetises.
 
-| OR | scrub nurse · 洗手护士 | circulating nurse · 巡回护士 | anaesthetist · 麻醉医生 |
-|---|---|---|---|
-| OR 1 · hybrid | Nurse Müller | Nurse Pillai | Dr Sato |
-| OR 2 · robotic | Nurse Tan | Nurse Fatimah | Dr Andersen |
-| OR 3 · cardiac & transplant | Nurse Yamamoto | Nurse Laurent | Dr Kumar |
-| OR 4 · arthroplasty & neuro | Nurse Ng | Nurse Rossi | Dr Schmidt |
-| OR 5 · thoracic (thoracoscopy) | Nurse Wong | Nurse O'Connor | Dr Suzuki |
-| OR 6 · general, urology, gynaecology & head-and-neck MIS | Nurse Rahman | Nurse van den Berg | Dr Lee |
-| OR 7 · emergency & obstetric | Nurse Lim | Nurse Aisyah | Dr Tanaka |
-| OR 8 · isolation | Nurse Takahashi | Nurse García | Dr Menon |
-| simulation OR (ground floor) | sim faculty nurse | sim faculty nurse | sim faculty anaesthetist |
+| OR | scrub nurse · 洗手护士 | circulating nurse · 巡回护士 | anaesthetist · 麻醉医生 | surgeons · 手术医生 |
+|---|---|---|---|---|
+| OR 1 · hybrid | Nurse Müller | Nurse Pillai | Dr Sato | — |
+| OR 2 · robotic | Nurse Tan | Nurse Fatimah | Dr Andersen | — |
+| OR 3 · cardiac & transplant | Nurse Yamamoto | Nurse Laurent | Dr Kumar | — |
+| OR 4 · arthroplasty & neuro | Nurse Ng | Nurse Rossi | Dr Schmidt | — |
+| OR 5 · thoracic (thoracoscopy) | Nurse Wong | Nurse O'Connor | Dr Suzuki | Dr Hashimoto (operating surgeon · 主刀), Dr Novak (first assistant · 一助), Dr Mensah (second assistant · 二助) |
+| OR 6 · general, urology, gynaecology & head-and-neck MIS | Nurse Rahman | Nurse van den Berg | Dr Lee | — |
+| OR 7 · emergency & obstetric | Nurse Lim | Nurse Aisyah | Dr Tanaka | Dr Ito (operating surgeon: operates while the learner holds a place), Dr Mori (assistant surgeon: the first assistant), Dr Okafor (second assistant: three surgeons at the table) |
+| OR 8 · isolation | Nurse Takahashi | Nurse García | Dr Menon | — |
+| simulation OR (ground floor) | sim faculty nurse | sim faculty nurse | sim faculty anaesthetist | sim faculty surgeons: operating, first assistant, second assistant |
 
-Talk to them by name (`@Nurse Lim`, or pick them in the conversation). Besides "pass me …" they do
-what ClinicalCraft colleagues do: monitor, ECG, IV access, fetch, give within scope, come, go back,
-show the way, where is ….
+The surgeons who joined with the positions (OR 7's Dr Ito and Dr Okafor, OR 5's and the simulation OR's three) wait
+scrubbed against the west wall (the simulation OR's south wall: the room is turned a quarter), facing the table: off the
+clinical island, out of every doorway, clear of the wall devices the learner works (the WHO board, the records terminal,
+the control panel, the PACS display, the count board, the RF wand, the hand rub) and of the way to them, and a name
+tag's width (1.5 m) from every other post in the room; four sterile bodies — the operating surgeon, both assistants and
+the scrub nurse — find a place of their own within reach of the patient at OR 5's and OR 7's tables
+(tools/navcheck.test.ts).
+
+Talk to them by name (`@Nurse Lim`, or pick them in the conversation) or by position ("first assistant", "一助").
+Besides "pass me …" they do what ClinicalCraft colleagues do: monitor, ECG, IV access, fetch, give within scope, come,
+go back, show the way, where is ….
+
+### Controls · 分工权限
+
+Who may work which part of an operation goes by **controls** (ClinicalCraft docs/TEAM.md §1, core `DEFAULT_CONTROLS`):
+each position holds its own, the learner without a place holds every one, and in a place the place's. A body with no
+position (a ward or recovery nurse, a physician, a porter) holds none.
+
+| position · 岗位 | controls · 分工权限 |
+|---|---|
+| operating surgeon · 主刀医生 | Operate · 主刀操作, Camera · 扶镜, Traction · 牵引显露, Suction · 吸引, Closure · 关闭切口 |
+| first assistant · 第一助手 ("assistant surgeon", Dr Mori's title, is its old name) | Traction · 牵引显露, Suction · 吸引 — and the Camera · 扶镜 as a member of a case's care team in which no second assistant is at the table (Case 126 as reported); outside a case's team, never |
+| second assistant · 第二助手 | Camera · 扶镜, Traction · 牵引显露, Suction · 吸引 |
+| scrub nurse · 洗手护士 | Instrument table · 器械台, Count · 清点 |
+| circulating nurse · 巡回护士 | Count · 清点, Equipment · 设备 |
+| anaesthetist · 麻醉医生 | Anaesthesia · 麻醉 |
+
+An operation tagged with a control is done only by a body that holds it: the world checks the control right after the
+role, before anything else, and refuses the others in both languages, naming who holds it ("Divide the inferior
+pulmonary vein: … is for the operating surgeon: Sim faculty nurse (scrub) is the scrub nurse." /
+"切断下肺静脉：……由主刀医生负责：模拟教学护士（洗手）是洗手护士。"). During the operation the wound is checked only by
+those who hold Traction (ClinicalCraft docs/EMBODIED.md §8.6). The pack's tags:
+
+| control | operations | done by (holds the control) |
+|---|---|---|
+| Operate · 主刀操作 | scalpel: incise; dissecting scissors: dissect; ESU pencil: cut; laparoscopy tower: start insufflation; thoracoport: place; endoscopic dissector: dissect; clip applier: apply a clip; ultrasonic shears: activate; endostapler: fire; specimen bag: retrieve; chest tube: place; the training station's operative steps (camera port, working ports, adhesions, hilum, vein, artery, bronchus, fissure, specimen, nodes, leak test, drain) | the operating surgeon |
+| Camera · 扶镜 | thoracoscope: insert; the training station: scope in and look round | the operating surgeon and the second assistant (a first assistant holds the camera only as a case team's member with no second assistant at the table: no case of the pack gives OR 5 or the simulation OR one) |
+| Traction · 牵引显露 | tissue forceps: grasp; lung forceps: retract | the operating surgeon and the assistants |
+| Closure · 关闭切口 | needle holder: suture; the training station: close | the operating surgeon |
+| Instrument table · 器械台 | needle holder: load the needle; endostapler: load a reload | the scrub nurse |
+| Equipment · 设备 | surgical pendant: return electrode on and checked, enable output, standby, electrode off; laparoscopy and thoracoscopy towers: power on, power off; smoke evacuator: on, off; chest drainage unit: prime, connect | the circulating nurse |
+| Anaesthesia · 麻醉 | lung isolation: place the tube, confirm its position, isolate, re-expand; the training station: isolate the lung, re-expand | the anaesthetist |
+
+Left untagged — open, as before, to every role the operation's `roles` list allows:
+
+| operations | why no control |
+|---|---|
+| count board (every count, a discrepancy, the recount, the next case); RF wand: scan; RFID swabs: pack, retrieve and count | the count's own work, ruled by the count board (who counts, where): the operating surgeon, who holds no Count, may work the board and the wand, and at closure the stand-in surgeon asks the circulating nurse to scan with the wand; no team policy works the board yet |
+| instrument set: check, open aseptically, close the set | the circulating nurse checks and opens sterile packs and holds no Instrument table; the scrub nurse closes the set |
+| laparoscopy and thoracoscopy towers: white balance; laparoscopy tower: stop insufflation | whoever holds the scope, or the circulating nurse at the tower; the gas is stopped by the surgeon or at the surgeon's word |
+| artery forceps: clamp | the surgeon or an assistant clamps a bleeder: no control names it (Traction is not a clamp) |
+| WHO checklist; OR control panel; lateral positioning set (turn, flex the table, check, back supine); the training station: check the position | the whole team's: the checklist is read together, the room is set by whoever opens the theatre, the patient is turned and checked by everyone at the table |
+| chest drainage unit: suction, water seal, dispose | the ward's and the recovery room's work (a ward or recovery nurse holds no control) |
+| finish, discard and reprocess (every instrument); washer-disinfector; steam steriliser; lung isolation cart and training station: reset | after the operation, by whoever used it, and in the CSSD: not theatre operations |
+| contrast injector; lead shield (hybrid OR) | the radiology team's (interventional radiologist, radiographer): no theatre position covers them |
+
+**The authoring rule.** Tag an operation only when everyone who should do it holds the control, and only theatre
+operations (ClinicalCraft docs/CASE_AUTHORING.md §6 "Tag the theatre's equipment with controls with care"); keep the
+role lists. A staff member meant to do a tagged step needs a position that holds the control — a facility `position`
+or a case's team membership. The generators write the tags: `op(control=…)` in tools/content-gen/interactions.py,
+the training station's `step(control=…)` in tools/content-gen/thoracoscopy.py.
 
 ## Instruments and wearables · 器械与穿戴
 
@@ -48,13 +108,13 @@ swabs, gloves and gown at the back, the first instruments along the front edge. 
 
 | item | states | operations (who) | preconditions |
 |---|---|---|---|
-| Safety scalpel · 安全手术刀 | sterile → in use → used → (CSSD) sterile | incise (surgeon), finish, reprocess | **in hand; scrubbed (hand hygiene), gowned and gloved; at the patient; the WHO time-out done (checklist within 7 m); the room in operating mode (control panel within 7 m)** |
-| Needle holder · 持针器 | same | load needle (scrub team), suture (surgeon), finish, reprocess | in hand, scrubbed / gowned / gloved; suture at the patient |
-| Tissue forceps · 组织镊, dissecting scissors · 解剖剪, artery forceps · 止血钳 | same | grasp / dissect / clamp, finish, reprocess | in hand, scrubbed / gowned / gloved, at the patient |
-| ESU pencil · 电刀笔 (single use) | sterile → in use → discarded | cut / coagulate (surgeon), discard | in hand, scrubbed / gowned / gloved, at the patient; **generator ready and smoke evacuator running within 6 m** |
-| RFID swabs · RFID 纱布 | counted → in use → retrieved | pack / mop, retrieve and count | in hand, scrubbed / gowned / gloved |
-| Instrument set · 硬质无菌器械盒 | sealed → verified → open → used → (CSSD) sealed | check seal, indicators and expiry; open aseptically; close and send to the CSSD; reprocess | open: hand hygiene; reprocess: **washer-disinfector cycle complete and a released steriliser load within 12 m** — the set has to travel down to the CSSD |
-| RF wand · RF 检测棒 | ready → clear | scan the patient (circulating nurse or surgeon), reset | in hand, at the patient |
+| Safety scalpel · 安全手术刀 | sterile → in use → used → (CSSD) sterile | incise (Operate: the operating surgeon), finish, reprocess | **in hand; scrubbed (hand hygiene), gowned and gloved; at the patient; the WHO time-out done (checklist within 7 m); the room in operating mode (control panel within 7 m)** |
+| Needle holder · 持针器 | same | load needle (Instrument table: the scrub nurse), suture (Closure: the operating surgeon), finish, reprocess | in hand, scrubbed / gowned / gloved; suture at the patient |
+| Tissue forceps · 组织镊, dissecting scissors · 解剖剪, artery forceps · 止血钳 | same | grasp (Traction: the surgeon, an assistant) / dissect (Operate: the operating surgeon) / clamp (the surgeon or an assistant), finish, reprocess | in hand, scrubbed / gowned / gloved, at the patient |
+| ESU pencil · 电刀笔 (single use) | sterile → in use → discarded | cut / coagulate (Operate: the operating surgeon), discard | in hand, scrubbed / gowned / gloved, at the patient; **generator ready and smoke evacuator running within 6 m** |
+| RFID swabs · RFID 纱布 | counted → in use → retrieved | pack / mop, retrieve and count (the count's own work: no control) | in hand, scrubbed / gowned / gloved |
+| Instrument set · 硬质无菌器械盒 | sealed → verified → open → used → (CSSD) sealed | check seal, indicators and expiry; open aseptically (the circulating nurse; no control); close and send to the CSSD; reprocess | open: hand hygiene; reprocess: **washer-disinfector cycle complete and a released steriliser load within 12 m** — the set has to travel down to the CSSD |
+| RF wand · RF 检测棒 | ready → clear | scan the patient (circulating nurse or surgeon; no control), reset | in hand, at the patient |
 | Sterile gown · 无菌手术衣, sterile gloves · 无菌手套 | worn | Equip / Take off | — (the instruments require them worn) |
 | Lead apron · 铅衣 (hybrid OR) | worn | Equip / Take off | — (the contrast injector requires it worn) |
 
@@ -66,9 +126,17 @@ cycle and a released steriliser load nearby.
 
 | device | states | operations | gates |
 |---|---|---|---|
-| WHO checklist board · WHO 核查板 | pending → signed in → timed out → signed out | Sign in · Time out · Sign out · next case | Time out needs the **baseline count**; Sign out needs the **reconciled final count** (or, after an escalated discrepancy, a clear scan excluding a retained swab) |
-| Surgical count board · 清点板 | not started → baseline → cavity → closing → reconciled (· discrepancy → escalated → excluded) | baseline count, hand-over count, cavity count, closing count, final count, escalate a discrepancy, recount after the search, next case | final count needs a **clear RF scan** (wand within 6 m); counting from the board (2.5 m) |
+| WHO checklist board · WHO 核查板 | pending → signed in → timed out → signed out | Sign in · Time out · Sign out · next case (the whole team's: no control) | Time out needs the **baseline count**; Sign out needs the **reconciled final count** (or, after an escalated discrepancy, a clear scan excluding a retained swab) |
+| Surgical count board · 清点板 | not started → baseline → cavity → closing → reconciled (· discrepancy → escalated → excluded) | baseline count, hand-over count, cavity count, closing count, final count, escalate a discrepancy, recount after the search, next case (no control: the board's own rule) | final count needs a **clear RF scan** (wand within 6 m); counting from the board (2.5 m) |
 | RF wand · RF 检测棒 | ready → scan clear / retained item detected | scan the patient (in hand, at the table) | — |
+| Smoke evacuator · 烟雾排除器 | off ↔ running | switch on / off (Equipment: the circulating nurse) | — |
+| Surgical pendant (generator / insufflator) · 外科吊塔 | standby → monitored → ready | place the return electrode and confirm REM/CQM (at the patient), enable output, standby, remove the electrode (Equipment: the circulating nurse) | enable output needs the **smoke evacuator running** within 4 m |
+| OR control panel · 环境控制面板 | operating ↔ set-back | check the room, set-back, operating mode (15 min) | the scalpel needs **operating mode** |
+| Laparoscopy tower · 腹腔镜系统 | off → on → balanced → insufflating | power on, power off (Equipment: the circulating nurse); white balance, stop insufflation (no control); start insufflation (Operate: the operating surgeon) | start insufflation at the patient |
+| Lead shield · 铅屏风 (hybrid) | stowed ↔ in place | position, stow | — |
+| Contrast injector · 高压注射器 (hybrid) | empty → loaded → armed → empty | load (aseptic), purge and arm, inject | load: hand hygiene; inject: **lead apron worn and the shield in place** within 4 m |
+| Washer-disinfector · 清洗消毒器 (CSSD) | idle → loaded → complete | load, run the cycle (10 min), unload | — |
+| Steam steriliser · 压力蒸汽灭菌器 (CSSD) | idle → tested → cycle complete → released | Bowie-Dick test, 134 °C cycle (15 min), release, unload | — |
 
 In a case that keeps a count (Case 126) the count board and the RF wand are **views of the case's count record**
 (ClinicalCraft docs/TEAM.md §4.3), kept item by item: a count records which swabs the team in the room can account
@@ -76,14 +144,6 @@ for — every swab by its identity, against the swabs opened onto the field — 
 five of five made up with another room's swab, is a discrepancy; the wand records what it finds inside the patient.
 Closing while the count is not settled is recorded as an unsafe progression (it caps the score and is never erased);
 the Sign Out reads the same record. Only the boards in the patient's own room show or write the record.
-| Smoke evacuator · 烟雾排除器 | off ↔ running | switch on / off | — |
-| Surgical pendant (generator / insufflator) · 外科吊塔 | standby → monitored → ready | place the return electrode and confirm REM/CQM (at the patient), enable output, standby, remove the electrode | enable output needs the **smoke evacuator running** within 4 m |
-| OR control panel · 环境控制面板 | operating ↔ set-back | check the room, set-back, operating mode (15 min) | the scalpel needs **operating mode** |
-| Laparoscopy tower · 腹腔镜系统 | off → on → balanced → insufflating | power on, white balance, start / stop insufflation, power off | start insufflation at the patient (surgeon) |
-| Lead shield · 铅屏风 (hybrid) | stowed ↔ in place | position, stow | — |
-| Contrast injector · 高压注射器 (hybrid) | empty → loaded → armed → empty | load (aseptic), purge and arm, inject | load: hand hygiene; inject: **lead apron worn and the shield in place** within 4 m |
-| Washer-disinfector · 清洗消毒器 (CSSD) | idle → loaded → complete | load, run the cycle (10 min), unload | — |
-| Steam steriliser · 压力蒸汽灭菌器 (CSSD) | idle → tested → cycle complete → released | Bowie-Dick test, 134 °C cycle (15 min), release, unload | — |
 
 Gates are scoped so that a device in the neighbouring room never satisfies them: tools/orflow.test.ts
 checks every gate in every OR resolves only to its own room's device.
@@ -98,6 +158,10 @@ white balance, energy with smoke evacuation, the drain primed and connected befo
 in [THORACOSCOPY.md](THORACOSCOPY.md).
 
 ## A case, start to finish
+
+The learner operating (no place in the team) holds every control and may take each step below; a colleague takes the
+steps their position's controls cover when asked (the circulating nurse the generator, the smoke evacuator and the
+tower, the scrub nurse loading the needle).
 
 1. Change, cap and mask; **wash your hands** at the scrub bay's trough (valid 30 simulated min).
 2. At the set-up table: **pick up and equip** the gown and gloves (or ask: "Pass me the gown").

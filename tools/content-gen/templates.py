@@ -156,10 +156,12 @@ def setup_layout(x, z, prefix=""):
     return [P(f"{prefix}{id}", type, x + dx, z + dz, label=label, y=SETUP_TOP) for id, type, dx, dz, label in SETUP_ITEMS]
 
 
-def or_team(scrub, circulating, anaesthetist):
+def or_team(scrub, circulating, anaesthetist, surgeons=None):
     """The OR team at their posts (named per OR in the facility): scrub nurse at the set-up table, circulating
-    nurse, anaesthetist at the head of the table. The learner operates; they pass, count and anaesthetise."""
-    return [
+    nurse, anaesthetist at the head of the table, and — given `surgeons`, three posts by the wall — the operating
+    surgeon, the first and the second assistant, scrubbed and waiting to go to the table. The learner operates, or
+    takes a place in the team."""
+    team = [
         {"id": "scrub-nurse", "role": "nurse", "position": "scrub-nurse", "name": L("洗手护士", "Scrub nurse"), "x": num(scrub[0]), "z": num(scrub[1]), "rot": scrub[2],
          "greeting": L("器械台已按清单摆好，纱布已清点。要什么器械说一声，我递给您。", "The set-up is laid out to the tray list and the swabs are counted. Call for what you need and I'll pass it.")},
         {"id": "circulating-nurse", "role": "nurse", "position": "circulating-nurse", "name": L("巡回护士", "Circulating nurse"), "x": num(circulating[0]), "z": num(circulating[1]), "rot": circulating[2],
@@ -167,9 +169,27 @@ def or_team(scrub, circulating, anaesthetist):
         {"id": "anaesthetist", "role": "attending", "position": "anaesthetist", "name": L("麻醉医生", "Anaesthetist"), "x": num(anaesthetist[0]), "z": num(anaesthetist[1]), "rot": anaesthetist[2],
          "greeting": L("麻醉机已完成开机检查，监测按日本麻醉科学会指南：SpO₂、ETCO₂、心电、无创血压、体温和肌松监测。", "The machine check is done; monitoring follows the JSA guideline — SpO₂, capnography, ECG, NIBP, temperature and neuromuscular monitoring.")},
     ]
+    if surgeons:
+        surgeon, first, second = surgeons
+        team += [
+            {"id": "surgeon", "role": "attending", "position": "surgeon", "name": L("主刀医生", "Operating surgeon"), "x": num(surgeon[0]), "z": num(surgeon[1]), "rot": surgeon[2],
+             "greeting": L("手已经刷好了。不管谁主刀，切皮前全组都先停下来做 Time out。", "Scrubbed and ready. Whoever operates, the whole team stops for the time-out before the incision.")},
+            {"id": "first-assistant", "role": "attending", "position": "first-assistant", "name": L("第一助手", "First assistant"), "x": num(first[0]), "z": num(first[1]), "rot": first[2],
+             "greeting": L("我当一助：牵引和吸引交给我。", "I'm first assistant: traction and suction are mine.")},
+            {"id": "second-assistant", "role": "attending", "position": "second-assistant", "name": L("第二助手", "Second assistant"), "x": num(second[0]), "z": num(second[1]), "rot": second[2],
+             "greeting": L("我当二助，负责扶镜——镜头对准哪里、推近还是拉远，说一声就行。", "I'm second assistant, on the camera — tell me where to aim, closer or wider.")},
+        ]
+    return team
 
 
 OR_TEAM_9 = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90))
+# the thoracic theatre's full team: the surgeons wait against the west wall (no door in it in OR 5 or the simulation
+# OR), facing the table — the operating surgeon and the first assistant south of the lateral-positioning set, the
+# second assistant north of it — off the clinical island, out of every doorway, clear of the wall devices the learner
+# works and of their approach (the WHO board, the records terminal, the control panel, the PACS display, the count
+# board, the RF wand, the hand rub, the trolleys by the walls: tools/navcheck.test.ts), and 1.5 m apart, the width of
+# a name tag
+OR_TEAM_THORACIC = or_team((2.55, 1.95, 180), (-0.3, 3.4, 180), (-2.4, 0.3, 90), surgeons=((-3.875, 2.25, 90), (-3.875, 3.75, 90), (-3.875, -2.1, 90)))
 
 
 def or_skeleton(canopy, light="surgical-light", table="operating-table"):
@@ -282,7 +302,7 @@ template(
         on_w("positioning", "sc-lateral-positioning-set", 1.0, W9, L("侧卧位体位用具车", "Lateral-positioning aids")),
     ],
     slots=[slot("table", "monitor", 0, -0.3, 90)],
-    staff=OR_TEAM_9,
+    staff=OR_TEAM_THORACIC,
     zones=[zone("sterile", L("手术间（限制区）", "Operating room (restricted)"), W9, D9, OR_ROLES)],
     caps=OR_CAPS + ["ultrasound", "echocardiography"],
     tags=["surgery", "restricted", "integrated-or", "class-ii", "thoracic", "vats"],

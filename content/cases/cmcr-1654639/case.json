@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1654639",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "腹痛伴消瘦，三个月后再次入院",
     "en": "Abdominal pain and weight loss — readmitted three months on"
@@ -1457,6 +1457,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1621,6 +1622,11 @@
       "dose": {
         "zh-CN": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g），切皮前60分钟内输完；每4小时或失血>1500 mL时追加",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed every 4 hours or after more than 1500 mL blood loss"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2646,6 +2652,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "肿瘤与门静脉左侧、脾静脉起始部致密粘连：未确认胰颈后方的静脉平面就离断，可撕裂门静脉或肠系膜上静脉，造成难以控制的大出血。先显露胰颈下缘的肠系膜上静脉与上缘的门静脉，直视下建立隧道，备好近远端血管控制，再离断。",
         "en": "The tumour is densely stuck to the left side of the portal vein and the splenic vein origin: dividing the neck before the venous plane behind it is confirmed can tear the portal or superior mesenteric vein, with bleeding that is hard to control. Expose the SMV below the neck and the portal vein above, tunnel under vision with proximal and distal control ready, then divide."
@@ -2680,6 +2687,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "复查CT示肝总动脉被肿瘤360°包裹、腹腔干部分包裹，肝脏动脉血可能依赖胃十二指肠动脉的逆向血流；不试夹就结扎可致肝缺血与胆肠吻合口缺血。先试夹，确认肝固有动脉搏动仍在再离断。",
         "en": "With the common hepatic artery encased through 360° and the coeliac trunk partly encased on the restaging CT, the liver may depend on retrograde flow through the gastroduodenal artery; tying it untested can leave the liver and the hepaticojejunostomy ischaemic. Test-clamp it and confirm the proper hepatic artery still pulses before dividing it."

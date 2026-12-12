@@ -37,7 +37,10 @@ def st(zh, en, available=None, supplies=None):
     return s
 
 
-def op(zh, en, frm, to=None, requires=(), roles=None, seconds=None):
+def op(zh, en, frm, to=None, requires=(), roles=None, seconds=None, control=None):
+    """One device operation. `control`: the surgical control it is part of (ClinicalCraft docs/EMBODIED.md §8.2) — the
+    world refuses it to a body that does not hold the control, after `roles`. Tag only a theatre operation, and only
+    when everyone who should do it holds the control (docs/INTERACTIONS.md "Controls")."""
     o = {"name": L(zh, en), "from": frm}
     if to:
         o["to"] = to
@@ -47,6 +50,8 @@ def op(zh, en, frm, to=None, requires=(), roles=None, seconds=None):
         o["durationSeconds"] = seconds
     if roles:
         o["roles"] = list(roles)
+    if control:
+        o["control"] = control
     return o
 
 
@@ -124,7 +129,7 @@ instrument(
      thin("sc-robot-accent", 0.02, 0.016, 0, 0.03, 0.012, 0.02)],
     {"incise": op("切开（切皮）", "Incise (skin incision)", ["sterile", "in-use"], "in-use",
                   [IN_HAND, *SCRUBBED, AT_TABLE, near("sc-who-checklist", ["timed-out", "signed-out"], 7),
-                   near("sc-or-control-panel", "operating", 7)], SURGEON, 20)})
+                   near("sc-or-control-panel", "operating", 7)], SURGEON, 20, control="operate")})
 
 instrument(
     "sc-needle-holder", L("Mayo-Hegar 持针器（碳化钨钳口）", "Mayo-Hegar needle holder (tungsten-carbide jaws)"),
@@ -134,8 +139,8 @@ instrument(
     (0.18, 0.05, 0.02),
     [thin("chrome", -0.01, 0.008, -0.01, 0.12, 0.008, 0.008), thin("chrome", -0.01, 0.008, 0.01, 0.12, 0.008, 0.008),
      thin("gold", -0.07, 0.01, 0, 0.03, 0.012, 0.04), thin("steel", 0.065, 0.008, 0, 0.04, 0.008, 0.012)],
-    {"load_needle": op("夹针", "Load a needle", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED], SCRUB, 10),
-     "suture": op("缝合", "Suture", ["in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60)})
+    {"load_needle": op("夹针", "Load a needle", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED], SCRUB, 10, control="instruments"),
+     "suture": op("缝合", "Suture", ["in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 60, control="close")})
 
 instrument(
     "sc-tissue-forceps", L("DeBakey 无损伤组织镊", "DeBakey atraumatic tissue forceps"),
@@ -144,7 +149,7 @@ instrument(
     None, (0.16, 0.03, 0.02),
     [thin("chrome", 0, 0.008, -0.006, 0.15, 0.006, 0.006), thin("chrome", 0, 0.008, 0.006, 0.15, 0.006, 0.006),
      thin("steel", -0.06, 0.008, 0, 0.02, 0.008, 0.018)],
-    {"grasp": op("夹持组织", "Grasp tissue", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SCRUB, 10)})
+    {"grasp": op("夹持组织", "Grasp tissue", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SCRUB, 10, control="retract")})
 
 instrument(
     "sc-metzenbaum-scissors", L("Metzenbaum 解剖剪（超锋利刃口）", "Metzenbaum dissecting scissors (supercut edge)"),
@@ -153,7 +158,7 @@ instrument(
     None, (0.18, 0.05, 0.02),
     [thin("chrome", 0.02, 0.008, -0.005, 0.12, 0.008, 0.008), thin("chrome", 0.02, 0.008, 0.005, 0.12, 0.008, 0.008),
      thin("sc-matte-black", -0.065, 0.01, 0, 0.04, 0.012, 0.04)],
-    {"dissect": op("锐性分离", "Dissect", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 30)})
+    {"dissect": op("锐性分离", "Dissect", ["sterile", "in-use"], "in-use", [IN_HAND, *SCRUBBED, AT_TABLE], SURGEON, 30, control="operate")})
 
 instrument(
     "sc-artery-forceps", L("弯止血钳（Kelly）", "Curved artery forceps (Kelly)"),
@@ -178,7 +183,7 @@ eq("sc-esu-pencil", L("带排烟罩的电刀笔", "Electrosurgical pencil with s
    behavior={"initial": "sterile", "states": {"sterile": st("无菌", "sterile"), "in-use": st("使用中", "in use"), "discarded": st("已丢弃", "discarded", False)},
              "operations": {
                  "cut": op("切割 / 电凝", "Cut / coagulate", ["sterile", "in-use"], "in-use",
-                           [IN_HAND, *SCRUBBED, AT_TABLE, near("sc-surgical-pendant", "ready", 6), near("sc-smoke-evacuator", "running", 6)], SURGEON, 15),
+                           [IN_HAND, *SCRUBBED, AT_TABLE, near("sc-surgical-pendant", "ready", 6), near("sc-smoke-evacuator", "running", 6)], SURGEON, 15, control="operate"),
                  "discard": op("用毕丢弃", "Discard after use", ["in-use"], "discarded", [IN_HAND], SCRUB),
              }})
 
@@ -275,8 +280,8 @@ eq("sc-smoke-evacuator", L("手术烟雾排除器（ULPA 过滤）", "Surgical s
    behavior={"initial": "off",
              "states": {"off": st("关闭", "off"), "running": st("运行中（ULPA）", "running (ULPA)"), "filter-due": st("滤芯到期", "filter due", False)},
              "operations": {
-                 "switch_on": op("开启（自动激发模式）", "Switch on (auto-activation mode)", ["off"], "running", [], TEAM, 5),
-                 "switch_off": op("关闭", "Switch off", ["running"], "off", [], TEAM, 5),
+                 "switch_on": op("开启（自动激发模式）", "Switch on (auto-activation mode)", ["off"], "running", [], TEAM, 5, control="equipment"),
+                 "switch_off": op("关闭", "Switch off", ["running"], "off", [], TEAM, 5, control="equipment"),
              }})
 
 eq("sc-count-board", L("手术清点板（RF 计数辅助）", "Surgical count board (RF count adjunct)"), "teaching",
@@ -382,11 +387,11 @@ attach("sc-surgical-pendant", {
                "ready": st("电刀就绪（输出已启用）", "generator ready (output enabled)")},
     "operations": {
         "check_return_electrode": op("贴负极板并确认接触质量监测（REM/CQM）", "Place the return electrode and confirm contact-quality monitoring (REM/CQM)",
-                                     ["standby"], "monitored", [AT_TABLE], TEAM, 45),
+                                     ["standby"], "monitored", [AT_TABLE], TEAM, 45, control="equipment"),
         "enable_output": op("启用电刀输出（需烟雾排除器运行）", "Enable generator output (needs the smoke evacuator running)",
-                            ["monitored"], "ready", [near("sc-smoke-evacuator", "running", 4)], TEAM, 10),
-        "standby": op("电刀待机", "Generator to standby", ["ready"], "monitored", [], TEAM, 5),
-        "remove_return_electrode": op("移除负极板，检查皮肤", "Remove the return electrode and check the skin", ["monitored"], "standby", [AT_TABLE], TEAM, 30),
+                            ["monitored"], "ready", [near("sc-smoke-evacuator", "running", 4)], TEAM, 10, control="equipment"),
+        "standby": op("电刀待机", "Generator to standby", ["ready"], "monitored", [], TEAM, 5, control="equipment"),
+        "remove_return_electrode": op("移除负极板，检查皮肤", "Remove the return electrode and check the skin", ["monitored"], "standby", [AT_TABLE], TEAM, 30, control="equipment"),
     }}, prompt=L("E · 电刀主机 / 气腹机", "E · Generator / insufflator"))
 
 # switched off the tower gives no picture and no gas; powered on (self-test passed) its camera, light source and
@@ -397,17 +402,17 @@ attach("sc-laparoscopy-tower", {
     "states": {"off": st("关闭", "off", supplies=[]), "on": st("开机自检完成", "on (self-test passed)", supplies=TOWER), "balanced": st("已白平衡", "white-balanced", supplies=TOWER),
                "insufflating": st("气腹中（压力按术式设定）", "insufflating (pressure set for the procedure)", supplies=TOWER)},
     "operations": {
-        "power_on": op("开机自检", "Power on and self-test", ["off"], "on", [], TEAM, 30),
+        "power_on": op("开机自检", "Power on and self-test", ["off"], "on", [], TEAM, 30, control="equipment"),
         "white_balance": op("白平衡", "White balance", ["on"], "balanced", [], TEAM, 10),
         # the gas controls are the operation's own pneumoperitoneum (ClinicalCraft `clinical: {tool: "operate"}`):
         # starting insufflates the abdomen at the procedure's pressure, stopping lets it down — the tower, the record
         # and the picture never disagree, and a step the operation refuses (no port plan yet) leaves the tower as it was
-        "start_insufflation": {**op("开始气腹（按术式压力建立气腹）", "Start insufflation (the pneumoperitoneum, at the procedure's pressure)", ["balanced"], "insufflating", [AT_TABLE], SURGEON, 60),
+        "start_insufflation": {**op("开始气腹（按术式压力建立气腹）", "Start insufflation (the pneumoperitoneum, at the procedure's pressure)", ["balanced"], "insufflating", [AT_TABLE], SURGEON, 60, control="operate"),
                                "clinical": {"tool": "operate", "select": "item", "item": "insufflate"}},
         # worked from the table like the start (the operator at the patient's side, the step at the table)
         "stop_insufflation": {**op("停止气腹并排气", "Stop insufflation and desufflate", ["insufflating"], "balanced", [AT_TABLE], TEAM, 30),
                               "clinical": {"tool": "operate", "select": "item", "item": "desufflate"}},
-        "power_off": op("关机", "Power off", ["on", "balanced"], "off", [], TEAM, 5),
+        "power_off": op("关机", "Power off", ["on", "balanced"], "off", [], TEAM, 5, control="equipment"),
     }}, prompt=L("E · 腹腔镜系统", "E · Laparoscopy tower"))
 
 attach("sc-lead-shield", {

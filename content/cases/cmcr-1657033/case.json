@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1657033",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": {
     "zh-CN": "体检发现右肾占位1天",
     "en": "A right kidney mass found at a health check a day ago"
@@ -1321,6 +1321,7 @@
           ]
         }
       },
+      "critical": false,
       "harm": {
         "zh-CN": "麻醉前核查和静脉通路完成之前就开始麻醉：过敏、气道和部位风险尚未经团队确认。",
         "en": "Anaesthesia before the Sign In and IV access: allergy, airway and site risks were not confirmed by the team."
@@ -1487,6 +1488,11 @@
       "dose": {
         "zh-CN": "头孢唑林2 g静脉输注（体重≥120 kg用3 g），切皮前60分钟内输完",
         "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision"
+      },
+      "doseSpec": {
+        "amount": 2,
+        "unit": "g",
+        "route": "IV"
       },
       "requires": [
         "iv-access"
@@ -2542,6 +2548,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "对接后套管固定在机械臂上，移动手术床会使套管撕扯腹壁、器械在体内移动，可致血管或脏器损伤、患者滑动。需要改体位时先撤机（或使用与机器人联动的手术床），再重新对接。",
         "en": "Once docked the ports are held by the arms; moving the table drags them through the body wall and moves the instruments inside, injuring vessels or organs, and the patient can slide. Undock first (or use a table integrated with the robot) and re-dock after the change."
@@ -2576,6 +2583,7 @@
       "contraindicatedWhen": {
         "always": true
       },
+      "critical": true,
       "harm": {
         "zh-CN": "马蹄肾常有多支、异位供血动脉；约5 cm、深达肾盂的肿瘤在未控制血供时切开，出血汹涌、视野模糊，热缺血和切缘都受影响，还可能被迫中转或切除肾脏。应先按CT血管成像找全供应右肾的动脉并阻断，再切开。",
         "en": "A horseshoe kidney often has several, aberrant arteries; cutting a 5 cm tumour that reaches the pelvis without control brings heavy bleeding and a blind field, threatens the margin and may force conversion or loss of the kidney. Find every artery to the right moiety from the CT angiography and clamp before cutting."
