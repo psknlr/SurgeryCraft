@@ -68,15 +68,16 @@ operative suite also need procedure variants and `bench operative` (the variants
 requirements in `case_status`, the board's prerequisites on `intervene`). The ISO 32 gas colours and the rebuilt
 models (the robot, the angiography C-arm, the heart-lung machine…) need the ClinicalCraft pinned in
 `tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`. The pin is
-ClinicalCraft's surgical positions branch at `794e1f0`: positions (surgeon, first assistant, second assistant, scrub
+ClinicalCraft's surgical positions branch at `3139efd`: positions (surgeon, first assistant, second assistant, scrub
 nurse) with the controls each holds, places a learner can take in the care team — offered only where the operation
 asks something of the place, and refused in the learner's own language —, the stand-in surgeon (who waits for the
 learner's answer, restores the traction a step needs, never closes on an open count, and walks to where a step through
 a device works, then back to his post) and rubric conditions that credit a place's own part, with ClinicalCraft's main
-`b6247a3` merged in. The pack's content was unchanged by the moves; since Case 126 2.7.0 it uses them — full theatre
-teams in OR 7, OR 5 and the simulation OR, controls on the theatre's operations
-([docs/INTERACTIONS.md](docs/INTERACTIONS.md) "Controls") and Case 126's places. Before `794e1f0` the pin was the same
-branch at `0cb3658`; before the positions branch, it was ClinicalCraft's main at
+`c854df1` merged in (its specialty canon names dentistry, gynecology, oral and maxillofacial surgery and plastic
+surgery). The pack's content was unchanged by the moves; since Case 126 2.7.0 it uses them — full theatre teams in OR
+7, OR 5 and the simulation OR, controls on the theatre's operations ([docs/INTERACTIONS.md](docs/INTERACTIONS.md)
+"Controls") and Case 126's places. Before `3139efd` the pin was the same branch at `794e1f0`, and before that at
+`0cb3658`; before the positions branch, it was ClinicalCraft's main at
 `9ac803a` (PRs [#5](https://github.com/psknlr/ClinicalCraft/pull/5),
 [#29](https://github.com/psknlr/ClinicalCraft/pull/29), [#30](https://github.com/psknlr/ClinicalCraft/pull/30)); moving
 it there brought the content standard Case 126 2.6.0 meets, options by letter and decisions by number (`case_status`

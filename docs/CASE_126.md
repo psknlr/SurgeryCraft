@@ -569,17 +569,21 @@ failed, and a name that already gives the position ("Dr Ito (surgeon)") is not g
 `bench operative` are as before, and the pack's tests pass, S1 and S7 (`tools/case126-seats.test.ts`,
 `tools/regressions.tsv`) now pinning the new words and the place not offered. Not done: a post within 1.4 m of the
 patient, or the theatre's range for the insufflation at the operate range of 1.5 m, would make that walk a step aside.
+The pin then moved to `3139efd`, the same branch with ClinicalCraft's main `c854df1` merged in (its specialty canon);
+nothing changes for Case 126.
 
 ## Validation still required (not done)
 
 - **Measured in a browser, not only headless.** The final scenario (`tools/case126-final.test.ts`) runs headless against
   the web's own operative playback; the six browser demonstrations (`tools/browser-demos.mjs`) passed for 2.6.0 against
   ClinicalCraft 9ac803a (2026-11-20) and 0cb3658 (2026-12-11), and the seven, the place included, for 2.7.0 against
-  0cb3658 (2026-12-11) and 794e1f0 (2026-12-12), on a local build (Chromium with SwiftShader), not yet on the deployed
-  build. Frame rate and input latency of the scope dock and the surgery window have not been measured.
+  0cb3658 (2026-12-11), 794e1f0 (2026-12-12) and 3139efd (2026-12-12), on a local build (Chromium with SwiftShader),
+  not yet on the deployed build. Frame rate and input latency of the scope dock and the surgery window have not been
+  measured.
 - **CI.** `.github/workflows/integration.yml` runs `tools/check.sh` against the pinned ClinicalCraft commit; for 2.6.0
   it ran green on GitHub against ClinicalCraft 9ac803a (integration run 49, 2026-11-20), 79bed5c (run 50, 2026-11-26)
-  and 0cb3658 (run 59, 2026-12-11), and for 2.7.0 against 0cb3658 (run 66, 2026-12-11).
+  and 0cb3658 (run 59, 2026-12-11), and for 2.7.0 against 0cb3658 (run 66, 2026-12-11) and 794e1f0 (run 67,
+  2026-12-12).
 
 - **Clinical review.** Two hepatobiliary or experienced laparoscopic surgeons, one anaesthetist and
   one abdominal radiologist must review:
