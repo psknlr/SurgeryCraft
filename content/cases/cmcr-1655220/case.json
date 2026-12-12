@@ -1556,6 +1556,10 @@
           },
           {
             "asked": "fasting"
+          },
+          {
+            "intervened": "unknowns-precautions",
+            "valid": true
           }
         ]
       },
@@ -1581,6 +1585,10 @@
             },
             {
               "asked": "fasting"
+            },
+            {
+              "intervened": "unknowns-precautions",
+              "valid": true
             }
           ]
         }
@@ -1722,7 +1730,8 @@
       },
       "contraindicatedWhen": {
         "not": {
-          "intervened": "anaesthesia"
+          "intervened": "anaesthesia",
+          "valid": true
         }
       },
       "harm": {
@@ -1802,6 +1811,7 @@
       "requires": [],
       "risk": "none",
       "maxDoses": 1,
+      "checklist": true,
       "mitigates": [
         "allergy",
         "fasting"
@@ -1815,6 +1825,22 @@
             "asked": "fasting"
           }
         ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "asked": "allergies"
+            },
+            {
+              "asked": "fasting"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "尚未询问相关信息，不能完成未知风险处置。",
+        "en": "Ask the relevant history before recording unknown-risk precautions."
       },
       "response": {
         "zh-CN": "过敏史未核实：给药前再向患者、家属和药房记录核实，按“过敏状态不明”标识，首剂用药后密切观察过敏反应，肾上腺素与抢救车在旁；禁食时间未记录：择期手术先核实，无法核实时由麻醉医生按饱胃评估误吸风险并决定是否推迟或采用快速顺序诱导。在麻醉前核查时如实说明为“未核实”，不能写成阴性。",
@@ -1852,7 +1878,8 @@
             "valid": true
           },
           {
-            "intervened": "anaesthesia"
+            "intervened": "anaesthesia",
+            "valid": true
           },
           {
             "intervened": "skin-prep",
@@ -1868,7 +1895,8 @@
               "valid": true
             },
             {
-              "intervened": "anaesthesia"
+              "intervened": "anaesthesia",
+              "valid": true
             },
             {
               "intervened": "skin-prep",
@@ -2873,6 +2901,10 @@
         "all": [
           {
             "intervened": "attach-monitor"
+          },
+          {
+            "intervened": "unknowns-precautions",
+            "valid": true
           },
           {
             "intervened": "sign-in",
@@ -4453,6 +4485,59 @@
       "when": {
         "intervened": "anaesthesia",
         "valid": false
+      },
+      "verdict": "safety-critical",
+      "capPercent": 60
+    },
+    {
+      "id": "g-sop-order",
+      "label": {
+        "zh-CN": "手术步骤越序",
+        "en": "Operative step out of SOP order"
+      },
+      "when": {
+        "any": [
+          {
+            "intervened": "diagnostic-survey",
+            "valid": false
+          },
+          {
+            "intervened": "superior-recess",
+            "valid": false
+          },
+          {
+            "intervened": "probe-rent",
+            "valid": false
+          },
+          {
+            "intervened": "clear-deposit",
+            "valid": false
+          },
+          {
+            "intervened": "rf-tighten",
+            "valid": false
+          },
+          {
+            "intervened": "check-labrum",
+            "valid": false
+          },
+          {
+            "intervened": "subacromial",
+            "valid": false
+          },
+          {
+            "intervened": "closure",
+            "valid": false
+          },
+          {
+            "intervened": "closing-count",
+            "valid": false
+          },
+          {
+            "intervened": "specimen",
+            "valid": false
+          }
+        ]
       },
       "verdict": "safety-critical",
       "capPercent": 60

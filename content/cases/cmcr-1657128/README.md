@@ -9,7 +9,7 @@
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 066 (`dataset/066_1657128_意向性牙再植术治疗上颌侧切牙畸形舌侧沟及牙槽内移植术治疗上颌中切牙病理性牙移位1例.zip`); citation below |
+| Source | Dataset item 066 (`dataset/066_1657128_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -64,13 +64,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, head on the headrest | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head on the headrest | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Chlorhexidine rinse and facial antisepsis | Supine, head on the headrest (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Chlorhexidine rinse and facial antisepsis (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Chlorhexidine rinse and facial antisepsis (valid) | checklist consult |
 | 12 | The operation | Mepivacaine local infiltration for 11 and 22 | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Atraumatic extraction of 11 | WHO Time Out before incision (valid) and Mepivacaine local infiltration for 11 and 22 (valid) | checklist procedure |
 | 14 | The operation | Curette the socket of 11 and clear calculus from its root ultrasonically | WHO Time Out before incision (valid) and Atraumatic extraction of 11 (valid) | checklist procedure |

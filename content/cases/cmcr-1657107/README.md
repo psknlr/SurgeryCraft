@@ -9,7 +9,7 @@
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 067 (`dataset/067_1657107_显微根管联合手术治疗右上颌侧切牙Ⅲ型牙内陷1例.zip`); citation below |
+| Source | Dataset item 067 (`dataset/067_1657107_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -62,13 +62,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, head on the headrest, chin slightly raised | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head on the headrest, chin slightly raised | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Oral and perioral antisepsis and draping | Supine, head on the headrest, chin slightly raised (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Oral and perioral antisepsis and draping (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Oral and perioral antisepsis and draping (valid) | checklist consult |
 | 12 | The operation | Articaine infiltration over 11–13 | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Incise from mesial of 11 to mesial of 13 and raise a rectangular flap | WHO Time Out before incision (valid) and Articaine infiltration over 11–13 (valid) | checklist procedure |
 | 14 | The operation | Remove bone to open a window over the apex | WHO Time Out before incision (valid) and Incise from mesial of 11 to mesial of 13 and raise a rectangular flap (valid) | checklist procedure |

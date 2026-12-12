@@ -9,7 +9,7 @@
 | Specialty / languages | colorectal-surgery / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 129 (`dataset/129_1654499_经腹会阴联合入路手术治疗骶前囊肿1例及文献回顾.zip`); citation below |
+| Source | Dataset item 129 (`dataset/129_1654499_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -63,14 +63,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Lithotomy, with a sterile urinary catheter | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Lithotomy, with a sterile urinary catheter | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Povidone-iodine preparation of abdomen and perineum, and draping | Lithotomy, with a sterile urinary catheter (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Cefazolin with metronidazole (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Povidone-iodine preparation of abdomen and perineum, and draping (valid) and Cefazolin with metronidazole (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Cefazolin with metronidazole (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Povidone-iodine preparation of abdomen and perineum, and draping (valid) and Cefazolin with metronidazole (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Lower midline laparotomy (skirting the umbilicus on the left, pubic symphysis to 2 cm above the umbilicus) | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Explore the abdomen and pelvis, place a wound protector and pack the small bowel upwards | WHO Time Out before incision (valid) and Lower midline laparotomy (skirting the umbilicus on the left, pubic symphysis to 2 cm above the umbilicus) (valid) | checklist procedure |
 | 15 | The operation | Lift the sigmoid, incise along the left peritoneal–mesenteric junction, expose and protect the left ureter | WHO Time Out before incision (valid) and Explore the abdomen and pelvis, place a wound protector and pack the small bowel upwards (valid) | checklist procedure |

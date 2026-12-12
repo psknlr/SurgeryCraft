@@ -1552,6 +1552,10 @@
           },
           {
             "asked": "fasting"
+          },
+          {
+            "intervened": "unknowns-precautions",
+            "valid": true
           }
         ]
       },
@@ -1577,6 +1581,10 @@
             },
             {
               "asked": "fasting"
+            },
+            {
+              "intervened": "unknowns-precautions",
+              "valid": true
             }
           ]
         }
@@ -1719,7 +1727,8 @@
       },
       "contraindicatedWhen": {
         "not": {
-          "intervened": "anaesthesia"
+          "intervened": "anaesthesia",
+          "valid": true
         }
       },
       "harm": {
@@ -1799,11 +1808,21 @@
       "requires": [],
       "risk": "none",
       "maxDoses": 1,
+      "checklist": true,
       "mitigates": [
         "fasting"
       ],
       "indicatedWhen": {
         "asked": "fasting"
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "asked": "fasting"
+        }
+      },
+      "harm": {
+        "zh-CN": "尚未询问相关信息，不能完成未知风险处置。",
+        "en": "Ask the relevant history before recording unknown-risk precautions."
       },
       "response": {
         "zh-CN": "禁食时间未记录：择期手术先核实，无法核实时由麻醉医生按饱胃评估误吸风险并决定是否推迟或采用快速顺序诱导。在麻醉前核查时如实说明为“未核实”，不能写成阴性。",
@@ -1850,12 +1869,27 @@
           },
           {
             "asked": "allergies"
+          },
+          {
+            "intervened": "iv-access",
+            "valid": true
           }
         ]
       },
       "contraindicatedWhen": {
         "not": {
-          "asked": "allergies"
+          "all": [
+            {
+              "phase": "theatre"
+            },
+            {
+              "asked": "allergies"
+            },
+            {
+              "intervened": "iv-access",
+              "valid": true
+            }
+          ]
         }
       },
       "harm": {
@@ -1898,14 +1932,16 @@
             "valid": true
           },
           {
-            "intervened": "anaesthesia"
+            "intervened": "anaesthesia",
+            "valid": true
           },
           {
             "intervened": "skin-prep",
             "valid": true
           },
           {
-            "intervened": "antibiotic"
+            "intervened": "antibiotic",
+            "valid": true
           }
         ]
       },
@@ -1917,14 +1953,16 @@
               "valid": true
             },
             {
-              "intervened": "anaesthesia"
+              "intervened": "anaesthesia",
+              "valid": true
             },
             {
               "intervened": "skin-prep",
               "valid": true
             },
             {
-              "intervened": "antibiotic"
+              "intervened": "antibiotic",
+              "valid": true
             }
           ]
         }
@@ -2926,6 +2964,10 @@
         "all": [
           {
             "intervened": "attach-monitor"
+          },
+          {
+            "intervened": "unknowns-precautions",
+            "valid": true
           },
           {
             "intervened": "sign-in",
@@ -4594,6 +4636,72 @@
       },
       "when": {
         "intervened": "anaesthesia",
+        "valid": false
+      },
+      "verdict": "safety-critical",
+      "capPercent": 60
+    },
+    {
+      "id": "g-sop-order",
+      "label": {
+        "zh-CN": "手术步骤越序",
+        "en": "Operative step out of SOP order"
+      },
+      "when": {
+        "any": [
+          {
+            "intervened": "incision",
+            "valid": false
+          },
+          {
+            "intervened": "exposure",
+            "valid": false
+          },
+          {
+            "intervened": "pedicle-screws",
+            "valid": false
+          },
+          {
+            "intervened": "laminectomy",
+            "valid": false
+          },
+          {
+            "intervened": "cyst-excision",
+            "valid": false
+          },
+          {
+            "intervened": "root-decompression",
+            "valid": false
+          },
+          {
+            "intervened": "fusion",
+            "valid": false
+          },
+          {
+            "intervened": "closure",
+            "valid": false
+          },
+          {
+            "intervened": "closing-count",
+            "valid": false
+          },
+          {
+            "intervened": "specimen",
+            "valid": false
+          }
+        ]
+      },
+      "verdict": "safety-critical",
+      "capPercent": 60
+    },
+    {
+      "id": "g-antibiotic-contraindicated",
+      "label": {
+        "zh-CN": "违反抗菌药前置条件",
+        "en": "Antibiotic given before prerequisites"
+      },
+      "when": {
+        "intervened": "antibiotic",
         "valid": false
       },
       "verdict": "safety-critical",

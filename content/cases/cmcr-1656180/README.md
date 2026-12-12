@@ -9,7 +9,7 @@
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: regional |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 082 (`dataset/082_1656180_骨形态发生蛋白及自体骨移植联合钉脚固定器手术治疗腕舟骨骨不连1例.zip`); citation below |
+| Source | Dataset item 082 (`dataset/082_1656180_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -64,14 +64,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Ultrasound-guided regional nerve block | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, right arm abducted on a hand table, upper-arm tourniquet | Ultrasound-guided regional nerve block | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, right arm abducted on a hand table, upper-arm tourniquet | Ultrasound-guided regional nerve block (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, right arm abducted on a hand table, upper-arm tourniquet (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Ultrasound-guided regional nerve block and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Ultrasound-guided regional nerve block (valid) and Skin preparation and draping (valid) and Cefazolin (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Inflate the upper-arm tourniquet and announce the time | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Transverse dorsoradial incision at the wrist crease, between extensor carpi radialis longus and extensor pollicis brevis; open the capsule to the scaphoid fracture | WHO Time Out before incision (valid) and Inflate the upper-arm tourniquet and announce the time (valid) | checklist procedure |
 | 15 | The operation | Curette scar and necrotic sclerotic bone back to bleeding bone and drill a concave graft bed | WHO Time Out before incision (valid) and Transverse dorsoradial incision at the wrist crease, between extensor carpi radialis longus and extensor pollicis brevis; open the capsule to the scaphoid fracture (valid) | checklist procedure |

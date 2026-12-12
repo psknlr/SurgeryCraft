@@ -9,7 +9,7 @@
 | Specialty / languages | ophthalmology / zh-CN + en |
 | SOP module | `ophthalmic` — Ophthalmic surgery (眼科手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 084 (`dataset/084_1656041_双眼先天性眼球震颤及葡萄膜缺损合并白内障手术治疗1例.zip`); citation below |
+| Source | Dataset item 084 (`dataset/084_1656041_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -62,13 +62,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Supine, head steadied on a ring | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head steadied on a ring | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Povidone-iodine to the right periocular skin and conjunctival sac, drape and adhesive film | Supine, head steadied on a ring (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Povidone-iodine to the right periocular skin and conjunctival sac, drape and adhesive film (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Povidone-iodine to the right periocular skin and conjunctival sac, drape and adhesive film (valid) | checklist consult |
 | 12 | The operation | Clear corneal main incision and side port | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Fill and deepen the chamber with viscoelastic | WHO Time Out before incision (valid) and Clear corneal main incision and side port (valid) | checklist procedure |
 | 14 | The operation | Continuous curvilinear capsulorhexis | WHO Time Out before incision (valid) and Fill and deepen the chamber with viscoelastic (valid) | checklist procedure |

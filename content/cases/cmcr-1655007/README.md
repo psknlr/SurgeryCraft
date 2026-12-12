@@ -9,7 +9,7 @@
 | Specialty / languages | radiology / zh-CN + en |
 | SOP module | `endovascular` — Endovascular intervention (血管腔内介入); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 105 (`dataset/105_1655007_支架植入结合低剂量白蛋白紫杉醇治疗小细胞肺癌合并肺动脉狭窄1例.zip`); citation below |
+| Source | Dataset item 105 (`dataset/105_1655007_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -61,13 +61,13 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 8 | Theatre: checks and anaesthesia | Supine, both groins prepared and draped | Induce general anaesthesia and secure the airway | checklist positioning |
+| 8 | Theatre: checks and anaesthesia | Supine, both groins prepared and draped | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, both groins prepared and draped (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) | checklist consult |
 | 11 | The operation | Puncture the right femoral vein and place an 8F sheath | WHO Time Out before incision (valid) | checklist procedure |
 | 12 | The operation | Hydrophilic wire and 5F pigtail to the main pulmonary artery under DSA; pulmonary angiogram | WHO Time Out before incision (valid) and Puncture the right femoral vein and place an 8F sheath (valid) | checklist procedure |
 | 13 | The operation | Exchange for a 5F Cobra catheter across the right pulmonary artery stenosis and define its extent | WHO Time Out before incision (valid) and Hydrophilic wire and 5F pigtail to the main pulmonary artery under DSA; pulmonary angiogram (valid) | checklist procedure |

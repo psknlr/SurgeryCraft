@@ -9,7 +9,7 @@
 | Specialty / languages | general-surgery / zh-CN + en |
 | SOP module | `head-neck` — Thyroid, parathyroid and laryngotracheal surgery (甲状腺、甲状旁腺与喉气管手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 117 (`dataset/117_1654676_经胸乳入路腔镜巨大甲状旁腺囊肿切除1例报告.zip`); citation below |
+| Source | Dataset item 117 (`dataset/117_1654676_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -61,13 +61,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Head-up supine with the legs apart, shoulder roll and neck extended | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Head-up supine with the legs apart, shoulder roll and neck extended | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Head-up supine with the legs apart, shoulder roll and neck extended (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) | checklist consult |
 | 12 | The operation | Three chest incisions: right areola 11 o'clock, right breast 3 o'clock camera port, left areola 11 o'clock | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Inject adrenaline-saline under the skin up to the sternal notch, make the subcutaneous tunnels with the dissector and place the trocars | WHO Time Out before incision (valid) and Three chest incisions: right areola 11 o'clock, right breast 3 o'clock camera port, left areola 11 o'clock (valid) | checklist procedure |
 | 14 | The operation | Free the subcutaneous tissue and platysma, out on each side over sternocleidomastoid, to make the working space | WHO Time Out before incision (valid) and Inject adrenaline-saline under the skin up to the sternal notch, make the subcutaneous tunnels with the dissector and place the trocars (valid) | checklist procedure |

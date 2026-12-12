@@ -9,7 +9,7 @@
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 094 (`dataset/094_1655339_双层技术修复牙龈瘤切除后软组织缺损1例.zip`); citation below |
+| Source | Dataset item 094 (`dataset/094_1655339_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -61,13 +61,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, head turned slightly to the left | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head turned slightly to the left | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Routine antisepsis and draping (mouth and around it) | Supine, head turned slightly to the left (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Routine antisepsis and draping (mouth and around it) (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Routine antisepsis and draping (mouth and around it) (valid) | checklist consult |
 | 12 | The operation | 4% articaine infiltration at 14–17 and 43–47, buccal and palatal/lingual | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Excise the growth on the buccal side of 46 completely | WHO Time Out before incision (valid) and 4% articaine infiltration at 14–17 and 43–47, buccal and palatal/lingual (valid) | checklist procedure |
 | 14 | The operation | Label and send the specimen (read back aloud) | Excise the growth on the buccal side of 46 completely (valid) | checklist other |

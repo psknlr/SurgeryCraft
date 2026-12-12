@@ -9,7 +9,7 @@
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 111 (`dataset/111_1654871_福尼尔坏疽负压清创治疗并阴囊重建一例.zip`); citation below |
+| Source | Dataset item 111 (`dataset/111_1654871_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -63,14 +63,14 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 8 | Theatre: checks and anaesthesia | Supine with the hips abducted (frog-leg) | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 8 | Theatre: checks and anaesthesia | Supine with the hips abducted (frog-leg) | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine with the hips abducted (frog-leg) (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | Meropenem (empirical treatment) | asked `allergies` | medication |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Skin preparation and draping (valid) and Meropenem (empirical treatment) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | Meropenem (empirical treatment) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Skin preparation and draping (valid) and Meropenem (empirical treatment) (valid) | checklist consult |
 | 12 | The operation | Pass a urethral catheter | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Infiltrate local anaesthetic along the incision sites | WHO Time Out before incision (valid) and Pass a urethral catheter (valid) | checklist procedure |
 | 14 | The operation | Transverse incisions on both sides, multiple incisions through the dartos with counter-drainage | WHO Time Out before incision (valid) and Infiltrate local anaesthetic along the incision sites (valid) and decision `extent` answered | checklist procedure |

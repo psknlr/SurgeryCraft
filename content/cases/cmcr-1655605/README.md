@@ -9,7 +9,7 @@
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroplasty` — Joint arthroplasty (关节置换术); anaesthesia: neuraxial |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 091 (`dataset/091_1655605_髌股关节表面置换术治疗髌股关节炎1例.zip`); citation below |
+| Source | Dataset item 091 (`dataset/091_1655605_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -59,14 +59,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Neuraxial anaesthesia (spinal or epidural) | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, the right leg prepared free to flex and extend | Neuraxial anaesthesia (spinal or epidural) | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, the right leg prepared free to flex and extend | Neuraxial anaesthesia (spinal or epidural) (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, the right leg prepared free to flex and extend (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Neuraxial anaesthesia (spinal or epidural) and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Neuraxial anaesthesia (spinal or epidural) (valid) and Skin preparation and draping (valid) and Cefazolin (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Enter the joint by the vastus and medial parapatellar approach; clear the hypertrophic synovium and effusion | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Inspect the cartilage of each compartment, the menisci and the cruciate ligaments | WHO Time Out before incision (valid) and Enter the joint by the vastus and medial parapatellar approach; clear the hypertrophic synovium and effusion (valid) | checklist procedure |
 | 15 | The operation | Clear and seal the intercondylar osteophytes with osteotome and mallet | WHO Time Out before incision (valid) and Inspect the cartilage of each compartment, the menisci and the cruciate ligaments (valid) and decision `proceed` answered | checklist procedure |

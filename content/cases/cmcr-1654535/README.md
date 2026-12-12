@@ -9,7 +9,7 @@
 | Specialty / languages | colorectal-surgery / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 128 (`dataset/128_1654535_1例分期手术治疗复发性直肠脱垂病例报告.zip`); citation below |
+| Source | Dataset item 128 (`dataset/128_1654535_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -70,14 +70,14 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 8 | Theatre: checks and anaesthesia | Supine, arms tucked, secured against slipping before head-down tilt | Induce general anaesthesia and secure the airway | checklist positioning |
+| 8 | Theatre: checks and anaesthesia | Supine, arms tucked, secured against slipping before head-down tilt | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, arms tucked, secured against slipping before head-down tilt (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | Clindamycin with gentamicin (prophylaxis for a penicillin-allergic patient) | asked `allergies` | medication |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Clindamycin with gentamicin (prophylaxis for a penicillin-allergic patient) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | Clindamycin with gentamicin (prophylaxis for a penicillin-allergic patient) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) | medication |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) and Clindamycin with gentamicin (prophylaxis for a penicillin-allergic patient) (valid) | checklist consult |
 | 12 | The operation | Establish pneumoperitoneum through a 10 mm supra-umbilical incision and place the ports under vision | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Move the small bowel to the right upper abdomen, expose the pelvis and explore | WHO Time Out before incision (valid) and Establish pneumoperitoneum through a 10 mm supra-umbilical incision and place the ports under vision (valid) | checklist procedure |
 | 14 | The operation | Identify the sacral promontory and open the right pararectal peritoneum down to the floor of the rectouterine pouch | WHO Time Out before incision (valid) and Move the small bowel to the right upper abdomen, expose the pelvis and explore (valid) | checklist procedure |
