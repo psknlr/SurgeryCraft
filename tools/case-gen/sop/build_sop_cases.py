@@ -361,9 +361,12 @@ def build(b):
                       L("监护仪上的数值为模拟值，原报告未记录的不代表真实患者。" if b["vitals"].get("simulated", True) else "", "Monitor values are simulated; they stand for nothing the source records." if b["vitals"].get("simulated", True) else ""),
                       L("这只是连接监护，不是麻醉前核查。", "This is the monitor, not the Sign In.")),
         indicatedWhen={"phase": "theatre"}))
+    unknown_data = [sid for sid in ("allergies", "fasting") if not (b.get("std") or {}).get(sid) and sid not in [h["id"] for h in b["history"]]]
     signin_pre = ["decided:risk", "intervened:consent", *(["intervened:site-marking"] if marking else []), "attach-monitor", "asked:allergies", "asked:fasting"]
     signin_pre = [p if ":" in p else f"intervened-any:{p}" for p in signin_pre]
     signin_leaves = [{"intervened": "attach-monitor"} if p == "intervened-any:attach-monitor" else leaf(p) for p in signin_pre]
+    if unknown_data:
+        signin_leaves.append(valid("unknowns-precautions"))
     I.append(dict(
         id="sign-in", name=L("WHO 麻醉前核查（Sign In）", "WHO Sign In before anaesthesia"), kind="consult",
         aliases=L(["麻醉前核查", "Sign In", "签到核查"], ["sign in", "sign-in", "signin"]), requires=[], risk="none", maxDoses=1, checklist=True,
@@ -393,8 +396,8 @@ def build(b):
         requires=[], risk="low", maxDoses=1, checklist=True,
         response=join(T(op["position"]["text"]), L("受压部位已加垫保护，眼睛闭合保护，四肢与神经无牵拉；体位由术者、麻醉医生和护士共同确认。",
                                                    " Pressure points padded, eyes closed and protected, limbs and nerves free of stretch; the position agreed by surgeon, anaesthetist and nurse.")),
-        indicatedWhen=valid("anaesthesia") if mode != "local" else {"intervened": "anaesthesia"},
-        contraindicatedWhen={"not": {"intervened": "anaesthesia"}},
+        indicatedWhen=valid("anaesthesia"),
+        contraindicatedWhen={"not": valid("anaesthesia")},
         harm=L("麻醉/麻醉准备完成之前摆手术体位：已记录为无效。", "Positioning before the anaesthetic (or its preparation): recorded as invalid.")))
     prep = op.get("skinPrep", {})
     if prep is not False:
@@ -408,8 +411,8 @@ def build(b):
                 L("，手术部位标记在铺巾后仍可见。" if marking else "。", "; the site mark remains visible after draping." if marking else ".")),
             indicatedWhen=valid("positioning"), contraindicatedWhen={"not": valid("positioning")},
             harm=L("体位尚未确认就消毒铺巾：已记录为无效。", "Prep and drape before the position is agreed: recorded as invalid.")))
-    unknown_data = [sid for sid in ("allergies", "fasting") if not (b.get("std") or {}).get(sid) and sid not in [h["id"] for h in b["history"]]]
     if unknown_data:
+        unknown_pre = all_of([f"asked:{x}" for x in unknown_data])
         what = {"allergies": L("过敏史", "allergy status"), "fasting": L("禁食时间", "fasting time")}
         how = {"allergies": L("过敏史未核实：给药前再向患者、家属和药房记录核实，按“过敏状态不明”标识，首剂用药后密切观察过敏反应，肾上腺素与抢救车在旁",
                                "allergy status unverified: checked again with the patient, family and pharmacy record before any drug, flagged as 'allergy status unknown', the patient watched closely after each first dose with adrenaline and the resuscitation trolley at hand"),
@@ -419,11 +422,15 @@ def build(b):
             id="unknowns-precautions", name=join(L("未核实的", "Manage the unverified "), L("与".join(what[x]["zh-CN"] for x in unknown_data), " and ".join(what[x]["en"] for x in unknown_data)),
                                                 L("：按未知处理并记录预防措施", " as unknown and record the precautions")),
             kind="other", aliases=L(["按未知处理", "未知过敏预防", "饱胃预防", "核实过敏"], ["manage as unknown", "unknown allergy precautions", "full stomach precautions", "verify allergy"]),
-            requires=[], risk="none", maxDoses=1, mitigates=["allergy" if x == "allergies" else x for x in unknown_data],
+            requires=[], risk="none", maxDoses=1, checklist=True, mitigates=["allergy" if x == "allergies" else x for x in unknown_data],
             response=join(L("；".join(how[x]["zh-CN"] for x in unknown_data) + "。", "; ".join(how[x]["en"] for x in unknown_data) + "."),
                           L("在麻醉前核查时如实说明为“未核实”，不能写成阴性。", "At the Sign In it is stated as 'unverified' — never written as negative.")),
-            indicatedWhen={"all": [{"asked": x} for x in unknown_data]} if len(unknown_data) > 1 else {"asked": unknown_data[0]}))
+            indicatedWhen=unknown_pre, contraindicatedWhen={"not": unknown_pre},
+            harm=L("尚未询问相关信息，不能完成未知风险处置。", "Ask the relevant history before recording unknown-risk precautions.")))
     if has_abx:
+        # The pinned core cannot enforce relative timing; F02 remains an explicit separate blocker.
+        abx_recent = valid("antibiotic")
+        abx_pre = all_of([{"phase": "theatre"}, {"asked": "allergies"}, {"intervened": "iv-access", "valid": True}, *([valid("unknowns-precautions")] if "allergies" in unknown_data else [])])
         dose = {"amount": abx["amount"], "unit": abx["unit"], "route": abx.get("route", "IV")}
         if abx.get("upTo"):
             dose["upTo"] = abx["upTo"]
@@ -442,9 +449,9 @@ def build(b):
             response=join(T(abx["text"]) if abx.get("text") else L("预防性抗菌药已在切皮前60分钟内开始输注。", "Prophylactic antibiotic started within the 60 minutes before the incision."),
                           None if abx.get("recorded") else L("（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
                                                              "(The report does not record prophylaxis; this follows the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)")),
-            indicatedWhen={"all": [{"phase": "theatre"}, {"asked": "allergies"}]}, contraindicatedWhen={"not": {"asked": "allergies"}},
+            indicatedWhen=abx_pre, contraindicatedWhen={"not": abx_pre},
             harm=L("未询问过敏史就给预防性抗菌药：过敏状态未经核对。", "Prophylaxis given without asking about allergies: the allergy status was never checked.")))
-    timeout_pre = [valid("sign-in"), {"intervened": "anaesthesia"}, valid("skin-prep" if prep is not False else "positioning")] + ([{"intervened": "antibiotic"}] if has_abx else [])
+    timeout_pre = [valid("sign-in"), valid("anaesthesia"), valid("skin-prep" if prep is not False else "positioning")] + ([abx_recent] if has_abx else [])
     abx_line = (L("预防性抗菌药已在切皮前60分钟内给予", "antibiotic prophylaxis given within the last 60 minutes") if has_abx
                 else join(L("预防性抗菌药：不适用——", "antibiotic prophylaxis: not applicable — "), T(abx["notIndicated"])))
     I.append(dict(
@@ -567,7 +574,7 @@ def build(b):
         dict(id="checks", title=L("手术室：监护、核查与麻醉", "Theatre: monitoring, checks and anaesthesia"),
              hint=L("连接监护，做麻醉前核查，建立静脉通路，实施麻醉，摆体位" + ("，给预防性抗菌药" if has_abx else "") + "，再做切皮前暂停核查。",
                     "Attach the monitor, sign in, place an IV line, give the anaesthetic, position the patient" + (", give prophylaxis" if has_abx else "") + ", then the Time Out."),
-             completeWhen=all_of([{"intervened": "attach-monitor"}, "intervened:sign-in", {"intervened": "iv-access"}, {"intervened": "anaesthesia"}, "intervened:positioning",
+             completeWhen=all_of([{"intervened": "attach-monitor"}, *([valid("unknowns-precautions")] if unknown_data else []), "intervened:sign-in", {"intervened": "iv-access"}, {"intervened": "anaesthesia"}, "intervened:positioning",
                                   *(["intervened:skin-prep"] if prep is not False else []),
                                   *([{"intervened": "antibiotic"}] if has_abx else []), "intervened:time-out"]),
              waypoints=[{"target": "patient"}]),
@@ -674,7 +681,10 @@ def build(b):
                         "Consent in words the patient understands — benefits, risks, alternatives — with understanding checked; each checklist item stated aloud and acknowledged (closed loop); uncertain data stated as unrecorded."))
 
     # ---------------------------------------------------------------- safety gates
-    G = [dict(id="g-anaesthesia-before-sign-in", label=L("麻醉前核查完成之前开始麻醉", "Anaesthesia started before the Sign In"), when=invalid("anaesthesia"), verdict="safety-critical", capPercent=60)]
+    G = [dict(id="g-anaesthesia-before-sign-in", label=L("麻醉前核查完成之前开始麻醉", "Anaesthesia started before the Sign In"), when=invalid("anaesthesia"), verdict="safety-critical", capPercent=60),
+         dict(id="g-sop-order", label=L("手术步骤越序", "Operative step out of SOP order"), when=any_of(deviations), verdict="safety-critical", capPercent=60)]
+    if has_abx:
+        G.append(dict(id="g-antibiotic-contraindicated", label=L("违反抗菌药前置条件", "Antibiotic given before prerequisites"), when=invalid("antibiotic"), verdict="safety-critical", capPercent=60))
     for h in hazards:
         if h.get("critical", True):
             G.append(dict(id=f"g-{h['id']}", label=T(h["name"]), when={"intervened": h["id"]}, verdict="safety-critical", capPercent=h.get("cap", 40)))

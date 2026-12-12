@@ -61,6 +61,7 @@ FLOW="$CC/packages/world/src/zz-surgerycraft-orflow.test.ts"
 VATS="$CC/packages/world/src/zz-surgerycraft-thoracoscopy.test.ts"
 SKILLS="$CC/packages/agent/src/zz-surgerycraft-skills.test.ts"
 SOPCASES="$CC/packages/agent/src/zz-surgerycraft-sop-cases.test.ts"
+SOPSAFETY="$CC/packages/core/src/zz-surgerycraft-sop-safety.test.ts"
 CASE126="$CC/packages/core/src/zz-surgerycraft-case126.test.ts"
 THEATRE="$CC/packages/agent/src/zz-surgerycraft-case126-theatre.test.ts"
 TEAM="$CC/packages/agent/src/zz-surgerycraft-case126-team.test.ts"
@@ -74,7 +75,7 @@ CHARS="$CC/packages/agent/src/zz-surgerycraft-case126-characters.test.ts"
 SEATS="$CC/packages/agent/src/zz-surgerycraft-case126-seats.test.ts"
 ROOT="$(cd "$HERE/.." && pwd)"
 SETTINGS_HOME="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES"' EXIT
+trap 'rm -rf "$SETTINGS_HOME"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES" "$SOPSAFETY"' EXIT
 printf '{"contentDirs": ["%s"]}\n' "$PACK" > "$SETTINGS_HOME/settings.json"
 
 echo "== regression list (tools/regressions.tsv): every listed test present"
@@ -174,7 +175,7 @@ cp "$HERE/case126-seats.test.ts" "$SEATS"
 echo "== Case 126: operative benchmark suite (reference and scripted-llm must be 100 %)"
 python3 "$HERE/operative/build_suite_case126.py" --check
 OUT="$(mktemp -d)"
-trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES"' EXIT
+trap 'rm -rf "$SETTINGS_HOME" "$OUT"; rm -f "$TEST" "$FLOW" "$VATS" "$SKILLS" "$CASE126" "$THEATRE" "$TEAM" "$COUNTREC" "$ACCEPT" "$STUDIES" "$RELEASE" "$STAFF" "$FINAL" "$CHARS" "$SEATS" "$SOPCASES" "$SOPSAFETY"' EXIT
 for agent in reference scripted-llm; do
   (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench operative --suite case126-v1 --agent "$agent" --seeds 1-8 --out "$OUT/$agent" --lang en 2>/dev/null)
 done
@@ -211,3 +212,7 @@ for id in "${SOP_IDS[@]}"; do SOP_FILES+=("$PACK/cases/$id/case.json"); done
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- cases verify --quiet "${SOP_IDS[@]}")
 cp "$HERE/sop-cases.test.ts" "$SOPCASES"
 (cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/agent/src/zz-surgerycraft-sop-cases.test.ts")
+
+# Adverse paths and retry behavior; F02 remains explicitly TODO pending policy review.
+cp "$HERE/sop-safety.test.ts" "$SOPSAFETY"
+(cd "$CC" && SURGERYCRAFT_ROOT="$ROOT" npx vitest run "packages/core/src/zz-surgerycraft-sop-safety.test.ts")

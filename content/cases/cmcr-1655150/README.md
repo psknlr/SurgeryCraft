@@ -9,7 +9,7 @@
 | Specialty / languages | oral-maxillofacial-surgery, otolaryngology / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 103 (`dataset/103_1655150_国产手术机器人辅助下腮腺肿瘤切除1例.zip`); citation below |
+| Source | Dataset item 103 (`dataset/103_1655150_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -64,13 +64,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Supine, head turned to the left | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head turned to the left | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Prepare the right retroauricular, parotid and neck skin and drape, protecting the eye and ear canal | Supine, head turned to the left (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Prepare the right retroauricular, parotid and neck skin and drape, protecting the eye and ear canal (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Prepare the right retroauricular, parotid and neck skin and drape, protecting the eye and ear canal (valid) | checklist consult |
 | 12 | The operation | Place the facial nerve monitoring electrodes and connect the monitor | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Right retroauricular hairline incision; raise the skin flap on the surface of sternocleidomastoid under direct vision | WHO Time Out before incision (valid) and Place the facial nerve monitoring electrodes and connect the monitor (valid) | checklist procedure |
 | 14 | The operation | Hold the flap up with the dedicated retractor to make a gasless working space | WHO Time Out before incision (valid) and Right retroauricular hairline incision; raise the skin flap on the surface of sternocleidomastoid under direct vision (valid) | checklist procedure |

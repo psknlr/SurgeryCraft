@@ -9,7 +9,7 @@
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 099 (`dataset/099_1655266_手术治疗高龄肩关节多发骨折合并肩锁关节脱位1例.zip`); citation below |
+| Source | Dataset item 099 (`dataset/099_1655266_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -59,14 +59,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Beach-chair position | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Beach-chair position | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Beach-chair position (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) and Cefazolin (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | A longitudinal arch-shaped left shoulder incision of about 10 cm, opened in layers to the acromion and acromioclavicular joint | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Fix the acromion fracture with a distal clavicle plate | WHO Time Out before incision (valid) and A longitudinal arch-shaped left shoulder incision of about 10 cm, opened in layers to the acromion and acromioclavicular joint (valid) | checklist procedure |
 | 15 | The operation | Reduce the acromioclavicular joint and hold it with a clavicle hook plate | WHO Time Out before incision (valid) and Fix the acromion fracture with a distal clavicle plate (valid) | checklist procedure |

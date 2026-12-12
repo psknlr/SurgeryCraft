@@ -9,7 +9,7 @@
 | Specialty / languages | anesthesiology, oncology / zh-CN + en |
 | SOP module | `neuromodulation` — Neuromodulation and intrathecal drug delivery implants (神经调控与鞘内给药系统植入); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 130 (`dataset/130_1654396_半植入式鞘内泵治疗慢性癌痛合并脊髓中央管扩张症1例.zip`); citation below |
+| Source | Dataset item 130 (`dataset/130_1654396_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -62,14 +62,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Left lateral position, an ECG electrode stuck over the spine at the level of the scapular tip as a marker | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Left lateral position, an ECG electrode stuck over the spine at the level of the scapular tip as a marker | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Left lateral position, an ECG electrode stuck over the spine at the level of the scapular tip as a marker (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Ceftriaxone (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Skin preparation and draping (valid) and Ceftriaxone (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Ceftriaxone (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Skin preparation and draping (valid) and Ceftriaxone (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Infiltrate the L2–3 paramedian entry point with 1% lidocaine | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | 17 G paramedian needle through the epidural space into the subarachnoid space | WHO Time Out before incision (valid) and Infiltrate the L2–3 paramedian entry point with 1% lidocaine (valid) | checklist procedure |
 | 15 | The operation | Thread the silicone catheter 20 cm cephalad and confirm the tip at the lower border of T6 | WHO Time Out before incision (valid) and 17 G paramedian needle through the epidural space into the subarachnoid space (valid) and decision `tip-level` answered | checklist procedure |

@@ -9,7 +9,7 @@
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroscopy` — Arthroscopic surgery (关节镜手术); anaesthesia: neuraxial |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 114 (`dataset/114_1654693_关节镜手术治疗踝关节滑膜软骨瘤病一例.zip`); citation below |
+| Source | Dataset item 114 (`dataset/114_1654693_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -66,13 +66,13 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Neuraxial anaesthesia (spinal or epidural) | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine | Neuraxial anaesthesia (spinal or epidural) | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine | Neuraxial anaesthesia (spinal or epidural) (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Neuraxial anaesthesia (spinal or epidural) and Skin preparation and draping (valid) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Neuraxial anaesthesia (spinal or epidural) (valid) and Skin preparation and draping (valid) | checklist consult |
 | 12 | The operation | Make the standard anteromedial and anterolateral ankle portals and insert the arthroscope | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Survey the ankle joint under the scope | WHO Time Out before incision (valid) and Make the standard anteromedial and anterolateral ankle portals and insert the arthroscope (valid) | checklist procedure |
 | 14 | The operation | Take out the chondral bodies one by one with a pituitary rongeur | WHO Time Out before incision (valid) and Survey the ankle joint under the scope (valid) and decision `loose-bodies` answered | checklist procedure |

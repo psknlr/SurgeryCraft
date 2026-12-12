@@ -9,7 +9,7 @@
 | Specialty / languages | orthopedics, plastic-surgery / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 142 (`dataset/142_1649755_小腿Gustilo ⅢC型损伤显微修复重建1例.zip`); citation below |
+| Source | Dataset item 142 (`dataset/142_1649755_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -63,14 +63,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Supine, both legs prepped and draped | Induce general anaesthesia and secure the airway | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, both legs prepped and draped | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, both legs prepped and draped (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Cefazolin (open fracture prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Cefazolin (open fracture prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Cefazolin (open fracture prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) and Cefazolin (open fracture prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Thorough debridement: trim the edges, remove the debris and excise all dead and badly contaminated muscle and soft tissue | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Explore the posterior tibial vessels and tendons, clip and mark the ends and measure the gap | WHO Time Out before incision (valid) and Thorough debridement: trim the edges, remove the debris and excise all dead and badly contaminated muscle and soft tissue (valid) | checklist procedure |
 | 15 | The operation | Reduce the fibula and lateral malleolus through the lateral wound and fix with a 3.0 mm elastic nail | WHO Time Out before incision (valid) and Explore the posterior tibial vessels and tendons, clip and mark the ends and measure the gap (valid) | checklist procedure |

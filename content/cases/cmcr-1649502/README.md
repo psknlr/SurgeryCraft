@@ -9,7 +9,7 @@
 | Specialty / languages | pediatrics, respiratory-medicine / zh-CN + en |
 | SOP module | `airway-endoscopy` — Interventional airway endoscopy (气道内镜介入); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 143 (`dataset/143_1649502_支气管镜钳夹再通术和球囊扩张成形术治疗闭塞性支气管炎1例.zip`); citation below |
+| Source | Dataset item 143 (`dataset/143_1649502_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -77,12 +77,12 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 8 | Theatre: checks and anaesthesia | Supine, head and neck neutral | Induce general anaesthesia and secure the airway | checklist positioning |
-| 9 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Supine, head and neck neutral (valid) | checklist consult |
+| 8 | Theatre: checks and anaesthesia | Supine, head and neck neutral | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Supine, head and neck neutral (valid) | checklist consult |
 | 10 | The operation | Pass the bronchoscope through the laryngeal mask and inspect the larynx and trachea | WHO Time Out before incision (valid) | checklist procedure |
 | 11 | The operation | Survey both bronchial trees and do the air-injection test | WHO Time Out before incision (valid) and Pass the bronchoscope through the laryngeal mask and inspect the larynx and trachea (valid) | checklist procedure |
 | 12 | The operation | Lavage at the right and left lower lobe openings and keep the return | WHO Time Out before incision (valid) and Survey both bronchial trees and do the air-injection test (valid) | checklist procedure |

@@ -9,7 +9,7 @@
 | Specialty / languages | dentistry, oral-maxillofacial-surgery / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: sedation |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 132 (`dataset/132_1654277_牙骨质-骨化纤维瘤切除术同期联合异位尖牙自体牙移植1例.zip`); citation below |
+| Source | Dataset item 132 (`dataset/132_1654277_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -62,14 +62,14 @@ These are authoring objectives, not validated competency measures.
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Nitrous oxide (N₂O) inhalational sedation with ECG monitoring | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 9 | Theatre: checks and anaesthesia | Supine, head steadied and slightly extended | Nitrous oxide (N₂O) inhalational sedation with ECG monitoring | checklist positioning |
+| 9 | Theatre: checks and anaesthesia | Supine, head steadied and slightly extended | Nitrous oxide (N₂O) inhalational sedation with ECG monitoring (valid) | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Oral and perioral antisepsis and draping | Supine, head steadied and slightly extended (valid) | checklist procedure |
-| 11 | Theatre: checks and anaesthesia | Ampicillin–sulbactam (prophylaxis) | asked `allergies` | medication |
-| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Nitrous oxide (N₂O) inhalational sedation with ECG monitoring and Oral and perioral antisepsis and draping (valid) and Ampicillin–sulbactam (prophylaxis) | checklist consult |
+| 11 | Theatre: checks and anaesthesia | Ampicillin–sulbactam (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Nitrous oxide (N₂O) inhalational sedation with ECG monitoring (valid) and Oral and perioral antisepsis and draping (valid) and Ampicillin–sulbactam (prophylaxis) (valid) | checklist consult |
 | 13 | The operation | Computer-controlled local anaesthesia: articaine with adrenaline 3.4 mL | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Extract 83 atraumatically | WHO Time Out before incision (valid) and Computer-controlled local anaesthesia: articaine with adrenaline 3.4 mL (valid) | checklist procedure |
 | 15 | The operation | Labial triangular flap from 42 to 44 | WHO Time Out before incision (valid) and Extract 83 atraumatically (valid) | checklist procedure |

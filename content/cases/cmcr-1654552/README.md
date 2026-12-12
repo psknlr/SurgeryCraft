@@ -9,7 +9,7 @@
 | Specialty / languages | otolaryngology, oncology / zh-CN + en |
 | SOP module | `head-neck` — Thyroid, parathyroid and laryngotracheal surgery (甲状腺、甲状旁腺与喉气管手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 127 (`dataset/127_1654552_1例活动性肺结核伴发喉癌的手术治疗.zip`); citation below |
+| Source | Dataset item 127 (`dataset/127_1654552_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -66,14 +66,14 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 8 | Theatre: checks and anaesthesia | Supine, shoulder roll, neck extended on a head ring | Induce general anaesthesia and secure the airway | checklist positioning |
+| 8 | Theatre: checks and anaesthesia | Supine, shoulder roll, neck extended on a head ring | Induce general anaesthesia and secure the airway (valid) | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, shoulder roll, neck extended on a head ring (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | Ampicillin–sulbactam (prophylaxis) | asked `allergies` | medication |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Ampicillin–sulbactam (prophylaxis) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | Ampicillin–sulbactam (prophylaxis) | in phase `theatre` and asked `allergies` and Insert a peripheral IV cannula (valid) and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | medication |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway (valid) and Skin preparation and draping (valid) and Ampicillin–sulbactam (prophylaxis) (valid) | checklist consult |
 | 12 | The operation | Tracheostomy: cuffed tube through the stoma and ventilation | WHO Time Out before incision (valid) and decision `airway-opening` answered | checklist procedure |
 | 13 | The operation | Apron neck incision and subplatysmal flaps | WHO Time Out before incision (valid) and Tracheostomy: cuffed tube through the stoma and ventilation (valid) | checklist procedure |
 | 14 | The operation | Right level II–III neck dissection | WHO Time Out before incision (valid) and Apron neck incision and subplatysmal flaps (valid) | checklist procedure |

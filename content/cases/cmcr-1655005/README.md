@@ -9,7 +9,7 @@
 | Specialty / languages | radiology, vascular-surgery, respiratory-medicine / zh-CN + en |
 | SOP module | `endovascular` — Endovascular intervention (血管腔内介入); anaesthesia: local |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
-| Source | Dataset item 106 (`dataset/106_1655005_肺动脉肉瘤腔内活检及支架植入1例.zip`); citation below |
+| Source | Dataset item 106 (`dataset/106_1655005_…`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
 before them is recorded as invalid, changes nothing and can be repeated in order. The SOP steps, decisions and
@@ -62,13 +62,13 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
 | 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | checklist other |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` and Manage the unverified allergy status and fasting time as unknown and record the precautions (valid) | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
-| 8 | Theatre: checks and anaesthesia | Supine, right groin exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
+| 8 | Theatre: checks and anaesthesia | Supine, right groin exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, right groin exposed (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Skin preparation and draping (valid) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready (valid) and Skin preparation and draping (valid) | checklist consult |
 | 11 | The operation | Infiltrate local anaesthetic at the right groin puncture site | WHO Time Out before incision (valid) | checklist procedure |
 | 12 | The operation | Puncture the right femoral vein and place a 10 F long sheath | WHO Time Out before incision (valid) and Infiltrate local anaesthetic at the right groin puncture site (valid) | checklist procedure |
 | 13 | The operation | Advance an 8 F MPA catheter over the wire into the right main pulmonary artery | WHO Time Out before incision (valid) and Puncture the right femoral vein and place a 10 F long sheath (valid) | checklist procedure |
