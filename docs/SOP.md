@@ -69,12 +69,18 @@ the same checkpoints:
 - the bypass circuit and heparinisation in cardiac surgery;
 - the pneumoperitoneum in laparoscopy;
 - the instruments it counts (guidewires and sheaths in endovascular work, cotton pellets in dental
-  and eye surgery);
+  and eye surgery, cottonoids in cranial and spine surgery);
 - the guidance it rests on;
 - the misconceptions its colleagues correct.
 
-[SOP_CASES.md](SOP_CASES.md) lists the modules with their guidance. A case can add its own Sign In,
+[SOP_CASES.md](SOP_CASES.md) lists the modules with their guidance. A module cites only guidance
+that fits every case in it. Disease guidance goes in the brief of the case it fits, for example the EAU
+renal cancer guideline for a renal tumour, or ESMO for a sarcoma or a melanoma. A case can add its own Sign In,
 Time Out and Sign Out items (e.g. airborne precautions for a patient with active tuberculosis).
+
+A case's tags describe the presentation and the patient, never the diagnosis, the operation or
+its approach. The module is recorded in `extensions.sop.module`, not as a tag, because a tag such as
+`sop-laparoscopic` would give the approach away.
 
 Only real, published guidance is named, with its year. No DOI or page number is given for any
 guideline, because none was verified.
@@ -220,4 +226,14 @@ tools/case-gen/sop/check_brief.sh -C ../ClinicalCraft 061
 - the collection test (`tools/sop-cases.test.ts`). It checks every case's protocol, routing and
   grounding labels. It checks that no case has a length cue: the correct option may be the uniquely
   longest in at most one decision per language, which is the newer engines' content lint and is
-  not in the pinned one. It also runs every case in the world on the autopilot.
+  not in the pinned one. It probes every colleague correction with the engine's own matcher. Each
+  correction must fire on its misconception, in English and Chinese, and in the other ways a
+  colleague might voice it (`CORRECTION_PROBES`). It must stay quiet when correct practice is said,
+  such as "we never skip the time-out". Its reply must carry one of its marks. It also runs every
+  case in the world on the autopilot.
+
+A correction fires when a message holds a phrase from every one of its `match` groups (the
+engine lowercases and NFKC-normalises both sides and matches substrings). So the last group
+carries the wrong claim itself ("can skip", "不用清点"), never a word that also comes up in
+correct practice ("skip", "act"). A new correction in `sop_library.py` needs its probes in the
+test.

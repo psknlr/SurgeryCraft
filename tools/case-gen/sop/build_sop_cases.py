@@ -39,6 +39,15 @@ UNKNOWN_EXAM = L("该项查体原报告没有记录，不能据此认定正常�
 # ------------------------------------------------------------------------------------------------ small helpers
 
 
+
+def mid_sentence(t):
+    """English text continued after a comma: its first letter lower-cased unless it starts an acronym ("Robot-assisted…" →
+    "robot-assisted…", "ASA 3…" kept)."""
+    en = t.get("en", "")
+    if len(en) > 1 and en[0].isupper() and en[1].islower():
+        t = {**t, "en": en[0].lower() + en[1:]}
+    return t
+
 def T(x):
     """A brief's bilingual text ({"zh", "en"} or {"zh-CN", "en"}) as a LocalizedText."""
     if x is None:
@@ -247,7 +256,7 @@ def history(b):
 
 def source_note(b):
     s = b["source"]
-    return L(f"依据原报告（{s['journal']} {s['year']}）“病例资料”整理；以原文记载为限。",
+    return L(f"依据原报告《{s['journal']}》{s['year']}年“病例资料”整理；以原文记载为限。",
              f"From the case section of the source report ({s.get('journalEn', s['journal'])}, {s['year']}); limited to what it records.")
 
 
@@ -510,7 +519,7 @@ def build(b):
     I.append(dict(
         id="pacu-handover", name=L("麻醉后恢复室交接（ISBAR）", "Hand over in the recovery room (ISBAR)"), kind="consult",
         aliases=L(["恢复室交接", "交接", "PACU交接"], ["handover", "recovery handover", "pacu handover"]), requires=[], risk="none", maxDoses=1,
-        response=join(L("按ISBAR交接：身份、", "ISBAR handover: identity, "), T(b.get("handover") or L("实施的手术与麻醉、术中经过、合并症、需观察的问题与出室标准（改良Aldrete评分）。", "the operation and anaesthetic done, what happened, comorbidities, what to watch and the discharge criteria (modified Aldrete score)."))),
+        response=join(L("按ISBAR交接：身份、", "ISBAR handover: identity, "), mid_sentence(T(b.get("handover") or L("实施的手术与麻醉、术中经过、合并症、需观察的问题与出室标准（改良Aldrete评分）。", "the operation and anaesthetic done, what happened, comorbidities, what to watch and the discharge criteria (modified Aldrete score).")))),
         indicatedWhen={"phase": "recovery"}))
     I.append(dict(
         id="open-historical-review", name=L("结束模拟，打开原报告的手术、病理与随访记录", "End the simulation and open the reported operation, pathology and follow-up"), kind="consult",
@@ -869,7 +878,7 @@ def build(b):
         "facility": "impf-surgery-hospital",
         "locales": ["zh-CN", "en"],
         "estimatedMinutes": b["meta"].get("minutes", 40),
-        "tags": sorted(set([*b["meta"].get("tags", []), "surgerycraft-sop", "who-checklist", "historical-review", f"sop-{b['module']}"])),
+        "tags": sorted(set([*b["meta"].get("tags", []), "surgerycraft-sop", "who-checklist", "historical-review"])),  # no module tag: it names the operation class (a spoiler); the module is extensions.sop.module
         "learningOutcomes": [T(x) for x in b["learningOutcomes"]],
         "provenance": {
             "kind": "adapted",

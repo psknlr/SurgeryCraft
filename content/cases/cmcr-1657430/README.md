@@ -53,7 +53,7 @@ These are authoring objectives, not validated competency measures.
 **Records (available from the start).**
 - `knee-xray` Right knee AP and lateral radiographs (report) (essential): AP: severe osteoarthritis of the right knee — asymmetric joint-space narrowing, osteophytes at the medial tibiofemoral margin, subchondral sclerosis; osteophytes in both knees with sharpened tibial spines. Lateral: marked patellofemoral osteophytes.
 - `longleg-xray` Standing full-length AP film of both legs, pelvis to ankle (report) (essential): Varus deformity of the right knee; the right hip is deformed with bony fusion.
-- `knee-scores` Pre-operative knee scores (useful): Feller score 15; WOMAC knee score 252; American Knee Society score (KSS): clinical 55, function 40.
+- `knee-scores` Pre-operative knee scores (useful): Feller score 15; WOMAC knee score 52; American Knee Society score (KSS): clinical 55, function 40.
 
 **Diagnosis.** Severe right knee osteoarthritis (medial-predominant, varus) with an ipsilateral bony fusion of the right hip (septic hip arthritis in 1978; ankylosed in 20° flexion and 15° external rotation); no relief after arthroscopic debridement.
 
@@ -100,7 +100,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** implants and back-up sizes on site; cement ready for a cemented implant and the tourniquet checked if one is planned; bone cement implantation syndrome risk assessed.
-- **Time Out:** implant sizes and side checked against the plan and the full-length films displayed; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
+- **Time Out:** implant sizes and side checked against the plan and the imaging displayed (full-length films for a lower-limb replacement); with a tourniquet, the prophylactic antibiotic finished before it is inflated; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
 - **Sign Out:** implant lot numbers recorded, and the total tourniquet time if one was used; distal circulation and nerve function of the limb checked.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time, when one is used, recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started.
@@ -121,20 +121,19 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## The reported course (opened in the review phase)
 
-- **Operation record (as reported).** Once anaesthesia was established she lay supine with several mattresses raising the pelvis and trunk and the leg pads removed — passive knee flexion about 85°; a side post on the right and a sandbag at mid-calf; with the assistant lifting the thigh the knee flexed beyond 90°. Under tourniquet: midline incision, medial parapatellar approach, lateral release, patella everted; patellofemoral joint and medial compartment Outerbridge IV. Menisci and cruciates excised, deep MCL released. Tibia cut with an extramedullary guide at 3° slope (9 mm laterally); femur cut with an intramedullary guide at 5° valgus (10 mm distally), extension gap balanced; femoral size 4 at 3° external rotation, four-in-one cuts without notching, posterior osteophytes removed, flexion and extension gaps equal. Trials stable with good patellar tracking; tibial tray size 3, keel prepared; patellar rim denervated. Pulsed lavage and cocktail infiltration; tibial then femoral components cemented and a highly cross-linked polyethylene liner inserted; stable once the cement cured. Lavage, capsule closed, layered closure, compression bandage.
+- **Operation record (as reported).** Once anaesthesia was established she lay supine with several mattresses raising the pelvis and trunk and the leg pads removed — passive knee flexion about 85°; a side post on the right and a sandbag at mid-calf; with the assistant lifting the thigh the knee flexed beyond 90°. Under tourniquet: midline incision, medial parapatellar approach, lateral release, patella everted; patellofemoral joint and medial compartment Outerbridge IV. Menisci and cruciates excised, deep MCL released. Tibia cut with an extramedullary guide at 3° slope (9 mm laterally); femur cut with an intramedullary guide at 5° valgus (10 mm distally), extension gap balanced; femoral size 4 at 3° external rotation, four-in-one cuts without notching (9 mm off the posterior condyles), posterior osteophytes removed, flexion and extension gaps equal. Trials stable with good patellar tracking; tibial tray size 3, keel prepared; patellar rim denervated. Pulsed lavage and cocktail infiltration; tibial then femoral components cemented and a highly cross-linked polyethylene liner inserted; stable once the cement cured. Lavage, capsule closed, layered closure, compression bandage.
 - **Post-operative course and follow-up (as reported).** Post-operative films: components well positioned and sized. Sutures out at 2 weeks with a range of 0°–11°–90° and much less pain; at 6 weeks 0°–2°–102°, Feller score 30, WOMAC 29 (scored 0–4 per item), KSS clinical 95.4 and function 70.
 
 ## What the report does not say
 
 - Allergies, medicines, fasting time, family history and smoking or alcohol are not recorded in the report.
-- The anaesthetic technique, antibiotics, VTE prophylaxis, tourniquet pressure and time and blood loss are not recorded.
+- The anaesthetic technique, antibiotics, tranexamic acid, VTE prophylaxis, tourniquet pressure and time and blood loss are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 061 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic technique, antibiotic prophylaxis and tourniquet timing are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The OCR-read operative details (9 mm and 10 mm resections, sizes 4 and 3) were checked against the figure legends; re-check against the PDF page.
-- Source inconsistency: The source's posterior condylar resection thickness is blank ('__ mm'); the simulation gives no value.
+- Adapted from SurgeryCraft dataset item 061 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic technique, antibiotic prophylaxis, tourniquet pressure and timing, the VTE prophylaxis plan and tranexamic acid are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- To verify: Numbers checked against the page images: OCR read the pre-operative WOMAC score of 52 (after the superscript reference [2]) as 252 and missed the posterior condylar resection of 9 mm; the simulation follows the page (52 and 9 mm). The 9 mm lateral tibial and 10 mm distal femoral resections and sizes 4 and 3 match the page.
 - DOI: `10.12200/j.issn.1003-0034.20221338` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References

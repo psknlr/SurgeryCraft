@@ -95,7 +95,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Sign In:** head clamp, microscope and navigation (if planned) checked; expected blood loss and blood, seizure and intracranial pressure risks discussed.
 - **Time Out:** side of the lesion confirmed twice (imaging and navigation registration), position and pin fixation, critical structures and expected difficulties stated.
 - **Sign Out:** extent of resection recorded and specimens labelled; post-operative neurological checks, intracranial pressure and seizure watch planned.
-- **Counted items:** cottonoids, swabs, needles, sharps, instruments, head pins and the bone-flap fixation
+- **Counted items:** cottonoids, swabs, needles, sharps, instruments and the bone-flap fixation
 - **Teaching point:** Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)

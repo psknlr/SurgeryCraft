@@ -93,7 +93,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** expected blood loss and blood, cell salvage, invasive monitoring; ERAS measures (glucose, warming, fluids) in place.
 - **Time Out:** procedure and extent of resection, imaging displayed, key vessels and anastomotic plan, bleeding plan confirmed.
-- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
+- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; for a liver resection the total inflow occlusion time recorded; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Open abdominal SOP (ERAS): nutrition and anaemia assessed beforehand; warming, goal-directed fluids and glucose control during the operation; haemostasis, anastomoses and counts checked before closure; early feeding and mobilisation afterwards.
 
@@ -108,7 +108,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — What treatment do you choose? **Key:** Elective: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy and jejunostomy
 - **`risk`** — What does the pre-operative preparation focus on? **Key:** Control the infection and abscess, build up nutrition, correct the anaemia, cross-match
 - **`clearance`** — Forceps and irrigation have brought out about 50 stones. What before the anastomosis? **Key:** Choledochoscopy of each segment for residual stones and strictures
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch the drains for bile or anastomotic leak / Follow temperature and white count; adjust antimicrobial treatment / Build up nutrition: plasma, albumin, diuresis for oedema
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch the drains for bile or anastomotic leak / Follow temperature and white count; adjust antimicrobial treatment / Nutritional support; correct low albumin and oedema
 - **`evidence`** — What does this one case show? **Key:** One patient smooth at 14 days; long-term stone recurrence unknown
 
 ## The reported course (opened in the review phase)

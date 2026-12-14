@@ -42,7 +42,7 @@ These are authoring objectives, not validated competency measures.
 - `social` — Smoking and drinking... I'd rather not guess. *(unrecorded: the patient cannot say)*
 
 **Examination.**
-- `leg-power` Lower-limb power: Power 5- in both legs (the only positive sign the report records).
+- `leg-power` Lower-limb power: Power 5- in both legs.
 
 **Records (available from the start).**
 - `chest-ct` Contrast-enhanced chest CT (essential): Left pleural effusion; an irregular mixed-density mass in the left posterior mediastinum from the lower border of T1 to the lower border of T3, with the left T2–T3 foramen enlarged and the mass extending through it into the canal, about 62 × 56 × 42 mm; contrast shows many tortuous vessels within it and a posterior intercostal artery skirting its edge; the back of the T2 body is scalloped and the left part of T2 has uneven bone density; the adjacent ribs are intact; the lesion abuts the aortic arch, which looks normal.

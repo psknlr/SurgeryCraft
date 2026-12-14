@@ -1,4 +1,4 @@
-# cmcr-1654672: Recurrent bloating pain in the upper abdomen for more than nine months · 66-year-old man (SOP case, dataset item 119)
+# cmcr-1654672: Recurrent upper abdominal pain and bloating for more than nine months · 66-year-old man (SOP case, dataset item 119)
 
 反复上腹胀痛9个月余
 
@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 66-year-old man admitted electively. Bloating pain in the upper abdomen on and off for more than nine months and about 10 kg of weight loss recently; a stomach operation fifty years ago. Chief complaint: Recurrent bloating pain in the upper abdomen for more than nine months.
+**Presentation.** 66-year-old man admitted electively. Upper abdominal pain and bloating on and off for more than nine months and about 10 kg of weight loss recently; a stomach operation fifty years ago. Chief complaint: Recurrent upper abdominal pain and bloating for more than nine months.
 
 **History (as the patient gives it).**
 - `hpi` — More than nine months. The top of my belly aches and feels bloated — it comes and goes, over and over.
@@ -69,8 +69,8 @@ These are authoring objectives, not validated competency measures.
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | Cefazolin plus metronidazole (prophylaxis) | asked `allergies` | medication |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Cefazolin plus metronidazole (prophylaxis) | checklist consult |
 | 12 | The operation | Laparotomy and exploration | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Remove the gallbladder and divide the common bile duct | WHO Time Out before incision (valid) and Laparotomy and exploration (valid) | checklist procedure |
 | 14 | The operation | Mobilise the duodenum and divide the involved small bowel and colon | WHO Time Out before incision (valid) and Remove the gallbladder and divide the common bile duct (valid) and decision `gda-check` answered | checklist procedure |
@@ -94,7 +94,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** expected blood loss and blood, cell salvage, invasive monitoring; ERAS measures (glucose, warming, fluids) in place.
 - **Time Out:** procedure and extent of resection, imaging displayed, key vessels and anastomotic plan, bleeding plan confirmed.
-- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
+- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; for a liver resection the total inflow occlusion time recorded; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Open abdominal SOP (ERAS): nutrition and anaemia assessed beforehand; warming, goal-directed fluids and glucose control during the operation; haemostasis, anastomoses and counts checked before closure; early feeding and mobilisation afterwards.
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`gda-check`** — Before the gastroduodenal artery is divided, what comes first? **Key:** Test-clamp it and feel for the hepatic artery pulse
 - **`glucose-plan`** — The whole pancreas is out. What must the anaesthetic team do now? **Key:** Frequent glucose checks with an insulin and glucose infusion
 - **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Intensive care monitoring with the multidisciplinary team / Insulin by pump, with deliberately relaxed glucose targets / Enteral and parenteral nutrition, with enzymes taken with meals
-- **`evidence`** — What does this one case show? **Key:** He came through safely, but the cancer still behaved as one
+- **`evidence`** — What does this one case show? **Key:** He came through safely, but it is not shown to cure the cancer
 
 ## The reported course (opened in the review phase)
 

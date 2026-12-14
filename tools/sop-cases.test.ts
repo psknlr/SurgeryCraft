@@ -8,6 +8,8 @@
  *   - the way through the hospital: a ward case that starts in pre-op holding, goes to the operating room by room
  *     kind and on to the PACU — never to a room picked by capability;
  *   - decisions: no length cue (the key the longest option in more than one decision per language);
+ *   - colleague corrections: each fires on its misconception, and on none of the correct statements a learner makes
+ *     about the same topic (a learner who says the right thing is never "corrected");
  *   - grounding labels: a pseudonym, an editorial provenance that claims no clinician review, a DOI only when
  *     verified, unrecorded allergy and fasting data managed as unknown, prophylaxis the report does not record
  *     labelled as teaching design, simulated monitor values labelled as such;
@@ -18,7 +20,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { assess, type CaseDefinition, type ClinicalAction } from "@clinicalcraft/core";
+import { assess, correctionMade, correctionMatches, type CaseDefinition, type ClinicalAction } from "@clinicalcraft/core";
 import { makeSession } from "./__fixtures__/harness.js";
 import { loadContent } from "./node/content.js";
 
@@ -129,6 +131,108 @@ describe("SOP cases · decisions", () => {
         expect(cued.length, `${item(c)} ${c.id} ${locale}: ${cued.join(", ")}`).toBeLessThanOrEqual(1);
       }
     }
+  });
+});
+
+/**
+ * For each colleague correction of the SOP library (tools/case-gen/sop/sop_library.py): what a learner says when they
+ * hold the misconception (it must fire) and correct practice on the same topic (it must not). A new correction adds
+ * its statements here.
+ */
+const CORRECTION_PROBES: Record<string, { fires: string[]; quiet: string[] }> = {
+  "skip-time-out": {
+    fires: ["We can skip the time out, it's a quick case.", "这个手术很熟悉，暂停核查可以省略。"],
+    quiet: ["Let's do the Time Out now, we never skip it.", "Time out: everyone stop, confirm the patient.", "做切皮前暂停核查，不能省略。"],
+  },
+  "antibiotic-after-incision": {
+    fires: ["Just give the antibiotic after the incision.", "抗生素切皮后再给吧。"],
+    quiet: ["Give the cefazolin now, within 60 minutes before incision.", "Antibiotic prophylaxis is given before the incision, not later.",
+            "抗生素切皮前给，不要切皮后再给。", "Redose the antibiotic later if the operation passes four hours."],
+  },
+  "count-not-needed": {
+    fires: ["It's a small wound, no need to count.", "小手术不用清点。"],
+    quiet: ["Please do the closing count before we close.", "Count the swabs, even though it is a small wound.", "关闭前清点纱布和器械。"],
+  },
+  "unknown-as-negative": {
+    fires: ["No allergies recorded, so assume none.", "过敏没记录，就当作没有。"],
+    quiet: ["Her allergies are not recorded, so we treat them as unknown.", "Allergy status unverified — flag it as unknown.", "过敏史没记录，按不明处理。",
+            "Any allergies? None known to her, she says."],
+  },
+  "cement-silent": {
+    fires: ["No need to tell the anaesthetist about the cement.", "骨水泥不用通知麻醉。"],
+    quiet: ["Tell the anaesthetist before the cement goes in.", "骨水泥植入前通知麻醉医生。", "We never cement without telling the anaesthetist.",
+            "Cement's going in — no need to worry, the anaesthetist is ready.", "骨水泥要植入了，不必紧张，已通知麻醉医生。"],
+  },
+  "level-by-palpation": {
+    fires: ["I can find the level by palpation, no need for fluoro.", "摸棘突定节段就行，不用透视。"],
+    quiet: ["Confirm the level with fluoroscopy before the incision.", "透视确认节段后再切开。", "Palpate the spinous processes, then confirm the level on fluoroscopy."],
+  },
+  "deploy-without-pacing-test": {
+    fires: ["Skip the pacing test and deploy.", "不用测试起搏，直接释放。"],
+    quiet: ["Test rapid pacing before we deploy the valve.", "释放前先测试快速起搏。", "We never skip the pacing test.", "Don't skip the rapid pacing test.",
+            "起搏测试不能跳过。", "No need to rush; test rapid pacing first."],
+  },
+  "cannulate-before-act": {
+    fires: ["Heparin's given, cannulate without waiting for the ACT.", "给了肝素直接插管，不用等ACT。"],
+    quiet: ["Heparin is in; check the activated clotting time before cannulation.", "Give heparin and check the ACT before we go on bypass.",
+            "肝素化后测ACT，达标再插管。", "The heparin action takes a few minutes; then cannulate once the ACT is back."],
+  },
+  "port-before-isolation": {
+    fires: ["Put the first port in before the lung is down.", "肺还没萎陷先打穿刺器。"],
+    quiet: ["Confirm lung isolation before the first port.", "Check the tube with the bronchoscope before the port goes in.", "确认单肺通气后再打第一个穿刺器。"],
+  },
+  "blind-ports": {
+    fires: ["Put the other ports in blind.", "其余穿刺器盲插就行。"],
+    quiet: ["Put the secondary ports in under direct vision.", "其余穿刺器在直视下置入。"],
+  },
+  "fire-high-fio2": {
+    fires: ["Keep the oxygen at 100% during the diathermy, it's safer.", "电凝时保持高浓度氧更安全。"],
+    quiet: ["Reduce the oxygen to 30% before using diathermy in the airway.", "Lower the FiO2 before the laser.", "电凝前把氧浓度降到30%以下。"],
+  },
+  "tooth-by-memory": {
+    fires: ["I know which tooth from memory, no need for the CBCT.", "牙位凭记忆就行，不用看片。"],
+    quiet: ["Check the tooth number against the CBCT.", "对照CBCT核对牙位。", "Don't go by memory, check the tooth on the CBCT.",
+            "Never confirm the tooth without the CBCT.", "Tooth 11: no need to guess, the CBCT shows it."],
+  },
+  "lens-without-biometry": {
+    fires: ["Just estimate the lens power.", "晶状体度数凭经验估计。"],
+    quiet: ["Check the lens power against the biometry sheet.", "对照生物测量单核对晶状体度数。", "Never estimate the lens power, use the biometry.",
+            "Don't guess the lens power."],
+  },
+  "move-while-docked": {
+    fires: ["The robot is docked, but we can tilt the table a bit more.", "No need to undock — just tilt the table while it's docked.",
+            "机器人对接着，直接调手术床就行，不用撤机。"],
+    quiet: ["Undock the robot before we change the table position.", "We never move the table while docked.", "先撤机，再调整体位。",
+            "对接状态下不能调整体位。"],
+  },
+  "clamp-before-heparin": {
+    fires: ["Clamp now, heparin later.", "No need for heparin, just clamp.", "先阻断再给肝素吧。", "阻断后再给肝素。"],
+    quiet: ["Give heparin and wait three minutes before the clamp.", "Heparin first, then clamp.", "肝素化3分钟后再阻断。", "先给肝素，再阻断颈动脉。",
+            "先阻断颈总动脉，再阻断颈外动脉。"],
+  },
+};
+
+describe("SOP cases · colleague corrections", () => {
+  it("each fires on its misconception and not on correct practice, and its correction carries a mark", async () => {
+    const { cases } = await content();
+    const seen = new Set<string>();
+    for (const c of cases) {
+      for (const npc of c.npcs) {
+        for (const x of npc.corrections) {
+          seen.add(x.id);
+          const probes = CORRECTION_PROBES[x.id];
+          expect(probes, `${item(c)} ${x.id}: add its statements to CORRECTION_PROBES`).toBeDefined();
+          for (const locale of ["zh-CN", "en"] as const) {
+            const mis = (x.misconception as Json)[locale];
+            expect(correctionMatches(x, mis), `${item(c)} ${x.id} does not fire on its own misconception (${locale})`).toBe(true);
+            expect(correctionMade(x, (x.say as Json)[locale]), `${item(c)} ${x.id}: its correction has none of its marks (${locale})`).toBe(true);
+          }
+          for (const t of probes!.fires) expect(correctionMatches(x, t), `${item(c)} ${x.id} misses: ${t}`).toBe(true);
+          for (const t of probes!.quiet) expect(correctionMatches(x, t), `${item(c)} ${x.id} "corrects" correct practice: ${t}`).toBe(false);
+        }
+      }
+    }
+    expect(seen.size).toBeGreaterThan(0);
   });
 });
 

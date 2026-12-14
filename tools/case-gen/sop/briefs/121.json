@@ -20,7 +20,7 @@
     "specialty": ["general-surgery", "pediatrics"],
     "difficulty": 3,
     "minutes": 45,
-    "tags": ["abdominal-pain", "emergency", "laparoscopy", "laterality", "adolescent"]
+    "tags": ["abdominal-pain", "emergency", "fever", "previous-heart-surgery", "adolescent"]
   },
   "patient": {
     "name": {"zh": "小杨（化名）", "en": "Xiao Yang (pseudonym)"},
@@ -125,6 +125,7 @@
     "signIn": {"zh": "全内脏反位、镜面右位心与室间隔缺损修补术史已告知全体；心电图胸前导联按右侧放置、除颤电极镜像放置；左下腹标记可见。", "en": "Situs inversus totalis, mirror-image dextrocardia and the repaired VSD made known to the whole team; chest ECG leads on the right and defibrillator pads mirrored; the left lower abdominal mark visible."},
     "timeOut": {"zh": "全员确认阑尾在患者左下腹（CT已展示），按镜像布置：主刀立于患者右侧，观察孔右侧脐旁，主操作孔右下腹，辅助孔左下腹。", "en": "Everyone confirms the appendix is in his left lower abdomen (CT displayed) and the mirror-image set-up: surgeon on his right, camera port beside the umbilicus on the right, main port in the right lower abdomen, assistant port in the left lower abdomen."}
   },
+  "vte": {"zh": "15岁青少年：NICE NG89适用于16岁以上，青少年按本院儿科方案评估；腹腔镜阑尾切除术通常时间短、术后可早期下床，静脉血栓风险低，不常规使用药物预防，早期活动并充分补液（教学设定）。", "en": "A 15-year-old: NICE NG89 covers over-16s, so an adolescent is assessed by the hospital's paediatric protocol; a laparoscopic appendicectomy is usually short and he can be up early, so his VTE risk is low: no routine drug prophylaxis, with early mobilisation and adequate fluids (teaching design)."},
   "steps": [
     {"id": "ports", "name": {"zh": "右侧脐旁观察孔建立气腹，直视下置入右下腹主操作孔与左下腹辅助孔", "en": "Camera port beside the umbilicus on the right, pneumoperitoneum, then the right lower main port and left lower assistant port under vision"},
      "aliases": {"zh": ["建立气腹", "置入穿刺器", "观察孔", "戳卡"], "en": ["pneumoperitoneum", "insert the ports", "camera port", "trocars"]},
@@ -194,7 +195,7 @@
        {"id": "right-mcburney", "correct": false, "text": {"zh": "右下腹麦氏切口开腹阑尾切除", "en": "Open appendicectomy through a right McBurney incision"},
         "feedback": {"zh": "危险：他的阑尾在左下腹，右侧切口是错部位手术。", "en": "Dangerous: his appendix is on the left; a right-sided incision is wrong-site surgery."}},
        {"id": "observe-overnight", "correct": false, "text": {"zh": "先观察一晚，明早复查CT再说", "en": "Watch overnight and repeat the CT in the morning"},
-        "feedback": {"zh": "不对：诊断已经明确、已有腹膜刺激征，拖延增加穿孔风险。", "en": "No: the diagnosis is clear and he is peritonitic; waiting adds the risk of perforation."}}
+        "feedback": {"zh": "不对：诊断已经明确、已有腹膜刺激征，拖延增加穿孔风险。", "en": "No: the diagnosis is clear and he already has local peritonism; waiting adds the risk of perforation."}}
      ]},
     {"id": "risk", "phase": "preop",
      "requires": ["read:cxr", "asked:pmh"],
@@ -300,7 +301,7 @@
   "handover": {"zh": "全内脏反位、镜面右位心（室间隔缺损修补术后）；全麻下急诊腹腔镜阑尾切除（左下腹），化脓性阑尾炎，经左下腹辅助孔留置引流管1根，留置导尿管。需观察：体温与血象、引流液性状与量、腹部体征、镇痛；心电图按右侧导联解读；出室标准按改良Aldrete评分。", "en": "situs inversus totalis with mirror-image dextrocardia (VSD repaired); emergency laparoscopic appendicectomy in the left lower abdomen under general anaesthesia for suppurative appendicitis; one drain through the left lower port and a urinary catheter. To watch: temperature and blood count, drain fluid, the abdomen, analgesia; read the ECG with right-sided leads; discharge from recovery by the modified Aldrete score."},
   "utterances": [
     {"text": "你肚子哪里痛？痛了多长时间？", "locale": "zh-CN", "expect": ["hpi"]},
-    {"text": "Show me where it hurts and tell me since when.", "locale": "en", "expect": ["hpi"]},
+    {"text": "Where does it hurt, and since when?", "locale": "en", "expect": ["hpi"]},
     {"text": "有没有吐过，发不发烧？", "locale": "zh-CN", "expect": ["associated"]},
     {"text": "Have you been throwing up or running a temperature?", "locale": "en", "expect": ["associated"]},
     {"text": "你写字用哪只手？", "locale": "zh-CN", "expect": ["handedness"]},

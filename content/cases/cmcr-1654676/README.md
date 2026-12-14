@@ -1,4 +1,4 @@
-# cmcr-1654676: A lump on the thyroid, found ten days ago · 65-year-old woman (SOP case, dataset item 117)
+# cmcr-1654676: A lump on the thyroid, found just over ten days ago · 65-year-old woman (SOP case, dataset item 117)
 
 发现甲状腺肿物10余天
 
@@ -92,10 +92,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** difficult and shared airway plan, recurrent laryngeal nerve monitoring if planned, airway fire risk, spare tubes and tracheostomy set.
-- **Time Out:** side and extent, imaging displayed, nerve monitoring baseline, ventilation mode and energy-device rules confirmed.
-- **Sign Out:** nerve monitoring signal, haemostasis (Valsalva test), drains and airway (tube kept or not), specimens; breathing and hypocalcaemia watch afterwards.
+- **Time Out:** side and extent, imaging displayed, nerve monitoring baseline if monitoring is used, ventilation mode and energy-device rules confirmed.
+- **Sign Out:** nerve monitoring signal if used, haemostasis (Valsalva test), drains and airway (tube kept or not), specimens; breathing, neck swelling or haematoma (a suture or clip removal kit at the bedside) and hypocalcaemia watched afterwards.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Head and neck SOP: the airway plan first; the recurrent laryngeal nerve exposed, protected and monitored (vagus and RLN baselines first); oxygen lowered and diathermy avoided when the airway is opened (fire); breathing and calcium watched afterwards.
+- **Teaching point:** Head and neck SOP: the airway plan first; the recurrent laryngeal nerve exposed and protected, with vagus and RLN baselines first when it is monitored; oxygen lowered and diathermy avoided when the airway is opened (fire); breathing, neck haematoma (the wound can be opened at the bedside at once) and calcium watched afterwards.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 117 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thyroid, parathyroid and laryngotracheal surgery module). General anaesthesia, the position, the incisions and the operative steps are recorded in the report; the intubation and airway preparation, the prophylaxis decision (none needed), voice assessment before and after, and monitoring during the subcutaneous injection are teaching design. The article has no printed English title; the English title is a faithful translation. Her past history and the rest are not recorded, and the standard questions answer them as unknown. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 117 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thyroid, parathyroid and laryngotracheal surgery module). General anaesthesia, the position, the incisions and the operative steps are recorded in the report; the intubation and airway preparation, the prophylaxis decision (none needed), voice assessment before and after, monitoring during the subcutaneous injection, and the CO₂ insufflation pressure and end-tidal CO₂ (the report does not record whether gas was used) are teaching design. The article has no printed English title; the English title is a faithful translation. Her past history and the rest are not recorded, and the standard questions answer them as unknown. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The concentration and volume of the adrenaline-saline are not recorded and are not given in the simulation.
 - Source inconsistency: The source gives 12 September 2023 as both the admission date and the operation date (same-day surgery or a typing error — it cannot be told which).
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.07.551` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -143,7 +143,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 8. Randolph GW, Dralle H; International Intraoperative Monitoring Study Group. Electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery: international standards guideline statement. Laryngoscope. 2011;121 Suppl 1:S1-16.
 9. Haugen BR, Alexander EK, Bible KC, Doherty GM, Mandel SJ, Nikiforov YE, et al. 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer. Thyroid. 2016;26(1):1-133.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Neural Monitoring Study Group guidelines on intraoperative neural monitoring in thyroid and parathyroid surgery (2011); 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer; ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Intraoperative Monitoring Study Group: electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery, international standards guideline statement (2011); 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer; ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013).
 
 ## Run it
 

@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | The hybrid theatre (angiography c-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | The hybrid theatre (angiography C-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | vascular-surgery / zh-CN + en |
 | SOP module | `vascular` — Open and hybrid vascular surgery (血管外科开放/杂交手术); anaesthesia: general |
@@ -87,11 +87,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** blood and cell salvage, arterial line; cerebral or spinal protection monitoring where it applies; vascular sets and stent sizes on site.
+- **Sign In:** blood and cell salvage, arterial line; cerebral or spinal protection monitoring where it applies; vascular sets and stent sizes on site; where imaging is used, contrast allergy and renal function checked and lead protection on.
 - **Time Out:** side and arterial segment, imaging displayed, heparin before clamping, shunt or protection plan and the alternative confirmed.
-- **Sign Out:** clamp time, distal perfusion and neurology, completion imaging recorded; post-operative blood pressure targets and watch-points stated.
+- **Sign Out:** clamp time, distal perfusion and neurology, completion imaging (with fluoroscopy dose and contrast volume) recorded; post-operative blood pressure targets and watch-points stated.
 - **Counted items:** swabs, needles, sharps and instruments; guidewires, sheaths, the stent-graft delivery system, catheters and coils
 - **Teaching point:** Vascular SOP: systemic heparin before clamping; distal organ perfusion (brain, spinal cord, limb) monitored while clamped; flushing and de-airing before release; completion imaging and the clamp time recorded before the end.
+- **Colleagues correct:** The artery can be clamped first and the heparin given later.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -104,7 +105,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — The tear is only about 5 mm from the left subclavian origin and the left vertebral artery arises directly from the arch. Which operation? **Key:** Reconstruct the subclavian and vertebral first, then TEVAR landing behind the carotid
 - **`risk`** — From admission until the stent graft seals the aorta, what most needs its own management? **Key:** Pain relief and beta-blockade for heart rate first, then blood pressure
 - **`landing-zone`** — The bypass and vertebral transposition are done. Where does the stent graft's proximal end go? **Key:** The posterior edge of the left carotid, covering the subclavian and vertebral origins
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Regular checks of consciousness, posterior-circulation symptoms and limb movement / Control blood pressure and compare both arms / Watch the neck wound and the femoral and radial punctures for bleeding or haematoma
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Regular checks of consciousness, posterior-circulation symptoms and limb movement / Control blood pressure without hypotension, and compare both arms / Watch the neck wound and the femoral and radial punctures for bleeding or haematoma
 - **`evidence`** — What does this one case show? **Key:** One hybrid reconstruction remained patent at one year
 
 ## The reported course (opened in the review phase)
@@ -120,7 +121,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 072 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open and hybrid vascular surgery module). The position, prophylaxis, heparin timing, arterial-line site and wound closure are teaching design based on the guidance; the general anaesthetic and the operative steps are as reported. The open and hybrid vascular module is used (rather than the endovascular one) because the operation includes open neck anastomoses with carotid clamping; the count combines open and endovascular items. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 072 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open and hybrid vascular surgery module). The position, prophylaxis, heparin timing, arterial-line site, cerebral oximetry, the spinal protection plan (no hypotension, CSF drainage if needed) and wound closure are teaching design based on the guidance; the general anaesthetic and the operative steps are as reported. The open and hybrid vascular module is used (rather than the endovascular one) because the operation includes open neck anastomoses with carotid clamping; the count combines open and endovascular items, and contrast and radiation safety are added to the Sign In. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The two-column page extracted out of order; every sentence was checked against the rendered pages.
 - To verify: The report does not say whether or how much heparin was given; heparin before clamping is teaching design from standard vascular practice.
 - DOI: `10.13819/j.issn.2096-708X.2024.01.017` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).

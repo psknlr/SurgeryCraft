@@ -20,7 +20,7 @@
     "specialty": ["orthopedics"],
     "difficulty": 4,
     "minutes": 45,
-    "tags": ["knee", "arthroplasty", "deformity", "implant-selection"]
+    "tags": ["knee", "knee-pain", "deformity", "middle-aged"]
   },
   "patient": {
     "name": {"zh": "高先生（化名）", "en": "Mr Gao (pseudonym)"},
@@ -109,7 +109,7 @@
       "amount": 2, "unit": "g", "route": "IV", "recorded": true,
       "text": {"zh": "头孢唑林2 g已在切皮前60分钟内静脉输完。（原报告只写“术中及术后常规使用抗生素”，未记录药物与剂量；药物与剂量为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）", "en": "Cefazolin 2 g IV finished within the 60 minutes before the incision. (The report says only that antibiotics were given routinely during and after the operation, without the drug or dose; these follow the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)"}},
     "requires": ["surgery"],
-    "signIn": {"zh": "氨甲环酸1 g已于术前1小时静脉滴注完毕（原报告记录）；Paget骨血供丰富，预计出血较多，已备血；髁限制型与旋转铰链型假体在手术间待用。", "en": "Tranexamic acid 1 g infused IV one hour before (as reported); Pagetic bone is very vascular and more bleeding is expected, so blood is cross-matched; condylar constrained and rotating hinge implants are in the room."}
+    "signIn": {"zh": "氨甲环酸1 g已于术前1小时静脉滴注完毕（原报告记录）；Paget骨血供丰富，预计出血较多，已备血（备血为教学设定）；髁限制型与旋转铰链型假体在手术间待用。", "en": "Tranexamic acid 1 g infused IV one hour before (as reported); Pagetic bone is very vascular and more bleeding is expected, so blood is cross-matched (teaching design); condylar constrained and rotating hinge implants are in the room."}
   },
   "steps": [
     {"id": "exposure", "name": {"zh": "前方切口切开关节囊，松解粘连挛缩的膝周软组织", "en": "Anterior incision and arthrotomy; release the adherent, contracted soft tissues"},
@@ -201,7 +201,7 @@
         "feedback": {"zh": "不够：CCK的内外翻稳定仍依赖副韧带的部分功能；本例副韧带张力差、骨质严重疏松，术者判断CCK不能保证足够稳定。", "en": "Not enough: a CCK still needs some collateral function for varus–valgus stability; with lax collaterals and badly osteoporotic bone the surgeon judged it could not make the knee stable."}},
        {"id": "ps-thick-insert", "correct": false, "text": {"zh": "后稳定型假体加厚垫片", "en": "A posterior-stabilised knee, thicker insert"},
         "feedback": {"zh": "不对：加厚垫片只能收紧对称的间隙，不能代替失效的副韧带，膝关节仍会内外翻不稳。", "en": "No: a thicker insert only tightens a symmetrical gap; it cannot replace failed collaterals, and the knee would stay unstable to varus and valgus."}},
-       {"id": "cr-as-planned", "correct": false, "text": {"zh": "仍按原计划用保留后交叉韧带型假体", "en": "A cruciate-retaining knee, as first planned"},
+       {"id": "cr-as-planned", "correct": false, "text": {"zh": "保留后交叉韧带型假体，靠软组织松解平衡", "en": "A cruciate-retaining knee, balanced by soft-tissue releases"},
         "feedback": {"zh": "不对：保留交叉韧带型假体对软组织要求最高，副韧带张力差时必然不稳。", "en": "No: a cruciate-retaining knee asks the most of the soft tissues; with lax collaterals it is bound to be unstable."}}
      ]},
     {"id": "postop", "phase": "recovery", "kind": "multiple",
@@ -238,7 +238,7 @@
     {"id": "ev-cement", "when": ["intervened:implantation"], "severity": "info", "speaker": "narrator",
      "message": {"zh": "麻醉医生：骨水泥植入，血压与血氧平稳（模拟值）。", "en": "Anaesthetist: cement in — blood pressure and saturation steady (simulated values)."}}
   ],
-  "vte": {"zh": "已按NICE NG89评估：全膝关节置换为VTE高风险手术，患者否认出血倾向；记录术后机械预防与药物抗凝的时机与禁忌（原报告记录术后常规抗凝，未记录药物与剂量；教学步骤）。", "en": "Assessed per NICE NG89: knee replacement carries a high VTE risk and he denies any bleeding tendency; the timing and contraindications of mechanical prophylaxis and post-operative anticoagulation are recorded (the report records routine post-operative anticoagulation, not the drug or dose; teaching step)."},
+  "vte": {"zh": "已按NICE NG89评估：全膝关节置换为VTE高风险手术，患者否认出血倾向；计划术后药物预防（低分子肝素或阿司匹林，膝关节置换术后14天），住院期间加机械预防；腰麻下手术，首剂抗凝药与腰麻穿刺之间留足间隔（原报告记录术后常规抗凝，未记录药物、剂量与时机；教学步骤）。", "en": "Assessed per NICE NG89: knee replacement carries a high VTE risk and he denies any bleeding tendency; drug prophylaxis after the operation (LMWH or aspirin for 14 days after a knee replacement) is planned, with mechanical prophylaxis while in hospital; with a spinal anaesthetic, the first anticoagulant dose is timed with a safe interval after the spinal puncture (the report records routine post-operative anticoagulation, not the drug, dose or timing; teaching step)."},
   "handover": {"zh": "实施的手术（右全膝关节置换，术中改用旋转铰链膝）与腰麻、术前氨甲环酸1 g、负压引流管与加压包扎、Paget骨病；需观察的问题：引流量、右足血运与感觉运动、腰麻平面消退；出室标准（改良Aldrete评分）。", "en": "the operation (right knee replacement, changed at operation to a rotating hinge) and the spinal anaesthetic, tranexamic acid 1 g before, the suction drain and compression dressing, Paget's disease; what to watch: drain output, circulation, sensation and movement of the right foot, regression of the spinal block; the discharge criteria (modified Aldrete score)."},
   "review": {
     "operation": {"zh": "术前1 h静滴氨甲环酸1 g，腰麻下行右侧全膝关节置换术。术中见骨硬化而皮质脆弱，新旧骨因黏合线杂乱排列呈“镶嵌状”改变。松解膝周软组织时发现内、外侧副韧带张力差，股骨及胫骨皮质严重疏松，术者判断髁限制型假体不能保证足够稳定，术中改用美国Zimmer公司NexGen旋转铰链型膝关节假体置换。术后留置负压引流管，伤口加压包扎。讨论中总结本例技术难点：软组织粘连挛缩、髌骨增厚致显露困难；股骨髓腔封闭、髁间硬化，髓内定位困难，开髓易骨折；股骨远端肥大、前弓畸形，股骨与胫骨假体不匹配；髌骨成形及安放股骨假体时有髌腱撕脱及股骨髁骨折风险；骨血管增生使骨-骨水泥界面难以干燥；手术时间延长、出血多。", "en": "Tranexamic acid 1 g IV an hour before; right total knee arthroplasty under spinal anaesthesia. The bone was sclerotic with a fragile cortex and a 'mosaic' of old and new bone with disordered cement lines. Releasing the soft tissues showed lax medial and lateral collaterals and severely osteoporotic femoral and tibial cortex; judging that a condylar constrained implant could not give enough stability, the surgeon changed to a Zimmer NexGen rotating hinge knee. A suction drain was left and a compression dressing applied. The discussion lists this case's technical difficulties: adherent, contracted soft tissues and a thick patella making exposure hard; a sealed femoral canal and sclerotic notch making intramedullary alignment hard and canal opening liable to fracture; an enlarged, anteriorly bowed distal femur with mismatched femoral and tibial components; risk of patellar tendon avulsion and condylar fracture during patelloplasty and femoral seating; vascular bone preventing a dry bone–cement interface; a longer operation and more bleeding."},

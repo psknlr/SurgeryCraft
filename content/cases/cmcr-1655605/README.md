@@ -89,7 +89,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** implants and back-up sizes on site; cement ready for a cemented implant and the tourniquet checked if one is planned; bone cement implantation syndrome risk assessed.
-- **Time Out:** implant sizes and side checked against the plan and the full-length films displayed; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
+- **Time Out:** implant sizes and side checked against the plan and the imaging displayed (full-length films for a lower-limb replacement); with a tourniquet, the prophylactic antibiotic finished before it is inflated; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
 - **Sign Out:** implant lot numbers recorded, and the total tourniquet time if one was used; distal circulation and nerve function of the limb checked.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time, when one is used, recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started.

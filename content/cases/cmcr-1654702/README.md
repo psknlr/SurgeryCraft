@@ -96,9 +96,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** robot self-test passed, instrument lives and energy connections checked; the emergency undocking drill and roles agreed; conversion set on standby.
 - **Time Out:** site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed.
-- **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded.
+- **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded (and for a liver resection the total inflow occlusion time).
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion.
+- **Colleagues correct:** The table can be moved while the robot is docked.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 

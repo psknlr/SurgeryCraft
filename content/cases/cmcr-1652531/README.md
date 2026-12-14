@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | The hybrid theatre (angiography c-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | The hybrid theatre (angiography C-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
@@ -28,11 +28,11 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 32-year-old man admitted electively. An abnormal ECG was found at family screening a month ago; he has no symptoms. Chief complaint: Abnormal ECG found one month ago.
+**Presentation.** 32-year-old man admitted from clinic. An abnormal ECG was found at family screening a month ago; he has no symptoms. Chief complaint: Abnormal ECG found one month ago.
 
 **History (as the patient gives it).**
 - `hpi` — A month ago my brother was diagnosed with Brugada syndrome — he'd fainted — and the doctors asked the rest of the family to be checked. I had an ECG in clinic and they said there was ST elevation in V1 to V3.
-- `symptoms` — None of that. No chest tightness, no pain, no palpitations, never blacked out or fainted, never had that feeling I was about to die. I work and exercise just as I always have.
+- `symptoms` — No, nothing like that. No chest tightness, no pain, no palpitations, never blacked out or fainted, never had that feeling I was about to die. I work and exercise just as I always have.
 - `general` — Energy, appetite and sleep are all fine, bowels and bladder normal, and my weight hasn't changed.
 - `pmh` — I've always been healthy — no high blood pressure, diabetes or heart disease, never had hepatitis or TB. Never had a transfusion.
 - `psh` — I've never had an operation or any serious injury.

@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 64-year-old man admitted electively. Six months of palpitations and chest tightness on exertion, worse for ten days; this past week sudden breathlessness lying flat at night, eased by sitting up. Chief complaint: Palpitations and chest tightness for six months, worse for ten days.
+**Presentation.** 64-year-old man admitted from clinic. Six months of palpitations and chest tightness on exertion, worse for ten days; this past week sudden breathlessness lying flat at night, eased by sitting up. Chief complaint: Palpitations and chest tightness for six months, worse for ten days.
 
 **History (as the patient gives it).**
 - `hpi` — It started about six months ago. Whenever I overdo it my heart races and my chest goes tight; if I rest for ten minutes or so it settles by itself. The last ten days it's been worse.
@@ -116,7 +116,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which operation do you plan for him? **Key:** One operation: mitral and pulmonary valve replacement, tricuspid repair and AF ablation
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** The appendage thrombus: no handling of the heart before the clamp
 - **`pv-prosthesis`** — With the four-leaflet valve excised, what goes in the pulmonary position? **Key:** A bioprosthesis: low thrombosis risk, open to later catheter work
-- **`postop`** — In the first days in intensive care, what are the priorities? (Select all that apply) **Key:** Ventilation and haemodynamic monitoring, weaning as the heart allows / Continuous ECG; use the pacing wires for recurrent AF or block / Once bleeding settles, the heart team sets oral anticoagulation
+- **`postop`** — In the first days in intensive care, what are the priorities? (Select all that apply) **Key:** Ventilation and haemodynamic monitoring, weaning as the heart allows / Continuous ECG for recurrent AF; pace through the wires for block or bradycardia / Once bleeding settles, the heart team sets oral anticoagulation
 - **`evidence`** — What does this one case show? **Key:** One patient: a smaller right heart and a trivial leak after the combined operation
 
 ## The reported course (opened in the review phase)
@@ -133,7 +133,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 086 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The report records only the procedures, the two prosthesis sizes and the operative findings; the approach, cannulation and myocardial protection, the order of the four procedures, de-airing and weaning, closure, the position and antibiotic prophylaxis are teaching design based on the bypass SOP and the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 086 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The report records only the procedures, the two prosthesis sizes and the operative findings; the approach, heparin and the ACT, cannulation and myocardial protection, the order of the four procedures, de-airing and weaning, protamine and closure, the position and antibiotic prophylaxis are teaching design based on the bypass SOP and the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Whether the pre-operative CT diagnosed the quadricuspid valve: the text's pre-operative diagnosis omits it, while the Figure 1 legend says the pre-operative CT angiogram showed a quadricuspid valve (two large, two small leaflets) and the Figure 2 legend says the operative findings matched the CT and echo; the simulation follows the legends and puts the four leaflets in the CT report.
 - Source inconsistency: The case section diagnoses 'valvular heart disease', while the discussion calls it rheumatic heart disease; the simulation does not put a rheumatic cause in the diagnosis.
 - Source inconsistency: The follow-up says 'two years', while the operation was in December 2020 and the echo in September 2023 (about two years and nine months); the simulation keeps the report's wording.

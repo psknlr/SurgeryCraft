@@ -95,11 +95,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** side and digit or nerve, tourniquet, microsurgical set and nerve stimulator if planned checked.
-- **Time Out:** side and site (mark visible), tourniquet time, plan for identifying and protecting the nerves confirmed.
-- **Sign Out:** total tourniquet time, nerves and tendons dealt with, distal circulation, sensation and movement; specimens, counts.
+- **Sign In:** side and digit or nerve, tourniquet if one is used, microsurgical set and nerve stimulator if planned checked.
+- **Time Out:** side and site (mark visible), tourniquet time if one is used, plan for identifying and protecting the nerves confirmed.
+- **Sign Out:** total tourniquet time if one was used, nerves and tendons dealt with, distal circulation, sensation and movement; specimens, counts.
 - **Counted items:** swabs, needles (microsutures included), sharps and instruments
-- **Teaching point:** Hand and nerve SOP: the side and the exact digit or nerve are checked before the incision; tourniquet time recorded throughout; nerves identified and protected under magnification, and repaired without tension.
+- **Teaching point:** Hand and nerve SOP: the side and the exact digit or nerve are checked before the incision; tourniquet time, when one is used, recorded throughout; nerves identified and protected under magnification, and repaired without tension.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -132,8 +132,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 134 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the hand and peripheral nerve surgery module). The anaesthetic technique is teaching design based on the guidance; no prophylaxis is given for a clean operation without implant (none is recorded); the prone position and the operative steps are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The DOI printed in the PDF is '10.3760/cma.cmcr20250921-04509' (without the 'j.' this repository's DOIs usually carry); copied as printed, registration to be checked.
 - To verify: Volume and issue come from the PDF header (2026, 8) and its metadata (issue 01 of 2026); the repository entry has no page numbers.
+- To verify: The report has the proximal and distal middle-branch sheaths sutured to the distal lateral and proximal medial branch sheaths, but does not say whether those branches were divided or the repairs were end-to-side onto their sheaths; the simulation keeps the report's words and, following its aim of preserving overall sciatic function, describes the lateral and medial branches as protected.
 - Source inconsistency: The mass is sized differently throughout: about 50 × 50 mm on examination, 41 × 32 × 52 mm on MRI, 49 × 32 × 37 mm on ultrasound, 40 × 35 × 53 mm at operation and '44 × 35 × 53 mm' in the abstract. Each is given as the source states it.
-- Source inconsistency: The abstract says the MRI signal 'fits a schwannoma', whereas the MRI report in the text favours a haemangioma; the abstract calls the mass firm, the operation note soft. The simulation follows the main text.
+- Source inconsistency: The abstract says the MRI signal 'fits a schwannoma', whereas the MRI report in the text favours a haemangioma; the abstract calls the mass firm, the operation note soft. The MRI follows the report in the text; the text's examination gives no consistency, so the examination uses the abstract's 'firm' and the operative finding the text's 'soft'.
 - Source inconsistency: The operation note describes layered closure and a drain, then 'after removal of the mass a flap was designed and sutured', without the type of flap or a clear order; the simulation combines them in the closing step.
 - DOI: none given — not verified as registered, so not cited.
 
@@ -147,7 +148,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Management of Carpal Tunnel Syndrome (2016).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

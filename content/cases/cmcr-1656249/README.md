@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An integrated mis theatre (laparoscopy tower, insufflator); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An integrated MIS theatre (laparoscopy tower, insufflator); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | gynecology, oncology / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
@@ -31,7 +31,7 @@ These are authoring objectives, not validated competency measures.
 **Presentation.** 52-year-old woman admitted electively. Six months of dull right lower abdominal pain; a week ago a laparoscopy at her local hospital found a right pelvic mass and was stopped, and she has been referred to gynaecology here. Chief complaint: Dull right lower abdominal pain for 6 months.
 
 **History (as the patient gives it).**
-- `hpi` — A dull ache low on the right, for six months. In December an ultrasound at my local hospital showed a lump by the right ovary, so they did a keyhole operation; the doctor said my womb and ovaries looked normal but there was a hard lump on the right, and after the surgeons had a look they stopped and sent me here.
+- `hpi` — A dull ache low on the right, for six months. Recently an ultrasound at my local hospital showed a lump by the right ovary, so they did a keyhole operation; the doctor said my womb and ovaries looked normal but there was a hard lump on the right, and after the surgeons had a look they stopped and sent me here.
 - `leg` — My leg doesn't feel weak or numb, and I walk the same as always.
 - `menses` — My periods have always been regular.
 - `pmh` — I've always been healthy — no illnesses to speak of.
@@ -98,7 +98,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby.
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
-- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; watch for bleeding, bowel function and shoulder-tip pain.
+- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.

@@ -97,10 +97,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** difficult and shared airway plan, recurrent laryngeal nerve monitoring if planned, airway fire risk, spare tubes and tracheostomy set.
-- **Time Out:** side and extent, imaging displayed, nerve monitoring baseline, ventilation mode and energy-device rules confirmed.
-- **Sign Out:** nerve monitoring signal, haemostasis (Valsalva test), drains and airway (tube kept or not), specimens; breathing and hypocalcaemia watch afterwards.
+- **Time Out:** side and extent, imaging displayed, nerve monitoring baseline if monitoring is used, ventilation mode and energy-device rules confirmed.
+- **Sign Out:** nerve monitoring signal if used, haemostasis (Valsalva test), drains and airway (tube kept or not), specimens; breathing, neck swelling or haematoma (a suture or clip removal kit at the bedside) and hypocalcaemia watched afterwards.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Head and neck SOP: the airway plan first; the recurrent laryngeal nerve exposed, protected and monitored (vagus and RLN baselines first); oxygen lowered and diathermy avoided when the airway is opened (fire); breathing and calcium watched afterwards.
+- **Teaching point:** Head and neck SOP: the airway plan first; the recurrent laryngeal nerve exposed and protected, with vagus and RLN baselines first when it is monitored; oxygen lowered and diathermy avoided when the airway is opened (fire); breathing, neck haematoma (the wound can be opened at the bedside at once) and calcium watched afterwards.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Decisions and their keys
 
-- **`diagnosis`** — On the evidence so far, what is the best diagnosis? **Key:** Supraglottic cancer (cT2N1M0); TB activity not excluded
+- **`diagnosis`** — On the evidence so far, what is the best diagnosis? **Key:** Supraglottic laryngeal cancer; TB activity not excluded
 - **`plan`** — He wants surgery and knows the TB risk. Which treatment do you plan? **Key:** Supraglottic partial laryngectomy, bilateral II–III dissection, tracheostomy
 - **`risk`** — Beyond the routine, what does this operation need its own preparation for? (Select all that apply) **Key:** TB not excluded: airborne precautions and the second sputum followed up / Supraglottic mass: a difficult-airway plan with the tracheostomy set ready
 - **`airway-opening`** — The trachea is about to be opened. In this patient, what happens before and as it is opened? **Key:** Oxygen down, cold knife, cuff up at once and the filter on
@@ -149,7 +149,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 9. Randolph GW, Dralle H; International Intraoperative Monitoring Study Group. Electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery: international standards guideline statement. Laryngoscope. 2011;121 Suppl 1:S1-16.
 10. Haugen BR, Alexander EK, Bible KC, Doherty GM, Mandel SJ, Nikiforov YE, et al. 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer. Thyroid. 2016;26(1):1-133.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Neural Monitoring Study Group guidelines on intraoperative neural monitoring in thyroid and parathyroid surgery (2011); 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer; ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); CDC Guidelines for Preventing the Transmission of Mycobacterium tuberculosis in Health-Care Settings (2005).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Intraoperative Monitoring Study Group: electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery, international standards guideline statement (2011); 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer; ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); CDC Guidelines for Preventing the Transmission of Mycobacterium tuberculosis in Health-Care Settings (2005).
 
 ## Run it
 

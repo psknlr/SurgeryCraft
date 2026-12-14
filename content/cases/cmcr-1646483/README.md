@@ -32,7 +32,7 @@ These are authoring objectives, not validated competency measures.
 
 **History (as the patient gives it).**
 - `vision` — For more than six years my right eye has been getting worse, and now it's really bad. The left eye is all right.
-- `headache` — It started yesterday — I haven't had it like this before. I can't really describe it better than that.
+- `headache` — It started yesterday. I can't really describe it better than that.
 - `pmh` — Nothing in particular before this.
 - `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
 - `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
@@ -97,7 +97,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Sign In:** head clamp, microscope and navigation (if planned) checked; expected blood loss and blood, seizure and intracranial pressure risks discussed.
 - **Time Out:** side of the lesion confirmed twice (imaging and navigation registration), position and pin fixation, critical structures and expected difficulties stated.
 - **Sign Out:** extent of resection recorded and specimens labelled; post-operative neurological checks, intracranial pressure and seizure watch planned.
-- **Counted items:** swabs, needles, sharps and instruments
+- **Counted items:** cottonoids, swabs, needles, sharps, instruments and temporary clips
 - **Teaching point:** Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -111,12 +111,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which surgical plan? **Key:** Dolenc approach, feeders first, en bloc removal
 - **`risk`** — The right carotid balloon test occlusion is negative. What does that mean for the operation? **Key:** Collaterals are good; still plan proximal and distal control
 - **`vessel-order`** — The feeding arteries are blocked one by one; the tumour still hangs on a large draining vein. What next? **Key:** Confirm it is fully free, then coagulate the vein last
-- **`postop`** — What does the post-operative plan watch for and do? (Select all that apply) **Key:** Timed checks of acuity, fields, pupils and eye movements / Watch consciousness and neurology, and image early / Screen for VHL disease: family, retina, abdomen, genes
+- **`postop`** — What does the post-operative plan watch for and do? (Select all that apply) **Key:** Timed checks of acuity, fields, pupils and eye movements / Watch consciousness, urine output and sodium; image early / Screen for VHL disease: retina, abdominal imaging, genes
 - **`evidence`** — What does this one case show? **Key:** Here the Dolenc route gave en bloc removal, no new deficit
 
 ## The reported course (opened in the review phase)
 
-- **Operation record (as reported).** Right pterional craniotomy and Dolenc approach. Under general anaesthesia the anterior clinoid was drilled away extradurally and the eroded roof of the optic canal fully opened; the cavernous sinus dura was peeled along the superior orbital fissure and the sinus entered through the supratrochlear triangle, exposing the cavernous carotid. The dura was opened and the Sylvian fissure split: subdural tumour, a large draining vein, the communicating carotid and the oculomotor nerve, with tumour in the optic canal; the dura was cut towards the clinoid and the distal ring opened, joining the subdural and extradural spaces. At the optic canal the main ophthalmic feeders were coagulated and divided; the tumour was tightly stuck to the chiasm and right optic nerve and fed by anterior cerebral and choroidal branches, all blocked. Once devascularised and free, the large draining vein was coagulated and the tumour removed whole; the chiasm and right optic nerve were badly deformed. The operation went smoothly.
+- **Operation record (as reported).** Right pterional craniotomy and Dolenc approach. Under general anaesthesia the anterior clinoid was drilled away extradurally and the eroded roof of the optic canal fully opened; the cavernous sinus dura was peeled posteromedially along the superior orbital fissure and the sinus entered through its neural membranous layer in the supratrochlear triangle, exposing the cavernous carotid. The dura was opened and the Sylvian fissure split: subdural tumour, a large draining vein, the communicating carotid and the oculomotor nerve, with tumour in the optic canal; the dura was cut towards the clinoid and the distal ring opened, joining the subdural and extradural spaces. At the optic canal the main ophthalmic feeders were coagulated and divided; the tumour was tightly stuck to the chiasm and right optic nerve and fed by anterior cerebral and choroidal branches, all blocked. Once devascularised and free, the large draining vein was coagulated and the tumour removed whole; the chiasm and right optic nerve were badly deformed. The operation went smoothly.
 - **Pathology report (as reported).** Immunohistochemistry: CD56 +, inhibin-α focally +, S100 +; diagnosis haemangioblastoma.
 - **Post-operative course and follow-up (as reported).** After the operation her right-eye vision was as before, eye movements normal and there was no new neurological deficit. Contrast MRI on day 3 showed complete removal. At discharge the right eye was about as before. At three months her KPS was 100 and the right eye perceived light only.
 
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 146 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, cross-matching and VHL screening are teaching design on the guidance; the operative steps follow the report's order and description. The report does not describe the incision or the closure, so the first and last steps say so. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 146 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, cross-matching, the pituitary work-up and steroid cover, the diabetes insipidus watch and VHL screening are teaching design on the guidance; the operative steps follow the report's order and description. The report does not describe the incision or the closure, so the first and last steps say so. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The PDF's text layer is garbled (font encoding), so the content was read from rendered page images (130–200 dpi); the numbers (2.0 mm, 20 cm, 50 cm, 0.6, 2.0 × 1.6 × 1.8 cm, 30 min, KPS 100) were checked. No English title appears on the pages; the one given is a faithful translation.
 - Source inconsistency: The right-eye vision is recorded inconsistently: 'counting fingers at 20 cm' on admission, 'counting fingers at 50 cm with glasses' on testing, and 'right eye blind' under 'fundus examination'; 'as before' after surgery and 'light perception only' at three months. The visual-field result is printed under 'fundus examination'.
 - DOI: `10.3760/cma.j.cn112050-20240403-00125` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).

@@ -98,12 +98,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** side confirmed (the mark visible after prep and drape), portals and planned procedure stated; irrigation pressure known.
 - **Sign Out:** irrigation fluid in and out recorded; limb swelling and distal circulation checked for fluid extravasation.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Arthroscopy SOP: wrong-side surgery is commonest in arthroscopy — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
+- **Teaching point:** Arthroscopy SOP: wrong-side surgery is reported most often in orthopaedics, and arthroscopy (symmetrical limbs, the side hidden once draped) needs particular care — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
 - `stab-portal` Make the anterolateral portal with one deep stab of the blade, without marking the nerve first — The anterolateral portal lies next to branches of the superficial peroneal nerve (and the anteromedial next to the saphenous nerve and vein): a deep stab can cut the nerve, leaving a numb foot or a painful neuroma. Mark the nerve with the foot plantarflexed and inverted, cut the skin only, and spread bluntly into the joint (the report does not describe the portals in detail; teaching design).
-- `discard-bodies` Tip the loose bodies away unsent — the scans were typical enough — About 5 % of synovial chondromatosis turns into synovial chondrosarcoma, which looks the same on imaging; only histology tells them apart, so the bodies and diseased tissue go to the laboratory. Here histology confirmed synovial chondromatosis with calcification and ossification.
+- `discard-bodies` Tip the loose bodies away unsent — the scans were typical enough — About 5 % of synovial chondromatosis turns into synovial chondrosarcoma, which looks the same on imaging; only histology tells them apart, so the bodies and diseased tissue go to the laboratory.
 
 ## Decisions and their keys
 

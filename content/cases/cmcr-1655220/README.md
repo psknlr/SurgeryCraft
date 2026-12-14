@@ -100,11 +100,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** side confirmed (the mark visible after prep and drape), portals and planned procedure stated; irrigation pressure known.
 - **Sign Out:** irrigation fluid in and out recorded; limb swelling and distal circulation checked for fluid extravasation.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Arthroscopy SOP: wrong-side surgery is commonest in arthroscopy — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
+- **Teaching point:** Arthroscopy SOP: wrong-side surgery is reported most often in orthopaedics, and arthroscopy (symmetrical limbs, the side hidden once draped) needs particular care — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `anchor-repair-on-mri` Repair the superior labrum with suture anchors on the MRI's word — MRI has a false-positive rate for SLAP lesions; here the labrum was stable on probing and the lesion was a tophus. Anchoring a labrum nobody has probed puts an implant into a normal structure for nothing, with stiffness and complications to follow. Probe first; repair only what is unstable.
+- `anchor-repair-on-mri` Repair the superior labrum with suture anchors on the MRI's word — MRI has a false-positive rate for SLAP lesions, and the superior labrum has normal variants. Anchoring a labrum nobody has probed may put an implant into a normal structure for nothing, with stiffness and complications to follow. Probe first; repair only what is unstable.
 - `pump-pressure-up` Turn the pump pressure right up and leave it there to clear a bloody view — The widely hyperaemic synovium bleeds easily; prolonged high-pressure irrigation drives fluid into the soft tissues of the shoulder and neck and can compress the airway. Stop bleeding with the radiofrequency wand, raise the pressure only briefly and moderately, keep a safe blood pressure with the anaesthetist, and watch the shoulder and neck for swelling.
 
 ## Decisions and their keys

@@ -27,7 +27,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 28-year-old man for elective surgery. 36 had root canal treatment and a post crown elsewhere seven years ago; a pimple appeared on the buccal gum three months ago. Diagnosis: chronic apical periodontitis of 36 (post-treatment disease). A surgical guide has been 3D-printed; today, guided (targeted) apical microsurgery. Chief complaint: A pimple on the cheek-side gum of a lower left back tooth for three months.
+**Presentation.** 28-year-old man for elective surgery. 36 had root canal treatment and a post crown elsewhere seven years ago; a pimple appeared on the buccal gum three months ago. He is here for his planned operation today. Chief complaint: A pimple on the cheek-side gum of a lower left back tooth for three months.
 
 **History (as the patient gives it).**
 - `hpi` — Three months ago a little pimple came up on the outer gum by my lower left back tooth.
@@ -92,9 +92,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked.
+- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
 - **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
-- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted; post-operative instructions (cold packs, oral hygiene, review).
+- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted (and a throat pack, if used, removed and recorded); post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
 - **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
 - **Colleagues correct:** The tooth can be identified from memory or description, without the imaging.
@@ -106,7 +106,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Decisions and their keys
 
-- **`diagnosis`** — What is the most likely diagnosis? **Key:** Post-treatment disease of 36: chronic apical periodontitis
+- **`diagnosis`** — What is the most likely diagnosis? **Key:** Post-treatment chronic apical periodontitis, 36 mesial root
 - **`plan`** — Which treatment do you plan? **Key:** Guided apical microsurgery on the mesial root of 36
 - **`risk`** — The lesion is large and lies next to the mandibular canal. What preparation matters most beforehand? **Key:** A CBCT-planned trephine guide, printed and seated on try-in
 - **`bone-window`** — The guide is seated and the buccal bone is intact. How do you open it? **Key:** Trephine through the guide, keep the disc in saline to replace

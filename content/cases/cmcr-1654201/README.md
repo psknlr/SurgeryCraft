@@ -93,7 +93,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### What the specialty module adds
 
 - **Sign In:** implants and back-up sizes on site; cement ready for a cemented implant and the tourniquet checked if one is planned; bone cement implantation syndrome risk assessed.
-- **Time Out:** implant sizes and side checked against the plan and the full-length films displayed; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
+- **Time Out:** implant sizes and side checked against the plan and the imaging displayed (full-length films for a lower-limb replacement); with a tourniquet, the prophylactic antibiotic finished before it is inflated; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then).
 - **Sign Out:** implant lot numbers recorded, and the total tourniquet time if one was used; distal circulation and nerve function of the limb checked.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Arthroplasty SOP: implants and side checked at the Time Out; the anaesthetist warned before cement goes in, with volume and oxygenation kept up (bone cement implantation syndrome); tourniquet time, when one is used, recorded throughout; limb circulation and nerves checked after the operation and VTE prophylaxis started.
@@ -121,14 +121,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## What the report does not say
 
 - Vital signs, laboratory tests, allergies, previous operations, fasting time, family history and smoking or alcohol are not recorded in the report.
-- The consultants' specific advice and measures, intra-operative sedation and blood loss are not recorded.
+- The consultants' specific advice and measures, intra-operative sedation, any tranexamic acid and blood loss are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 133 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic (ultrasound-guided fascia iliaca, PENG and sacral plexus blocks), lateral position on the unaffected side, posterolateral approach and operative steps follow the report; pre-incision antibiotic prophylaxis (the report records only routine post-operative antibiotics), the details of the lateral position and airway readiness during the blocks are teaching design on the guidance. 'Independent before the fracture' comes from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: No DOI is printed; the pages are 73–76 by the layout (page 76 carries the end of the references).
-- To verify: The report says the hip was extended and externally rotated to expose the proximal femur through the posterolateral approach, unlike the usual flexion, adduction and internal rotation for that approach; the simulation gives it as written.
+- To verify: The report abbreviates the pericapsular nerve group block as 'PNGB'; the simulation uses the usual abbreviation, PENG. The report says the hip was extended and externally rotated to expose the proximal femur through the posterolateral approach, unlike the usual flexion, adduction and internal rotation for that approach; the simulation gives it as written.
 - DOI: none given — not verified as registered, so not cited.
 
 ## References

@@ -20,7 +20,7 @@
     "specialty": ["orthopedics"],
     "difficulty": 3,
     "minutes": 40,
-    "tags": ["ankle", "arthroscopy", "bone-graft", "older-adult"]
+    "tags": ["ankle", "ankle-pain", "older-adult"]
   },
   "patient": {
     "name": {"zh": "冯先生（化名）", "en": "Mr Feng (pseudonym)"},
@@ -88,7 +88,7 @@
     "anaesthesia": {"mode": "general",
       "text": {"zh": "（原报告只写“患者麻醉后”，未记录麻醉方式；本模拟按全身麻醉实施，属教学设定。）", "en": "(The report says only 'after anaesthesia' and does not record the technique; the simulation uses a general anaesthetic as teaching design.)"}},
     "position": {
-      "name": {"zh": "仰卧位，右大腿捆扎止血带（暂不充气）", "en": "Supine, tourniquet on the right thigh (not yet inflated)"},
+      "name": {"zh": "仰卧位，右下肢捆扎止血带（暂不充气）", "en": "Supine, tourniquet on the right leg (not yet inflated)"},
       "aliases": {"zh": ["仰卧位", "平卧", "捆扎止血带"], "en": ["supine", "lying flat", "apply the tourniquet"]},
       "text": {"zh": "仰卧位，右下肢捆扎止血带（原报告记录）；右髂嵴与右下肢都在术野内。", "en": "Supine, with a tourniquet applied to the right leg (as reported); the right iliac crest and the right leg are both in the field."}},
     "skinPrep": {"name": {"zh": "右髂骨术区及右下肢消毒铺巾，贴护皮膜", "en": "Prepare and drape the right iliac crest and the right leg; adhesive drape"},
@@ -97,7 +97,7 @@
     "antibiotic": {"notIndicated": {"zh": "清洁手术、无异物植入（自体骨），ASHP/IDSA/SIS/SHEA 2013指南对不植入异物的足踝清洁手术与关节镜手术不推荐常规预防用药（原报告未记录抗菌药）", "en": "a clean operation with no foreign material implanted (the graft is his own bone); the ASHP/IDSA/SIS/SHEA 2013 guideline does not recommend routine prophylaxis for clean foot and ankle or arthroscopic surgery without implants (the report records no antibiotic)"}},
     "requires": ["surgery"],
     "signIn": {"zh": "右踝与右髂嵴两处标记均可见；关节镜系统、灌注泵、刨削器、射频消融器、克氏针与植骨套管检查完毕。", "en": "Both the right ankle and right iliac crest marks visible; the arthroscopy stack, irrigation pump, shaver, radiofrequency wand, K-wires and grafting cannula checked."},
-    "timeOut": {"zh": "先取右髂骨（止血带不充气），再驱血充气止血带行踝关节镜；三个入路：前内、前外、前侧；骨道从距骨前内侧非负重区进入。", "en": "The right iliac graft first (tourniquet down), then exsanguination and the tourniquet for the ankle arthroscopy; three portals — anteromedial, anterolateral and anterior; the bone tunnel enters through the non-weight-bearing anteromedial talus."}
+    "timeOut": {"zh": "先取右髂骨（止血带不充气），再驱血充气止血带行踝关节镜；三个入路：前内、前外、前侧；囊肿位置已对照CT确认。", "en": "The right iliac graft first (tourniquet down), then exsanguination and the tourniquet for the ankle arthroscopy; three portals — anteromedial, anterolateral and anterior; the cyst position confirmed against the CT."}
   },
   "steps": [
     {"id": "iliac-exposure", "name": {"zh": "沿右髂嵴做约5 cm切口，骨膜下剥离显露髂骨", "en": "A 5 cm incision along the right iliac crest; expose the ilium subperiosteally"},
@@ -162,9 +162,9 @@
      "need": {"zh": "先作出诊断，并问清以往的治疗。", "en": "Make the diagnosis and ask what treatment he has had first."},
      "options": [
        {"id": "arthroscopic-graft", "correct": true, "text": {"zh": "关节镜下清理囊肿并植入自体髂骨", "en": "Arthroscopic cyst debridement with autologous iliac graft"},
-        "feedback": {"zh": "符合本例：保守治疗六年无效，囊肿最深约15 mm（>8 mm需要植骨）；关节镜下经套管植入碎片化髂骨，创伤小、无需截骨。", "en": "As in this case: six years of failed conservative care and a cyst about 15 mm deep (over 8 mm needs grafting); fragmented iliac bone through an arthroscopic cannula avoids an osteotomy and keeps the trauma small."}},
+        "feedback": {"zh": "符合本例：保守治疗六年无效，囊肿最深约15 mm（原文引用：直径>8 mm的囊肿需要植骨）；关节镜下经套管植入碎片化髂骨，创伤小、无需截骨。", "en": "As in this case: six years of failed conservative care and a cyst about 15 mm deep (the report cites grafting for cysts over 8 mm across); fragmented iliac bone through an arthroscopic cannula avoids an osteotomy and keeps the trauma small."}},
        {"id": "microfracture-only", "correct": false, "text": {"zh": "关节镜下清理加微骨折，囊肿不植骨", "en": "Arthroscopic debridement and microfracture, leaving the cyst ungrafted"},
-        "feedback": {"zh": "不够：直径或深度大于8 mm的囊肿单纯清理、微骨折效果差，需要植骨填充。", "en": "Not enough: cysts larger than about 8 mm do poorly with debridement and microfracture alone and need filling with graft."}},
+        "feedback": {"zh": "不够：直径大于8 mm的囊肿单纯清理、微骨折效果差，需要植骨填充。", "en": "Not enough: cysts more than about 8 mm across do poorly with debridement and microfracture alone and need filling with graft."}},
        {"id": "more-conservative", "correct": false, "text": {"zh": "继续支具、理疗等保守治疗", "en": "More bracing, physiotherapy and conservative care"},
         "feedback": {"zh": "不对：已保守治疗多年无效，大囊肿会让更多关节液进入软骨下骨，加速软骨退变。", "en": "No: years of conservative care have failed, and a large cyst lets more joint fluid into the subchondral bone and speeds cartilage loss."}},
        {"id": "ankle-fusion", "correct": false, "text": {"zh": "踝关节融合术，一次解决疼痛", "en": "Ankle fusion to end the pain at once"},
@@ -178,7 +178,7 @@
        {"id": "donor-site", "correct": true, "text": {"zh": "右髂嵴也要标记、消毒铺巾，先取骨再充止血带", "en": "Mark and drape the right iliac crest too; harvest before the tourniquet"},
         "feedback": {"zh": "正确：供骨区也是手术部位，要标记并在术野内；取骨不需要止血带，先取骨再驱血充气，可缩短止血带时间。本例即按此顺序。", "en": "Correct: the donor site is an operative site too and must be marked and in the field; the harvest needs no tourniquet, so taking the graft first and then inflating shortens tourniquet time — the order used here."}},
        {"id": "tourniquet-first", "correct": false, "text": {"zh": "一开始就充气止血带，取骨时也不放", "en": "Inflate the tourniquet at the start and keep it up throughout"},
-        "feedback": {"zh": "不对：取骨时止血带对髂嵴没有作用，只会白白增加缺血时间。", "en": "No: a thigh tourniquet does nothing for the iliac crest and only adds ischaemic time."}},
+        "feedback": {"zh": "不对：取骨时止血带对髂嵴没有作用，只会白白增加缺血时间。", "en": "No: a tourniquet on the leg does nothing for the iliac crest and only adds ischaemic time."}},
        {"id": "open-kit-only", "correct": false, "text": {"zh": "只备开放手术器械，关节镜无法植骨", "en": "An open set only — grafting cannot be done arthroscopically"},
         "feedback": {"zh": "不对：本例经关节镜套管植入碎片化骨，需要关节镜系统、灌注泵、刨削器、射频与植骨套管。", "en": "No: here the fragments went down an arthroscopic cannula; the stack, pump, shaver, radiofrequency wand and grafting cannula are needed."}},
        {"id": "long-antibiotics", "correct": false, "text": {"zh": "因为植骨，术后静脉抗菌药连续使用一周以防感染", "en": "A full week of IV antibiotics afterwards, because bone is being grafted in"},
@@ -226,7 +226,7 @@
         "feedback": {"zh": "不对：作者指出适用于位于距骨穹窿前部或跖屈时可触及的囊肿，且需要丰富的关节镜经验。", "en": "No: the authors limit it to cysts at the front of the dome or reachable in plantarflexion, and it needs considerable arthroscopic experience."}}
      ]}
   ],
-  "vte": {"zh": "已按NICE NG89评估：73岁、下肢手术、术后活动受限，评估VTE与出血风险，记录机械预防和药物预防的时机与禁忌（教学步骤：原报告未记录；不涉及具体药物与剂量）。", "en": "Assessed per NICE NG89: aged 73 with lower-limb surgery and reduced mobility afterwards; VTE and bleeding risk weighed and the timing and contraindications of mechanical and drug prophylaxis recorded (teaching step: not recorded in the report; no drug or dose is modelled)."},
+  "vte": {"zh": "已按NICE NG89评估：73岁、足踝手术并取髂骨。NG89建议足踝手术在需要制动、全麻时间超过90分钟或VTE风险高于出血风险时考虑药物预防（如低分子肝素），制动结束可停用；术后能否负重与是否制动原报告未记录，评估结果与机械、药物预防的时机和禁忌由团队记录（教学步骤：原报告未记录）。", "en": "Assessed per NICE NG89: aged 73, foot and ankle surgery with an iliac graft. NG89 advises considering drug prophylaxis (such as LMWH) for foot or ankle surgery that needs immobilisation, when the total anaesthetic time exceeds 90 minutes, or when the VTE risk outweighs the bleeding risk, stopping it once immobilisation ends; his weight-bearing and any immobilisation are not recorded, so the team records the assessment and the timing and contraindications of mechanical and drug prophylaxis (teaching step: not recorded in the report)."},
   "handover": {"zh": "实施的手术（右髂骨取骨+关节镜下距骨囊肿清理、微骨折、碎片化髂骨植骨）与麻醉、止血带总时间、灌注液出入量、1根引流管、髂骨供区加压包扎；需观察：右足血运感觉运动与小腿张力、引流量、供区血肿与大腿外侧感觉；出室标准（改良Aldrete评分）。", "en": "the operation (right iliac graft harvest, arthroscopic talar cyst debridement, microfracture and fragmented iliac graft) and the anaesthetic, total tourniquet time, irrigation in and out, one drain, the pressure dressing on the donor site; what to watch: circulation, sensation and movement of the right foot and calf tension, drain output, donor-site haematoma and lateral thigh sensation; the discharge criteria (modified Aldrete score)."},
   "review": {
     "operation": {"zh": "麻醉后仰卧位，右下肢捆扎止血带，右髂骨术区及右下肢消毒铺巾、贴护皮膜。沿同侧髂嵴做约5 cm切口，逐层切开、骨膜下剥离显露髂骨，骨凿凿下大小合适的骨柱并碎片化备用，逐层缝合、加压包扎。右下肢驱血后建立踝关节前内、前外、前侧关节镜通道，探查见滑膜增生，距骨前内侧局灶性软骨剥脱约12 mm×14 mm，予微骨折；刨刀及射频消融器清理增生滑膜，新鲜化后探钩确定囊肿位置。克氏针于距骨前内侧穿入暴露囊腔，见淡黄色液体流出，扩大骨道，刮匙、刨刀清理内侧囊壁，克氏针穿刺硬化骨壁使之新鲜化；将髂骨碎片经套管植入囊腔并压实平齐周缘骨质。去除止血带，肢端血运良好，置1根引流管，无菌敷料包扎。术后CT示2个囊腔被植骨均匀填充。", "en": "After anaesthesia he lay supine with a tourniquet on the right leg; the right iliac crest and leg were prepared, draped and covered with adhesive film. A 5 cm incision along the iliac crest exposed the ilium subperiosteally; an osteotome took a bone column, which was fragmented; layered closure and a pressure dressing. After exsanguination, anteromedial, anterolateral and anterior ankle portals showed synovial hyperplasia and a focal 12 mm × 14 mm cartilage delamination of the anteromedial talus, which was microfractured; the shaver and radiofrequency wand cleared the synovium and, after freshening, the probe located the cyst. A K-wire through the anteromedial talus opened the cyst (pale yellow fluid), the tunnel was enlarged, the wall cleaned with curette and shaver and the sclerotic wall perforated with a K-wire; the iliac fragments went down a cannula into the cavity and were impacted flush. Tourniquet down, good circulation, one drain, sterile dressing. Post-operative CT showed both cavities evenly filled with graft."},
@@ -277,6 +277,6 @@
   "notes": {
     "adaptation": {"zh": "麻醉方式、预防性抗菌药“不适用”的判断、止血带时间记录、灌注压力与VTE评估为依据指南的教学设定；手术步骤与数值取自原报告。", "en": "The anaesthetic technique, the judgement that prophylaxis is not indicated, tourniquet time records, irrigation pressure and the VTE assessment are teaching design on the guidance; the operative steps and figures are the report's."},
     "toVerify": [{"zh": "原文为扫描件OCR（“踝”“髂”“囊”多处识别错误）；活动度数值、12 mm×14 mm、15 mm、5 cm、AOFAS 52/66已与页面图像核对。原文未印DOI。", "en": "The source is OCR of a scan with many garbled characters; the ranges of motion, 12 mm × 14 mm, 15 mm, 5 cm and AOFAS 52 and 66 were checked against the page images. No DOI is printed."}],
-    "contradictions": [{"zh": "原报告只写“患者麻醉后”，未记录麻醉方式。病例部分称“距骨内上缘多发囊肿”，术后CT图注称“2个囊腔”被填充。", "en": "The report says only 'after anaesthesia'. The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled."}]
+    "contradictions": [{"zh": "病例部分称“距骨内上缘多发囊肿”，术后CT图注称“2个囊腔”被填充。", "en": "The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled."}]
   }
 }

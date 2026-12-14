@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An integrated mis theatre (urology); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An integrated MIS theatre (urology); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: general |
@@ -93,15 +93,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** organ and side (kidney, ureter, bladder, prostate, testis or scrotum) and renal function (including a solitary kidney) checked; the urine culture known and any urinary infection treated before the urinary tract is instrumented; blood cross-matched where major bleeding is possible; for endoscopic surgery the irrigation fluid and resection equipment checked.
+- **Sign In:** organ and side (kidney, ureter, bladder, prostate, testis or scrotum) and renal function (including a solitary kidney) checked; before elective instrumentation of the urinary tract the urine culture known and any infection treated (in an emergency, a culture sent and antibiotic cover given); blood cross-matched where major bleeding is possible; for endoscopic surgery the irrigation fluid and resection equipment checked.
 - **Time Out:** organ and side (imaging displayed); for kidney surgery the hilar control, ischaemia time target and collecting-system repair; for endoscopic resection the energy matched to the irrigant (bipolar with saline; monopolar with a non-conductive fluid, watching for absorption syndrome); the conversion plan confirmed.
 - **Sign Out:** blood loss, drains and catheter recorded (ischaemia time for kidney surgery, irrigation fluid balance for endoscopic resection); specimen (margins or resected tissue) labelled; renal function, urine output and haematuria monitored afterwards.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Urology SOP: the organ and side first; in kidney surgery the other kidney's function, a short and recorded warm ischaemia time (nephron-sparing surgery), the collecting system repaired and haemostasis checked before closing; before endoscopic surgery a sterile urine or a treated infection, an irrigant matched to the energy and a recorded fluid balance.
+- **Teaching point:** Urology SOP: the organ and side first; in kidney surgery the other kidney's function, a short and recorded warm ischaemia time (nephron-sparing surgery), the collecting system repaired and haemostasis checked before closing; before elective endoscopic surgery a sterile urine or a treated infection, an irrigant matched to the energy and a recorded fluid balance.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `venotomy-uncontrolled` Clamp and open the renal vein without locating and milking back the thrombus — The friable thrombus tip is about 1 cm from the cava; a clamp placed blind can cut through it and send fragments into the IVC and the lungs. Locate it with ultrasound, milk it back, then clamp proximal to it.
+- `venotomy-uncontrolled` Clamp and open the renal vein without locating and milking back the thrombus — The friable thrombus tip is about 1 cm from the cava; a clamp placed blind can cut through it and send fragments into the IVC and the lungs. Locate it with ultrasound, milk it back, then clamp on its caval side.
 - `warm-ischaemia` Keep the renal artery and vein clamped for a long time without cooling — Enucleation, thrombectomy, venoscopy and repair need a long clamp (41 min here); that long without cooling risks irreversible kidney damage, in a woman with disease in both kidneys. Cool with ice slush before clamping and record the clamp time.
 
 ## Decisions and their keys
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Bilateral angiomyolipomas with a fatty left renal vein thrombus
 - **`plan`** — Which treatment do you plan? **Key:** Left partial nephrectomy with renal vein thrombectomy
 - **`risk`** — In the consent discussion, what does this operation most need explained and agreed? **Key:** Conversion to radical nephrectomy if the vein wall is invaded
-- **`thrombus-control`** — Ultrasound puts the thrombus tip about 1 cm from the cava. What do you do before clamping the renal vein? **Key:** Milk it back under ultrasound, then clamp beyond its tip
+- **`thrombus-control`** — Ultrasound puts the thrombus tip about 1 cm from the cava. What do you do before clamping the renal vein? **Key:** Milk it back under ultrasound, clamp on its caval side
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Recheck creatinine and urine output / Watch the perirenal drain for bleeding or urine leak / Eat once flatus passes; up early with a binder
 - **`evidence`** — What does this one case show? **Key:** Kidney kept when the wall is spared; long follow-up still needed
 
@@ -136,17 +136,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 闻竹, 张贤生, 李清华, 张超. 肾血管平滑肌脂肪瘤合并肾静脉瘤栓行保肾手术治疗1例并文献复习. 安徽医药. 2024;28(2):380-382. doi:10.3969/j.issn.1009-6469.2024.02.037
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024.
-9. European Association of Urology. EAU Guidelines on Non-muscle-invasive Bladder Cancer. Arnhem: EAU Guidelines Office; 2024.
-10. European Association of Urology. EAU Guidelines on Urological Infections. Arnhem: EAU Guidelines Office; 2024.
+2. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2024); EAU Guidelines on Non-muscle-invasive Bladder Cancer (2024); EAU Guidelines on Urological Infections (2024).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2024).
 
 ## Run it
 

@@ -24,7 +24,9 @@ In, IV access, the anaesthetic of `operation.anaesthesia.mode`, positioning, ski
 prophylaxis, WHO Time Out), then **your steps** in order, the closing count before the step marked `closure`, the
 specimen, the WHO Sign Out, the recovery handover and the review of the reported course. It also writes the phases,
 objectives, the standard rubric, safety gates, the reference path (`solution`), NPCs, debrief scaffolding and the
-module's additions (Sign In / Time Out / Sign Out items, counted items, guidance, references, corrections).
+module's additions (Sign In / Time Out / Sign Out items, counted items, guidance, references, corrections). A
+module cites only guidance that fits every case in it; disease guidance (the EAU renal cancer guideline, ESMO sarcoma
+or melanoma, ERAS breast reconstruction) goes in the brief's `debrief.guidelines` / `debrief.references`.
 
 ## Non-negotiables (docs/CASE_AUTHORING.md)
 

@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | The hybrid theatre (angiography c-arm, bypass on standby); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | The hybrid theatre (angiography C-arm, bypass on standby); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `structural-heart` — Transcatheter structural heart intervention (经导管结构性心脏病介入); anaesthesia: general |
@@ -135,7 +135,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 104 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the transcatheter structural heart intervention module). The report does not record the anaesthetic; because it records a carotid cutdown and intra-operative TOE, the simulation uses general anaesthesia (teaching design). The position, prophylaxis, the rapid-pacing test and the carotid repair and closure are teaching design based on the guidance; the carotid angiogram and the right external iliac thrombosis come from the discussion. Site marking applies to the left neck incision. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 104 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the transcatheter structural heart intervention module). The report does not record the anaesthetic; because it records a carotid cutdown and intra-operative TOE, the simulation uses general anaesthesia (teaching design). The position, prophylaxis, the rapid-pacing test, rapid pacing for the pre-dilatation, heparin and the ACT target, the ECMO cannulation plan (wire checks and leg perfusion), leaving the heparin unreversed while ECMO runs, and the carotid repair and closure are teaching design based on the guidance; the carotid angiogram and the right external iliac thrombosis come from the discussion. Site marking applies to the left neck incision. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The scanned numbers (EF 21.64 %, 2.72 m/s and 30 mmHg, 3.82 m/s, 58 mmHg and 0.35 cm² on stress, NT-proBNP 9,124.9 and 28,500 pg/mL, each CT measurement, ECMO 2.0 L/min, the 23 × 40 mm balloon, the 26 mm valve, pacing at 180/min, the 1 mm depth, the 10 mmHg peak gradient, 1.67 m/s and EF 38 % afterwards, NT-proBNP 4,831.6 pg/mL) were checked against the page images. The troponin unit 'ng/L' for 0.04 is quoted as printed and may be a typesetting error.
 - Source inconsistency: The stress 'gradient of 58 mmHg' is not labelled peak or mean (it matches the peak gradient implied by 3.82 m/s); the simulation quotes it as printed.
 - DOI: `10.3969/j.issn.1008-794X.2024.12.021` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
