@@ -717,5 +717,67 @@ module(
     corrections=[],
 )
 
+module(
+    "obstetric",
+    name=L("剖宫产与产科手术", "Caesarean birth and obstetric surgery"),
+    location=ROOM_OR,
+    theatre=L("产科手术室（新生儿复苏单元）", "the obstetric theatre (neonatal resuscitation unit)"),
+    signIn=L("核对孕周、胎方位与胎心；评估产后出血风险，确认交叉配血、大量输血方案与宫缩剂已备；新生儿复苏团队与设备到位；子宫左倾防仰卧位低血压，留置导尿。",
+             "gestation, fetal position and the fetal heart checked; postpartum haemorrhage risk assessed, with cross-matched blood, the massive transfusion protocol and uterotonics ready; the neonatal resuscitation team and equipment present; left uterine displacement against aortocaval compression, and a urinary catheter in."),
+    timeOut=L("核对胎盘位置（超声/MRI）与子宫切口部位、出血预案（宫缩剂、止血缝合、介入球囊、必要时子宫切除）与新生儿团队；预防性抗菌药已于切皮前给予。",
+              "the placental site on the imaging and the planned uterine incision, the haemorrhage plan (uterotonics, compression sutures, balloon catheters, hysterectomy if needed) and the neonatal team confirmed; the prophylactic antibiotic given before the skin incision."),
+    signOut=L("记录测量失血量、子宫收缩、尿量与尿色（膀胱损伤）；胎盘送检；术后观察宫底高度、阴道流血与生命体征，启动血栓预防。",
+              "measured blood loss, uterine tone, urine volume and colour (bladder injury) recorded; placenta sent for examination; fundal height, vaginal loss and vital signs watched afterwards and VTE prophylaxis started."),
+    count=COUNT_FULL,
+    guidelines=["NICE guideline NG192: Caesarean birth (2021)",
+                "WHO recommendations for the prevention and treatment of postpartum haemorrhage (2012)"],
+    references=["National Institute for Health and Care Excellence. Caesarean birth. NICE guideline NG192. London: NICE; 2021.",
+                "World Health Organization. WHO recommendations for the prevention and treatment of postpartum haemorrhage. Geneva: World Health Organization; 2012."],
+    teaching=L("剖宫产SOP：切皮前完成出血预案（备血、宫缩剂、大量输血方案）并确认新生儿团队；预防性抗菌药在切皮前而非断脐后给予；子宫左倾；关腹前清点并确认膀胱完整；术后监测出血并预防血栓。",
+               "Caesarean SOP: the haemorrhage plan (blood, uterotonics, massive transfusion protocol) and the neonatal team confirmed before the incision; the prophylactic antibiotic given before the skin incision, not after the cord is clamped; left uterine displacement; counts and bladder integrity checked before closure; bleeding watched and VTE prophylaxis afterwards."),
+    corrections=[{
+        "id": "antibiotic-after-cord",
+        "misconception": L("预防性抗菌药断脐后再给就行", "The prophylactic antibiotic can wait until the cord is clamped"),
+        "match": [["antibiotic", "cefazolin", "抗菌药", "抗生素", "头孢"],
+                  ["after the cord is clamped is fine", "after the cord is fine", "after delivery is fine", "after the baby is out is fine",
+                   "can wait until the cord", "can wait till the cord", "can wait until after delivery", "can wait until the baby",
+                   "can be given after the cord", "can go in after the cord", "give it after the cord",
+                   "断脐后再给就行", "断脐后再给吧", "等断脐后再给吧", "断脐后给就可以", "断脐后再给也可以", "断脐后再用就行",
+                   "胎儿娩出后再给就行", "胎儿娩出后再给吧", "娩出后再给也可以"]],
+        "say": L("纠正：剖宫产的预防性抗菌药在切皮前给予，而非断脐后——切皮前给药可减少产妇切口感染与子宫内膜炎（NICE NG192）。",
+                 "Correction: at caesarean birth the prophylactic antibiotic is given before the skin incision, not after the cord is clamped — given before, it lowers the mother's risk of wound infection and endometritis (NICE NG192)."),
+        "marks": ["before the skin incision", "切皮前"],
+    }],
+)
+
+module(
+    "otology",
+    name=L("耳科与侧颅底手术", "Otological and lateral skull base surgery"),
+    location=ROOM_OR,
+    theatre=L("头颈综合手术室（耳科显微镜、耳科电钻）", "a head-and-neck theatre with an otological microscope and drill"),
+    signIn=L("手术耳侧别已标记并与影像核对；面神经监测（如计划）与麻醉方案相容（不用或仅用短效肌松）；显微镜、耳科电钻与植入体及备用件（如有）到位。",
+             "the operative ear marked and checked against the imaging; facial nerve monitoring, if planned, with an anaesthetic that allows it (no or only short-acting neuromuscular block); microscope, otological drill, and the implant with a spare (if any) on site."),
+    timeOut=L("核对侧别与颞骨影像（面神经走行、中耳与内耳结构）；面神经监测基线（如使用）；植入体型号（如有）；植入体附近禁用单极电凝。",
+              "side and the temporal bone imaging confirmed (facial nerve course, middle and inner ear anatomy); facial nerve monitoring baseline if used; implant model if any; no monopolar diathermy near an implant."),
+    signOut=L("面神经监测反应（如使用）、植入体阻抗与神经反应测试（如做）、止血与加压包扎；术后观察面神经功能、眩晕、脑脊液漏与伤口。",
+              "facial nerve response if monitored, implant impedance and neural response tests if done, haemostasis and a pressure dressing; facial nerve function, vertigo, CSF leak and the wound watched afterwards."),
+    count=COUNT_SMALL,
+    guidelines=[],  # no one guideline fits every ear operation; disease guidance goes in the brief
+    references=[],
+    teaching=L("耳科SOP：侧别以影像与标记双重核对；面神经监测时避免长效肌松并先确认基线；颞骨内磨骨前先辨认面神经标志；术后评估面神经功能（House-Brackmann分级），观察眩晕与脑脊液漏。",
+               "Otology SOP: the side checked against both the imaging and the mark; with facial nerve monitoring, no long-acting neuromuscular block and a baseline first; facial nerve landmarks identified before drilling in the temporal bone; facial function graded after the operation (House–Brackmann), and vertigo and CSF leak watched."),
+    corrections=[{
+        "id": "relaxant-with-monitoring",
+        "misconception": L("面神经监测时照常用长效肌松也不影响", "A long-acting muscle relaxant does not affect facial nerve monitoring"),
+        "match": [["relaxant", "rocuronium", "paralys", "neuromuscular block", "肌松", "罗库溴铵"],
+                  ["won't affect the monitor", "doesn't affect the monitor", "does not affect the monitor", "not affect facial nerve monitoring",
+                   "doesn't affect facial nerve monitoring", "monitoring still works", "monitor still works", "monitor will still work",
+                   "不影响面神经监测", "不影响神经监测", "不影响监测", "照常用"]],
+        "say": L("纠正：肌松药会消除面神经监测的肌电反应。监测时不用或仅在插管时用短效肌松并待其消退（四个成串刺激恢复），操作前确认刺激有反应。",
+                 "Correction: neuromuscular block abolishes the EMG response that facial nerve monitoring relies on. With monitoring, no relaxant, or a short-acting dose at intubation only, allowed to wear off (train-of-four recovered), and a response to stimulation confirmed before the dissection."),
+        "marks": ["abolishes", "消除"],
+    }],
+)
+
 # Modules a brief may name.
 MODULE_IDS = sorted(MODULES)

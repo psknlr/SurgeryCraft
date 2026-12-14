@@ -1,13 +1,13 @@
-# The perioperative SOP cases (dataset items 061–150)
+# The perioperative SOP cases (dataset items 001–150)
 
-Dataset items 061 to 150 are played as **SOP cases**. Each one is a published surgical case report
+Dataset items 001 to 150 are played as **SOP cases**. Each one is a published surgical case report
 from `dataset/` turned into a bilingual ClinicalCraft case (`content/cases/cmcr-<articleId>`). The
 learner takes the patient through the IMPF hospital's **standard operating procedure** for an
 operation: evaluation, consent, the WHO checklist, the operation's own steps in order, the counts,
 recovery, then a review of what the report actually describes.
 
 Item 126 is not an SOP case. It is the operable laparoscopic cholecystectomy of
-[CASE_126.md](CASE_126.md), built on ClinicalCraft's operative-field model. The other 89 items
+[CASE_126.md](CASE_126.md), built on ClinicalCraft's operative-field model. The other 149 items
 share the protocol below. The case list, with each case's module and anaesthetic, is
 [SOP_CASES.md](SOP_CASES.md) (generated).
 
@@ -59,7 +59,7 @@ follows NICE NG89; retained items, AORN; recovery, ASA postanesthetic care. Thes
 
 ### Specialty modules
 
-A case names one of 27 **specialty modules**, such as `arthroplasty`, `spine`, `cardiac-cpb`,
+A case names one of 29 **specialty modules**, such as `arthroplasty`, `spine`, `cardiac-cpb`,
 `laparoscopic`, `dental` or `ophthalmic`. The module adds what its specialty's standards ask of
 the same checkpoints:
 
@@ -68,6 +68,8 @@ the same checkpoints:
 - lung isolation in thoracic surgery;
 - the bypass circuit and heparinisation in cardiac surgery;
 - the pneumoperitoneum in laparoscopy;
+- the neonatal team and haemorrhage readiness at a caesarean birth;
+- facial nerve monitoring in ear surgery, with no long-acting relaxant after intubation;
 - the instruments it counts (guidewires and sheaths in endovascular work, cotton pellets in dental
   and eye surgery, cottonoids in cranial and spine surgery);
 - the guidance it rests on;
@@ -199,7 +201,7 @@ Everything is in `tools/case-gen/sop/`:
 
 | file | what |
 |---|---|
-| `sop_library.py` | the core protocol, anaesthesia modes, core corrections and the 27 modules |
+| `sop_library.py` | the core protocol, anaesthesia modes, core corrections and the 29 modules |
 | `build_sop_cases.py` | brief → `case.json` + `README.md` for each case, and `docs/SOP_CASES.md`; `--check` fails when any is out of date |
 | `readme_sop.py` | the facilitator README of a case |
 | `briefs/NNN.json` | one brief per dataset item: what the report says, the operation's steps, decisions, hazards, utterances |

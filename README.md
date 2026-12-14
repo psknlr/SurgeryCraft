@@ -67,9 +67,9 @@ with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/Clinic
 station to follow the operation, a look for each state — a model's layers, a screen's picture, the manikin's
 cover and breathing ([psknlr/ClinicalCraft#27](https://github.com/psknlr/ClinicalCraft/pull/27)).
 
-## SOP cases 061–150 · 围术期 SOP 病例
+## SOP cases 001–150 · 围术期 SOP 病例
 
-**Dataset items 061 to 150 (all but 126) are cases played by the IMPF perioperative standard operating
+**Dataset items 001 to 150 (all but 126) are cases played by the IMPF perioperative standard operating
 procedure.** Each one is a published surgical case report turned into a bilingual case in the content pack
 (`content/cases/cmcr-<articleId>`). The patient starts in a pre-op holding bay, goes to OR 7 for the
 operation and on to the PACU. The learner works through the SOP:
@@ -82,7 +82,7 @@ operation and on to the PACU. The learner works through the SOP:
 - the Sign Out, the recovery handover, then a review of what the report actually describes.
 
 A step done out of order is recorded as invalid and scored. An anaesthetic before the Sign In, or one of the
-case's hazards, caps the score. Each case uses one of 27 specialty modules, which add their own checks and the
+case's hazards, caps the score. Each case uses one of 29 specialty modules, which add their own checks and the
 guidance behind them: arthroplasty, spine, cardiac surgery on bypass, laparoscopy, dental microsurgery,
 ophthalmic surgery and others.
 
@@ -190,7 +190,7 @@ docs/EXTERIOR.md                     the exterior: envelope, arrival, landscape,
 docs/MODELS.md                       the equipment models: how they are built, licensed and checked
 docs/THORACOSCOPY.md                 thoracoscopy: the thoracic theatre, its instruments and rules, the training station
 docs/DATASETS.md                     public surgical video datasets: what they are, their licences, what the pack uses
-docs/SOP.md · docs/SOP_CASES.md      the perioperative SOP cases (dataset items 061–150): the protocol; the list (generated)
+docs/SOP.md · docs/SOP_CASES.md      the perioperative SOP cases (dataset items 001–150): the protocol; the list (generated)
 tools/check.sh                       validate the pack and run the tests below against ClinicalCraft
 tools/navcheck.test.ts               navigation & zoning (run by check.sh)
 tools/orflow.test.ts                 the OR workflows on the world runtime (run by check.sh)
