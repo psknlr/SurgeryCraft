@@ -20,7 +20,7 @@
     "specialty": ["general-surgery", "colorectal-surgery"],
     "difficulty": 3,
     "minutes": 50,
-    "tags": ["stoma", "abdominal-wall", "laparoscopy", "elective-surgery"]
+    "tags": ["stoma", "abdominal-wall", "elective-surgery"]
   },
   "patient": {
     "name": {"zh": "邓先生（化名）", "en": "Mr Deng (pseudonym)"},
@@ -28,7 +28,7 @@
     "sex": "male",
     "chiefComplaint": {"zh": "直肠癌术后10个月，发现造口旁肿物3个月", "en": "Ten months after rectal cancer surgery; a lump beside the stoma for three months"},
     "triageNote": {"zh": "73岁男性，10个月前行直肠癌手术并留有结肠造口；3个月前发现造口旁有肿物鼓起，择期入院。", "en": "73-year-old man who had rectal cancer surgery with a colostomy ten months ago; three months ago he noticed a lump bulging beside the stoma. Admitted electively."},
-    "openingLine": {"zh": "医生，我造口旁边鼓出来一个包，三个月了，造口袋都不好贴了。", "en": "Doctor, there's a lump bulging out next to my stoma — three months now, and the bag's getting hard to stick on."},
+    "openingLine": {"zh": "医生，我造口旁边鼓出来一个包，已经三个月了。", "en": "Doctor, there's a lump bulging out next to my stoma — it's been there three months now."},
     "personality": {"zh": "配合，说话直接；希望把这个包处理好。", "en": "Cooperative and plain-spoken; wants the lump sorted out."},
     "speechStyle": {"zh": "简短口语；只说自己经历过的事，不知道的就直说。", "en": "Brief everyday speech; says what he has been through and says plainly when he does not know."},
     "affect": "calm",
@@ -118,7 +118,7 @@
       "id": "ports",
       "name": {"zh": "镜推法分离耻骨膀胱间隙，置入两个5 mm操作孔", "en": "Scope-push dissection of the space in front of the bladder and two 5 mm ports"},
       "aliases": {"zh": ["操作孔", "耻骨膀胱间隙", "镜推法", "穿刺器"], "en": ["working ports", "retropubic space", "space of retzius", "trocars"]},
-      "response": {"zh": "镜推法向下初步分离耻骨膀胱间隙；于右侧髂前上棘内侧3 cm处建立第一个5 mm操作孔，于12 mm观察孔斜上方5 cm处建立第二个5 mm操作孔；充分游离耻骨膀胱间隙。", "en": "The scope pushes down to open the space in front of the bladder; the first 5 mm port goes 3 cm medial to the right anterior superior iliac spine and the second 5 cm obliquely above the 12 mm camera port; the retropubic space is then fully opened."}
+      "response": {"zh": "镜推法向下初步分离耻骨膀胱间隙；于右侧髂前上棘内侧3 cm处建立第一个5 mm操作孔，于12 mm观察孔斜上方5 cm处建立第二个5 mm操作孔（均在镜头直视下置入；教学设定）；充分游离耻骨膀胱间隙。", "en": "The scope pushes down to open the space in front of the bladder; the first 5 mm port goes 3 cm medial to the right anterior superior iliac spine and the second 5 cm obliquely above the 12 mm camera port (both under the scope's vision; teaching design); the retropubic space is then fully opened."}
     },
     {
       "id": "retrorectus",
@@ -214,7 +214,7 @@
       "prompt": {"zh": "这例造口旁疝选择哪种修补方式？", "en": "How would you repair this parastomal hernia?"},
       "need": {"zh": "先作出诊断。", "en": "Make the diagnosis first."},
       "options": [
-        {"id": "lap-sugarbaker-tes", "correct": true, "text": {"zh": "腹腔镜完全腹膜外Sugarbaker补片修补", "en": "Laparoscopic mesh repair (totally extraperitoneal Sugarbaker)"}, "feedback": {"zh": "符合本例：补片修补复发率远低于单纯缝合；Sugarbaker法复发率低于钥匙孔法；腹膜外放置补片不与肠管接触，可用普通聚丙烯补片并减少钉合。", "en": "As in this case: mesh repair recurs far less than suture repair, Sugarbaker less than keyhole, and an extraperitoneal mesh does not touch the bowel, so plain polypropylene and fewer tacks will do."}},
+        {"id": "lap-sugarbaker-tes", "correct": true, "text": {"zh": "腹腔镜完全腹膜外Sugarbaker补片修补", "en": "Laparoscopic mesh repair (totally extraperitoneal Sugarbaker)"}, "feedback": {"zh": "符合本例：补片修补复发率远低于单纯缝合；Sugarbaker法复发率低于钥匙孔法；补片置于腹膜外，由缝合关闭的腹膜与腹腔脏器隔开，可用普通聚丙烯补片并减少钉合。", "en": "As in this case: mesh repair recurs far less than suture repair, Sugarbaker less than keyhole, and an extraperitoneal mesh is kept off the abdominal viscera by the closed peritoneum, so plain polypropylene and fewer tacks will do."}},
         {"id": "suture-repair", "correct": false, "text": {"zh": "直接缝合缩小造口旁筋膜缺损，不用补片", "en": "Suture the fascial defect smaller with no mesh"}, "feedback": {"zh": "不对：单纯筋膜缝合复发率可高达69.4%，现已基本淘汰。", "en": "No: fascial suture repair recurs in up to 69.4% and has largely been abandoned."}},
         {"id": "relocation", "correct": false, "text": {"zh": "把造口移到对侧腹壁重新造口", "en": "Move the stoma to the other side of the abdomen"}, "feedback": {"zh": "不首选：造口移位重建复发率约33%，还多了一个新切口和新的疝风险。", "en": "Not first choice: relocation recurs in about 33% and adds a new wound and a new hernia risk."}},
         {"id": "keyhole-ipom", "correct": false, "text": {"zh": "腹腔内放防粘连复合补片，在补片中间剪孔做成钥匙孔", "en": "An intraperitoneal anti-adhesion mesh with a keyhole slit round the colon"}, "feedback": {"zh": "不是最佳：钥匙孔与肠管之间留有缝隙，复发率高于Sugarbaker；腹腔内补片仍有粘连、肠瘘风险，且需大量钉合、费用高。", "en": "Not the best: the gap between the slit and the bowel lets it recur more than Sugarbaker, an intraperitoneal mesh still risks adhesions and fistula, and it needs many costly tacks."}}
@@ -295,7 +295,7 @@
       {"zh": "造口旁质软、可还纳的肿物——造口旁疝，CT确认并排除复发。", "en": "A soft, reducible lump beside a stoma is a parastomal hernia; CT confirms it and helps exclude recurrence."},
       {"zh": "修补要用补片：单纯缝合复发率高达69.4%，造口移位约33%。", "en": "Repair needs mesh: suture repair recurs in up to 69.4% and relocation in about 33%."},
       {"zh": "Sugarbaker法让肠管侧腹壁化、补片完整覆盖，不留钥匙孔缝隙。", "en": "Sugarbaker lateralises the colon under an intact mesh, leaving no keyhole gap."},
-      {"zh": "腹膜外放置补片不接触肠管，可用普通聚丙烯补片并减少钉合。", "en": "An extraperitoneal mesh does not touch the bowel, so plain polypropylene with fewer tacks will do."}
+      {"zh": "补片放在腹膜外，由关闭的腹膜与腹腔脏器隔开，可用普通聚丙烯补片并减少钉合。", "en": "An extraperitoneal mesh is separated from the abdominal viscera by the closed peritoneum, so plain polypropylene with fewer tacks will do."}
     ],
     "teachingPoints": [
       {"zh": "造口旁疝修补推荐使用补片，不常规单纯缝合（欧洲疝学会造口旁疝指南，2018）。", "en": "Parastomal hernia repair uses mesh rather than routine suture repair (European Hernia Society parastomal hernia guidelines, 2018)."},

@@ -27,7 +27,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 37-year-old woman for elective surgery. She came in three months after the crown on an upper front tooth came off and was diagnosed with chronic apical periodontitis of 11; the root canal treatment of 11 is complete and her positioning plate has been made; robot-assisted apical microsurgery today. Chief complaint: The crown on an upper front tooth came off three months ago.
+**Presentation.** 37-year-old woman for elective surgery. She came in three months after the crown on an upper front tooth came off; the tooth's root canal treatment has been completed in clinic, and she is here for her planned operation today. Chief complaint: The crown on an upper front tooth came off three months ago.
 
 **History (as the patient gives it).**
 - `hpi` — The crown on my upper front tooth came off three months ago, so I came here. The dentist took a scan and said there was inflammation at the tip of that tooth's root, quite a big area.
@@ -90,9 +90,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked.
+- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
 - **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
-- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted; post-operative instructions (cold packs, oral hygiene, review).
+- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted (and a throat pack, if used, removed and recorded); post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
 - **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
 - **Colleagues correct:** The tooth can be identified from memory or description, without the imaging.

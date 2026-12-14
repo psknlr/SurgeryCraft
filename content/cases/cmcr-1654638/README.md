@@ -31,7 +31,7 @@ These are authoring objectives, not validated competency measures.
 **Presentation.** 38-year-old woman admitted to gastrointestinal surgery. Five months of chest tightness, breathlessness, abdominal pain and bloating; for ten days constant aching pain in the left upper abdomen with difficulty breathing, a little better with rest. Chief complaint: Chest tightness, breathlessness, abdominal pain and bloating for over five months, worse for ten days.
 
 **History (as the patient gives it).**
-- `hpi` — For years I've had spells of chest tightness and breathlessness when I exert myself — I can't say exactly how long — and bloating after meals; I never did anything about it. Five months ago it got worse: tight chest, belching, a sore, bloated tummy. Your clinic did a CT and said some bowel and my spleen had gone up into the left side of my chest; they treated the symptoms, I got better and was told to come back for check-ups.
+- `hpi` — Even before all this I'd get spells of chest tightness and breathlessness when I exerted myself — I can't say since when — and bloating after meals; I never did anything about it. Five months ago it got worse: tight chest, belching, a sore, bloated tummy. Your clinic did a CT and said some bowel and my spleen had gone up into the left side of my chest; they treated the symptoms, I got better and was told to come back for check-ups.
 - `recent` — Ten days ago, for no reason, the upper left of my tummy started hurting — a constant aching, bloated pain — and I couldn't get my breath, worse than before; resting helps a little. No sickness or vomiting, no palpitations; no constipation, diarrhoea or blood in my stool; no chills or fever.
 - `trauma` — No, I've never had any injury.
 - `pmh` — My past illnesses... I couldn't list them for you; it would be in my notes, I suppose. *(unrecorded: the patient cannot say)*
@@ -96,14 +96,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby.
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
-- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; watch for bleeding, bowel function and shoulder-tip pain.
+- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `forced-reduction` Haul the spleen and bowel back out of the chest by force — The spleen and the bowel on its twisted mesentery have sat compressed and adherent in the chest for years: hauling on them can tear the spleen, the bowel or the mesenteric vessels. Reduce gently, hand over hand, freeing adhesions first; support the spleen rather than grasp it.
+- `forced-reduction` Haul the spleen and bowel back out of the chest by force — The spleen and the bowel on its twisted mesentery have sat compressed and adherent in the chest for a long time: hauling on them can tear the spleen, the bowel or the mesenteric vessels. Reduce gently, hand over hand, freeing adhesions first; support the spleen rather than grasp it.
 - `high-pressure` Turn the insufflation pressure up for more room — The defect joins the abdomen to the left chest: a high-pressure pneumoperitoneum drives CO₂ into the pleural space, compressing the already collapsed lung and shifting the mediastinum — hypoxia, high airway pressure, even circulatory collapse (a tension capnothorax). Use the lowest pressure that allows the operation, keep talking to the anaesthetist, and place the chest drain before the repair.
 
 ## Decisions and their keys

@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## What the report does not say
 
 - Past medical history, medicines, fasting time, family history and smoking or alcohol are not recorded in the report; the type of penicillin reaction is not recorded.
-- Height and weight, vital signs, laboratory values, insufflation pressure, antibiotic prophylaxis, operating time and blood loss are not recorded.
+- Height and weight, vital signs, laboratory values, insufflation pressure, the prophylactic antibiotic and its timing (the report says only that prophylactic antibiotics were given after the operation), operating time and blood loss are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes

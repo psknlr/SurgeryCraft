@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 58-year-old man admitted electively to the pain service. Left-sided chest pain for two years, steadily worse this past month; despite daily painkillers by mouth he has frequent attacks of severe pain. Chief complaint: Left-sided chest pain for two years.
+**Presentation.** 58-year-old man admitted to the pain service from clinic. Left-sided chest pain for two years, steadily worse this past month; despite daily painkillers by mouth he has frequent attacks of severe pain. Chief complaint: Left-sided chest pain for two years.
 
 **History (as the patient gives it).**
 - `hpi` — Two years ago, for no reason, the left side under my ribs started to hurt and never let up — through the chest and into the back, worse at night and lying on my side. The local hospital found a lot of fluid in the left side of my chest — it came out dark yellow — then took a needle biopsy, and in the end said it was mesothelioma of the pleura. Since then I've been on chemotherapy, immunotherapy and targeted treatment.
@@ -124,7 +124,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 130 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the neuromodulation and intrathecal drug delivery implants module). The anaesthetic, antibiotic, position and steps follow the report; the two-person check, naloxone and the respiratory monitoring requirements are teaching design on the guidance. The report records no examination or vital signs; monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 130 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the neuromodulation and intrathecal drug delivery implants module). The anaesthetic, antibiotic, position and steps follow the report; the two-person check, naloxone, aseptic care of the port needle and the respiratory monitoring requirements are teaching design on the guidance. The report records no examination or vital signs; monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The MRI's 'high signal on PDW1' is copied as printed (the PDF page reads the same); it may mean proton-density weighting and has not been reinterpreted.
 - Source inconsistency: The source says a CT-guided LEFT pleural biopsy showed 'RIGHT malignant pleural mesothelioma' (the PDF page reads the same); everything else points to the left, and the simulation copies the text with a note.
 - DOI: `10.11724/jdmu.2023.04.20` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).

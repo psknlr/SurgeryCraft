@@ -27,10 +27,10 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 29-year-old woman admitted electively. An aching right hip since an injury six months ago, worse with activity and worse this past week; she had an embolisation in interventional radiology five days ago. Chief complaint: Right hip pain for six months after an injury, worse for one week.
+**Presentation.** 29-year-old woman admitted electively. An aching right hip since an injury six months ago, worse with activity and worse this past week; some tests and treatment already done since admission, listed for theatre today. Chief complaint: Right hip pain for six months after an injury, worse for one week.
 
 **History (as the patient gives it).**
-- `hpi` — I was injured six months ago, and since then my right hip has hurt — an aching, swollen kind of pain that doesn't spread anywhere.
+- `hpi` — I was injured six months ago, and since then my right hip has hurt — a dull, aching kind of pain that doesn't spread anywhere.
 - `pattern` — It's worse when I'm moving about and eases a little when I rest. I don't limp. This past week it's been worse.
 - `pmh` — I've always been healthy — I haven't had any illnesses.
 - `psh` — Five days ago in interventional radiology they put a tube in at the top of my leg and did a dye test — the doctor said they'd blocked the blood vessel feeding the lesion.

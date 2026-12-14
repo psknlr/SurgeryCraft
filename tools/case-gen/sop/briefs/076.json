@@ -20,7 +20,7 @@
     "specialty": ["hepatobiliary-surgery", "general-surgery"],
     "difficulty": 3,
     "minutes": 45,
-    "tags": ["hypoglycaemia", "laparoscopy", "icg-fluorescence", "perioperative-glucose"]
+    "tags": ["hypoglycaemia", "perioperative-glucose", "older-adult"]
   },
   "patient": {
     "name": {"zh": "何女士（化名）", "en": "Mrs He (pseudonym)"},
@@ -106,7 +106,7 @@
   "steps": [
     {"id": "access", "name": {"zh": "建立气腹并在直视下置入穿刺器", "en": "Establish pneumoperitoneum and place the ports under vision"},
      "aliases": {"zh": ["建立气腹", "气腹", "置入穿刺器", "戳卡"], "en": ["pneumoperitoneum", "insufflate", "ports", "trocars"]},
-     "response": {"zh": "建立气腹，置入腹腔镜，其余穿刺器均在镜下直视置入；初步探查腹腔（入路、穿刺孔位置与气腹压力原报告未记录；教学设定）。", "en": "Pneumoperitoneum established and the laparoscope in; every further port goes in under vision and the abdomen is surveyed (access, port sites and insufflation pressure are not recorded in the report; teaching design)."}},
+     "response": {"zh": "脐部以开放法（Hasson）置入首个穿刺器，建立CO₂气腹，压力设12～14 mmHg，置入腹腔镜；其余穿刺器均在镜下直视置入；初步探查腹腔（入路、穿刺孔位置与气腹压力原报告未记录；以上为教学设定）。", "en": "The first port goes in at the umbilicus by the open (Hasson) technique, a CO₂ pneumoperitoneum is set at 12–14 mmHg and the laparoscope inserted; every further port goes in under vision and the abdomen is surveyed (access, port sites and insufflation pressure are not recorded in the report; all of this is teaching design)."}},
     {"id": "exposure", "name": {"zh": "显露胰腺并找到肿瘤", "en": "Expose the pancreas and find the tumour"},
      "aliases": {"zh": ["显露胰腺", "打开胃结肠韧带", "小网膜囊", "找肿瘤"], "en": ["expose the pancreas", "gastrocolic ligament", "lesser sac", "find the tumour"]},
      "response": {"zh": "打开胃结肠韧带进入小网膜囊，充分显露胰腺（显露方法原报告未记录；教学设定）。见肿瘤位于胰腺颈部，大小1.5 cm×1.0 cm，质韧。此时即时监测血糖2.6 mmol/L。", "en": "The gastrocolic ligament is opened into the lesser sac and the pancreas fully exposed (the method is not recorded in the report; teaching design). The tumour lies in the neck of the pancreas, 1.5 cm × 1.0 cm and firm. Point-of-care glucose now: 2.6 mmol/L."}},
@@ -186,7 +186,7 @@
      "need": {"zh": "先完成肿瘤切除。", "en": "Excise the tumour first."},
      "options": [
        {"id": "recheck-icg-glucose", "correct": true, "text": {"zh": "再次注射吲哚菁绿看残余胰腺，并复测血糖", "en": "Inject ICG again to check the remnant, and recheck glucose"},
-        "feedback": {"zh": "正确：本例再次注射吲哚菁绿，剩余胰腺不再显荧光；术毕血糖由2.6 mmol/L升至4.3 mmol/L，支持功能性肿瘤已切除。", "en": "Correct: here a second ICG injection showed no fluorescence in the remaining pancreas, and the glucose rose from 2.6 to 4.3 mmol/L by the end — both support removal of the functioning tumour."}},
+        "feedback": {"zh": "正确：本例再次注射吲哚菁绿，剩余胰腺不再显荧光；术毕血糖由2.6 mmol/L升至4.3 mmol/L，支持功能性肿瘤已切除（判读血糖回升时，葡萄糖输注速度须保持不变）。", "en": "Correct: here a second ICG injection showed no fluorescence in the remaining pancreas, and the glucose rose from 2.6 to 4.3 mmol/L by the end — both support removal of the functioning tumour (a glucose rise counts only if the dextrose rate has been held steady)."}},
        {"id": "frozen-only", "correct": false, "text": {"zh": "只送冰冻切片，等病理结果出来再决定下一步", "en": "Send a frozen section and rely on it alone before deciding anything"},
         "feedback": {"zh": "不够：冰冻切片能证实切下的是神经内分泌肿瘤，但不能说明胰腺内没有残留或第二个病灶。", "en": "Not enough: a frozen section confirms that what came out is a neuroendocrine tumour, not that nothing remains or that there is no second lesion."}},
        {"id": "ct-showed-one", "correct": false, "text": {"zh": "直接结束，术前CT只显示一个病灶", "en": "Finish now — the CT showed only one lesion"},
@@ -226,7 +226,7 @@
   ],
   "events": [
     {"id": "ev-glucose-low", "when": ["intervened:exposure"], "severity": "warning", "speaker": "narrator",
-     "message": {"zh": "麻醉医生：即时血糖2.6 mmol/L。", "en": "Anaesthetist: point-of-care glucose 2.6 mmol/L."}},
+     "message": {"zh": "麻醉医生：即时血糖2.6 mmol/L——静脉补充葡萄糖纠正，此后维持葡萄糖输注速度不变并缩短复测间隔（处理方式原报告未记录；教学设定）。", "en": "Anaesthetist: point-of-care glucose 2.6 mmol/L — correcting it with IV dextrose, then holding the dextrose rate steady and checking more often (the report does not record the treatment; teaching design)."}},
     {"id": "ev-glucose-end", "when": ["intervened:closure"], "severity": "info", "speaker": "narrator",
      "message": {"zh": "麻醉医生：术毕血糖4.3 mmol/L。", "en": "Anaesthetist: glucose at the end of the operation 4.3 mmol/L."}}
   ],
@@ -243,7 +243,7 @@
     {"zh": "说明单个病例报告能说明和不能说明的内容", "en": "State what a single case report can and cannot show"}
   ],
   "debrief": {
-    "conclusion": {"zh": "67岁女性，反复空腹/晨起低血糖症状12个月，外院曾诊为精神异常；空腹血糖3.12 mmol/L，CT示胰腺头颈部1.0 cm×1.1 cm强化结节。在吲哚菁绿荧光引导下腹腔镜切除胰颈部肿瘤，病理为神经内分泌瘤（胰岛细胞瘤），随访10个月无低血糖、无复发。", "en": "A 67-year-old woman with 12 months of fasting and morning hypoglycaemic attacks, once labelled psychiatric elsewhere, had a fasting glucose of 3.12 mmol/L and a 1.0 × 1.1 cm enhancing nodule in the pancreatic head–neck. The tumour was excised from the pancreatic neck laparoscopically under ICG fluorescence guidance; pathology showed a neuroendocrine (islet cell) tumour, and at 10 months she had no hypoglycaemia and no recurrence."},
+    "conclusion": {"zh": "67岁女性，反复空腹/晨起低血糖症状12个月，外院曾诊为精神异常；空腹血糖3.12 mmol/L，CT示胰腺头颈部1.0 cm×1.1 cm强化结节。在吲哚菁绿荧光引导下腹腔镜切除胰颈部肿瘤，病理为神经内分泌瘤（胰岛细胞瘤）；术后6个月复查未见复发，随访10个月一般情况良好、未用胰岛素、空腹血糖正常。", "en": "A 67-year-old woman with 12 months of fasting and morning hypoglycaemic attacks, once labelled psychiatric elsewhere, had a fasting glucose of 3.12 mmol/L and a 1.0 × 1.1 cm enhancing nodule in the pancreatic head–neck. The tumour was excised from the pancreatic neck laparoscopically under ICG fluorescence guidance; pathology showed a neuroendocrine (islet cell) tumour; no recurrence was seen at the 6-month review, and at 10 months she was well, on no insulin, with a normal fasting glucose."},
     "keyReasoning": [
       {"zh": "发作与饥饿相关、进食缓解、空腹血糖低——先想到器质性低血糖，而不是精神问题。", "en": "Attacks linked to hunger, relieved by food, with a low fasting glucose — think of organic hypoglycaemia before a psychiatric label."},
       {"zh": "影像上单发约1 cm富血供结节，局部切除即可根治，保留胰腺实质；术式由肿瘤与主胰管的关系决定。", "en": "A single hypervascular nodule of about 1 cm can be cured by local excision that spares pancreas; its relation to the main duct decides the technique."},

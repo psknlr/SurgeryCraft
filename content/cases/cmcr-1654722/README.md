@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 48-year-old man admitted electively. Palpitations and breathlessness on exertion for the past month. Chief complaint: Palpitations and breathlessness on exertion for one month.
+**Presentation.** 48-year-old man admitted on 7 November 2022. Palpitations and breathlessness on exertion for the past month. Chief complaint: Palpitations and breathlessness on exertion for one month.
 
 **History (as the patient gives it).**
 - `hpi` — It began about a month ago — whenever I work or walk a bit fast my heart races and I can't catch my breath.
@@ -80,8 +80,8 @@ These are authoring objectives, not validated competency measures.
 | 21 | The operation | Close the aortotomy, confirm it is dry and sew temporary pacing wires to the right ventricular epicardium | WHO Time Out before incision (valid) and Place pledgeted interrupted mattress sutures in the annulus, seat the prosthetic aortic valve with thoracoscopic assistance and check it (valid) | checklist procedure |
 | 22 | The operation | Rewarm, de-air the aortic root, release the cross-clamp and assess by TOE | WHO Time Out before incision (valid) and Close the aortotomy, confirm it is dry and sew temporary pacing wires to the right ventricular epicardium (valid) and decision `before-release` answered | checklist procedure |
 | 23 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Rewarm, de-air the aortic root, release the cross-clamp and assess by TOE (valid) | checklist other |
-| 24 | The operation | Partly close the pericardium, make a window to the lower right atrium, place a right chest drain and close | WHO Time Out before incision (valid) and Rewarm, de-air the aortic root, release the cross-clamp and assess by TOE (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
-| 25 | The operation | WHO Sign Out before the patient leaves theatre | Partly close the pericardium, make a window to the lower right atrium, place a right chest drain and close (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
+| 24 | The operation | Wean, give protamine and repair the femoral vessels; partly close the pericardium with a window to the lower right atrium, place a right chest drain and close | WHO Time Out before incision (valid) and Rewarm, de-air the aortic root, release the cross-clamp and assess by TOE (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
+| 25 | The operation | WHO Sign Out before the patient leaves theatre | Wean, give protamine and repair the femoral vessels; partly close the pericardium with a window to the lower right atrium, place a right chest drain and close (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
 | 26 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
 | 27 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
 
@@ -127,9 +127,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 112 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The anaesthetic drugs, antibiotic prophylaxis, the ACT check and target, and how the site is marked are teaching design based on the guidance. The report places the TOE probe and defibrillation pads after positioning; the simulation folds them into the anaesthetic step's text. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 112 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The anaesthetic drugs, antibiotic prophylaxis, the ACT check and target, and how the site is marked are teaching design based on the guidance. The report places the TOE probe and defibrillation pads after positioning; the simulation folds them into the anaesthetic step's text. 'No previous chest surgery' comes from the report's selection criteria for the operation, which he met; the history does not state it separately. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR values (annulus 28 mm, sinuses 40 mm, ascending aorta 38 mm, 75 %, 39.5 mm, LA 38 mm, LV 73 mm, EF 51 %, incision about 5.0 cm, clamp 86 min, bypass 126 min, 21 h, 180 mL, 38 h, day 3, day 6, EF 60 %) were checked against the page images; the second author's name reads 胡馗 on the image.
-- Source inconsistency: The source names neither the type nor the size of the prosthesis, yet the follow-up says anticoagulation was on target; the simulation does not infer the type.
+- Source inconsistency: The source names neither the type nor the size of the prosthesis, yet the follow-up says anticoagulation was on target; the simulation does not infer the type. Figure 2D appears to show a mechanical bileaflet valve, which would fit, but the text never says so.
 - DOI: none given — not verified as registered, so not cited.
 
 ## References

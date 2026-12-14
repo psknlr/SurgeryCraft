@@ -28,11 +28,11 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 73-year-old man admitted electively. A mass beside the abdominal aorta was found three years ago and has kept growing; high blood pressure and type 2 diabetes; a needle biopsy was done before admission. Chief complaint: A mass beside the abdominal aorta found three years ago and steadily growing.
+**Presentation.** 73-year-old man admitted electively. A mass beside the abdominal aorta was found three years ago and has kept growing; high blood pressure and type 2 diabetes; a pre-operative needle biopsy has been done. Chief complaint: A mass beside the abdominal aorta found three years ago and steadily growing.
 
 **History (as the patient gives it).**
 - `hpi` — It was found three years ago — a lump next to the big blood vessel in my belly, they said. Each time it's been checked since, it's been a bit bigger.
-- `biopsy` — Yes — before I came in they put a needle in and took a bit of tissue for testing. What the result means, you'll have to look at the report.
+- `biopsy` — Yes — they put a needle in and took a bit of tissue for testing. What the result means, you'll have to look at the report.
 - `pmh` — I've got high blood pressure, and type 2 diabetes.
 - `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
 - `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
@@ -91,7 +91,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** expected blood loss and blood, cell salvage, invasive monitoring; ERAS measures (glucose, warming, fluids) in place.
 - **Time Out:** procedure and extent of resection, imaging displayed, key vessels and anastomotic plan, bleeding plan confirmed.
-- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
+- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; for a liver resection the total inflow occlusion time recorded; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Open abdominal SOP (ERAS): nutrition and anaemia assessed beforehand; warming, goal-directed fluids and glucose control during the operation; haemostasis, anastomoses and counts checked before closure; early feeding and mobilisation afterwards.
 
@@ -102,7 +102,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Decisions and their keys
 
-- **`diagnosis`** — The biopsy suggests a poorly differentiated carcinoma of urothelial origin. How do you read this mass? **Key:** Paraganglioma until shown otherwise
+- **`diagnosis`** — The biopsy suggests a poorly differentiated carcinoma, favouring a urothelial origin. How do you read this mass? **Key:** Paraganglioma until shown otherwise
 - **`plan`** — Which operation do you plan? **Key:** Open resection, ready to control, repair or ligate vessels
 - **`risk`** — Beyond the routine, what most needs dealing with before this operation? **Key:** Metanephrines, and α-blockade first if raised
 - **`venous-tear`** — The right common iliac artery is repaired. The tears in the IVC and right common iliac vein are extensive and hard to repair, and he has bled a lot. What next? **Key:** Ligate the infrarenal IVC and right common iliac vein
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## The reported course (opened in the review phase)
 
-- **Operation record (as reported).** Resection of the retroperitoneal tumour. At operation the tumour was densely adherent to the right common iliac artery, the common iliac vein and the IVC. While it was being mobilised his blood pressure rose transiently to 220/120 mmHg and the anaesthetist gave an α-blocker (phentolamine). Once the pressure was stable the tumour was resected, and tears in the right common iliac artery, common iliac vein and IVC were found; the abdominal aorta and both iliac vessels were clamped and the tear in the right common iliac artery sutured. Because the venous tears were extensive and hard to repair, the infrarenal IVC and the right common iliac vein were ligated and the operation ended. Blood loss was about 4000 ml.
+- **Operation record (as reported).** Resection of the retroperitoneal tumour. At operation the tumour was densely adherent to the right common iliac artery, the common iliac vein and the IVC. While it was being mobilised his blood pressure rose transiently to 220/120 mmHg and the anaesthetist gave an α-blocker (phentolamine). Once the pressure was stable the tumour was resected, and tears in the right common iliac artery, common iliac vein and IVC were found; the abdominal aorta and both iliac vessels were clamped and the tear in the right common iliac artery sutured. Because the venous tears were extensive and hard to repair, the infrarenal IVC and the right common iliac vein were ligated and the operation ended. Blood loss was about 4000 mL.
 - **Pathology report (as reported).** Retroperitoneal paraganglioma: tumour cells in sheets and cords with large nuclei and prominent nucleoli (HE ×100). Immunohistochemistry: Ki-67 > 5 % in places, S-100 positive, CgA positive, NSE positive, vimentin negative; silver stain negative.
 - **Post-operative course and follow-up (as reported).** After the operation he developed haemorrhagic shock, acute kidney injury and DVT in both legs; with supportive treatment in intensive care he recovered and went home. He had no serious venous outflow problem, and the leg DVT was treated with anticoagulation and left no serious after-effects. The authors' practice is to start prophylactic anticoagulation about 24 hours after surgery once active bleeding is excluded. At 22 months there was no recurrence.
 
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 141 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The report is brief and does not record the approach, anaesthetic, position or antibiotic prophylaxis: a midline laparotomy, general anaesthesia with an arterial line, the supine position and cefazolin (redosed past 1500 mL of blood loss) are teaching design on usual practice and the guidance. The key to the pre-operative risk decision (metanephrines, and α-blockade first for a functioning tumour) follows the Endocrine Society 2014 guideline and is the evaluation and preparation the authors concede was missing; the simulated operation follows the reported course (the pressure reaching 220/120 mmHg during mobilisation). Prophylactic anticoagulation at about 24 hours is the authors' stated practice. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The DOI is printed as '10.3760/cma.j.cn 113855-20250926-00484' with a space; it is entered without the space, following the CMA DOI pattern, pending registration check.
-- To verify: The source is a text PDF; its numbers (9 × 6 cm; 220/120 mmHg; about 4000 ml; Ki-67 > 5 % in places; 22 months' follow-up; about 24 hours after surgery; 2 cm below the renal veins) are entered as printed.
+- To verify: The source is a text PDF; its numbers (9 × 6 cm; 220/120 mmHg; about 4000 mL; Ki-67 > 5 % in places; 22 months' follow-up; about 24 hours after surgery; 2 cm below the renal veins) are entered as printed.
 - DOI: `10.3760/cma.j.cn113855-20250926-00484` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References

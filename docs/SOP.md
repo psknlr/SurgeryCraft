@@ -69,12 +69,18 @@ the same checkpoints:
 - the bypass circuit and heparinisation in cardiac surgery;
 - the pneumoperitoneum in laparoscopy;
 - the instruments it counts (guidewires and sheaths in endovascular work, cotton pellets in dental
-  and eye surgery);
+  and eye surgery, cottonoids in cranial and spine surgery);
 - the guidance it rests on;
 - the misconceptions its colleagues correct.
 
-[SOP_CASES.md](SOP_CASES.md) lists the modules with their guidance. A case can add its own Sign In,
+[SOP_CASES.md](SOP_CASES.md) lists the modules with their guidance. A module cites only guidance
+that fits every case in it. Disease guidance goes in the brief of the case it fits, for example the EAU
+renal cancer guideline for a renal tumour, or ESMO for a sarcoma or a melanoma. A case can add its own Sign In,
 Time Out and Sign Out items (e.g. airborne precautions for a patient with active tuberculosis).
+
+A case's tags describe the presentation and the patient, never the diagnosis, the operation or
+its approach. The module is recorded in `extensions.sop.module`, not as a tag, because a tag such as
+`sop-laparoscopic` would give the approach away.
 
 Only real, published guidance is named, with its year. No DOI or page number is given for any
 guideline, because none was verified.

@@ -28,11 +28,11 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 32-year-old man admitted electively. An abnormal ECG was found at family screening a month ago; he has no symptoms. Chief complaint: Abnormal ECG found one month ago.
+**Presentation.** 32-year-old man admitted from clinic. An abnormal ECG was found at family screening a month ago; he has no symptoms. Chief complaint: Abnormal ECG found one month ago.
 
 **History (as the patient gives it).**
 - `hpi` — A month ago my brother was diagnosed with Brugada syndrome — he'd fainted — and the doctors asked the rest of the family to be checked. I had an ECG in clinic and they said there was ST elevation in V1 to V3.
-- `symptoms` — None of that. No chest tightness, no pain, no palpitations, never blacked out or fainted, never had that feeling I was about to die. I work and exercise just as I always have.
+- `symptoms` — No, nothing like that. No chest tightness, no pain, no palpitations, never blacked out or fainted, never had that feeling I was about to die. I work and exercise just as I always have.
 - `general` — Energy, appetite and sleep are all fine, bowels and bladder normal, and my weight hasn't changed.
 - `pmh` — I've always been healthy — no high blood pressure, diabetes or heart disease, never had hepatitis or TB. Never had a transfusion.
 - `psh` — I've never had an operation or any serious injury.

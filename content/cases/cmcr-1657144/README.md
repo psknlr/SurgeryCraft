@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 85-year-old woman referred on from another hospital. Two months of recurrent palpitations and weakness; she has had heart valve surgery and takes long-term warfarin. Chief complaint: Recurrent palpitations and tiredness for two months.
+**Presentation.** 85-year-old woman who came here for further treatment after tests at another hospital. Two months of recurrent palpitations and weakness; she has had heart valve surgery and takes long-term warfarin. Chief complaint: Recurrent palpitations and tiredness for two months.
 
 **History (as the patient gives it).**
 - `hpi` — For two months my heart has been fluttering on and off, and I've no strength in me — it keeps coming back.
@@ -123,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 064 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The anaesthetic (local), the position and antibiotic prophylaxis are teaching design based on the guidance; the monitor's baseline heart rate of 45/min is taken from the Holter mean and labelled simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 064 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The anaesthetic (local), the position, antibiotic prophylaxis and the closure of the femoral venous puncture (a subcutaneous figure-of-eight suture with compression) are teaching design based on the guidance; the monitor's baseline heart rate of 45/min is taken from the Holter mean and labelled simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked one by one against the page images: snare inner diameter 15 mm (OCR read 13 mm), R wave 9.2 mV, impedance 720/680/840 Ω, thresholds 0.625/0.5 V, platelets 62 × 10⁹/L.
 - Source inconsistency: The text gives RAO 30° and LAO 40° for the confirming angiograms, while the figure legends say LAO 45°; the simulation follows the text.
 - Source inconsistency: The history reads 'mitral bioprosthetic replacement + percutaneous tricuspid prosthetic replacement'; a percutaneous tricuspid replacement alongside a surgical mitral one is unusual and is not explained further — the simulation records it as stated.

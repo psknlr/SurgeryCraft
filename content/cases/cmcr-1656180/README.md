@@ -28,10 +28,10 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 28-year-old man, a firefighter, admitted electively. Seven months ago he fell on his right palm in training; the wrist has hurt and been stiff since, and worse this past month. Chief complaint: Right wrist pain and restricted movement for seven months after an injury, worse for one month.
+**Presentation.** 28-year-old man, a firefighter, admitted electively. Seven months ago he fell on his right palm in training; the wrist has hurt and been stiff since, and has been worse this past month. Chief complaint: Right wrist pain and restricted movement for seven months after an injury, worse for one month.
 
 **History (as the patient gives it).**
-- `hpi` — Seven months ago I fell in training and landed on my right palm; the wrist hurt straight away and wouldn't move. The local health centre X-rayed it and said there was no fracture, gave me something to rub on, it eased a bit, and after that I didn't think much of it.
+- `hpi` — Seven months ago I fell in training and landed on my right palm; the wrist hurt straight away and was stiff. The local health centre X-rayed it and said there was no fracture, gave me something to rub on, it eased a bit, and after that I didn't think much of it.
 - `worse` — A month ago there was a competition at work; after push-up training it got much worse — I'd put the pain at 7 out of 10. Now it hurts even at rest, it hurts to hold things and my grip is weak.
 - `occupation` — I'm a firefighter — we train all the time and use our wrists a lot, and this is already getting in the way of the job.
 - `other-injuries` — No, I've never been hurt anywhere else.
@@ -129,11 +129,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 082 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the fracture and bone reconstruction surgery module). The position, tourniquet records, antibiotic prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps and figures come from the report's operative method and its technical notes. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF with mixed two-column extraction; 1.5 mm, 0.25 mg, about 45 °C, 40 minutes, 10 mL, grip 10–15 and 45–50 kg and the angles were checked against the text.
 - Source inconsistency: The method says the sclerotic bone was curetted 'until it bled', then that 'after the sclerotic bone was removed the fracture surface did not bleed, confirming the nonunion'; the simulation debrides to bleeding bone and states that the fracture surfaces confirmed the nonunion.
+- Source inconsistency: The method activates the staple with water at about 45 °C 'as a compress or irrigation', while the technical notes say that in principle nothing is irrigated after grafting, so that the rhBMP-2 is not washed out; the simulation uses a warm compress only.
 - DOI: `10.3969/j.issn.1672-5972.2024.06.016` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 姜荣先, 冯吉鸿, 于海宽, 高国梁, 娄事城, 杨艺星. 骨形态发生蛋白及自体骨移植联合钉脚固定器手术治疗腕舟骨骨不连1例. 生物骨科材料与临床研究. 2024;21(6):91-92. doi:10.3969/j.issn.1672-5972.2024.06.016
+1. 姜荣先, 冯吉鸿, 于海宽, 高国梁, 娄事城, 杨艺星. 骨形态发生蛋白及自体骨移植联合钉脚固定器手术治疗腕舟骨骨不连1例. 生物骨科材料与临床研究. 2024;21(6):91-93. doi:10.3969/j.issn.1672-5972.2024.06.016
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

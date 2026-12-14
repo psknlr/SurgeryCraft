@@ -20,7 +20,7 @@
     "specialty": ["general-surgery", "thoracic-surgery"],
     "difficulty": 4,
     "minutes": 45,
-    "tags": ["dyspnoea", "abdominal-distension", "chest-film", "laparoscopy", "mesh"]
+    "tags": ["dyspnoea", "abdominal-distension", "chest-film"]
   },
   "patient": {
     "name": {"zh": "罗女士（化名）", "en": "Ms Luo (pseudonym)"},
@@ -33,14 +33,14 @@
     "speechStyle": {"zh": "日常口语，描述具体；医学名词说不清。", "en": "Everyday speech, concrete descriptions; unsure of medical terms."},
     "affect": "anxious",
     "fallbackUnknown": {"zh": "这个我说不上来，医生。", "en": "I couldn't say, doctor."},
-    "appearance": {"hairStyle": "ponytail", "hair": "#2a211c", "build": "slim"},
+    "appearance": {"hairStyle": "ponytail", "hair": "#2a211c"},
     "concerns": [{"zh": "肠子跑到胸口里去了，还能放回去吗？会不会再跑上去？", "en": "If my bowel has gone up into my chest, can it be put back — and will it go up again?"}]
   },
   "vitals": {"recorded": {}},
   "history": [
     {"id": "hpi", "topic": "hpi", "required": true,
      "q": {"zh": "这些不舒服是怎么开始的？", "en": "How did all this begin?"},
-     "a": {"zh": "很多年了，一活动就时不时胸闷气短，具体多久说不清；吃完饭肚子发胀，一直没管它。5个月前加重了，胸闷、打嗝、肚子胀痛。在你们门诊做了CT，说是有些肠子和脾跑到左边胸腔里了，开了药对症处理，好了些，让我定期复查。", "en": "For years I've had spells of chest tightness and breathlessness when I exert myself — I can't say exactly how long — and bloating after meals; I never did anything about it. Five months ago it got worse: tight chest, belching, a sore, bloated tummy. Your clinic did a CT and said some bowel and my spleen had gone up into the left side of my chest; they treated the symptoms, I got better and was told to come back for check-ups."},
+     "a": {"zh": "以前一活动就时不时胸闷气短，从什么时候开始的说不清；吃完饭肚子发胀，一直没管它。5个月前加重了，胸闷、打嗝、肚子胀痛。在你们门诊做了CT，说是有些肠子和脾跑到左边胸腔里了，开了药对症处理，好了些，让我定期复查。", "en": "Even before all this I'd get spells of chest tightness and breathlessness when I exerted myself — I can't say since when — and bloating after meals; I never did anything about it. Five months ago it got worse: tight chest, belching, a sore, bloated tummy. Your clinic did a CT and said some bowel and my spleen had gone up into the left side of my chest; they treated the symptoms, I got better and was told to come back for check-ups."},
      "kw": {"zh": ["开始", "起病", "多久", "多长时间", "胸闷", "气短", "腹胀", "从什么时候", "什么时候有"], "en": ["onset", "begin", "began", "howlong", "duration", "breathless", "bloating", "first noticed"]},
      "ex": {"zh": ["十天", "这几天", "外伤", "受过伤"], "en": ["ten days", "recently", "injury", "accident", "trauma"]},
      "disclosure": "volunteer"},
@@ -109,7 +109,7 @@
   "steps": [
     {"id": "access", "name": {"zh": "建立气腹，置入套管", "en": "Establish the pneumoperitoneum and place the ports"},
      "aliases": {"zh": ["建立气腹", "置入套管", "置入trocar", "进腹"], "en": ["ports", "establish pneumoperitoneum", "trocars", "camera port"]},
-     "response": {"zh": "建立气腹、置入套管（套管数目、位置与气腹压力原报告未记录；讨论中称切口仅约1 cm×0.5 cm）。", "en": "The pneumoperitoneum is established and the ports placed (their number and sites and the pressure are not recorded; the discussion describes the incisions as only about 1 cm × 0.5 cm)."}},
+     "response": {"zh": "建立气腹、置入套管（套管数目、位置与气腹压力原报告未记录；讨论中称切口仅约1 cm×0.5 cm）。教学设定：脐部以开放法置入首个套管，从低压（约10 mmHg）开始充气，按麻醉监测调整；其余套管均在镜下直视置入。", "en": "The pneumoperitoneum is established and the ports placed (their number and sites and the pressure are not recorded; the discussion describes the incisions as only about 1 cm × 0.5 cm). As teaching design, the first port goes in at the umbilicus by the open technique, insufflation starts low (about 10 mmHg) and is adjusted to the anaesthetic monitoring, and every other port goes in under vision."}},
     {"id": "exploration", "name": {"zh": "腹腔镜探查", "en": "Laparoscopic exploration"},
      "aliases": {"zh": ["探查", "腹腔镜探查", "看一看腹腔"], "en": ["explore", "exploration", "look around"]},
      "response": {"zh": "腹腔空虚，腹内仅见胃、约50 cm小肠、部分降结肠及乙状结肠。左侧后外侧膈肌见约8.0 cm×6.0 cm缺损，约3/5小肠、盲肠、阑尾、升结肠、横结肠、部分降结肠及脾脏经缺损疝入胸腔；小肠及结肠系膜扭转，腹壁与结肠系膜间有粘连带；盆腔约200 mL清亮腹水。", "en": "The abdomen is nearly empty: only the stomach, about 50 cm of small bowel and part of the descending and sigmoid colon are in it. There is a defect of about 8.0 × 6.0 cm in the left posterolateral diaphragm, through which about three-fifths of the small bowel, the caecum, appendix, ascending and transverse colon, part of the descending colon and the spleen have passed into the chest; the small-bowel and colonic mesentery is twisted, with adhesion bands between the abdominal wall and the colonic mesentery; about 200 mL of clear fluid lies in the pelvis."}},
@@ -146,7 +146,7 @@
     {"id": "forced-reduction", "name": {"zh": "用力牵拉，强行把脾脏和肠管从胸腔拽回", "en": "Haul the spleen and bowel back out of the chest by force"},
      "aliases": {"zh": ["强行拽回", "用力牵拉脾脏", "硬拉肠管"], "en": ["yank the spleen", "pull hard on the bowel", "force it back"]},
      "kind": "procedure", "risk": "high", "scope": "operation",
-     "harm": {"zh": "疝入胸腔的脾脏和扭转系膜上的肠管在长期压迫与粘连中很脆：暴力牵拉可撕裂脾脏、撕破肠管或系膜血管。应轻柔交替还纳，先松解粘连；脾脏托着走，不夹脾实质。", "en": "The spleen and the bowel on its twisted mesentery have sat compressed and adherent in the chest for years: hauling on them can tear the spleen, the bowel or the mesenteric vessels. Reduce gently, hand over hand, freeing adhesions first; support the spleen rather than grasp it."},
+     "harm": {"zh": "疝入胸腔的脾脏和扭转系膜上的肠管在长期压迫与粘连中很脆：暴力牵拉可撕裂脾脏、撕破肠管或系膜血管。应轻柔交替还纳，先松解粘连；脾脏托着走，不夹脾实质。", "en": "The spleen and the bowel on its twisted mesentery have sat compressed and adherent in the chest for a long time: hauling on them can tear the spleen, the bowel or the mesenteric vessels. Reduce gently, hand over hand, freeing adhesions first; support the spleen rather than grasp it."},
      "response": {"zh": "器械正要夹住脾脏用力往外拉——助手提醒脾脏会撕裂，主刀喊停。", "en": "The grasper is about to take the spleen and pull hard — the assistant warns it will tear, and the surgeon calls a stop."}},
     {"id": "high-pressure", "name": {"zh": "把气腹压力调高，换取操作空间", "en": "Turn the insufflation pressure up for more room"},
      "aliases": {"zh": ["调高气腹压力", "压力调到15", "加大气腹"], "en": ["turn up the pressure", "pressure to 15", "more gas for room"]},
@@ -161,9 +161,9 @@
      "need": {"zh": "先问清病程与外伤史，查肺部，并阅读胸片。", "en": "Take the history of the illness and of any injury, examine the chest and read the chest film first."},
      "options": [
        {"id": "congenital-hernia", "correct": true, "text": {"zh": "左侧先天性膈疝，成年后才出现症状", "en": "A left congenital diaphragmatic hernia, symptomatic only in adulthood"},
-        "feedback": {"zh": "正确：多年的活动后胸闷、餐后腹胀，无外伤史；左胸叩诊鼓音、可闻及肠鸣音而呼吸音消失；胸片示左侧膈肌缺损、大量腹腔脏器入胸。先天性膈疝多见于左侧后外侧。", "en": "Correct: years of exertional chest tightness and bloating after meals with no history of injury; a tympanic left chest with bowel sounds and no breath sounds; a chest film showing a left diaphragmatic defect with much of the abdomen in the chest. Congenital hernias are mostly left posterolateral."}},
+        "feedback": {"zh": "正确：由来已久的活动后胸闷、餐后腹胀，无外伤史；左胸叩诊鼓音、可闻及肠鸣音而呼吸音消失；胸片示左侧膈肌缺损、大量腹腔脏器入胸。先天性膈疝多见于左侧后外侧。", "en": "Correct: long-standing exertional chest tightness and bloating after meals with no history of injury; a tympanic left chest with bowel sounds and no breath sounds; a chest film showing a left diaphragmatic defect with much of the abdomen in the chest. Congenital hernias are mostly left posterolateral."}},
        {"id": "traumatic-hernia", "correct": false, "text": {"zh": "陈旧性胸腹部外伤造成的创伤性膈疝，迟发出现症状", "en": "A traumatic hernia from an old chest or abdominal injury, presenting late with symptoms"},
-        "feedback": {"zh": "不对：成人膈疝虽以创伤性多见，但她否认任何外伤，症状已有多年，两次剖宫产也不会损伤膈肌。", "en": "No: traumatic hernias are the commonest in adults, but she denies any injury, the symptoms go back years, and caesarean sections do not injure the diaphragm."}},
+        "feedback": {"zh": "不对：成人膈疝虽以创伤性多见，但她否认任何外伤，症状由来已久，两次剖宫产也不会损伤膈肌。", "en": "No: traumatic hernias are the commonest in adults, but she denies any injury, the symptoms are long-standing, and caesarean sections do not injure the diaphragm."}},
        {"id": "hiatus-hernia", "correct": false, "text": {"zh": "巨大食管裂孔疝，胃疝入纵隔", "en": "A giant hiatus hernia with the stomach in the mediastinum"},
         "feedback": {"zh": "不对：胸片示左侧膈肌缺损，疝入的是大部分小肠、结肠、脾脏和胰腺，而不只是经食管裂孔上移的胃。", "en": "No: the film shows a defect in the left hemidiaphragm with most of the small bowel, the colon, the spleen and the pancreas in the chest — not just a stomach slid up through the hiatus."}},
        {"id": "effusion-collapse", "correct": false, "text": {"zh": "左侧大量胸腔积液伴肺不张", "en": "A large left pleural effusion with lung collapse"},
@@ -207,7 +207,7 @@
        {"id": "close-and-absorb", "correct": false, "text": {"zh": "直接缝合缺损，胸腔里的气体会自行吸收", "en": "Close the defect now; the gas in the chest will absorb"},
         "feedback": {"zh": "不对：关闭后胸腔内残留气体与积液无出路，可形成气胸、积液，影响肺复张。", "en": "No: once closed, the gas and fluid left in the chest have no way out — pneumothorax or effusion, and the lung struggles to re-expand."}},
        {"id": "force-reexpand", "correct": false, "text": {"zh": "请麻醉医师高压膨肺，马上把左肺吹开", "en": "Ask for a high-pressure recruitment to open the lung at once"},
-        "feedback": {"zh": "不对：长期萎陷的肺骤然高压膨胀，有气压伤和复张性肺水肿的风险；应让肺在引流下逐步复张（本例术后第4天胸片示完全复张）。", "en": "No: forcing open a lung collapsed for years risks barotrauma and re-expansion pulmonary oedema; let it re-expand gradually with a drain (here fully re-expanded on the day-4 film)."}},
+        "feedback": {"zh": "不对：长期萎陷的肺骤然高压膨胀，有气压伤和复张性肺水肿的风险；应让肺在引流下逐步复张（本例术后第4天胸片示完全复张）。", "en": "No: forcing open a lung that has long been collapsed risks barotrauma and re-expansion pulmonary oedema; let it re-expand gradually with a drain (here fully re-expanded on the day-4 film)."}},
        {"id": "drain-through-defect", "correct": false, "text": {"zh": "从腹腔经缺损向胸腔放引流管，从戳孔引出", "en": "Pass a drain from the abdomen through the defect into the chest"},
         "feedback": {"zh": "不对：引流管穿过修补处会妨碍缺损关闭与补片贴合，并增加补片感染风险；胸腔引流应经肋间单独放置。", "en": "No: a drain crossing the repair stops the defect closing and the mesh lying flat, and invites mesh infection; the chest is drained separately through an intercostal space."}}
      ]},
@@ -254,10 +254,10 @@
     {"zh": "批判性地看待单例报告关于补片与固定方式的结论", "en": "Read a single report's conclusions on mesh and fixation critically"}
   ],
   "debrief": {
-    "conclusion": {"zh": "38岁女性，多年活动后胸闷气短、餐后腹胀，近5个月加重，无外伤史；左胸鼓音、肠鸣音、呼吸音消失，胸片示左侧膈肌缺损伴大量腹腔脏器入胸、左肺不张。诊断为成人先天性巨大膈疝，入院第3天全程腹腔镜还纳、倒刺线缝合8.0 cm×6.0 cm缺损并以生物补片胶粘加固，术中放置胸腔引流；术后第4天左肺复张出院，1年未复发。", "en": "A 38-year-old woman with years of exertional chest tightness and post-prandial bloating, worse for five months, and no history of injury; a tympanic left chest with bowel sounds and no breath sounds, and a film showing a left diaphragmatic defect with much of the abdomen in the chest and the left lung collapsed. A giant congenital diaphragmatic hernia presenting in adulthood was reduced and repaired entirely laparoscopically on day 3 — barbed-suture closure of an 8.0 × 6.0 cm defect reinforced with a glued biological mesh, with an intra-operative chest drain; the lung had re-expanded by day 4 and there was no recurrence at a year."},
+    "conclusion": {"zh": "38岁女性，既往活动后胸闷气短、餐后腹胀，近5个月加重，无外伤史；左胸鼓音、肠鸣音、呼吸音消失，胸片示左侧膈肌缺损伴大量腹腔脏器入胸、左肺不张。诊断为成人先天性巨大膈疝，入院第3天全程腹腔镜还纳、倒刺线缝合8.0 cm×6.0 cm缺损并以生物补片胶粘加固，术中放置胸腔引流；术后第4天左肺复张出院，1年未复发。", "en": "A 38-year-old woman with long-standing exertional chest tightness and post-prandial bloating, worse for five months, and no history of injury; a tympanic left chest with bowel sounds and no breath sounds, and a film showing a left diaphragmatic defect with much of the abdomen in the chest and the left lung collapsed. A giant congenital diaphragmatic hernia presenting in adulthood was reduced and repaired entirely laparoscopically on day 3 — barbed-suture closure of an 8.0 × 6.0 cm defect reinforced with a glued biological mesh, with an intra-operative chest drain; the lung had re-expanded by day 4 and there was no recurrence at a year."},
     "keyReasoning": [
       {"zh": "胸部叩诊鼓音、听到肠鸣音而无呼吸音，提示胸腔内是肠管而非积液。", "en": "A tympanic chest with bowel sounds and no breath sounds means bowel in the chest, not fluid."},
-      {"zh": "无外伤史、症状多年、左侧后外侧缺损，支持先天性而非创伤性膈疝。", "en": "No injury, years of symptoms and a left posterolateral defect point to a congenital rather than a traumatic hernia."},
+      {"zh": "无外伤史、症状由来已久、左侧后外侧缺损，支持先天性而非创伤性膈疝。", "en": "No injury, long-standing symptoms and a left posterolateral defect point to a congenital rather than a traumatic hernia."},
       {"zh": "腹腔与胸腔相通时，气腹就是潜在的二氧化碳胸：低压、与麻醉医师沟通、修补前放胸管。", "en": "When the abdomen opens into the chest, the pneumoperitoneum is a potential capnothorax: low pressure, talk to the anaesthetist, drain the chest before the repair."}
     ],
     "teachingPoints": [
@@ -284,7 +284,7 @@
     "radiologist": {"zh": "门诊CT：左侧膈疝，部分肠管及脾脏入左胸，周围脂肪间隙浑浊。入院胸片：左肺不张，左侧膈肌缺损，胃、大部分小肠、结肠、脾脏和胰腺疝入胸腔。", "en": "Clinic CT: a left diaphragmatic hernia with bowel and spleen in the left chest and hazy fat planes. Admission film: left lung collapse and a left diaphragmatic defect with stomach, most of the small bowel, the colon, the spleen and the pancreas in the chest."},
     "pathologist": {"zh": "这台手术没有切除组织，没有标本送病理。", "en": "Nothing is removed in this operation; there is no specimen for pathology."}
   },
-  "handover": {"zh": "成人先天性巨大左侧膈疝，全腹腔镜还纳、VICRYL 3-0倒刺线缝合8.0 cm×6.0 cm缺损、10 cm×15 cm生物补片胶粘固定；左腋中线第8肋间胸腔闭式引流接水封瓶，补片旁腹腔引流经左上腹戳孔引出。输液1500 mL，失血50 mL，尿量200 mL，170分钟。需观察：呼吸与血氧、胸腔引流波动/漏气/引流量、胸片肺复张、腹胀与腹内压（气道压、尿量）、胃肠减压、镇痛；出室标准按改良Aldrete评分。", "en": "giant congenital left diaphragmatic hernia, reduced entirely laparoscopically; 8.0 × 6.0 cm defect closed with a VICRYL 3-0 barbed suture and a 10 × 15 cm biological mesh glued in place; a left chest drain (mid-axillary line, 8th space) on an underwater seal and an abdominal drain beside the mesh through the left upper port. Fluids 1500 mL, blood loss 50 mL, urine 200 mL, 170 minutes. To watch: breathing and saturation, the chest drain's swing, air leak and output, the film for lung re-expansion, abdominal distension and pressure (airway pressure, urine output), gastric decompression, analgesia; discharge from recovery by the modified Aldrete score."},
+  "handover": {"zh": "38岁女性，成人先天性巨大左侧膈疝，全腹腔镜还纳、VICRYL 3-0倒刺线缝合8.0 cm×6.0 cm缺损、10 cm×15 cm生物补片胶粘固定；左腋中线第8肋间胸腔闭式引流接水封瓶，补片旁腹腔引流经左上腹戳孔引出。输液1500 mL，失血50 mL，尿量200 mL，170分钟。需观察：呼吸与血氧、胸腔引流波动/漏气/引流量、胸片肺复张、腹胀与腹内压（气道压、尿量）、胃肠减压、镇痛；出室标准按改良Aldrete评分。", "en": "a 38-year-old woman with a giant congenital left diaphragmatic hernia, reduced entirely laparoscopically; 8.0 × 6.0 cm defect closed with a VICRYL 3-0 barbed suture and a 10 × 15 cm biological mesh glued in place; a left chest drain (mid-axillary line, 8th space) on an underwater seal and an abdominal drain beside the mesh through the left upper port. Fluids 1500 mL, blood loss 50 mL, urine 200 mL, 170 minutes. To watch: breathing and saturation, the chest drain's swing, air leak and output, the film for lung re-expansion, abdominal distension and pressure (airway pressure, urine output), gastric decompression, analgesia; discharge from recovery by the modified Aldrete score."},
   "utterances": [
     {"text": "这些症状是从什么时候有的？", "locale": "zh-CN", "expect": ["hpi"]},
     {"text": "When did you first notice these symptoms?", "locale": "en", "expect": ["hpi"]},

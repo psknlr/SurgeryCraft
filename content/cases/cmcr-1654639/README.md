@@ -97,7 +97,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** expected blood loss and blood, cell salvage, invasive monitoring; ERAS measures (glucose, warming, fluids) in place.
 - **Time Out:** procedure and extent of resection, imaging displayed, key vessels and anastomotic plan, bleeding plan confirmed.
-- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
+- **Sign Out:** haemostasis and anastomoses checked, drain positions, specimens (with margins marked), counts; for a liver resection the total inflow occlusion time recorded; post-operative analgesia, nutrition and early mobilisation planned (ERAS).
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Open abdominal SOP (ERAS): nutrition and anaemia assessed beforehand; warming, goal-directed fluids and glucose control during the operation; haemostasis, anastomoses and counts checked before closure; early feeding and mobilisation afterwards.
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Decisions and their keys
 
 - **`diagnosis`** — After three cycles, where does his disease stand? **Key:** Pancreatic head cancer that progressed locally on FOLFIRINOX
-- **`plan`** — He has progressed on chemotherapy. How is the next step decided? **Key:** After MDT review, a selective radical pancreatoduodenectomy
+- **`plan`** — He has progressed on chemotherapy. How is the next step decided? **Key:** MDT review: second-line chemotherapy or selective resection
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Major bleeding and a positive margin: blood, vascular control, frozen section
 - **`margin-plan`** — Frozen section reports the pancreatic margin positive. What now? **Key:** Resect more towards the tail, keeping a working remnant
 - **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch for pancreatic fistula, haemorrhage and delayed gastric emptying / Recheck the markers and plan adjuvant therapy as a team / Follow nutrition, albumin, glucose and renal function
@@ -130,7 +130,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 122 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The report does not state the approach; the operation is modelled as an open pancreatoduodenectomy under the open abdominal module. To avoid giving the diagnosis away the complaint reads 'abdominal pain and weight loss (first seen three months ago)'. The anaesthetic, position, antibiotic prophylaxis, confirming the venous plane before dividing the neck and the gastroduodenal test clamp are teaching design based on the guidance. The report has no physical examination, so every examination is answered as unrecorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The post-operative marker values are read from the labels of the report's Figure 6; the author list was extracted with pdfminer (王也, 章佳晨, 刘凌, 徐孙兵, 贾长库) — check both against the page.
+- To verify: The post-operative marker values were checked against the data labels of the report's Figure 6 (its post-operative dates fit the text: 8 December is day 2); the author list was extracted with pdfminer (王也, 章佳晨, 刘凌, 徐孙兵, 贾长库) — check it against the journal's web page.
 - Source inconsistency: The case section calls the tumour borderline resectable at presentation, the discussion calls it unresectable on pre-operative imaging; the abstract speaks of three months of chemotherapy, though the three cycles ran from 1 October to 23 November.
 - Source inconsistency: Figure 6's date axis (2021/06/21, 2021/07/01…) does not match the first presentation date in the text (17 September 2021); the simulation quotes only the post-operative values, not their dates.
 - Source inconsistency: The authors describe a good prognosis with promising long-term survival, yet he died of renal failure about six months later; the MUC2 and CK20 results are blank in the source; Figure 3's legend labels the GDA as 'common hepatic artery' and the SMA as 'upper abdominal aorta'.

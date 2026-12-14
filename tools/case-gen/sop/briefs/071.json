@@ -23,7 +23,7 @@
     "specialty": ["urology"],
     "difficulty": 4,
     "minutes": 55,
-    "tags": ["scrotal-swelling", "reoperation", "groin", "older-adult"]
+    "tags": ["scrotal-swelling", "reoperation", "post-hernia-repair", "older-adult"]
   },
   "patient": {
     "name": {"zh": "唐先生（化名）", "en": "Mr Tang (pseudonym)"},
@@ -165,15 +165,15 @@
       "name": {"zh": "头孢唑林（预防性）", "en": "Cefazolin (prophylaxis)"},
       "aliases": {"zh": ["头孢唑林", "预防性抗菌药", "术前抗生素"], "en": ["cefazolin", "antibiotic prophylaxis", "prophylactic antibiotic"]},
       "dose": {
-        "zh": "头孢唑林2 g静脉输注（体重≥120 kg用3 g），切皮前60分钟内输完",
-        "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision"
+        "zh": "头孢唑林2 g静脉输注（体重≥120 kg用3 g），切皮前60分钟内输完；手术超过4小时或失血超过1500 mL时追加",
+        "en": "Cefazolin 2 g IV (3 g if 120 kg or more), finished within 60 minutes before the incision; redosed after 4 hours or more than 1500 mL blood loss"
       },
       "amount": 2,
       "unit": "g",
       "route": "IV",
       "text": {
-        "zh": "过敏史核实后，头孢唑林2 g在切皮前60分钟内静脉输完：再次手术、术野内有旧补片（原报告未记录预防用药；教学设定）。",
-        "en": "Once the allergy status is checked, cefazolin 2 g IV finished within 60 minutes before the incision: a re-operation through a field holding old mesh (prophylaxis is not recorded in the report; teaching design)."
+        "zh": "过敏史核实后，头孢唑林2 g在切皮前60分钟内静脉输完；双侧手术时间较长，超过4小时或失血超过1500 mL时追加。理由：再次手术、术野内有旧补片（原报告未记录预防用药；教学设定）。",
+        "en": "Once the allergy status is checked, cefazolin 2 g IV finished within 60 minutes before the incision, and redosed if the bilateral operation passes 4 hours or blood loss exceeds 1500 mL. The reason: a re-operation through a field holding old mesh (prophylaxis is not recorded in the report; teaching design)."
       }
     },
     "specimen": {
@@ -503,7 +503,7 @@
         {
           "id": "margins-mdt",
           "correct": true,
-          "text": {"zh": "看病理切缘，多学科讨论再切或放疗", "en": "Check the margins; MDT on re-excision or RT"},
+          "text": {"zh": "看病理切缘，多学科讨论再切或放疗", "en": "Check the margins; team review of re-excision or radiotherapy"},
           "feedback": {
             "zh": "正确：作者引用的文献建议切缘阳性时再次切除，放疗用于切缘阳性、距切缘<10 mm或无法完整切除者；本例原报告未记录第2次手术的切缘。",
             "en": "Correct: the literature the authors cite advises re-excision for positive margins and radiotherapy for positive or close (<10 mm) margins or unresectable disease; the report does not record the margins of the second operation."
@@ -521,7 +521,7 @@
         {
           "id": "adjuvant-chemo",
           "correct": false,
-          "text": {"zh": "常规辅助化疗，降低复发风险", "en": "Routine adjuvant chemo to cut recurrence"},
+          "text": {"zh": "常规辅助化疗，降低复发风险", "en": "Routine adjuvant chemotherapy to cut recurrence"},
           "feedback": {
             "zh": "不对：作者指出精索脂肪肉瘤对化疗耐药，不推荐辅助化疗。",
             "en": "No: the authors note that cord liposarcoma is chemoresistant and adjuvant chemotherapy is not recommended."
@@ -645,12 +645,12 @@
       {"zh": "既往病史、用药、过敏史、禁食时间、家族史与烟酒史；身高体重与生命体征；第2次入院的查体。", "en": "Past medical history, medicines, allergies, fasting time, family history, smoking and alcohol; height, weight and vital signs; the examination at the second admission."},
       {"zh": "第2次手术的切缘与是否切除补片；第3次手术后10个月以后的结果。", "en": "The margins of the second operation and whether the mesh was removed; the course beyond 10 months after the third operation."}
     ],
-    "references": [
+    "references": ["Gronchi A, Miah AB, Dei Tos AP, Abecassis N, Bajpai J, Bauer S, et al. Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2021;32(11):1348-1365.", 
       "Khandekar MJ, Raut CP, Hornick JL, et al. Paratesticular liposarcoma: unusual patterns of recurrence and importance of margins. Ann Surg Oncol. 2013;20(7):2148-2155.",
       "Coleman J, Brennan MF, Alektiar K, et al. Adult spermatic cord sarcomas: management and results. Ann Surg Oncol. 2003;10(6):669-675.",
       "Montgomery E, Buras R. Incidental liposarcomas identified during hernia repair operations. J Surg Oncol. 1999;71(1):50-53."
     ],
-    "guidelines": []
+    "guidelines": ["ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021)"]
   },
   "unknowns": [
     {"zh": "既往病史、用药史、过敏史、禁食时间、家族史与烟酒史原报告均未记录。", "en": "Past medical history, medicines, allergies, fasting time, family history, smoking and alcohol are not recorded in the report."},
@@ -666,8 +666,8 @@
       "en": "At the hernia repair only part of that fatty tissue in the cord came out, and it was well-differentiated liposarcoma; now it's about 10 cm in the scrotum and imaging shows both testes engulfed. A sarcoma comes out in one piece and the margin is what matters; there's old mesh at the internal ring, and if it's stuck it comes with it."
     },
     "anaesthetist": {
-      "zh": "第2次手术的麻醉方式原报告没写，我们按全麻设计，双侧加阴囊切口时间不会短。过敏史和禁食时间还没核实；他半个月前刚做过全麻。",
-      "en": "The report doesn't say how the second operation was anaesthetised, so we're planning a general anaesthetic — two groins and a scrotal incision won't be quick. Allergies and fasting time not yet verified; he had a general anaesthetic two weeks ago."
+      "zh": "这次按全身麻醉做，双侧腹股沟加阴囊切口，时间不会短。过敏史和禁食时间还没核实；他半个月前刚做过全麻。",
+      "en": "We're doing this one under a general anaesthetic — two groins and a scrotal incision won't be quick. Allergies and fasting time aren't verified yet; he had a general anaesthetic two weeks ago."
     },
     "radiologist": {
       "zh": "盆腔MRI：阴囊内混杂信号团块约10 cm×9 cm，DWI部分高信号结节、ADC降低，软组织不均匀强化，双侧未见正常睾丸，右侧精索被包裹，腹股沟区无肿大淋巴结。PET/CT：截面约9.2 cm×8.7 cm，多发分隔，实性成分SUVmax 4.6，考虑脂肪肉瘤累及双侧睾丸。",

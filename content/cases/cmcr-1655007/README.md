@@ -46,7 +46,7 @@ These are authoring objectives, not validated competency measures.
 
 **Records (available from the start).**
 - `ct` Chest CT (2 September 2023) (essential): Enlarged mediastinal lymph nodes compressing the pulmonary artery, with severe stenosis of the right pulmonary artery — only 2 mm across; clinical stage TxN3M0.
-- `ctpa` Emergency CT pulmonary angiogram with reconstruction (essential): Severe pulmonary artery stenosis, mainly of the right pulmonary artery.
+- `ctpa` Emergency CT pulmonary angiogram with reconstruction (essential): Severe pulmonary artery stenosis.
 - `oncology-record` Oncology treatment record (essential): Left lung small-cell carcinoma diagnosed about 2½ years ago (T3N1M0); two courses of neoadjuvant etoposide and lobaplatin, VATS left lower lobectomy under general anaesthesia — pathology small-cell carcinoma; then six courses of etoposide and lobaplatin, chest and cranial radiotherapy and oral anlotinib. CT on 3 April 2023 showed progression: three cycles of etoposide, nedaplatin and envafolimab, with grade IV myelosuppression that recovered with supportive care. (Recent blood counts and coagulation are not recorded.)
 - `ed-record` Emergency resuscitation record (useful): 10 September 2023: sudden, persistent, worsening chest tightness and breathlessness; comatose on arrival; saturation below 80 % (normal 95–100 %), lowest 60 %. Resuscitated and intubated, then transferred urgently to the interventional vascular surgery centre.
 

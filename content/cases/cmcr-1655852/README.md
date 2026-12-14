@@ -91,11 +91,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** blood and cell salvage, arterial line; cerebral or spinal protection monitoring where it applies; vascular sets and stent sizes on site.
+- **Sign In:** blood and cell salvage, arterial line; cerebral or spinal protection monitoring where it applies; vascular sets and stent sizes on site; where imaging is used, contrast allergy and renal function checked and lead protection on.
 - **Time Out:** side and arterial segment, imaging displayed, heparin before clamping, shunt or protection plan and the alternative confirmed.
-- **Sign Out:** clamp time, distal perfusion and neurology, completion imaging recorded; post-operative blood pressure targets and watch-points stated.
+- **Sign Out:** clamp time, distal perfusion and neurology, completion imaging (with fluoroscopy dose and contrast volume) recorded; post-operative blood pressure targets and watch-points stated.
 - **Counted items:** swabs, needles, sharps, instruments and the double-balloon shunt
 - **Teaching point:** Vascular SOP: systemic heparin before clamping; distal organ perfusion (brain, spinal cord, limb) monitored while clamped; flushing and de-airing before release; completion imaging and the clamp time recorded before the end.
+- **Colleagues correct:** The artery can be clamped first and the heparin given later.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -125,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 087 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open and hybrid vascular surgery module). The report records no examination, vital signs or laboratory tests, so the simulation has no examination items. The anaesthetic, position, prophylaxis, exposure, heparin, shunt removal and the order of release, and closure are teaching design based on the guidance. The source's '动脉祥' is a misprint for '动脉袢' (arterial loop) and is written as 袢 here. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 087 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open and hybrid vascular surgery module). The report records no examination, vital signs or laboratory tests, so the simulation has no examination items. The anaesthetic, intra-operative cerebral monitoring, position, prophylaxis, exposure, heparin, shunt removal and the order of release, and closure are teaching design based on the guidance. The source's '动脉祥' is a misprint for '动脉袢' (arterial loop) and is written as 袢 here. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The page images are clear; the numbers (age 66, headache for 1 hour, weakness for 8 days, aneurysm under 5 mm, 3 cm plaque, 185 cm/s, 6-month follow-up) were checked against them.
 - Source inconsistency: The text says the 48-hour CTA showed the loop gone and the 72-hour duplex a residual moderate stenosis; the Figure 2D legend says the 48-hour CTA showed the residual moderate stenosis. The simulation follows the text.
 - DOI: `10.3969/j.issn.1005-6483.20240149` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).

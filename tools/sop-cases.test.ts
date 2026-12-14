@@ -160,7 +160,8 @@ const CORRECTION_PROBES: Record<string, { fires: string[]; quiet: string[] }> = 
   },
   "cement-silent": {
     fires: ["No need to tell the anaesthetist about the cement.", "骨水泥不用通知麻醉。"],
-    quiet: ["Tell the anaesthetist before the cement goes in.", "骨水泥植入前通知麻醉医生。"],
+    quiet: ["Tell the anaesthetist before the cement goes in.", "骨水泥植入前通知麻醉医生。", "We never cement without telling the anaesthetist.",
+            "Cement's going in — no need to worry, the anaesthetist is ready.", "骨水泥要植入了，不必紧张，已通知麻醉医生。"],
   },
   "level-by-palpation": {
     fires: ["I can find the level by palpation, no need for fluoro.", "摸棘突定节段就行，不用透视。"],
@@ -168,7 +169,8 @@ const CORRECTION_PROBES: Record<string, { fires: string[]; quiet: string[] }> = 
   },
   "deploy-without-pacing-test": {
     fires: ["Skip the pacing test and deploy.", "不用测试起搏，直接释放。"],
-    quiet: ["Test rapid pacing before we deploy the valve.", "释放前先测试快速起搏。"],
+    quiet: ["Test rapid pacing before we deploy the valve.", "释放前先测试快速起搏。", "We never skip the pacing test.", "Don't skip the rapid pacing test.",
+            "起搏测试不能跳过。", "No need to rush; test rapid pacing first."],
   },
   "cannulate-before-act": {
     fires: ["Heparin's given, cannulate without waiting for the ACT.", "给了肝素直接插管，不用等ACT。"],
@@ -189,11 +191,24 @@ const CORRECTION_PROBES: Record<string, { fires: string[]; quiet: string[] }> = 
   },
   "tooth-by-memory": {
     fires: ["I know which tooth from memory, no need for the CBCT.", "牙位凭记忆就行，不用看片。"],
-    quiet: ["Check the tooth number against the CBCT.", "对照CBCT核对牙位。"],
+    quiet: ["Check the tooth number against the CBCT.", "对照CBCT核对牙位。", "Don't go by memory, check the tooth on the CBCT.",
+            "Never confirm the tooth without the CBCT.", "Tooth 11: no need to guess, the CBCT shows it."],
   },
   "lens-without-biometry": {
     fires: ["Just estimate the lens power.", "晶状体度数凭经验估计。"],
-    quiet: ["Check the lens power against the biometry sheet.", "对照生物测量单核对晶状体度数。"],
+    quiet: ["Check the lens power against the biometry sheet.", "对照生物测量单核对晶状体度数。", "Never estimate the lens power, use the biometry.",
+            "Don't guess the lens power."],
+  },
+  "move-while-docked": {
+    fires: ["The robot is docked, but we can tilt the table a bit more.", "No need to undock — just tilt the table while it's docked.",
+            "机器人对接着，直接调手术床就行，不用撤机。"],
+    quiet: ["Undock the robot before we change the table position.", "We never move the table while docked.", "先撤机，再调整体位。",
+            "对接状态下不能调整体位。"],
+  },
+  "clamp-before-heparin": {
+    fires: ["Clamp now, heparin later.", "No need for heparin, just clamp.", "先阻断再给肝素吧。", "阻断后再给肝素。"],
+    quiet: ["Give heparin and wait three minutes before the clamp.", "Heparin first, then clamp.", "肝素化3分钟后再阻断。", "先给肝素，再阻断颈动脉。",
+            "先阻断颈总动脉，再阻断颈外动脉。"],
   },
 };
 

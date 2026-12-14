@@ -48,7 +48,7 @@ These are authoring objectives, not validated competency measures.
 - `legs` Check the legs for oedema: No oedema of the legs.
 
 **Records (available from the start).**
-- `holter` 24-hour Holter ECG (essential): Sinus bradycardia, short runs of atrial tachycardia, paroxysmal atrial flutter, frequent ventricular ectopics; longest pause 5.9 s.
+- `holter` 24-hour Holter ECG (essential): Sinus bradycardia, short runs of atrial tachycardia, paroxysmal atrial fibrillation, frequent ventricular ectopics; longest pause 5.9 s.
 - `fbc` Full blood count (essential): White cells 2.0 × 10⁹/L, red cells 3.86 × 10¹²/L, haemoglobin 130 g/L, platelets 38 × 10⁹/L.
 - `lft` Liver function tests (essential): Total protein 57.5 g/L, albumin 27.9 g/L, total bilirubin 36.7 μmol/L, direct 12.5 μmol/L, indirect 24.2 μmol/L, ALT 25 U/L, AST 47 U/L (coagulation tests are not recorded).
 - `biochem` Glucose and cardiac enzymes (useful): Fasting glucose 13.7 mmol/L, HbA1c 6.2 %, LDH 350 U/L, CK 448 U/L, CK-MB 51 U/L.
@@ -123,14 +123,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## What the report does not say
 
-- Medicines, allergies, fasting time, family history and smoking or alcohol are not recorded in the report.
+- The actual medicines (only liver-protecting and diuretic treatment is recorded), allergies, fasting time, family history and smoking or alcohol are not recorded in the report.
 - Coagulation, renal function, the device model and its programming are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 101 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The caval occlusion was an unexpected finding during the procedure; the simulation presents it as an intra-operative decision (re-consent, then balloon dilatation). The anaesthetic (local), position, prophylaxis, neck haemostasis and femoral suture technique are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The scanned numbers (blood count, liver tests, glucose and enzymes, the 5.9 s pause, each balloon and dilator size, threshold 0.5 V / sensing 7.8 mV / impedance 650 Ω, follow-up platelets 66 × 10⁹/L and albumin 31.9 g/L) were checked against the page images; the follow-up albumin unit is garbled in the typesetting and entered as g/L. A fasting glucose of 13.7 mmol/L alongside an HbA1c of 6.2 % is quoted as printed.
+- To verify: The scanned numbers (blood count, liver tests, glucose and enzymes, the 5.9 s pause, each balloon and dilator size, threshold 0.5 V / sensing 7.8 mV / impedance 650 Ω, follow-up platelets 66 × 10⁹/L and albumin 31.9 g/L) were checked against the page images; the follow-up albumin unit is garbled in the typesetting and entered as g/L. A fasting glucose of 13.7 mmol/L alongside an HbA1c of 6.2 % is quoted as printed. The Holter reads 'paroxysmal atrial fibrillation' (garbled by the OCR), checked against the page image.
 - Source inconsistency: The report diagnoses 'pancytopenia' while listing a haemoglobin of 130 g/L (red cells 3.86 × 10¹²/L); the simulation quotes both as recorded.
 - DOI: `10.13764/j.cnki.ncdm.2024.02.018` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 

@@ -68,8 +68,8 @@ These are authoring objectives, not validated competency measures.
 | 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
-| 9 | Theatre: checks and anaesthesia | Supine, tourniquet on the right thigh (not yet inflated) | Induce general anaesthesia and secure the airway | checklist positioning |
-| 10 | Theatre: checks and anaesthesia | Prepare and drape the right iliac crest and the right leg; adhesive drape | Supine, tourniquet on the right thigh (not yet inflated) (valid) | checklist procedure |
+| 9 | Theatre: checks and anaesthesia | Supine, tourniquet on the right leg (not yet inflated) | Induce general anaesthesia and secure the airway | checklist positioning |
+| 10 | Theatre: checks and anaesthesia | Prepare and drape the right iliac crest and the right leg; adhesive drape | Supine, tourniquet on the right leg (not yet inflated) (valid) | checklist procedure |
 | 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Prepare and drape the right iliac crest and the right leg; adhesive drape (valid) | checklist consult |
 | 12 | The operation | A 5 cm incision along the right iliac crest; expose the ilium subperiosteally | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Cut a bone column with an osteotome and fragment it; close in layers with a pressure dressing | WHO Time Out before incision (valid) and A 5 cm incision along the right iliac crest; expose the ilium subperiosteally (valid) | checklist procedure |
@@ -96,7 +96,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** side confirmed (the mark visible after prep and drape), portals and planned procedure stated; irrigation pressure known.
 - **Sign Out:** irrigation fluid in and out recorded; limb swelling and distal circulation checked for fluid extravasation.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Arthroscopy SOP: wrong-side surgery is commonest in arthroscopy — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
+- **Teaching point:** Arthroscopy SOP: wrong-side surgery is reported most often in orthopaedics, and arthroscopy (symmetrical limbs, the side hidden once draped) needs particular care — the surgeon marks the site and the mark stays visible after draping; irrigation pressure is controlled and fluid balance recorded, with extravasation and compartment syndrome in mind.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
@@ -127,7 +127,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 080 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the arthroscopic surgery module). The anaesthetic technique, the judgement that prophylaxis is not indicated, tourniquet time records, irrigation pressure and the VTE assessment are teaching design on the guidance; the operative steps and figures are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is OCR of a scan with many garbled characters; the ranges of motion, 12 mm × 14 mm, 15 mm, 5 cm and AOFAS 52 and 66 were checked against the page images. No DOI is printed.
-- Source inconsistency: The report says only 'after anaesthesia'. The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled.
+- Source inconsistency: The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled.
 - DOI: none given — not verified as registered, so not cited.
 
 ## References

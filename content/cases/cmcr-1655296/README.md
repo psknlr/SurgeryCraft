@@ -92,9 +92,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** difficult airway assessment and plan (nasal intubation or tracheostomy), facial nerve monitoring where used, flap donor site and microsurgical set, blood.
+- **Sign In:** difficult airway assessment and plan (nasal intubation or tracheostomy), facial nerve monitoring where used, flap donor site and microsurgical set, blood; a throat pack placed for work inside the mouth is recorded and announced to the team.
 - **Time Out:** side and extent of resection, imaging and digital guides displayed, nerve monitoring and flap plan, shared-airway plan confirmed.
-- **Sign Out:** flap perfusion and monitoring plan, airway plan (tube kept or tracheostomy), drains, specimens; nerve function checked afterwards.
+- **Sign Out:** flap perfusion and monitoring plan, airway plan (tube kept or tracheostomy), throat pack (if used) removed, drains, specimens; nerve function checked afterwards.
 - **Counted items:** swabs, needles, sharps, instruments, distractor parts and screws, and the removed plates and screws (checked against the original record)
 - **Teaching point:** Maxillofacial reconstruction SOP: the airway plan comes first; key nerves such as the facial nerve are identified and protected throughout (monitored where needed); free flaps are checked at set intervals and explored at once if perfusion fails.
 

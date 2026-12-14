@@ -1,4 +1,4 @@
-# cmcr-1657128: Upper front teeth that look wrong · 34-year-old man (SOP case, dataset item 066)
+# cmcr-1657128: Unsightly upper front teeth · 34-year-old man (SOP case, dataset item 066)
 
 上前牙不美观
 
@@ -27,7 +27,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** 34-year-old man for elective surgery. Seen on 16 May 2021 because his upper front teeth looked wrong; diagnosed with periodontitis and pathological migration of 11 and a palatal radicular groove with a combined endodontic-periodontal lesion of 22. Full-mouth scaling and access with a dressing in 11 and 22 are done; today, intra-alveolar transplantation of 11 and intentional replantation of 22. Chief complaint: Upper front teeth that look wrong.
+**Presentation.** 34-year-old man for elective surgery. Seen on 16 May 2021 because he was unhappy with the look of his upper front teeth; his preparatory treatment in clinic is complete and he is here for his planned operation today. Chief complaint: Unsightly upper front teeth.
 
 **History (as the patient gives it).**
 - `hpi` — My upper front teeth just look bad. The right front tooth sticks out and is twisted — it really shows when I smile.
@@ -93,9 +93,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked.
+- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
 - **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
-- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted; post-operative instructions (cold packs, oral hygiene, review).
+- **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted (and a throat pack, if used, removed and recorded); post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
 - **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
 - **Colleagues correct:** The tooth can be identified from memory or description, without the imaging.

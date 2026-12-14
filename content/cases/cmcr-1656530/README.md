@@ -92,11 +92,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** side and digit or nerve, tourniquet, microsurgical set and nerve stimulator if planned checked.
-- **Time Out:** side and site (mark visible), tourniquet time, plan for identifying and protecting the nerves confirmed.
-- **Sign Out:** total tourniquet time, nerves and tendons dealt with, distal circulation, sensation and movement; specimens, counts.
+- **Sign In:** side and digit or nerve, tourniquet if one is used, microsurgical set and nerve stimulator if planned checked.
+- **Time Out:** side and site (mark visible), tourniquet time if one is used, plan for identifying and protecting the nerves confirmed.
+- **Sign Out:** total tourniquet time if one was used, nerves and tendons dealt with, distal circulation, sensation and movement; specimens, counts.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Hand and nerve SOP: the side and the exact digit or nerve are checked before the incision; tourniquet time recorded throughout; nerves identified and protected under magnification, and repaired without tension.
+- **Teaching point:** Hand and nerve SOP: the side and the exact digit or nerve are checked before the incision; tourniquet time, when one is used, recorded throughout; nerves identified and protected under magnification, and repaired without tension.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 

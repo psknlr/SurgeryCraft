@@ -91,14 +91,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby.
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
-- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; watch for bleeding, bowel function and shoulder-tip pain.
+- **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `forced-pull` Haul the trapped loop out of the obturator canal with a grasper — A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and release the neck in a safe direction if needed.
+- `forced-pull` Haul the trapped loop out of the obturator canal with a grasper — A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and if the neck must be released, cut away from the obturator vessels and nerve.
 - `tack-canal` Fire tacks into the obturator canal to fix the mesh — The obturator nerve and vessels run through the canal: tacks there cause neuralgia, adductor weakness or bleeding that is hard to control. The mesh lies flat with overlap beyond the defect and is held by the closed peritoneum (closed here with a barbed suture).
 
 ## Decisions and their keys

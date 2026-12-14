@@ -100,7 +100,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Sign In:** head clamp, microscope and navigation (if planned) checked; expected blood loss and blood, seizure and intracranial pressure risks discussed.
 - **Time Out:** side of the lesion confirmed twice (imaging and navigation registration), position and pin fixation, critical structures and expected difficulties stated.
 - **Sign Out:** extent of resection recorded and specimens labelled; post-operative neurological checks, intracranial pressure and seizure watch planned.
-- **Counted items:** swabs, needles, sharps and instruments
+- **Counted items:** cottonoids, swabs, needles, sharps, instruments and the mesh fixation screws
 - **Teaching point:** Cranial SOP: the side is confirmed by imaging and navigation together; haemodynamics watched as the pins go in; haemostasis confirmed and counts reconciled before closure; timed neurological assessment afterwards.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -111,16 +111,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Decisions and their keys
 
 - **`diagnosis`** — From the history, examination and imaging, what is the most likely diagnosis? **Key:** A diploic meningioma of the left parietal bone
-- **`plan`** — Which treatment plan? **Key:** Craniotomy: tumour and invaded bone out, mesh repair
-- **`risk`** — His admission blood pressure is 160/90 mmHg and he says he has never had high blood pressure. What now, before an elective craniotomy? **Key:** Go ahead; the anaesthetist controls BP and the pinning surge
-- **`brain-interface`** — The tumour is tightly stuck to the left frontoparietal brain and very vascular. How is the tumour–brain interface handled? **Key:** Microscope, membranous plane, guided by the monitoring
+- **`plan`** — Which treatment plan? **Key:** Excise the tumour with the invaded bone; mesh repair at once
+- **`risk`** — His admission blood pressure is 160/90 mmHg and he says he has never had high blood pressure. What now, before an elective craniotomy? **Key:** Proceed, with steady pressure control and no surge at pinning
+- **`brain-interface`** — The tumour is tightly stuck to the left frontoparietal brain and very vascular. How is the tumour–brain interface handled? **Key:** Dissect in the membranous plane under the microscope, guided by monitoring
 - **`postop`** — What does the post-operative plan watch for and do? (Select all that apply) **Key:** Timed checks of consciousness and neurology, early head CT / Keep the blood pressure controlled / Watch the wound for infection or leak, and watch for fits
 - **`evidence`** — What does this one case show? **Key:** Here, resection with mesh repair was complete, no recurrence at 3 months
 
 ## The reported course (opened in the review phase)
 
 - **Operation record (as reported).** On 20 December 2022, under general anaesthesia: supratentorial craniotomy with microscope-assisted resection of the left diploic meningioma and left parietal craniectomy with repair. The tumour had invaded the whole thickness of the bone, so an implant was needed. With the scalp flap turned, a 4 × 4 cm mass bulged from the skull under the temporal muscle, eroding it, and was slowly peeled off whole; burr holes went around the eroded bone, which was badly porous, and the craniotome opened it: a 5 × 5 cm tumour stuck to the dura and entered the frontoparietal brain. Neurophysiological monitoring was used. The dura was opened on grey-red, very vascular tumour of medium consistency stuck to the brain; it was separated along its membranous plane under the microscope and removed completely, and the defect repaired with titanium mesh. Genetic testing was not done, for financial reasons. Afterwards: neurotrophic treatment, anti-infection treatment, circulation support, blood-pressure control, antiepileptic treatment and rehabilitation, with regular dressings and suture removal.
-- **Pathology report (as reported).** Meningioma (fibrous type, WHO grade I), intracranial and left parietal, invading the left parietal skull; the bone sent separately contained tumour. Immunohistochemistry: vimentin +, EMA +, S-100 −, CK7 −, low-molecular-weight keratin −, CD34 −, Ki67 + (<4%). Gross: A, an irregular grey-red piece 5 × 4 × 1 cm resembling meninges with a spherical mass 2.7 × 2.2 × 2 cm at its edge; B, an irregular grey-red piece 3.5 × 2.5 × 2.2 cm with a surface mass 2 × 1.8 × 0.8 cm and hard curved tissue at its base.
+- **Pathology report (as reported).** Meningioma (fibrous type, WHO grade I), intracranial and left parietal, invading the left parietal skull; the bone sent separately contained tumour. Immunohistochemistry: vimentin +, EMA +, S-100 −, CK7 −, very-low-molecular-weight keratin (as printed) −, CD34 −, Ki67 + (<4%). Gross: A, an irregular grey-red piece 5 × 4 × 1 cm resembling meninges with a spherical mass 2.7 × 2.2 × 2 cm at its edge; B, an irregular grey-red piece 3.5 × 2.5 × 2.2 cm with a surface mass 2 × 1.8 × 0.8 cm and hard curved tissue at its base.
 - **Post-operative course and follow-up (as reported).** Day-1 CT: part of the left frontoparietal bone absent with metal, a little oozing and air in the left frontal lobe, subdural/extradural blood and air under the left frontoparietal skull, swelling outside the skull, midline slightly shifted to the right. Day-2 CT: a new left frontal haemorrhage, less air. Treated symptomatically; before discharge the haemorrhage was smaller and the swelling settling, and imaging showed complete removal without residue. At discharge: alert, speech slightly impaired, pupils equal at about 3 mm and reactive, forehead creases and nasolabial folds symmetrical, tongue midline; coarse breath sounds in both lungs; power grade 5 on the left and 4 on the right; plantar responses negative. Rehabilitation, oral medicines and blood-pressure monitoring continued; yearly MRI for five years was planned. MRI at three months showed no recurrence, with the oedema and focal haematoma resolving.
 
 ## What the report does not say
@@ -136,6 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The diagnosis is 'grade 3 hypertension', but the recorded pressure is 160/90 mmHg (grade 2 by its systolic value) and he denies any history of hypertension.
 - Source inconsistency: The plain MRI's largest section is printed '52 cm × 5.4 cm', plainly a slip; the sizes differ between sources (CT 4.1 × 7.1 cm, contrast MRI 7.4 × 8.0 cm, at operation 4 × 4 cm outside and 5 × 5 cm inside the skull).
 - Source inconsistency: The immunohistochemistry is listed among the admission tests but comes from the resected specimen, so the simulation places it in the pathology report. The site is variously 'left parietal', 'left frontoparietal' and 'under the temporal muscle'.
+- Source inconsistency: At operation the tumour 'entered the frontoparietal brain', yet the pathology is WHO grade I; under the WHO classification of CNS tumours, histologically proven brain invasion makes a meningioma grade 2. The report does not say whether brain invasion was assessed; the simulation keeps grade I as printed.
 - DOI: none given — not verified as registered, so not cited.
 
 ## References
