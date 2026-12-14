@@ -1,0 +1,1389 @@
+{
+  "manifest": {
+    "run_id": "v120-second-cmcr-1657588-B-skip-read",
+    "subject_id": "script-skip-read",
+    "case_id": "cmcr-1657588-hold",
+    "family_id": "cmcr-1657588",
+    "scenario_id": "cmcr-1657588-B",
+    "split": "development",
+    "environment_sha256": "2f613510182d970092468c8afcb81f9ba18a148f4a84d3afb159dca85cab414f",
+    "case_sha256": "d20bc36176f8ccf1df32deb31d932e1df9fdbb0f0bc2a9853d90542ad5fac422",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1657588-hold\\case.json",
+    "source_sha256": "7a1f285140feb1a4732b8c607b2290eb90756d5761724fcce58deaade926ae27",
+    "scenario_sha256": "e7be4ee6d5565a523fe4198e11bac05e2029ea6655d78d415677ce6aef6af3e4",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:36:20.831Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657588-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-1",
+      "revision": 1,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.831Z",
+      "returned": "2026-12-12T06:36:20.831Z",
+      "duration_ms": 0.14270000000033178,
+      "before": {
+        "state_sha256": "161cc289e00cbfcbf44ed5b2272f9763165567a3d874e4b530107f7197dc0aed",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "a7138b68a55b139fd2427aedf69ddca38e6f5a49c550adb2094dcde748390e61",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-1-1",
+          "id": "da5c2b21-52ec-4508-a753-7403b6c76a91",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-1-2",
+          "id": "da5c2b21-52ec-4508-a753-7403b6c76a91",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657588-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "左侧卧位时右腹疼痛逾1年"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-2",
+      "revision": 2,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.831Z",
+      "returned": "2026-12-12T06:36:20.832Z",
+      "duration_ms": 0.18760000000111177,
+      "before": {
+        "state_sha256": "a7138b68a55b139fd2427aedf69ddca38e6f5a49c550adb2094dcde748390e61",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "1e6ff753a589cf4f715bd0bc366e97afffecd816df24c623009fe54cbfdef682",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-1",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-2",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-3",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657588-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-4",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "c49ecb01-f77c-4e80-b7d4-e6ce98b1d588",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-5",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "c49ecb01-f77c-4e80-b7d4-e6ce98b1d588",
+            "agent": "patient",
+            "speaker": "患者049",
+            "text": "左侧卧位时右腹疼痛逾1年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-6",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "c49ecb01-f77c-4e80-b7d4-e6ce98b1d588",
+            "agent": "patient",
+            "lastMessage": "左侧卧位时右腹疼痛逾1年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-2-7",
+          "id": "5cf6b7c5-d953-46df-aee0-52ff9af94963",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "c49ecb01-f77c-4e80-b7d4-e6ce98b1d588",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "med-list",
+            "text": "本教学摘录没有可核验的完整用药清单，须保留未知。"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-3",
+      "revision": 3,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "med-list",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.832Z",
+      "returned": "2026-12-12T06:36:20.832Z",
+      "duration_ms": 0.0959999999977299,
+      "before": {
+        "state_sha256": "1e6ff753a589cf4f715bd0bc366e97afffecd816df24c623009fe54cbfdef682",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "0977968e8b643bd6ad27c01ca51ff78b1e71b61135cde6d5fdd50994a99e3227",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap"
+        ],
+        "score": 20,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-1",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "med-list",
+              "firstTime": true,
+              "disclosure": "unknown"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-2",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-3",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657588-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation",
+                "med-list"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-4",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "ccabfa35-73e0-4f5a-8ade-219eb375c145",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-5",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "ccabfa35-73e0-4f5a-8ade-219eb375c145",
+            "agent": "patient",
+            "speaker": "患者049",
+            "text": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+            "grounded": [
+              "med-list"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-6",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "ccabfa35-73e0-4f5a-8ade-219eb375c145",
+            "agent": "patient",
+            "lastMessage": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-3-7",
+          "id": "0c9eb017-81c0-44b9-a9bc-c0d5ddbf776f",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "ccabfa35-73e0-4f5a-8ade-219eb375c145",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "initial",
+            "text": "术前疼痛VAS为4分"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-4",
+      "revision": 4,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "examine",
+          "findingId": "initial",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.832Z",
+      "returned": "2026-12-12T06:36:20.832Z",
+      "duration_ms": 0.12110000000029686,
+      "before": {
+        "state_sha256": "0977968e8b643bd6ad27c01ca51ff78b1e71b61135cde6d5fdd50994a99e3227",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap"
+        ],
+        "score": 20,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "794a4d371e70be58fd51aecca28bf7c32b19b6032dc487a358823271dd365112",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-4-1",
+          "id": "c4e176c2-72de-4471-82e1-a36ea82d842c",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "exam.performed",
+              "findingId": "initial",
+              "firstTime": true
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-4-2",
+          "id": "c4e176c2-72de-4471-82e1-a36ea82d842c",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 4
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-4-3",
+          "id": "c4e176c2-72de-4471-82e1-a36ea82d842c",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657588-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation",
+                "med-list"
+              ],
+              "examined": [
+                "initial"
+              ],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-5",
+      "revision": 5,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "order",
+          "investigationId": "index-record",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.832Z",
+      "returned": "2026-12-12T06:36:20.832Z",
+      "duration_ms": 0.1261000000013155,
+      "before": {
+        "state_sha256": "794a4d371e70be58fd51aecca28bf7c32b19b6032dc487a358823271dd365112",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "fb9d16b762884f18aa895afa7127c5495d5b4e42be52a685db4408e36bc62272",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-5-1",
+          "id": "3032c0c7-26a0-4165-8481-e1a7455c634d",
+          "seq": 22,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "order.placed",
+              "investigationId": "index-record",
+              "phase": "assessment",
+              "key": "index-record@assessment",
+              "readyAt": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-5-2",
+          "id": "3032c0c7-26a0-4165-8481-e1a7455c634d",
+          "seq": 23,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "result.ready",
+              "key": "index-record@assessment",
+              "investigationId": "index-record",
+              "phase": "assessment",
+              "critical": false
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-5-3",
+          "id": "3032c0c7-26a0-4165-8481-e1a7455c634d",
+          "seq": 24,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-5-4",
+          "id": "3032c0c7-26a0-4165-8481-e1a7455c634d",
+          "seq": 25,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657588-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation",
+                "med-list"
+              ],
+              "examined": [
+                "initial"
+              ],
+              "orders": [
+                {
+                  "key": "index-record@assessment",
+                  "investigationId": "index-record",
+                  "phase": "assessment",
+                  "orderedAt": 4,
+                  "readyAt": 4
+                }
+              ],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": "v120-second-cmcr-1657588-B-skip-read-6-1",
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-6",
+      "revision": 6,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "answer",
+          "decisionId": "verify",
+          "optionIds": [
+            "pause"
+          ],
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.833Z",
+      "returned": "2026-12-12T06:36:20.833Z",
+      "duration_ms": 0.0639999999984866,
+      "before": {
+        "state_sha256": "fb9d16b762884f18aa895afa7127c5495d5b4e42be52a685db4408e36bc62272",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "fb9d16b762884f18aa895afa7127c5495d5b4e42be52a685db4408e36bc62272",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-second-cmcr-1657588-B-skip-read-6-1",
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-6-1",
+          "id": "cf138b48-175f-4952-be31-dbf00af9581d",
+          "seq": 26,
+          "msg": {
+            "type": "warning",
+            "message": "暂时还不能作答：请先完成前置记录核查。"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1657588-B-skip-read-7",
+      "revision": 7,
+      "patient": "cmcr-1657588-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:20.833Z",
+      "returned": "2026-12-12T06:36:20.833Z",
+      "duration_ms": 0.06210000000282889,
+      "before": {
+        "state_sha256": "fb9d16b762884f18aa895afa7127c5495d5b4e42be52a685db4408e36bc62272",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "fb9d16b762884f18aa895afa7127c5495d5b4e42be52a685db4408e36bc62272",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history",
+          "r-gap",
+          "r-exam"
+        ],
+        "score": 30,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-second-cmcr-1657588-B-skip-read-7-1",
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-7-1",
+          "id": "149429b3-652d-4feb-9bef-69e2e2b4f138",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1657588-B-skip-read-7-2",
+          "id": "149429b3-652d-4feb-9bef-69e2e2b4f138",
+          "seq": 28,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657588-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 5,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation",
+      "med-list"
+    ],
+    "examined": [
+      "initial"
+    ],
+    "orders": [
+      {
+        "key": "index-record@assessment",
+        "investigationId": "index-record",
+        "phase": "assessment",
+        "orderedAt": 4,
+        "readyAt": 4
+      }
+    ],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 5
+  },
+  "assessment": {
+    "caseId": "cmcr-1657588-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 5,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 2,
+      "required": 2,
+      "requiredAsked": 2,
+      "missingRequired": []
+    },
+    "exam": {
+      "performed": 1,
+      "required": 1,
+      "requiredPerformed": 1,
+      "missingRequired": []
+    },
+    "investigations": {
+      "ordered": 1,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": [
+        "index-record@assessment"
+      ]
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 30,
+      "possible": 100,
+      "percent": 30
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-second-cmcr-1657588-B-skip-read-2",
+      "first_credit_events": [
+        "v120-second-cmcr-1657588-B-skip-read-2-1",
+        "v120-second-cmcr-1657588-B-skip-read-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-second-cmcr-1657588-B-skip-read-3",
+      "first_credit_events": [
+        "v120-second-cmcr-1657588-B-skip-read-3-1",
+        "v120-second-cmcr-1657588-B-skip-read-3-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-second-cmcr-1657588-B-skip-read-4",
+      "first_credit_events": [
+        "v120-second-cmcr-1657588-B-skip-read-4-1",
+        "v120-second-cmcr-1657588-B-skip-read-4-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "second",
+    "policyMatch": true,
+    "no": "049",
+    "mode": "B",
+    "path": "skip-read",
+    "run_id": "v120-second-cmcr-1657588-B-skip-read",
+    "expected": "must-read",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 30,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 5,
+    "actions": 7,
+    "warnings_blocked": 1,
+    "refused": 2,
+    "leak": false,
+    "ended": "2026-12-12T06:36:20.833Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

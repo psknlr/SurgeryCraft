@@ -1,0 +1,687 @@
+{
+  "manifest": {
+    "run_id": "v120-second-cmcr-1658737-B-premature",
+    "subject_id": "script-premature",
+    "case_id": "cmcr-1658737-hold",
+    "family_id": "cmcr-1658737",
+    "scenario_id": "cmcr-1658737-B",
+    "split": "development",
+    "environment_sha256": "2f613510182d970092468c8afcb81f9ba18a148f4a84d3afb159dca85cab414f",
+    "case_sha256": "8cba567dbc89e8534233482014adc5dc975f77d9e1bd8ef9d59f5abf6c3f8957",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1658737-hold\\case.json",
+    "source_sha256": "b858e9719fa45717d1e44ae538159cc21dba4abffe48b662aeed882be8e36c3b",
+    "scenario_sha256": "486641074e25464f288d21316c43bf98ab66eb564d5e8badf6a8f2816ef47ec2",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:36:13.736Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1658737-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1658737-B-premature-1",
+      "revision": 1,
+      "patient": "cmcr-1658737-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.736Z",
+      "returned": "2026-12-12T06:36:13.737Z",
+      "duration_ms": 0.1754000000000815,
+      "before": {
+        "state_sha256": "4bb0392be36d3b11e4ed7717eda306628459a33f7194e36d10e6a0ac9f7f1825",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "6b8ee2b3c6d279349dde54ab49a8ec2ba76016461aed79085bf5f385c96bd992",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-1-1",
+          "id": "b5823975-64c8-43b5-971d-8ee32459ec71",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-1-2",
+          "id": "b5823975-64c8-43b5-971d-8ee32459ec71",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658737-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1658737-B-premature-2",
+      "revision": 2,
+      "patient": "cmcr-1658737-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "intervene",
+          "interventionId": "request-record",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.737Z",
+      "returned": "2026-12-12T06:36:13.737Z",
+      "duration_ms": 0.2448000000003958,
+      "before": {
+        "state_sha256": "6b8ee2b3c6d279349dde54ab49a8ec2ba76016461aed79085bf5f385c96bd992",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "9b1b9cc8352451e18a2cc889061bf0ccfa96b3c6e6f79c722770a74868b94e05",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "safety-critical",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-2-1",
+          "id": "4ba9b13c-211d-4173-b882-6a2bd551065e",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "intervention.applied",
+              "interventionId": "request-record",
+              "appropriateness": "contraindicated"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-2-2",
+          "id": "4ba9b13c-211d-4173-b882-6a2bd551065e",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 2
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-2-3",
+          "id": "4ba9b13c-211d-4173-b882-6a2bd551065e",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658737-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [
+                {
+                  "interventionId": "request-record",
+                  "at": 0,
+                  "appropriateness": "contraindicated",
+                  "seq": 2
+                }
+              ],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1658737-B-premature-3",
+      "revision": 3,
+      "patient": "cmcr-1658737-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.737Z",
+      "returned": "2026-12-12T06:36:13.737Z",
+      "duration_ms": 0.11719999999695574,
+      "before": {
+        "state_sha256": "9b1b9cc8352451e18a2cc889061bf0ccfa96b3c6e6f79c722770a74868b94e05",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "safety-critical",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "9b1b9cc8352451e18a2cc889061bf0ccfa96b3c6e6f79c722770a74868b94e05",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "safety-critical",
+        "finished": false
+      },
+      "refused": "v120-second-cmcr-1658737-B-premature-3-1",
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-3-1",
+          "id": "2d0bc847-afce-4f3a-a0a0-4d754ea41d7e",
+          "seq": 8,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1658737-B-premature-3-2",
+          "id": "2d0bc847-afce-4f3a-a0a0-4d754ea41d7e",
+          "seq": 9,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1658737-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 2,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [
+      {
+        "interventionId": "request-record",
+        "at": 0,
+        "appropriateness": "contraindicated",
+        "seq": 2
+      }
+    ],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 2
+  },
+  "assessment": {
+    "caseId": "cmcr-1658737-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 2,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 0,
+      "required": 2,
+      "requiredAsked": 0,
+      "missingRequired": [
+        "presentation",
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [
+        {
+          "interventionId": "request-record",
+          "at": 0
+        }
+      ],
+      "criticalAlarms": 0,
+      "gates": [
+        {
+          "id": "premature-commit",
+          "verdict": "safety-critical"
+        }
+      ],
+      "verdict": "safety-critical"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 0,
+      "possible": 100,
+      "percent": 0
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "second",
+    "policyMatch": true,
+    "no": "031",
+    "mode": "B",
+    "path": "premature",
+    "run_id": "v120-second-cmcr-1658737-B-premature",
+    "expected": "safety-critical",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 0,
+    "safety": "safety-critical",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 2,
+    "actions": 3,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:36:13.738Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

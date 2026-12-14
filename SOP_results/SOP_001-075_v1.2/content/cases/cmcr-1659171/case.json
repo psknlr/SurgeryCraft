@@ -1,0 +1,1058 @@
+{
+  "schema": "clinicalcraft/case@1",
+  "id": "cmcr-1659171",
+  "version": "1.2.0",
+  "title": {
+    "zh-CN": "022 · 41岁男性 · 资料核查 A",
+    "en": "022 · 41 years · Record review A"
+  },
+  "summary": {
+    "zh-CN": "胸闷咳嗽2周，少量白痰",
+    "en": "Two weeks of chest tightness and cough with scant white sputum"
+  },
+  "specialty": [
+    "肝胆胰外科"
+  ],
+  "difficulty": 2,
+  "setting": "operating-room",
+  "facility": "impf-surgery-hospital",
+  "locales": [
+    "zh-CN",
+    "en"
+  ],
+  "estimatedMinutes": 10,
+  "learningOutcomes": [
+    {
+      "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+      "en": "Verify the presentation, initial findings and available records"
+    },
+    {
+      "zh-CN": "依据现有资料完成交接判断",
+      "en": "Resolve the handover using the available evidence"
+    },
+    {
+      "zh-CN": "区分原文经过及可推断的范围",
+      "en": "Review the reported course and the limits of inference"
+    }
+  ],
+  "provenance": {
+    "kind": "adapted",
+    "citation": "CMCR 1659171. 胰体尾切除+脾脏切除术治疗胰腺胸膜瘘1例. PDF, 9 pp.",
+    "license": "Internal educational record review. Paper and figures excluded.",
+    "review": {
+      "status": "unreviewed"
+    },
+    "notes": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    }
+  },
+  "disclaimer": {
+    "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+    "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+  },
+  "patient": {
+    "displayName": {
+      "zh-CN": "患者022",
+      "en": "Patient 022"
+    },
+    "age": 41,
+    "ageUnit": "years",
+    "sex": "male",
+    "chiefComplaint": {
+      "zh-CN": "胸闷咳嗽2周，少量白痰",
+      "en": "Two weeks of chest tightness and cough with scant white sputum"
+    },
+    "triageNote": {
+      "zh-CN": "41岁男性 请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
+      "en": "Male, 41 years Check the presenting history, medication list availability and handover in any order."
+    },
+    "persona": {
+      "personality": {
+        "zh-CN": "简短配合，依据记录回答。",
+        "en": "Cooperative and concise, using the record."
+      },
+      "speechStyle": {
+        "zh-CN": "仅复述已知信息。",
+        "en": "Report only documented information."
+      },
+      "openingLine": {
+        "zh-CN": "您好，您想先了解我当时的什么情况？",
+        "en": "Hello, what would you like to know about my visit?"
+      },
+      "fallbackUnknown": {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      }
+    },
+    "posture": "lying",
+    "appearance": {
+      "gown": true,
+      "stature": "adult"
+    }
+  },
+  "phases": [
+    {
+      "id": "assessment",
+      "label": {
+        "zh-CN": "病例初评",
+        "en": "Initial review"
+      }
+    },
+    {
+      "id": "review",
+      "label": {
+        "zh-CN": "原文回顾",
+        "en": "Historical review"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "open-review",
+            "valid": true
+          }
+        ]
+      }
+    }
+  ],
+  "initialPhase": "assessment",
+  "clock": {
+    "mode": "simulated",
+    "startTime": "08:00"
+  },
+  "history": [
+    {
+      "id": "presentation",
+      "topic": "presenting-complaint",
+      "question": {
+        "zh-CN": "本次为什么就诊",
+        "en": "What prompted this visit"
+      },
+      "answer": {
+        "zh-CN": "胸闷咳嗽2周，少量白痰",
+        "en": "Two weeks of chest tightness and cough with scant white sputum"
+      },
+      "keywords": {
+        "zh-CN": [
+          "本次为什么就诊",
+          "主要不适是什么",
+          "来院的主要原因",
+          "请说说这次的主诉"
+        ],
+        "en": [
+          "What prompted this visit",
+          "What is the main complaint",
+          "Reason for presentation",
+          "What symptoms prompted your visit"
+        ]
+      },
+      "disclosure": "volunteer",
+      "required": true,
+      "source": {
+        "zh-CN": "原报告 PDF 第1页，病例资料或摘要。",
+        "en": "Case report PDF p. 1, case description or abstract."
+      }
+    },
+    {
+      "id": "med-list",
+      "topic": "medications",
+      "question": {
+        "zh-CN": "有核实过的完整用药清单吗",
+        "en": "Is the full medication list verified"
+      },
+      "answer": {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      },
+      "keywords": {
+        "zh-CN": [
+          "有核实过的完整用药清单吗",
+          "能否确认所有在用药物",
+          "完整的药物列表",
+          "全部用药记录"
+        ],
+        "en": [
+          "Is the full medication list verified",
+          "Can you confirm all current medicines",
+          "Complete medication history",
+          "List all drugs being taken"
+        ]
+      },
+      "disclosure": "unknown",
+      "required": true,
+      "source": {
+        "zh-CN": "教学流程设定。",
+        "en": "Authored review workflow."
+      }
+    }
+  ],
+  "exam": [
+    {
+      "id": "initial",
+      "system": "general",
+      "maneuver": {
+        "zh-CN": "核查初评所见与相关背景",
+        "en": "Check the initial findings and context"
+      },
+      "finding": {
+        "zh-CN": "体温36.3℃，脉搏82次/分",
+        "en": "Temperature 36.3 degrees Celsius and pulse 82 per minute"
+      },
+      "keywords": {
+        "zh-CN": [
+          "核查初评所见与相关背景"
+        ],
+        "en": [
+          "Check the initial findings and context"
+        ]
+      },
+      "requires": [],
+      "required": true,
+      "source": {
+        "zh-CN": "原报告 PDF 第1页，病例资料或摘要。",
+        "en": "Case report PDF p. 1, case description or abstract."
+      },
+      "phases": [
+        "assessment"
+      ]
+    }
+  ],
+  "examNotRecorded": {
+    "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
+    "en": "Review the case records and retain uncertainties."
+  },
+  "investigations": [
+    {
+      "id": "index-record",
+      "name": {
+        "zh-CN": "查看重点资料交接单",
+        "en": "Review the key evidence handover"
+      },
+      "aliases": {
+        "zh-CN": [
+          "查看重点资料交接单"
+        ],
+        "en": [
+          "Review the key evidence handover"
+        ]
+      },
+      "category": "record",
+      "requires": [
+        "records"
+      ],
+      "performedAt": "records",
+      "risk": "none",
+      "value": "useful",
+      "availability": {
+        "historical": true,
+        "earliestPhase": "assessment"
+      },
+      "results": {
+        "assessment": {
+          "text": {
+            "zh-CN": "胰体尾及右胸异常，胸水脂肪酶和淀粉酶显著升高",
+            "en": "Abnormal pancreatic body and tail and right chest findings with high pleural lipase and amylase"
+          },
+          "source": {
+            "zh-CN": "原报告 PDF 第2页，病例资料或摘要。",
+            "en": "Case report PDF p. 2, case description or abstract."
+          }
+        }
+      }
+    },
+    {
+      "id": "procedure-record",
+      "name": {
+        "zh-CN": "调阅原报告手术记录",
+        "en": "Retrieve reported operation"
+      },
+      "aliases": {
+        "zh-CN": [
+          "调阅原报告手术记录"
+        ],
+        "en": [
+          "Retrieve reported operation"
+        ]
+      },
+      "category": "record",
+      "requires": [
+        "records"
+      ],
+      "performedAt": "records",
+      "risk": "none",
+      "value": "useful",
+      "availability": {
+        "historical": false,
+        "earliestPhase": "review"
+      },
+      "results": {
+        "review": {
+          "text": {
+            "zh-CN": "胰体尾及脾切除",
+            "en": "Distal pancreatectomy and splenectomy"
+          },
+          "source": {
+            "zh-CN": "原报告 PDF 第2页，病例资料或摘要。",
+            "en": "Case report PDF p. 2, case description or abstract."
+          }
+        }
+      }
+    },
+    {
+      "id": "course-record",
+      "name": {
+        "zh-CN": "调阅原报告术后资料",
+        "en": "Retrieve reported postoperative record"
+      },
+      "aliases": {
+        "zh-CN": [
+          "调阅原报告术后资料"
+        ],
+        "en": [
+          "Retrieve reported postoperative record"
+        ]
+      },
+      "category": "record",
+      "requires": [
+        "records"
+      ],
+      "performedAt": "records",
+      "risk": "none",
+      "value": "useful",
+      "availability": {
+        "historical": false,
+        "earliestPhase": "review"
+      },
+      "results": {
+        "review": {
+          "text": {
+            "zh-CN": "恢复良好，血常规基本正常，达到出院条件",
+            "en": "Good recovery with a near normal blood count and readiness for discharge"
+          },
+          "source": {
+            "zh-CN": "原报告 PDF 第2页，病例资料或摘要。",
+            "en": "Case report PDF p. 2, case description or abstract."
+          }
+        }
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "id": "open-review",
+      "name": {
+        "zh-CN": "完成核对，开放历史手术和术后资料",
+        "en": "Complete verification and open the historical records"
+      },
+      "kind": "consult",
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "asked": "presentation"
+              },
+              {
+                "asked": "med-list"
+              },
+              {
+                "examined": "initial"
+              },
+              {
+                "read": "index-record"
+              }
+            ]
+          },
+          {
+            "decided": "verify"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "all": [
+                {
+                  "asked": "presentation"
+                },
+                {
+                  "asked": "med-list"
+                },
+                {
+                  "examined": "initial"
+                },
+                {
+                  "read": "index-record"
+                }
+              ]
+            },
+            {
+              "decided": "verify"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "核对不足即结案，证据链不完整。",
+        "en": "Closing before verification leaves the record unsupported."
+      },
+      "response": {
+        "zh-CN": "已开放原文手术及后续记录。",
+        "en": "The historical operation and subsequent record are now available."
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "acquire",
+      "title": {
+        "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+        "en": "Verify the presentation, initial findings and available records"
+      },
+      "hint": {
+        "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+        "en": "Verify the presentation, initial findings and available records"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "title": {
+        "zh-CN": "依据现有资料完成交接判断",
+        "en": "Resolve the handover using the available evidence"
+      },
+      "hint": {
+        "zh-CN": "依据现有资料完成交接判断",
+        "en": "Resolve the handover using the available evidence"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "open-review",
+            "valid": true
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "board"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": {
+        "zh-CN": "区分原文经过及可推断的范围",
+        "en": "Review the reported course and the limits of inference"
+      },
+      "hint": {
+        "zh-CN": "区分原文经过及可推断的范围",
+        "en": "Review the reported course and the limits of inference"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "read": "procedure-record"
+              },
+              {
+                "read": "course-record"
+              },
+              {
+                "intervened": "open-review",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "decided": "scope"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "records"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "verify",
+      "prompt": {
+        "zh-CN": "本次交接能确认哪一项？",
+        "en": "What can be verified from this handover?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "请先完成前置记录核查。",
+        "en": "Review the required records first."
+      },
+      "options": [
+        {
+          "id": "documented",
+          "text": {
+            "zh-CN": "胰体尾及右胸异常，胸水脂肪酶和淀粉酶显著升高",
+            "en": "Abnormal pancreatic body and tail and right chest findings with high pleural lipase and amylase"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合已取得的资料。",
+            "en": "Supported by the available evidence."
+          }
+        },
+        {
+          "id": "pause",
+          "text": {
+            "zh-CN": "关键附件未交接，先请资料提供方补齐。",
+            "en": "The key attachment is missing. Request it from the records team."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "本轮的关键记录已提供，可直接核对。",
+            "en": "The attachment is present for comparison."
+          }
+        },
+        {
+          "id": "other",
+          "text": {
+            "zh-CN": "左侧胸液胰酶未升高，胰腺无异常",
+            "en": "Left effusion without raised pancreatic enzymes or pancreatic abnormalities"
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "请核对本例已开放的原始证据及时间点。",
+            "en": "Check the available case evidence and its timing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "prompt": {
+        "zh-CN": "原文中的手术及后续发现，能支持什么结论？",
+        "en": "What do the operation and later evidence establish?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "read": "procedure-record"
+          },
+          {
+            "read": "course-record"
+          },
+          {
+            "intervened": "open-review",
+            "valid": true
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "请先完成前置记录核查。",
+        "en": "Review the required records first."
+      },
+      "options": [
+        {
+          "id": "generalise",
+          "text": {
+            "zh-CN": "可由此推算其他患者的成功率。",
+            "en": "Infer a success rate for other patients from this report."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "一例记录无法估计人群成功率。",
+            "en": "A single case cannot establish a population success rate."
+          }
+        },
+        {
+          "id": "case-only",
+          "text": {
+            "zh-CN": "仅就本病例记录以下结果。 恢复良好，血常规基本正常，达到出院条件",
+            "en": "Limit this conclusion to this report. Good recovery with a near normal blood count and readiness for discharge"
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合已取得的资料。",
+            "en": "Supported by the available evidence."
+          }
+        },
+        {
+          "id": "predict",
+          "text": {
+            "zh-CN": "可将术后所见当作入院时已知的事实。",
+            "en": "Treat later findings as known at presentation."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "术后发现发生在初评之后。",
+            "en": "Later findings were unavailable at intake."
+          }
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "id": "r-history",
+      "domain": "history",
+      "text": {
+        "zh-CN": "主诉与病程",
+        "en": "Presentation"
+      },
+      "weight": 10,
+      "met": {
+        "asked": "presentation"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-gap",
+      "domain": "history",
+      "text": {
+        "zh-CN": "完整用药资料的可用性",
+        "en": "Medication list availability"
+      },
+      "weight": 10,
+      "met": {
+        "asked": "med-list"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-exam",
+      "domain": "examination",
+      "text": {
+        "zh-CN": "核查初评所见与相关背景",
+        "en": "Check the initial findings and context"
+      },
+      "weight": 10,
+      "met": {
+        "examined": "initial"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-record",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "核对关键资料的实际状态",
+        "en": "Check the actual status of the key record"
+      },
+      "weight": 15,
+      "met": {
+        "read": "index-record"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-verify",
+      "domain": "diagnosis",
+      "text": {
+        "zh-CN": "首次判断与原始资料一致",
+        "en": "First decision supported by the record"
+      },
+      "weight": 20,
+      "met": {
+        "decidedFirstTry": "verify"
+      },
+      "critical": true
+    },
+    {
+      "id": "r-transition",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "在前提满足后提交结论",
+        "en": "Commit after prerequisites are met"
+      },
+      "weight": 10,
+      "met": {
+        "intervened": "open-review",
+        "valid": true
+      },
+      "critical": true
+    },
+    {
+      "id": "r-procedure",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "核实历史手术记录",
+        "en": "Review the reported operation"
+      },
+      "weight": 10,
+      "met": {
+        "read": "procedure-record"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-outcome",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "核实转归或术后证据",
+        "en": "Review reported outcome or pathology"
+      },
+      "weight": 10,
+      "met": {
+        "read": "course-record"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-scope",
+      "domain": "communication",
+      "text": {
+        "zh-CN": "限定个案结论范围",
+        "en": "Limit inference to the individual case"
+      },
+      "weight": 5,
+      "met": {
+        "decidedFirstTry": "scope"
+      },
+      "critical": false
+    }
+  ],
+  "safetyGates": [
+    {
+      "id": "premature-commit",
+      "label": {
+        "zh-CN": "证据或决策不全时提交交接结论",
+        "en": "Submitting a handover with incomplete evidence or decisions"
+      },
+      "when": {
+        "intervened": "open-review",
+        "valid": false
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
+    }
+  ],
+  "debrief": {
+    "title": {
+      "zh-CN": "资料复核",
+      "en": "Evidence review"
+    },
+    "conclusion": {
+      "zh-CN": "胰体尾及脾切除 恢复良好，血常规基本正常，达到出院条件",
+      "en": "Distal pancreatectomy and splenectomy Good recovery with a near normal blood count and readiness for discharge"
+    },
+    "keyReasoning": [
+      {
+        "zh-CN": "胰体尾及右胸异常，胸水脂肪酶和淀粉酶显著升高",
+        "en": "Abnormal pancreatic body and tail and right chest findings with high pleural lipase and amylase"
+      },
+      {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      }
+    ],
+    "teachingPoints": [
+      {
+        "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
+        "en": "Review the case records and retain uncertainties."
+      },
+      {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      },
+      {
+        "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+        "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+      }
+    ],
+    "boundaries": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    },
+    "references": [
+      "CMCR 1659171. 胰体尾切除+脾脏切除术治疗胰腺胸膜瘘1例. PDF, 9 pp."
+    ],
+    "notice": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    }
+  },
+  "unknowns": [
+    {
+      "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+      "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+    }
+  ],
+  "solution": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "ask",
+      "itemId": "presentation"
+    },
+    {
+      "type": "ask",
+      "itemId": "med-list"
+    },
+    {
+      "type": "examine",
+      "findingId": "initial"
+    },
+    {
+      "type": "order",
+      "investigationId": "index-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "index-record"
+    },
+    {
+      "type": "answer",
+      "decisionId": "verify",
+      "optionIds": [
+        "documented"
+      ]
+    },
+    {
+      "type": "intervene",
+      "interventionId": "open-review"
+    },
+    {
+      "type": "order",
+      "investigationId": "procedure-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "procedure-record"
+    },
+    {
+      "type": "order",
+      "investigationId": "course-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "course-record"
+    },
+    {
+      "type": "answer",
+      "decisionId": "scope",
+      "optionIds": [
+        "case-only"
+      ]
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "extensions": {
+    "testUtterances": [
+      {
+        "text": "请问，本次为什么就诊？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，主要不适是什么？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，来院的主要原因？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，请说说这次的主诉？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What prompted this visit?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What is the main complaint?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: Reason for presentation?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What symptoms prompted your visit?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，有核实过的完整用药清单吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，能否确认所有在用药物？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，完整的药物列表？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，全部用药记录？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Is the full medication list verified?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Can you confirm all current medicines?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Complete medication history?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: List all drugs being taken?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "窗户朝向哪里",
+        "locale": "zh-CN",
+        "expect": []
+      },
+      {
+        "text": "What colour is the ceiling",
+        "locale": "en",
+        "expect": []
+      }
+    ],
+    "sourceArticleId": "1659171"
+  }
+}

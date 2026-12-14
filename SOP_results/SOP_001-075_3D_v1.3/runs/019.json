@@ -1,0 +1,2031 @@
+{
+  "sessionId": "spatial-13-019-test",
+  "caseId": "cmcr-1659777",
+  "source": "e880c56980e7c708b5b064ce2d22830aeda51b21fa6109300b876beff01eab8c",
+  "caseHash": "8fb9624a81e562ba1e3e55a213bded0c7c6db54d176dbf63b25eb0e1a32fb77c",
+  "profile": {
+    "type": "sc-needle-holder",
+    "caseHash": "8fb9624a81e562ba1e3e55a213bded0c7c6db54d176dbf63b25eb0e1a32fb77c",
+    "scope": "synthetic OR7 device-state drill only; no tissue effect and no clinical scoring"
+  },
+  "tool": "eq:or-7.needle-holder",
+  "trial": "test",
+  "engine": "172453fd52d3b90a7704497c6913b8076cd0720f",
+  "lock": "b7c39ef7a54cc6b58124682e9e9c9f8d1522c8326b269e53e812a1c057cbe043",
+  "contentDirs": [
+    "C:\\Users\\k\\AppData\\Local\\Temp\\sop60dec\\code\\ClinicalCraft-172453fd52d3b90a7704497c6913b8076cd0720f\\packages\\content",
+    "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content"
+  ],
+  "facilityHash": "61c8def6ae823d20fe0665a07e3b34d58ad6288206f137c1499873f96b903603",
+  "catalogs": "6a3c358bf917ed602ae4cb2a0096a45cddfbc2bfa4aa93e0ac9a22810257e4b2",
+  "programHash": "230d3ba5d290f3f5fd04b6d02bc06e93fb1da301ebe169ceec9f09bb31768ff5",
+  "runner": "aa421533a12adde0bb84076f4bd411f3ee994408cadc998baf91692a9f906c6b",
+  "patient": "patient:or-7.slot",
+  "place": {
+    "slot": "or-7.slot",
+    "provider": null,
+    "home": {
+      "slot": "or-7.slot",
+      "provider": null
+    },
+    "level": "L1",
+    "x": 7,
+    "y": 5,
+    "z": 2.7,
+    "rot": 90,
+    "room": "or-7",
+    "posture": "lying",
+    "support": "eq:or-7.table",
+    "trolley": null,
+    "footprint": {
+      "w": 2.1,
+      "d": 1.2,
+      "h": 1.3
+    }
+  },
+  "started": "2026-12-12T07:01:59.039Z",
+  "initial": {
+    "worldHash": "708eecb72697f58017bc789eaa4ce64015f57e36c7c0edb9f47b2d4df26f087f",
+    "revision": 0,
+    "clock": 0,
+    "pose": {
+      "x": 11,
+      "y": 0,
+      "z": 43.5,
+      "yaw": 0,
+      "pitch": 0,
+      "level": "L0"
+    },
+    "holding": [],
+    "toolState": "sterile",
+    "heldBy": null,
+    "tower": null,
+    "handCleanUntil": null
+  },
+  "steps": [
+    {
+      "request": {
+        "operation": "pick_up",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-1",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.040Z",
+      "finished": "2026-12-12T07:01:59.226Z",
+      "before": {
+        "worldHash": "708eecb72697f58017bc789eaa4ce64015f57e36c7c0edb9f47b2d4df26f087f",
+        "revision": 0,
+        "clock": 0,
+        "pose": {
+          "x": 11,
+          "y": 0,
+          "z": 43.5,
+          "yaw": 0,
+          "pitch": 0,
+          "level": "L0"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-1",
+        "status": "failed",
+        "message": "「持针器」在另一层（L1）。",
+        "worldVersion": 0,
+        "events": [
+          {
+            "id": "e413ed01-96e6-4c7c-824b-5addcdacc1c5",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-1",
+            "actorId": "actor:clinician",
+            "operation": "pick_up",
+            "status": "failed",
+            "errorCode": "NOT_IN_RANGE"
+          }
+        ],
+        "errorCode": "NOT_IN_RANGE",
+        "targetVersion": 0,
+        "hint": {
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.needle-holder"
+          },
+          "label": "走近「持针器」"
+        }
+      },
+      "after": {
+        "worldHash": "382c86c2dbd0bb26fcbe3f491ba30f10b9993b14af7929eda3b15b3d4960009c",
+        "revision": 0,
+        "clock": 0,
+        "pose": {
+          "x": 11,
+          "y": 0,
+          "z": 43.5,
+          "yaw": 0,
+          "pitch": 0,
+          "level": "L0"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      }
+    },
+    {
+      "request": {
+        "operation": "load_needle",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-2",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.227Z",
+      "finished": "2026-12-12T07:01:59.236Z",
+      "before": {
+        "worldHash": "382c86c2dbd0bb26fcbe3f491ba30f10b9993b14af7929eda3b15b3d4960009c",
+        "revision": 0,
+        "clock": 0,
+        "pose": {
+          "x": 11,
+          "y": 0,
+          "z": 43.5,
+          "yaw": 0,
+          "pitch": 0,
+          "level": "L0"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-2",
+        "status": "failed",
+        "message": "「持针器」当前无菌（UDI 可追溯），不能「夹针」。",
+        "worldVersion": 0,
+        "events": [
+          {
+            "id": "a6f6f96f-b8ab-4b63-81cf-f58a6b5941c9",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-2",
+            "actorId": "actor:clinician",
+            "operation": "load_needle",
+            "status": "failed",
+            "errorCode": "PRECONDITION_FAILED"
+          }
+        ],
+        "errorCode": "PRECONDITION_FAILED",
+        "targetVersion": 0,
+        "hint": {
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.needle-holder"
+          },
+          "label": "走近「持针器」",
+          "then": {
+            "operation": "pick_up",
+            "targetId": "eq:or-7.needle-holder"
+          }
+        }
+      },
+      "after": {
+        "worldHash": "7a9af08034c8d0fee20817b731f99968cd52eeeb9fab733c11ffe47e049ba07e",
+        "revision": 0,
+        "clock": 0,
+        "pose": {
+          "x": 11,
+          "y": 0,
+          "z": 43.5,
+          "yaw": 0,
+          "pitch": 0,
+          "level": "L0"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      }
+    },
+    {
+      "request": {
+        "operation": "approach",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-3",
+        "targetId": "eq:or-7.sanitizer"
+      },
+      "at": "2026-12-12T07:01:59.237Z",
+      "finished": "2026-12-12T07:01:59.243Z",
+      "before": {
+        "worldHash": "7a9af08034c8d0fee20817b731f99968cd52eeeb9fab733c11ffe47e049ba07e",
+        "revision": 0,
+        "clock": 0,
+        "pose": {
+          "x": 11,
+          "y": 0,
+          "z": 43.5,
+          "yaw": 0,
+          "pitch": 0,
+          "level": "L0"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-3",
+        "status": "completed",
+        "message": "已到达「手消毒液」（65.5 米，30 秒）。",
+        "worldVersion": 1,
+        "events": [
+          {
+            "id": "569e5a24-bbd7-4155-9492-19fc72828324",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 11,
+              "y": 0,
+              "z": 43.5,
+              "yaw": 0,
+              "pitch": 0,
+              "level": "L0"
+            },
+            "to": {
+              "x": 4.75,
+              "y": 5,
+              "z": 6.75,
+              "yaw": -1.356735643231075,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 65.51,
+            "travelSeconds": 29.64
+          },
+          {
+            "id": "49e99e9f-6310-493a-959d-7cea5771a1b2",
+            "type": "actor.entered-room",
+            "actorId": "actor:clinician",
+            "room": "or-7",
+            "level": "L1"
+          },
+          {
+            "id": "20d0b77b-60af-44db-980b-a93ff124e744",
+            "type": "actor.discovered",
+            "actorId": "actor:clinician",
+            "entities": [
+              "door:or-7:s:0",
+              "door:prep-7:w:0",
+              "door:scrub-7:w:0",
+              "eq:or-7-cell-salvage",
+              "eq:or-7-swab-1",
+              "eq:or-7-swab-2",
+              "eq:or-7-swab-3",
+              "eq:or-7-swab-4",
+              "eq:or-7-swab-5",
+              "eq:or-7.artery-forceps",
+              "eq:or-7.back-table",
+              "eq:or-7.canopy",
+              "eq:or-7.control-panel",
+              "eq:or-7.display-1",
+              "eq:or-7.esu-pencil",
+              "eq:or-7.forceps",
+              "eq:or-7.gloves",
+              "eq:or-7.gown",
+              "eq:or-7.grille-1",
+              "eq:or-7.infusion-pump",
+              "eq:or-7.light",
+              "eq:or-7.mayo",
+              "eq:or-7.needle-holder",
+              "eq:or-7.pacs",
+              "eq:or-7.records",
+              "eq:or-7.sanitizer",
+              "eq:or-7.scalpel",
+              "eq:or-7.scissors",
+              "eq:or-7.set",
+              "eq:or-7.smoke-evac",
+              "eq:or-7.surg-pendant",
+              "eq:or-7.swabs",
+              "eq:or-7.table",
+              "eq:or-7.warmer",
+              "patient:or-7.slot",
+              "staff:or-7-assistant",
+              "staff:or-7.circulating-nurse",
+              "staff:or-7.scrub-nurse"
+            ]
+          },
+          {
+            "id": "f6beb7c5-a89e-4b12-a834-e7cac77fd88b",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-3",
+            "actorId": "actor:clinician",
+            "operation": "approach",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "navigation": {
+          "actionId": "spatial-13-019-test-3",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.sanitizer"
+          },
+          "ok": true,
+          "length": 65.51,
+          "replans": 0,
+          "travelSeconds": 29.64,
+          "arrivalError": 0,
+          "path": [
+            {
+              "x": 10.25,
+              "z": 21.25,
+              "level": "L0"
+            },
+            {
+              "x": 9.75,
+              "z": 20.25,
+              "level": "L0"
+            },
+            {
+              "x": 0.25,
+              "z": 20.25,
+              "level": "L0"
+            },
+            {
+              "x": -0.25,
+              "z": 20.75,
+              "level": "L0"
+            },
+            {
+              "x": -7,
+              "z": 20.6,
+              "level": "L1",
+              "via": "connector:main-stairs"
+            },
+            {
+              "x": -7.75,
+              "z": 20.25,
+              "level": "L1"
+            },
+            {
+              "x": -7.75,
+              "z": 18.75,
+              "level": "L1"
+            },
+            {
+              "x": -6.25,
+              "z": 12.25,
+              "level": "L1"
+            },
+            {
+              "x": -6.25,
+              "z": 9.25,
+              "level": "L1"
+            },
+            {
+              "x": 3.75,
+              "z": 7.75,
+              "level": "L1"
+            },
+            {
+              "x": 4.75,
+              "z": 6.75,
+              "level": "L1"
+            }
+          ]
+        },
+        "elapsedSeconds": 29.64
+      },
+      "after": {
+        "worldHash": "33cea6daf0806f7cdc00c2ae13e9a7e3704fa5a61703abec05a48cc1cfadf993",
+        "revision": 1,
+        "clock": 0,
+        "pose": {
+          "x": 4.75,
+          "y": 5,
+          "z": 6.75,
+          "yaw": -1.356735643231075,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      }
+    },
+    {
+      "request": {
+        "operation": "wash_hands",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-4",
+        "targetId": "eq:or-7.sanitizer"
+      },
+      "at": "2026-12-12T07:01:59.244Z",
+      "finished": "2026-12-12T07:01:59.245Z",
+      "before": {
+        "worldHash": "33cea6daf0806f7cdc00c2ae13e9a7e3704fa5a61703abec05a48cc1cfadf993",
+        "revision": 1,
+        "clock": 0,
+        "pose": {
+          "x": 4.75,
+          "y": 5,
+          "z": 6.75,
+          "yaw": -1.356735643231075,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": null
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-4",
+        "status": "completed",
+        "message": "已完成手卫生（有效至第 30 分钟）。",
+        "worldVersion": 2,
+        "events": [
+          {
+            "id": "244c6051-95f8-472f-8f0d-a7b0b6f90146",
+            "type": "hygiene",
+            "actorId": "actor:clinician",
+            "until": 30
+          },
+          {
+            "id": "fdaadc6f-0e79-4d6d-ac7a-c43ba6c99fef",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-4",
+            "actorId": "actor:clinician",
+            "operation": "wash_hands",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "elapsedSeconds": 30
+      },
+      "after": {
+        "worldHash": "6de85f4dc636a85cbbb7835869f28787f84a1d210c39fa085f6688093b0a109f",
+        "revision": 2,
+        "clock": 0,
+        "pose": {
+          "x": 4.75,
+          "y": 5,
+          "z": 6.75,
+          "yaw": -1.356735643231075,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "approach",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-5",
+        "targetId": "eq:or-7.gown"
+      },
+      "at": "2026-12-12T07:01:59.245Z",
+      "finished": "2026-12-12T07:01:59.255Z",
+      "before": {
+        "worldHash": "6de85f4dc636a85cbbb7835869f28787f84a1d210c39fa085f6688093b0a109f",
+        "revision": 2,
+        "clock": 0,
+        "pose": {
+          "x": 4.75,
+          "y": 5,
+          "z": 6.75,
+          "yaw": -1.356735643231075,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-5",
+        "status": "completed",
+        "message": "已到达「无菌手术衣」（13.3 米，3 秒）。",
+        "worldVersion": 3,
+        "events": [
+          {
+            "id": "0f600049-000e-4809-b963-6835e96c1315",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 4.75,
+              "y": 5,
+              "z": 6.75,
+              "yaw": -1.356735643231075,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "to": {
+              "x": 9.75,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.2373742469731713,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 13.33,
+            "travelSeconds": 3.42
+          },
+          {
+            "id": "87223556-abe7-4ca1-a7a9-46e4fd610ee4",
+            "type": "actor.discovered",
+            "actorId": "actor:clinician",
+            "entities": [
+              "door:or-7:n:0",
+              "eq:or-7.anaes-pendant",
+              "eq:or-7.anaesthesia",
+              "eq:or-7.count-board",
+              "eq:or-7.lap-tower",
+              "eq:or-7.monitor",
+              "eq:or-7.rf-wand",
+              "eq:or-7.ultrasound"
+            ]
+          },
+          {
+            "id": "8449a903-8266-4cbc-a2ed-6abcab8fcfe8",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-5",
+            "actorId": "actor:clinician",
+            "operation": "approach",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "navigation": {
+          "actionId": "spatial-13-019-test-5",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.gown"
+          },
+          "ok": true,
+          "length": 13.33,
+          "replans": 0,
+          "travelSeconds": 3.42,
+          "arrivalError": 0,
+          "path": [
+            {
+              "x": 4.75,
+              "z": 7.75,
+              "level": "L1"
+            },
+            {
+              "x": 12.25,
+              "z": 7.75,
+              "level": "L1"
+            },
+            {
+              "x": 12.25,
+              "z": 6.25,
+              "level": "L1"
+            },
+            {
+              "x": 11.75,
+              "z": 5.75,
+              "level": "L1"
+            },
+            {
+              "x": 10.25,
+              "z": 5.75,
+              "level": "L1"
+            },
+            {
+              "x": 9.75,
+              "z": 4.75,
+              "level": "L1"
+            }
+          ]
+        },
+        "elapsedSeconds": 3.42
+      },
+      "after": {
+        "worldHash": "5f51a5c4ed1cac640f64d7954c573464c31aedff5235b1004fea0a5fe374b0f1",
+        "revision": 3,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "pick_up",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-6",
+        "targetId": "eq:or-7.gown"
+      },
+      "at": "2026-12-12T07:01:59.256Z",
+      "finished": "2026-12-12T07:01:59.256Z",
+      "before": {
+        "worldHash": "5f51a5c4ed1cac640f64d7954c573464c31aedff5235b1004fea0a5fe374b0f1",
+        "revision": 3,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-6",
+        "status": "completed",
+        "message": "已完成：拿起（无菌手术衣）。",
+        "worldVersion": 5,
+        "events": [
+          {
+            "id": "a1dce719-72c6-4da0-b732-fe77f17a8067",
+            "type": "item.held",
+            "entityId": "eq:or-7.gown",
+            "actorId": "actor:clinician",
+            "held": true
+          },
+          {
+            "id": "c026f470-bd47-4919-a4fe-b1e32bf73d62",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-6",
+            "actorId": "actor:clinician",
+            "operation": "pick_up",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 1
+      },
+      "after": {
+        "worldHash": "5d18f882ffb73319cbbbfd70ce4b7aaffaf4efdb6e8807ddc053a5f26fd2ad8b",
+        "revision": 5,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "equip",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-7",
+        "targetId": "eq:or-7.gown"
+      },
+      "at": "2026-12-12T07:01:59.257Z",
+      "finished": "2026-12-12T07:01:59.258Z",
+      "before": {
+        "worldHash": "5d18f882ffb73319cbbbfd70ce4b7aaffaf4efdb6e8807ddc053a5f26fd2ad8b",
+        "revision": 5,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-7",
+        "status": "completed",
+        "message": "已完成：佩戴（无菌手术衣）。",
+        "worldVersion": 6,
+        "events": [
+          {
+            "id": "ec19ebb5-e08a-4ce7-b30f-ba4434bffacf",
+            "type": "entity.state",
+            "entityId": "eq:or-7.gown",
+            "from": "held",
+            "to": "equipped",
+            "operation": "equip",
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "d3c150f9-b4ee-458f-b1f1-85790d676382",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-7",
+            "actorId": "actor:clinician",
+            "operation": "equip",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 2
+      },
+      "after": {
+        "worldHash": "24e736498eec060d073935840dbf1235010b307f32c98ffd07d279d2d6226144",
+        "revision": 6,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "approach",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-8",
+        "targetId": "eq:or-7.gloves"
+      },
+      "at": "2026-12-12T07:01:59.258Z",
+      "finished": "2026-12-12T07:01:59.273Z",
+      "before": {
+        "worldHash": "24e736498eec060d073935840dbf1235010b307f32c98ffd07d279d2d6226144",
+        "revision": 6,
+        "clock": 0,
+        "pose": {
+          "x": 9.75,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.2373742469731713,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-8",
+        "status": "completed",
+        "message": "已到达「无菌手套」（0.5 米，0 秒）。",
+        "worldVersion": 7,
+        "events": [
+          {
+            "id": "ac6a6a5c-6652-42f1-8ceb-e5c5dd402bb7",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 9.75,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.2373742469731713,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "to": {
+              "x": 9.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.0563917609259595,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 0.5,
+            "travelSeconds": 0.13
+          },
+          {
+            "id": "f67dc270-79f7-4188-8940-43967f30a74d",
+            "type": "actor.discovered",
+            "actorId": "actor:clinician",
+            "entities": [
+              "eq:or-7.iv-cart"
+            ]
+          },
+          {
+            "id": "b75f25ab-f883-4d57-bbce-7fcfb0537bc0",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-8",
+            "actorId": "actor:clinician",
+            "operation": "approach",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "navigation": {
+          "actionId": "spatial-13-019-test-8",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.gloves"
+          },
+          "ok": true,
+          "length": 0.5,
+          "replans": 0,
+          "travelSeconds": 0.13,
+          "arrivalError": 0,
+          "path": [
+            {
+              "x": 9.25,
+              "z": 4.75,
+              "level": "L1"
+            }
+          ]
+        },
+        "elapsedSeconds": 0.13
+      },
+      "after": {
+        "worldHash": "68e29f7df483ba2508465a9c2729e8322e6bd4e2ee193b5ad0af27fdbe88c6cc",
+        "revision": 7,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "pick_up",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-9",
+        "targetId": "eq:or-7.gloves"
+      },
+      "at": "2026-12-12T07:01:59.274Z",
+      "finished": "2026-12-12T07:01:59.275Z",
+      "before": {
+        "worldHash": "68e29f7df483ba2508465a9c2729e8322e6bd4e2ee193b5ad0af27fdbe88c6cc",
+        "revision": 7,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-9",
+        "status": "completed",
+        "message": "已完成：拿起（无菌手套）。",
+        "worldVersion": 9,
+        "events": [
+          {
+            "id": "14329812-dd31-4e4d-bb46-bbdc670aff4b",
+            "type": "item.held",
+            "entityId": "eq:or-7.gloves",
+            "actorId": "actor:clinician",
+            "held": true
+          },
+          {
+            "id": "4503f94f-cf4f-4b41-9674-cf733313249e",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-9",
+            "actorId": "actor:clinician",
+            "operation": "pick_up",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 1
+      },
+      "after": {
+        "worldHash": "174d81de0b223866d0ffdb5e49ffd9b9c8b7f241afb36e1ce46bd2ddf48c92a5",
+        "revision": 9,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "equip",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-10",
+        "targetId": "eq:or-7.gloves"
+      },
+      "at": "2026-12-12T07:01:59.277Z",
+      "finished": "2026-12-12T07:01:59.278Z",
+      "before": {
+        "worldHash": "174d81de0b223866d0ffdb5e49ffd9b9c8b7f241afb36e1ce46bd2ddf48c92a5",
+        "revision": 9,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-10",
+        "status": "completed",
+        "message": "已完成：佩戴（无菌手套）。",
+        "worldVersion": 10,
+        "events": [
+          {
+            "id": "c1afb12f-33d3-44f6-b1bb-36ff2d921f23",
+            "type": "entity.state",
+            "entityId": "eq:or-7.gloves",
+            "from": "held",
+            "to": "equipped",
+            "operation": "equip",
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "b040c10e-8b8d-4769-89a9-ee88d58658d3",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-10",
+            "actorId": "actor:clinician",
+            "operation": "equip",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 2
+      },
+      "after": {
+        "worldHash": "7d27567d35e4426adac4edd607214d6493f5b5e523e3bdc5664282c3d383bf12",
+        "revision": 10,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "approach",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-11",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.279Z",
+      "finished": "2026-12-12T07:01:59.291Z",
+      "before": {
+        "worldHash": "7d27567d35e4426adac4edd607214d6493f5b5e523e3bdc5664282c3d383bf12",
+        "revision": 10,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.0563917609259595,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-11",
+        "status": "completed",
+        "message": "已在「持针器」。",
+        "worldVersion": 11,
+        "events": [
+          {
+            "id": "75013004-4776-4836-aeab-ccdf1be628f2",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 9.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.0563917609259595,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "to": {
+              "x": 9.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.4888523543277479,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 0,
+            "travelSeconds": 0
+          },
+          {
+            "id": "66e66e66-a023-46da-81fb-bb69bcdbed37",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-11",
+            "actorId": "actor:clinician",
+            "operation": "approach",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "navigation": {
+          "actionId": "spatial-13-019-test-11",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "interact",
+            "id": "eq:or-7.needle-holder"
+          },
+          "ok": true,
+          "length": 0,
+          "replans": 0,
+          "travelSeconds": 0,
+          "arrivalError": 0,
+          "path": []
+        },
+        "elapsedSeconds": 0
+      },
+      "after": {
+        "worldHash": "bf2c0b85e396054e27e7fd5cd98b84aabf8e8da16cce15722243ff630071cae7",
+        "revision": 11,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "pick_up",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-12",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.293Z",
+      "finished": "2026-12-12T07:01:59.293Z",
+      "before": {
+        "worldHash": "bf2c0b85e396054e27e7fd5cd98b84aabf8e8da16cce15722243ff630071cae7",
+        "revision": 11,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "sterile",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-12",
+        "status": "completed",
+        "message": "已完成：拿起（持针器）。",
+        "worldVersion": 13,
+        "events": [
+          {
+            "id": "4722308a-f05b-4c5a-89d2-ec7a9ddb050d",
+            "type": "item.held",
+            "entityId": "eq:or-7.needle-holder",
+            "actorId": "actor:clinician",
+            "held": true
+          },
+          {
+            "id": "16a6a6d2-b5bb-4e1c-9996-6d9304587456",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-12",
+            "actorId": "actor:clinician",
+            "operation": "pick_up",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 1
+      },
+      "after": {
+        "worldHash": "0247cbf33e9ec0932d3e2e263caf0496ead69b9d6359c2212915e0df248e8125",
+        "revision": 13,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "pick_up",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-12",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.294Z",
+      "finished": "2026-12-12T07:01:59.294Z",
+      "before": {
+        "worldHash": "0247cbf33e9ec0932d3e2e263caf0496ead69b9d6359c2212915e0df248e8125",
+        "revision": 13,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-12",
+        "status": "completed",
+        "message": "已完成：拿起（持针器）。",
+        "worldVersion": 13,
+        "events": [
+          {
+            "id": "4722308a-f05b-4c5a-89d2-ec7a9ddb050d",
+            "type": "item.held",
+            "entityId": "eq:or-7.needle-holder",
+            "actorId": "actor:clinician",
+            "held": true
+          },
+          {
+            "id": "16a6a6d2-b5bb-4e1c-9996-6d9304587456",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-12",
+            "actorId": "actor:clinician",
+            "operation": "pick_up",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 1
+      },
+      "after": {
+        "worldHash": "0247cbf33e9ec0932d3e2e263caf0496ead69b9d6359c2212915e0df248e8125",
+        "revision": 13,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "approach",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-14",
+        "targetId": "patient:or-7.slot"
+      },
+      "at": "2026-12-12T07:01:59.295Z",
+      "finished": "2026-12-12T07:01:59.307Z",
+      "before": {
+        "worldHash": "0247cbf33e9ec0932d3e2e263caf0496ead69b9d6359c2212915e0df248e8125",
+        "revision": 13,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.4888523543277479,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-14",
+        "status": "completed",
+        "message": "已到达「患者019」（1.0 米，0 秒）。",
+        "worldVersion": 14,
+        "events": [
+          {
+            "id": "23106017-e205-4325-8611-5e7363052d43",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 9.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.4888523543277479,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "to": {
+              "x": 8.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.5475622359399976,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 1,
+            "travelSeconds": 0.26
+          },
+          {
+            "id": "d27c74f1-1567-4bcd-aeed-f57aac4b6db9",
+            "type": "actor.discovered",
+            "actorId": "actor:clinician",
+            "entities": [
+              "eq:or-7.airway",
+              "eq:or-7.display-2"
+            ]
+          },
+          {
+            "id": "11194a64-3d73-4abf-9051-0dd8716bbe60",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-14",
+            "actorId": "actor:clinician",
+            "operation": "approach",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 0,
+        "navigation": {
+          "actionId": "spatial-13-019-test-14",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "interact",
+            "id": "patient:or-7.slot"
+          },
+          "ok": true,
+          "length": 1,
+          "replans": 0,
+          "travelSeconds": 0.26,
+          "arrivalError": 0,
+          "path": [
+            {
+              "x": 8.25,
+              "z": 4.75,
+              "level": "L1"
+            }
+          ]
+        },
+        "elapsedSeconds": 0.26
+      },
+      "after": {
+        "worldHash": "a1f9df54e128f3f48194d814f260dc77f865b9057637fc3f49b01fd6ac708e04",
+        "revision": 14,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "load_needle",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-15",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.308Z",
+      "finished": "2026-12-12T07:01:59.309Z",
+      "before": {
+        "worldHash": "a1f9df54e128f3f48194d814f260dc77f865b9057637fc3f49b01fd6ac708e04",
+        "revision": 14,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "held",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-15",
+        "status": "completed",
+        "message": "已完成：夹针（持针器），当前被拿着。",
+        "worldVersion": 15,
+        "events": [
+          {
+            "id": "8a7b3389-9b53-4454-95ac-7b624c950b25",
+            "type": "entity.state",
+            "entityId": "eq:or-7.needle-holder",
+            "from": "held",
+            "to": "in-use",
+            "operation": "load_needle",
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "8a3b5f29-4df6-4da3-acd6-685f44d06a70",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-15",
+            "actorId": "actor:clinician",
+            "operation": "load_needle",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 2,
+        "elapsedSeconds": 10
+      },
+      "after": {
+        "worldHash": "7a2b204340a0191215d28705d2f11c141e6808ff222aebbcd7006c66191bfa29",
+        "revision": 15,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "suture",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-16",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.310Z",
+      "finished": "2026-12-12T07:01:59.320Z",
+      "before": {
+        "worldHash": "7a2b204340a0191215d28705d2f11c141e6808ff222aebbcd7006c66191bfa29",
+        "revision": 15,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-16",
+        "status": "failed",
+        "message": "距「患者019」1.5 米，需在 1.4 米内。",
+        "worldVersion": 15,
+        "events": [
+          {
+            "id": "d562917b-416d-4d14-9582-8b700c490ec2",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-16",
+            "actorId": "actor:clinician",
+            "operation": "suture",
+            "status": "failed",
+            "errorCode": "NOT_IN_RANGE"
+          }
+        ],
+        "errorCode": "NOT_IN_RANGE",
+        "targetVersion": 2,
+        "hint": {
+          "goal": {
+            "kind": "look",
+            "id": "patient:or-7.slot",
+            "range": 1.4
+          },
+          "label": "移动到能看清「患者019」的位置"
+        }
+      },
+      "after": {
+        "worldHash": "8f67fe93c28fd7e5814135439340084a8529a95a19337807a09d5af6c3b654c6",
+        "revision": 15,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "navigate",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-17",
+        "goal": {
+          "kind": "look",
+          "id": "patient:or-7.slot",
+          "range": 1.4
+        }
+      },
+      "at": "2026-12-12T07:01:59.321Z",
+      "finished": "2026-12-12T07:01:59.325Z",
+      "before": {
+        "worldHash": "8f67fe93c28fd7e5814135439340084a8529a95a19337807a09d5af6c3b654c6",
+        "revision": 15,
+        "clock": 0,
+        "pose": {
+          "x": 8.25,
+          "y": 5,
+          "z": 4.75,
+          "yaw": 0.5475622359399976,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-17",
+        "status": "completed",
+        "message": "已到达「患者019」（5.0 米，1 秒）。",
+        "worldVersion": 16,
+        "events": [
+          {
+            "id": "89df1924-d6af-4bc1-9165-6fced226ae2f",
+            "type": "actor.moved",
+            "actorId": "actor:clinician",
+            "from": {
+              "x": 8.25,
+              "y": 5,
+              "z": 4.75,
+              "yaw": 0.5475622359399976,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "to": {
+              "x": 9.25,
+              "y": 5,
+              "z": 2.75,
+              "yaw": 1.5485777614681777,
+              "pitch": 0,
+              "level": "L1"
+            },
+            "distance": 5,
+            "travelSeconds": 1.28
+          },
+          {
+            "id": "811923d0-3c29-4260-a90e-1a8fccfb1a92",
+            "type": "actor.discovered",
+            "actorId": "actor:clinician",
+            "entities": [
+              "door:prep-6:e:0",
+              "eq:or-7-infant-warmer",
+              "eq:or-7.grille-2",
+              "staff:or-7.anaesthetist"
+            ]
+          },
+          {
+            "id": "1cfaf5e9-dab9-4b77-af6c-e04be44d3265",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-17",
+            "actorId": "actor:clinician",
+            "operation": "navigate",
+            "status": "completed"
+          }
+        ],
+        "navigation": {
+          "actionId": "spatial-13-019-test-17",
+          "actorId": "actor:clinician",
+          "goal": {
+            "kind": "look",
+            "id": "patient:or-7.slot",
+            "range": 1.4
+          },
+          "ok": true,
+          "length": 5,
+          "replans": 0,
+          "travelSeconds": 1.28,
+          "arrivalError": 0,
+          "path": [
+            {
+              "x": 10.25,
+              "z": 4.75,
+              "level": "L1"
+            },
+            {
+              "x": 10.25,
+              "z": 2.75,
+              "level": "L1"
+            },
+            {
+              "x": 9.25,
+              "z": 2.75,
+              "level": "L1"
+            }
+          ]
+        },
+        "elapsedSeconds": 1.28
+      },
+      "after": {
+        "worldHash": "3df3e9ed51ceab13ae70671dd38e640de36058026578b82172a827150a9cd5c5",
+        "revision": 16,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "suture",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-18",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.326Z",
+      "finished": "2026-12-12T07:01:59.326Z",
+      "before": {
+        "worldHash": "3df3e9ed51ceab13ae70671dd38e640de36058026578b82172a827150a9cd5c5",
+        "revision": 16,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-18",
+        "status": "completed",
+        "message": "已完成：缝合（持针器），当前被拿着。",
+        "worldVersion": 17,
+        "events": [
+          {
+            "id": "6a89b248-18c2-4d78-9ea5-6850f81a886c",
+            "type": "entity.state",
+            "entityId": "eq:or-7.needle-holder",
+            "from": "held",
+            "to": "in-use",
+            "operation": "suture",
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "3544c134-356e-4435-8793-1ce846518701",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-18",
+            "actorId": "actor:clinician",
+            "operation": "suture",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 3,
+        "elapsedSeconds": 60
+      },
+      "after": {
+        "worldHash": "6e245e2e8d9548e82f7fbb43195fdb5b6b9659d2dc079fea6e02da8ede016092",
+        "revision": 17,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "finish",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-19",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.327Z",
+      "finished": "2026-12-12T07:01:59.328Z",
+      "before": {
+        "worldHash": "6e245e2e8d9548e82f7fbb43195fdb5b6b9659d2dc079fea6e02da8ede016092",
+        "revision": 17,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "in-use",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-19",
+        "status": "completed",
+        "message": "已完成：用毕放回待再处理（持针器），当前被拿着。",
+        "worldVersion": 18,
+        "events": [
+          {
+            "id": "71e5d64a-9d0d-49a0-956b-d8dd709cf376",
+            "type": "entity.state",
+            "entityId": "eq:or-7.needle-holder",
+            "from": "held",
+            "to": "used",
+            "operation": "finish",
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "4779b89b-cb1c-40b9-b64e-359258aae811",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-19",
+            "actorId": "actor:clinician",
+            "operation": "finish",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 4
+      },
+      "after": {
+        "worldHash": "147266525ba8584af3a57a44b09785b6e93a4dc50c7f8fffa5a796683df6a737",
+        "revision": 18,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "used",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    },
+    {
+      "request": {
+        "operation": "put_down",
+        "actorId": "actor:clinician",
+        "actionId": "spatial-13-019-test-20",
+        "targetId": "eq:or-7.needle-holder"
+      },
+      "at": "2026-12-12T07:01:59.329Z",
+      "finished": "2026-12-12T07:01:59.331Z",
+      "before": {
+        "worldHash": "147266525ba8584af3a57a44b09785b6e93a4dc50c7f8fffa5a796683df6a737",
+        "revision": 18,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves",
+          "eq:or-7.needle-holder"
+        ],
+        "toolState": "used",
+        "heldBy": "actor:clinician",
+        "tower": null,
+        "handCleanUntil": 30
+      },
+      "result": {
+        "actionId": "spatial-13-019-test-20",
+        "status": "completed",
+        "message": "已完成：放下（持针器）。",
+        "worldVersion": 20,
+        "events": [
+          {
+            "id": "c7f535da-1ddf-4a2c-bbf7-a50ea31d71ba",
+            "type": "item.held",
+            "entityId": "eq:or-7.needle-holder",
+            "actorId": "actor:clinician",
+            "held": false
+          },
+          {
+            "id": "e88911e8-ce10-4276-bb8b-7ea90f78f235",
+            "type": "entity.moved",
+            "entityId": "eq:or-7.needle-holder",
+            "to": {
+              "x": 9.75,
+              "y": 5,
+              "z": 2.25,
+              "level": "L1"
+            },
+            "actorId": "actor:clinician"
+          },
+          {
+            "id": "1e86fad4-29e7-4449-8c0f-cff276cdbf31",
+            "type": "action.completed",
+            "actionId": "spatial-13-019-test-20",
+            "actorId": "actor:clinician",
+            "operation": "put_down",
+            "status": "completed"
+          }
+        ],
+        "targetVersion": 5
+      },
+      "after": {
+        "worldHash": "7cbe81775b78e2997887d5f570bc3cf32169cc2d14cf55ed409996ee2ab77345",
+        "revision": 20,
+        "clock": 0,
+        "pose": {
+          "x": 9.25,
+          "y": 5,
+          "z": 2.75,
+          "yaw": 1.5485777614681777,
+          "pitch": 0,
+          "level": "L1"
+        },
+        "holding": [
+          "eq:or-7.gown",
+          "eq:or-7.gloves"
+        ],
+        "toolState": "used",
+        "heldBy": null,
+        "tower": null,
+        "handCleanUntil": 30
+      }
+    }
+  ],
+  "final": {
+    "worldHash": "7cbe81775b78e2997887d5f570bc3cf32169cc2d14cf55ed409996ee2ab77345",
+    "revision": 20,
+    "clock": 0,
+    "pose": {
+      "x": 9.25,
+      "y": 5,
+      "z": 2.75,
+      "yaw": 1.5485777614681777,
+      "pitch": 0,
+      "level": "L1"
+    },
+    "holding": [
+      "eq:or-7.gown",
+      "eq:or-7.gloves"
+    ],
+    "toolState": "used",
+    "heldBy": null,
+    "tower": null,
+    "handCleanUntil": 30
+  },
+  "finished": "2026-12-12T07:01:59.332Z",
+  "checks": {
+    "remoteDenied": true,
+    "unheldDenied": true,
+    "oneHolder": true,
+    "usage": true,
+    "putDown": true,
+    "finalState": true
+  },
+  "passed": true
+}

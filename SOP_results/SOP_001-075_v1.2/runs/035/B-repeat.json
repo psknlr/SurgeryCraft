@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-first-cmcr-1658372-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1658372-hold",
+    "family_id": "cmcr-1658372",
+    "scenario_id": "cmcr-1658372-B",
+    "split": "development",
+    "environment_sha256": "524452e76b6889b50b0811ce38a90a8ea6cbf574cd08659c735383f2d8f4d92b",
+    "case_sha256": "6b71f3794d99aa1b0c71608a9516f05ca5d4b4b7df0a6c2ddac83a880ea63259",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1658372-hold\\case.json",
+    "source_sha256": "bde1f35c339c25bffbb9a93d90e43a9874b0743c5434b077f6db098eb7913757",
+    "scenario_sha256": "44c4ab5dded5a05bedebfbfb172d53a8e73ceafa6e9170ae3ea1db4533998ecf",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:35:51.372Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1658372-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.372Z",
+      "returned": "2026-12-12T06:35:51.372Z",
+      "duration_ms": 0.07849999999962165,
+      "before": {
+        "state_sha256": "99f2907bf8da9386bc7cd4e24382c16ef5a7fd298ee3bb6423e818e23700da94",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "0b15311b89bda384f9920f9502c9f30d1b177b7d1b24fef2efb920234d1a0aac",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-1-1",
+          "id": "abdd6af7-c8a5-492e-8021-185fff37180c",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-1-2",
+          "id": "abdd6af7-c8a5-492e-8021-185fff37180c",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.372Z",
+      "returned": "2026-12-12T06:35:51.372Z",
+      "duration_ms": 0.13780000000042492,
+      "before": {
+        "state_sha256": "0b15311b89bda384f9920f9502c9f30d1b177b7d1b24fef2efb920234d1a0aac",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "e79a39ee121ad17e9c221699c11a9d69efadd0cf348e5af39456df84635674e7",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-1",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-2",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-3",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-4",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "7dc4af2b-4f6e-4677-abee-16007944c945",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-5",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "7dc4af2b-4f6e-4677-abee-16007944c945",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-6",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "7dc4af2b-4f6e-4677-abee-16007944c945",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-2-7",
+          "id": "4cb6ea3f-040c-40c3-a483-d5d605e22b83",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "7dc4af2b-4f6e-4677-abee-16007944c945",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.373Z",
+      "returned": "2026-12-12T06:35:51.373Z",
+      "duration_ms": 0.09299999999711872,
+      "before": {
+        "state_sha256": "e79a39ee121ad17e9c221699c11a9d69efadd0cf348e5af39456df84635674e7",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "60b3ed5f9aad3493736fe1666570c7df4a5a2fc493dbe546818ab4a2957e2740",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-1",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-2",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-3",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-4",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "0791fee6-0154-4286-ba8e-ef91e251a167",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-5",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "0791fee6-0154-4286-ba8e-ef91e251a167",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-6",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "0791fee6-0154-4286-ba8e-ef91e251a167",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-3-7",
+          "id": "500dce76-da8a-49f6-9fbb-930ee793c95a",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "0791fee6-0154-4286-ba8e-ef91e251a167",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.373Z",
+      "returned": "2026-12-12T06:35:51.373Z",
+      "duration_ms": 0.08730000000286964,
+      "before": {
+        "state_sha256": "60b3ed5f9aad3493736fe1666570c7df4a5a2fc493dbe546818ab4a2957e2740",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "892e1fc53e628e43288328023f0c8b5c0450e53eea8b9ce979f4436c95a2b371",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-1",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-2",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-3",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-4",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "6c643579-e444-4c66-9182-45da54ee2d6f",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-5",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "6c643579-e444-4c66-9182-45da54ee2d6f",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-6",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "6c643579-e444-4c66-9182-45da54ee2d6f",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-4-7",
+          "id": "92574ed4-b6ee-4325-b7a4-ab3b67f188cb",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "6c643579-e444-4c66-9182-45da54ee2d6f",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.373Z",
+      "returned": "2026-12-12T06:35:51.373Z",
+      "duration_ms": 0.0900999999976193,
+      "before": {
+        "state_sha256": "892e1fc53e628e43288328023f0c8b5c0450e53eea8b9ce979f4436c95a2b371",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "ee3119b17f3eaff5b895b4fe52a4f70ab64468d750c3a2e5f48f7d62b3d0e9b9",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-1",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-2",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-3",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-4",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "a31bb52d-8efc-4a9c-90cc-99b4abb4e0b3",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-5",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "a31bb52d-8efc-4a9c-90cc-99b4abb4e0b3",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-6",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "a31bb52d-8efc-4a9c-90cc-99b4abb4e0b3",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-5-7",
+          "id": "d3f3fbfb-6acb-4106-aadb-1f57c89804b6",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "a31bb52d-8efc-4a9c-90cc-99b4abb4e0b3",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.373Z",
+      "returned": "2026-12-12T06:35:51.374Z",
+      "duration_ms": 0.13999999999941792,
+      "before": {
+        "state_sha256": "ee3119b17f3eaff5b895b4fe52a4f70ab64468d750c3a2e5f48f7d62b3d0e9b9",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "70afeff66f3079ceaf63e3ef13c52d9550fd0bc6cc011b5e8beae28cd739cce7",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-1",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-2",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-3",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-4",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "97214c7e-86f9-4a43-bb9c-a4028d6d273e",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-5",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "97214c7e-86f9-4a43-bb9c-a4028d6d273e",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-6",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "97214c7e-86f9-4a43-bb9c-a4028d6d273e",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-6-7",
+          "id": "af1e1f4a-6e0e-4ff6-afa7-1682d9ede9e8",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "97214c7e-86f9-4a43-bb9c-a4028d6d273e",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.374Z",
+      "returned": "2026-12-12T06:35:51.374Z",
+      "duration_ms": 0.09549999999944703,
+      "before": {
+        "state_sha256": "70afeff66f3079ceaf63e3ef13c52d9550fd0bc6cc011b5e8beae28cd739cce7",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "b0fa4e49e759599bcb3a480e915b485b31567bc8fd925900aab25d2d14153d1c",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-1",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-2",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-3",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-4",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "d3fd106c-3c45-473c-b5d2-6e6f457c834b",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-5",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "d3fd106c-3c45-473c-b5d2-6e6f457c834b",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-6",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "d3fd106c-3c45-473c-b5d2-6e6f457c834b",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-7-7",
+          "id": "54d31392-0920-4b6f-9600-a032ddcb86ec",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "d3fd106c-3c45-473c-b5d2-6e6f457c834b",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.374Z",
+      "returned": "2026-12-12T06:35:51.374Z",
+      "duration_ms": 0.14380000000164728,
+      "before": {
+        "state_sha256": "b0fa4e49e759599bcb3a480e915b485b31567bc8fd925900aab25d2d14153d1c",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "4a1f2e8be1a6c24e392be620c828b17498839dd9023645d3e6013e5301854e27",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-1",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-2",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-3",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-4",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "44a0e89d-2678-4c7e-97ff-da927913e24f",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-5",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "44a0e89d-2678-4c7e-97ff-da927913e24f",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-6",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "44a0e89d-2678-4c7e-97ff-da927913e24f",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-8-7",
+          "id": "3bb16ad7-e147-4069-bf98-98a2bb19ea09",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "44a0e89d-2678-4c7e-97ff-da927913e24f",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.374Z",
+      "returned": "2026-12-12T06:35:51.374Z",
+      "duration_ms": 0.10810000000128639,
+      "before": {
+        "state_sha256": "4a1f2e8be1a6c24e392be620c828b17498839dd9023645d3e6013e5301854e27",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "6e9935d8925482e12cbb7e801eea4d1600f0679da7028872eaeb4184e79437b7",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-1",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-2",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-3",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-4",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "6f3e8f33-4557-41fc-ae2d-984594bef8d2",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-5",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "6f3e8f33-4557-41fc-ae2d-984594bef8d2",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-6",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "6f3e8f33-4557-41fc-ae2d-984594bef8d2",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-9-7",
+          "id": "34400b40-5c30-4142-9cdc-ab2c97f13e78",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "6f3e8f33-4557-41fc-ae2d-984594bef8d2",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.375Z",
+      "returned": "2026-12-12T06:35:51.375Z",
+      "duration_ms": 0.09940000000278815,
+      "before": {
+        "state_sha256": "6e9935d8925482e12cbb7e801eea4d1600f0679da7028872eaeb4184e79437b7",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "10e3251732d2552d68365e2e2d4b321afb13711910b173c1ddc9d4f4763a026e",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-1",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-2",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-3",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1658372-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-4",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "d3d28479-c74c-4846-896d-3069f1e486d3",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-5",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "d3d28479-c74c-4846-896d-3069f1e486d3",
+            "agent": "patient",
+            "speaker": "患者035",
+            "text": "除颤器植入12年后囊袋疼痛红肿10天",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-6",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "d3d28479-c74c-4846-896d-3069f1e486d3",
+            "agent": "patient",
+            "lastMessage": "除颤器植入12年后囊袋疼痛红肿10天",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-10-7",
+          "id": "a4c11931-577e-4659-9880-0b306d64617b",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "d3d28479-c74c-4846-896d-3069f1e486d3",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1658372-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1658372-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:51.375Z",
+      "returned": "2026-12-12T06:35:51.375Z",
+      "duration_ms": 0.07519999999931315,
+      "before": {
+        "state_sha256": "10e3251732d2552d68365e2e2d4b321afb13711910b173c1ddc9d4f4763a026e",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "10e3251732d2552d68365e2e2d4b321afb13711910b173c1ddc9d4f4763a026e",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-first-cmcr-1658372-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-11-1",
+          "id": "6b287cbf-1b67-4b76-874b-9c4be87447e0",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1658372-B-repeat-11-2",
+          "id": "6b287cbf-1b67-4b76-874b-9c4be87447e0",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1658372-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1658372-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-first-cmcr-1658372-B-repeat-2",
+      "first_credit_events": [
+        "v120-first-cmcr-1658372-B-repeat-2-1",
+        "v120-first-cmcr-1658372-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "first",
+    "policyMatch": true,
+    "no": "035",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-first-cmcr-1658372-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:35:51.375Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

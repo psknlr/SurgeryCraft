@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-first-cmcr-1665364-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1665364-hold",
+    "family_id": "cmcr-1665364",
+    "scenario_id": "cmcr-1665364-B",
+    "split": "development",
+    "environment_sha256": "524452e76b6889b50b0811ce38a90a8ea6cbf574cd08659c735383f2d8f4d92b",
+    "case_sha256": "6808118591eb5b612a102656db14ea8c4a1c0ec7068e771839f2127de0e1a4f0",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1665364-hold\\case.json",
+    "source_sha256": "e2b80bb8ebbd8d7e28bab5d8ac602d845ae60395afada97a7a51f0c1c7c60466",
+    "scenario_sha256": "fadc911bac46e5192196f63e8b9fdb3b5bf9b06ed32bd79e00bba273a270d136",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:35:54.185Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1665364-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.185Z",
+      "returned": "2026-12-12T06:35:54.185Z",
+      "duration_ms": 0.11429999999745633,
+      "before": {
+        "state_sha256": "8e415aaed029237f099acb21c9b4901a765d7a8bb8f63ed9acabb50312863129",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "3c5ea284305696a983c7a724f46b8ef7365a142e3020d2bb2b189448ce17647f",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-1-1",
+          "id": "89175f1b-cdf5-4a3d-8572-b8ed3f90deb8",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-1-2",
+          "id": "89175f1b-cdf5-4a3d-8572-b8ed3f90deb8",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.186Z",
+      "returned": "2026-12-12T06:35:54.186Z",
+      "duration_ms": 0.16890000000057626,
+      "before": {
+        "state_sha256": "3c5ea284305696a983c7a724f46b8ef7365a142e3020d2bb2b189448ce17647f",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "efc817dace3704c7ee4975689fe3ac9351c5712a597e885df896bb8242975b42",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-1",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-2",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-3",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-4",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "6916d5b4-b4d5-43c3-b8cb-c623b75741e6",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-5",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "6916d5b4-b4d5-43c3-b8cb-c623b75741e6",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-6",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "6916d5b4-b4d5-43c3-b8cb-c623b75741e6",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-2-7",
+          "id": "1d326a22-9d70-42b2-9ded-2b2092899539",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "6916d5b4-b4d5-43c3-b8cb-c623b75741e6",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.186Z",
+      "returned": "2026-12-12T06:35:54.186Z",
+      "duration_ms": 0.08899999999994179,
+      "before": {
+        "state_sha256": "efc817dace3704c7ee4975689fe3ac9351c5712a597e885df896bb8242975b42",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "68abb21732ba7afc998d36a0af86890ea2709196eddf3e4c8d7ffb6d356a12a4",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-1",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-2",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-3",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-4",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1a3bbc22-b9c0-4b1b-8fc5-9de3898b171a",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-5",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1a3bbc22-b9c0-4b1b-8fc5-9de3898b171a",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-6",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1a3bbc22-b9c0-4b1b-8fc5-9de3898b171a",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-3-7",
+          "id": "7a2d8001-e6bb-4579-9343-480fe6413a28",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1a3bbc22-b9c0-4b1b-8fc5-9de3898b171a",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.186Z",
+      "returned": "2026-12-12T06:35:54.186Z",
+      "duration_ms": 0.08860000000277068,
+      "before": {
+        "state_sha256": "68abb21732ba7afc998d36a0af86890ea2709196eddf3e4c8d7ffb6d356a12a4",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "b90fbea885df367b94d9579517c13813f06dbcf6b30098aeaf1a12ad4fbba12c",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-1",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-2",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-3",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-4",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "3d3f9bf7-6d02-434c-8fdc-0508194a4c08",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-5",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "3d3f9bf7-6d02-434c-8fdc-0508194a4c08",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-6",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "3d3f9bf7-6d02-434c-8fdc-0508194a4c08",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-4-7",
+          "id": "7828d361-3a19-405d-b153-82340026123b",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "3d3f9bf7-6d02-434c-8fdc-0508194a4c08",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.186Z",
+      "returned": "2026-12-12T06:35:54.186Z",
+      "duration_ms": 0.08290000000124564,
+      "before": {
+        "state_sha256": "b90fbea885df367b94d9579517c13813f06dbcf6b30098aeaf1a12ad4fbba12c",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "d566e648d2b16041a41724243f52552b576ad457df59849f48e62392cc080671",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-1",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-2",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-3",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-4",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "831f7940-05fb-4c85-8815-d6f47dc5c684",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-5",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "831f7940-05fb-4c85-8815-d6f47dc5c684",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-6",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "831f7940-05fb-4c85-8815-d6f47dc5c684",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-5-7",
+          "id": "21017074-b187-4230-b439-9cb9eb17c9ae",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "831f7940-05fb-4c85-8815-d6f47dc5c684",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.187Z",
+      "returned": "2026-12-12T06:35:54.187Z",
+      "duration_ms": 0.08059999999750289,
+      "before": {
+        "state_sha256": "d566e648d2b16041a41724243f52552b576ad457df59849f48e62392cc080671",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "36cb83411c0f26f419793c67fa27c62525006088577fe283447e5655f86a96dc",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-1",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-2",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-3",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-4",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "9db1cee6-a9b2-4339-b37e-8cb42f8cedac",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-5",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "9db1cee6-a9b2-4339-b37e-8cb42f8cedac",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-6",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "9db1cee6-a9b2-4339-b37e-8cb42f8cedac",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-6-7",
+          "id": "97bdc14f-e9e0-417d-b8ec-61a55914b0f9",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "9db1cee6-a9b2-4339-b37e-8cb42f8cedac",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.187Z",
+      "returned": "2026-12-12T06:35:54.187Z",
+      "duration_ms": 0.08280000000013388,
+      "before": {
+        "state_sha256": "36cb83411c0f26f419793c67fa27c62525006088577fe283447e5655f86a96dc",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "9b9f22e73fdbdaf56ffe83fbede73baa12d8d9de607ec8fdfd29243258280456",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-1",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-2",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-3",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-4",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "9abb254d-35b6-44d3-902b-4deca337cb78",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-5",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "9abb254d-35b6-44d3-902b-4deca337cb78",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-6",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "9abb254d-35b6-44d3-902b-4deca337cb78",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-7-7",
+          "id": "59adc1ef-aa1a-4d34-8d0e-f01957866d54",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "9abb254d-35b6-44d3-902b-4deca337cb78",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.187Z",
+      "returned": "2026-12-12T06:35:54.187Z",
+      "duration_ms": 0.07809999999881256,
+      "before": {
+        "state_sha256": "9b9f22e73fdbdaf56ffe83fbede73baa12d8d9de607ec8fdfd29243258280456",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "584383d21f9233c798e04572febea35884a0e8e69f2fec5adcd352021bfb5063",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-1",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-2",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-3",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-4",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "152e5c32-0e09-4d2c-80dc-8bb668b52405",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-5",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "152e5c32-0e09-4d2c-80dc-8bb668b52405",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-6",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "152e5c32-0e09-4d2c-80dc-8bb668b52405",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-8-7",
+          "id": "49926b5c-1b87-4fc6-a291-82df73bbdeb9",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "152e5c32-0e09-4d2c-80dc-8bb668b52405",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.187Z",
+      "returned": "2026-12-12T06:35:54.187Z",
+      "duration_ms": 0.08719999999811989,
+      "before": {
+        "state_sha256": "584383d21f9233c798e04572febea35884a0e8e69f2fec5adcd352021bfb5063",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "1339fe029d3c1de36b1f78de5e03633d6b39d4b81509a22fbb89ca4940f7cb41",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-1",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-2",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-3",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-4",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "dbf39a1a-e408-4591-be2d-35b57a8f70e5",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-5",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "dbf39a1a-e408-4591-be2d-35b57a8f70e5",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-6",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "dbf39a1a-e408-4591-be2d-35b57a8f70e5",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-9-7",
+          "id": "c24c71b8-81a2-4086-bf23-a0f6b361e7cc",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "dbf39a1a-e408-4591-be2d-35b57a8f70e5",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.187Z",
+      "returned": "2026-12-12T06:35:54.188Z",
+      "duration_ms": 0.08179999999993015,
+      "before": {
+        "state_sha256": "1339fe029d3c1de36b1f78de5e03633d6b39d4b81509a22fbb89ca4940f7cb41",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "4d16e3f46c854cbeb09d13ee30ccc584e96f57f1dd5884c473839b32b8688f4d",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-1",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-2",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-3",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1665364-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-4",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1fe8e827-e1b6-4ca1-8752-dd9bbe821751",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-5",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1fe8e827-e1b6-4ca1-8752-dd9bbe821751",
+            "agent": "patient",
+            "speaker": "患者008",
+            "text": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-6",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1fe8e827-e1b6-4ca1-8752-dd9bbe821751",
+            "agent": "patient",
+            "lastMessage": "全身多处肿物60年，右面部肿物增大破溃20年",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-10-7",
+          "id": "77494354-8ee7-48cf-bdea-0a78905e9c4d",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1fe8e827-e1b6-4ca1-8752-dd9bbe821751",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1665364-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1665364-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.188Z",
+      "returned": "2026-12-12T06:35:54.188Z",
+      "duration_ms": 0.0834999999970023,
+      "before": {
+        "state_sha256": "4d16e3f46c854cbeb09d13ee30ccc584e96f57f1dd5884c473839b32b8688f4d",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "4d16e3f46c854cbeb09d13ee30ccc584e96f57f1dd5884c473839b32b8688f4d",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-first-cmcr-1665364-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-11-1",
+          "id": "1f9befea-b9d6-4570-a5e4-bd8ee9607bcd",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1665364-B-repeat-11-2",
+          "id": "1f9befea-b9d6-4570-a5e4-bd8ee9607bcd",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1665364-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1665364-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-first-cmcr-1665364-B-repeat-2",
+      "first_credit_events": [
+        "v120-first-cmcr-1665364-B-repeat-2-1",
+        "v120-first-cmcr-1665364-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "first",
+    "policyMatch": true,
+    "no": "008",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-first-cmcr-1665364-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:35:54.188Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

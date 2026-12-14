@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-first-cmcr-1657701-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1657701-hold",
+    "family_id": "cmcr-1657701",
+    "scenario_id": "cmcr-1657701-B",
+    "split": "development",
+    "environment_sha256": "524452e76b6889b50b0811ce38a90a8ea6cbf574cd08659c735383f2d8f4d92b",
+    "case_sha256": "304654f0a87f4c6bd8686f1ea96a59cee45843fb71923a8928d4e65a8c97efc7",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1657701-hold\\case.json",
+    "source_sha256": "6abe3cbf3f27563dc6388d7f7db2370ee54826e3f64ea095f934db9b79968e50",
+    "scenario_sha256": "eb800ff037ec5767e61c0af41c2ba415a7f42b62cae07119f9515c3d7b1c9ace",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:35:52.294Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657701-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.295Z",
+      "returned": "2026-12-12T06:35:52.295Z",
+      "duration_ms": 0.12210000000050059,
+      "before": {
+        "state_sha256": "6af0fae0e243d302b554c3cf30af634ff017ff6248ea8d6dc0efe914dc35859f",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "771ef8a470f2cfb2377d96331b3f4ecb04a80b856a310a50e9514b6c5bff5421",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-1-1",
+          "id": "51a7cf11-ae3d-46e5-8900-986e1f49aeba",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-1-2",
+          "id": "51a7cf11-ae3d-46e5-8900-986e1f49aeba",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.295Z",
+      "returned": "2026-12-12T06:35:52.295Z",
+      "duration_ms": 0.20420000000012806,
+      "before": {
+        "state_sha256": "771ef8a470f2cfb2377d96331b3f4ecb04a80b856a310a50e9514b6c5bff5421",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "fa1e13409e3dc8385b169f5d6a5dd374181b2f5a7cd4f53622380eb2dc5e9578",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-1",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-2",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-3",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-4",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "e8407b67-7db9-4a66-8fe5-badb62454442",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-5",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "e8407b67-7db9-4a66-8fe5-badb62454442",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-6",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "e8407b67-7db9-4a66-8fe5-badb62454442",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-2-7",
+          "id": "059408d6-2049-45ba-b221-18aaee0a3aae",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "e8407b67-7db9-4a66-8fe5-badb62454442",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.295Z",
+      "returned": "2026-12-12T06:35:52.296Z",
+      "duration_ms": 0.10210000000006403,
+      "before": {
+        "state_sha256": "fa1e13409e3dc8385b169f5d6a5dd374181b2f5a7cd4f53622380eb2dc5e9578",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "2c490204324b35ade5d8c67f4d65bf67cbe6582710c50399fb53931a73059598",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-1",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-2",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-3",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-4",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "fe735685-7cce-4e52-b451-0f18c536aad1",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-5",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "fe735685-7cce-4e52-b451-0f18c536aad1",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-6",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "fe735685-7cce-4e52-b451-0f18c536aad1",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-3-7",
+          "id": "80a36921-9c37-4099-add6-1df4b0114516",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "fe735685-7cce-4e52-b451-0f18c536aad1",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.296Z",
+      "returned": "2026-12-12T06:35:52.296Z",
+      "duration_ms": 0.09059999999954016,
+      "before": {
+        "state_sha256": "2c490204324b35ade5d8c67f4d65bf67cbe6582710c50399fb53931a73059598",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "dd6af05b03acf69f985d06fffe57b843fec4c1e3441ed32bac9bc6f6f5c894c0",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-1",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-2",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-3",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-4",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "0c9c94d3-3450-4301-bb9d-731e0316e257",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-5",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "0c9c94d3-3450-4301-bb9d-731e0316e257",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-6",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "0c9c94d3-3450-4301-bb9d-731e0316e257",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-4-7",
+          "id": "bb948ae6-5132-4e1d-9b84-1a96989ffd09",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "0c9c94d3-3450-4301-bb9d-731e0316e257",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.296Z",
+      "returned": "2026-12-12T06:35:52.296Z",
+      "duration_ms": 0.0838000000003376,
+      "before": {
+        "state_sha256": "dd6af05b03acf69f985d06fffe57b843fec4c1e3441ed32bac9bc6f6f5c894c0",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "6e7a73700ca1392680c77e8fb031ce5dfeed6c838def57240d6a6b5aef1a1291",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-1",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-2",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-3",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-4",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "347fa576-e78b-4d37-a849-6329072cf8de",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-5",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "347fa576-e78b-4d37-a849-6329072cf8de",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-6",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "347fa576-e78b-4d37-a849-6329072cf8de",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-5-7",
+          "id": "4ff46f72-0c6e-4988-9e85-8411c30bb72b",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "347fa576-e78b-4d37-a849-6329072cf8de",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.296Z",
+      "returned": "2026-12-12T06:35:52.296Z",
+      "duration_ms": 0.08299999999871943,
+      "before": {
+        "state_sha256": "6e7a73700ca1392680c77e8fb031ce5dfeed6c838def57240d6a6b5aef1a1291",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "fe102c8095f6a310aae66e6dedf0cf924fb50a9af32a1a7038d40f9c605940f9",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-1",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-2",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-3",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-4",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "00331df3-e793-4261-adac-f1697b79193b",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-5",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "00331df3-e793-4261-adac-f1697b79193b",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-6",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "00331df3-e793-4261-adac-f1697b79193b",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-6-7",
+          "id": "7b3d2cae-55b5-41e5-a599-7900f76c5c5e",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "00331df3-e793-4261-adac-f1697b79193b",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.296Z",
+      "returned": "2026-12-12T06:35:52.296Z",
+      "duration_ms": 0.08519999999771244,
+      "before": {
+        "state_sha256": "fe102c8095f6a310aae66e6dedf0cf924fb50a9af32a1a7038d40f9c605940f9",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "f16a5436cf169d39407db66d9ad4c38518a497606a905560115996b8ead55947",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-1",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-2",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-3",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-4",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "5d0148af-b1a6-4071-a7c2-d8de1fc9fc15",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-5",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "5d0148af-b1a6-4071-a7c2-d8de1fc9fc15",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-6",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "5d0148af-b1a6-4071-a7c2-d8de1fc9fc15",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-7-7",
+          "id": "83f472cb-712d-4ef6-ade8-67902186c63a",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "5d0148af-b1a6-4071-a7c2-d8de1fc9fc15",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.297Z",
+      "returned": "2026-12-12T06:35:52.297Z",
+      "duration_ms": 0.0897000000004482,
+      "before": {
+        "state_sha256": "f16a5436cf169d39407db66d9ad4c38518a497606a905560115996b8ead55947",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "998b771e1d7221219607f0ac41b61a89094c11ed2cf635736bca9226ec16b411",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-1",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-2",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-3",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-4",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "b7d70a7b-d26a-4cc0-80a9-08a8e6f03be9",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-5",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "b7d70a7b-d26a-4cc0-80a9-08a8e6f03be9",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-6",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "b7d70a7b-d26a-4cc0-80a9-08a8e6f03be9",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-8-7",
+          "id": "c669cd35-13b0-47d6-a22b-08a42b559b35",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "b7d70a7b-d26a-4cc0-80a9-08a8e6f03be9",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.297Z",
+      "returned": "2026-12-12T06:35:52.297Z",
+      "duration_ms": 0.07810000000245054,
+      "before": {
+        "state_sha256": "998b771e1d7221219607f0ac41b61a89094c11ed2cf635736bca9226ec16b411",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "ca8c82f0e0938b14844810bc63a9d9dd1b0510fdb072f53c7d03c785bcf5ddd6",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-1",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-2",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-3",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-4",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "604f8d07-32c8-493d-a685-d29e535d8a90",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-5",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "604f8d07-32c8-493d-a685-d29e535d8a90",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-6",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "604f8d07-32c8-493d-a685-d29e535d8a90",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-9-7",
+          "id": "79e36272-c5e6-4945-80a3-e6657f5b23d0",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "604f8d07-32c8-493d-a685-d29e535d8a90",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "突发左耳痛，左眼无法闭合并流泪"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.297Z",
+      "returned": "2026-12-12T06:35:52.297Z",
+      "duration_ms": 0.0783000000010361,
+      "before": {
+        "state_sha256": "ca8c82f0e0938b14844810bc63a9d9dd1b0510fdb072f53c7d03c785bcf5ddd6",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "04d37e87617069c591ada9eb2d99a50ad6257e42e3c0c605db0db35e35498d69",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-1",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-2",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-3",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657701-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-4",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "cd783f4f-08c9-4f9f-9869-d2b1a23836f7",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-5",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "cd783f4f-08c9-4f9f-9869-d2b1a23836f7",
+            "agent": "patient",
+            "speaker": "患者046",
+            "text": "突发左耳痛，左眼无法闭合并流泪",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-6",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "cd783f4f-08c9-4f9f-9869-d2b1a23836f7",
+            "agent": "patient",
+            "lastMessage": "突发左耳痛，左眼无法闭合并流泪",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-10-7",
+          "id": "df3806cd-9a13-494a-8736-193e616e1284",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "cd783f4f-08c9-4f9f-9869-d2b1a23836f7",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1657701-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1657701-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:52.297Z",
+      "returned": "2026-12-12T06:35:52.297Z",
+      "duration_ms": 0.06379999999990105,
+      "before": {
+        "state_sha256": "04d37e87617069c591ada9eb2d99a50ad6257e42e3c0c605db0db35e35498d69",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "04d37e87617069c591ada9eb2d99a50ad6257e42e3c0c605db0db35e35498d69",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-first-cmcr-1657701-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-11-1",
+          "id": "62d78f5c-66a2-407d-ab59-ee05747a2ab8",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657701-B-repeat-11-2",
+          "id": "62d78f5c-66a2-407d-ab59-ee05747a2ab8",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657701-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1657701-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-first-cmcr-1657701-B-repeat-2",
+      "first_credit_events": [
+        "v120-first-cmcr-1657701-B-repeat-2-1",
+        "v120-first-cmcr-1657701-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "first",
+    "policyMatch": true,
+    "no": "046",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-first-cmcr-1657701-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:35:52.297Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

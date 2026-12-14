@@ -1,0 +1,54 @@
+{
+  "id": "cmcr-1657420",
+  "family_id": "cmcr-1657420",
+  "version": "1.2.0",
+  "title": "全膝关节置换术治疗Paget骨病合并膝关节炎1例",
+  "specialty": "骨科",
+  "source_sha256": "f2cd615855fad4b3a0e873776866323246b230baca8b9b14f56c4fd8a2ab87d8",
+  "protocol": "../../protocol.json",
+  "intended_user": "Supervised reviewer familiar with case reports and handover documentation",
+  "setting": "Offline record review. Shared generic training OR7 used in a separate placement and navigation test.",
+  "prerequisites": "Read a historical case and distinguish unavailable information from negative findings.",
+  "clinical_inputs": "evidence.json",
+  "objectives_and_conditions": "scoring.json",
+  "action_sequence_and_acceptance": "scenarios.json",
+  "starting_state": "assessment; 08:00 simulated; no prior reads",
+  "assistance": "No hints, model calls or human assistance",
+  "roles": {
+    "learner": "request, examine, read, answer and commit",
+    "patient": "scripted historical information only",
+    "instructor": "full evidence and logs; manual review pending"
+  },
+  "outcomes": {
+    "A": "review",
+    "B": "pending"
+  },
+  "unassessed": [
+    "operative technique",
+    "individual anatomy",
+    "team coordination",
+    "new studies",
+    "device skills",
+    "human communication quality"
+  ],
+  "assignment": "development",
+  "unit": "one source article",
+  "created": "2026-12-12",
+  "prepared_by": "Codex, source abstraction and automated execution",
+  "clinical_reviewer": null,
+  "engineering_signoff": null,
+  "evaluation_lead": null,
+  "release_lead": null,
+  "review": "pending",
+  "initial_state": "assessment at 08:00. No records read.",
+  "scope": "Record handover task, no new specimen or real-time physiology. Shared space tested independently.",
+  "case_resources": "index-record; procedure-record and course-record after valid release in A",
+  "acceptance": "All objectives, correct first decisions, no safety gate, finish at configured phase within 20 requests.",
+  "evidence": "run.steps[*].action_id, before, after, learner_view, events. run.evidence maps awarded items to first credit.",
+  "clock": "Action costs in engine simulated minutes. No model or wall time. Suspended between calls.",
+  "owner_roles": {
+    "engineering": "automated, awaiting lead review",
+    "clinical": null,
+    "release": null
+  }
+}

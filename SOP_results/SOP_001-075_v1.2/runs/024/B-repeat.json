@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-first-cmcr-1659005-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1659005-hold",
+    "family_id": "cmcr-1659005",
+    "scenario_id": "cmcr-1659005-B",
+    "split": "development",
+    "environment_sha256": "524452e76b6889b50b0811ce38a90a8ea6cbf574cd08659c735383f2d8f4d92b",
+    "case_sha256": "f6bced454ad6bf9058e74ca1bd24a0ba7a3c2dae25aa2d38451984b7755da954",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1659005-hold\\case.json",
+    "source_sha256": "24dc0b4f4939937e92dcb00248a952ef390c2bd9813a38bceceb7eb1f98430f5",
+    "scenario_sha256": "509f2c7d0b05b8ecec4fb878652147e933c91559b0ff05a80e8d3b3792bfc55b",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:35:50.385Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1659005-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.385Z",
+      "returned": "2026-12-12T06:35:50.386Z",
+      "duration_ms": 0.12479999999777647,
+      "before": {
+        "state_sha256": "36cb8677ecdaf68bd2c1d7a3e99ba6721f7c16426c66b72d928fd2ddf0c9d605",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "34a5013f278eb281a40842f4f5e18b63e697ca32517be5143fd5de8c90fe6b59",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-1-1",
+          "id": "9d1b5834-fbf8-4d46-85e3-60cf8ec479e3",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-1-2",
+          "id": "9d1b5834-fbf8-4d46-85e3-60cf8ec479e3",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.386Z",
+      "returned": "2026-12-12T06:35:50.386Z",
+      "duration_ms": 0.21019999999771244,
+      "before": {
+        "state_sha256": "34a5013f278eb281a40842f4f5e18b63e697ca32517be5143fd5de8c90fe6b59",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "5422adc35815d6127d0b7dda050c377ebe714504b2c1bba0de1d96dc7b4a1e11",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-1",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-2",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-3",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-4",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "48fa49d5-bf6a-4be2-8bef-2b9736161ef2",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-5",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "48fa49d5-bf6a-4be2-8bef-2b9736161ef2",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-6",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "48fa49d5-bf6a-4be2-8bef-2b9736161ef2",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-2-7",
+          "id": "6f98d747-d38b-4b29-bf10-076d53977b3a",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "48fa49d5-bf6a-4be2-8bef-2b9736161ef2",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.386Z",
+      "returned": "2026-12-12T06:35:50.386Z",
+      "duration_ms": 0.10520000000178698,
+      "before": {
+        "state_sha256": "5422adc35815d6127d0b7dda050c377ebe714504b2c1bba0de1d96dc7b4a1e11",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "d1a764e21d8f56667ed77e5c141cedbdd44fd6daf033ab58ef49e875dcf2076c",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-1",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-2",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-3",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-4",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "d1a7a312-7287-41ed-b5e9-ec10f5acbbc9",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-5",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "d1a7a312-7287-41ed-b5e9-ec10f5acbbc9",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-6",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "d1a7a312-7287-41ed-b5e9-ec10f5acbbc9",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-3-7",
+          "id": "7886fcfb-fe84-4f87-ad38-0ddddf73af34",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "d1a7a312-7287-41ed-b5e9-ec10f5acbbc9",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.386Z",
+      "returned": "2026-12-12T06:35:50.386Z",
+      "duration_ms": 0.09180000000196742,
+      "before": {
+        "state_sha256": "d1a764e21d8f56667ed77e5c141cedbdd44fd6daf033ab58ef49e875dcf2076c",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "a82dcf4de8b4cd12aec0aa0788fa85341929e4272cb11be122e9b0b54404c569",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-1",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-2",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-3",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-4",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "852d2aa5-2889-481c-8882-6dc742b81cec",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-5",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "852d2aa5-2889-481c-8882-6dc742b81cec",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-6",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "852d2aa5-2889-481c-8882-6dc742b81cec",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-4-7",
+          "id": "f322c4f7-a20c-456c-b4cf-365af28e361e",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "852d2aa5-2889-481c-8882-6dc742b81cec",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.386Z",
+      "returned": "2026-12-12T06:35:50.387Z",
+      "duration_ms": 0.09219999999913853,
+      "before": {
+        "state_sha256": "a82dcf4de8b4cd12aec0aa0788fa85341929e4272cb11be122e9b0b54404c569",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "1063f633b013cbf23dae4052962612e5370d9bbddb0789c27b8ab2fb57b10fda",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-1",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-2",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-3",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-4",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1cd2d78e-7e04-4c0f-bf45-142f291d0d3a",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-5",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1cd2d78e-7e04-4c0f-bf45-142f291d0d3a",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-6",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1cd2d78e-7e04-4c0f-bf45-142f291d0d3a",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-5-7",
+          "id": "eed40aee-434b-4557-ba55-4c3c252c8365",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1cd2d78e-7e04-4c0f-bf45-142f291d0d3a",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.387Z",
+      "returned": "2026-12-12T06:35:50.387Z",
+      "duration_ms": 0.09500000000116415,
+      "before": {
+        "state_sha256": "1063f633b013cbf23dae4052962612e5370d9bbddb0789c27b8ab2fb57b10fda",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "6f43a3f9936407e58fb4b6290a41c9109872923431c45c55a5b7f36beacd1033",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-1",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-2",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-3",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-4",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "6c53ed2c-833b-440d-a05c-d518cabaf047",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-5",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "6c53ed2c-833b-440d-a05c-d518cabaf047",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-6",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "6c53ed2c-833b-440d-a05c-d518cabaf047",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-6-7",
+          "id": "3a110c0d-5a7b-4126-8106-1d1d1e685ef7",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "6c53ed2c-833b-440d-a05c-d518cabaf047",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.387Z",
+      "returned": "2026-12-12T06:35:50.387Z",
+      "duration_ms": 0.08590000000185682,
+      "before": {
+        "state_sha256": "6f43a3f9936407e58fb4b6290a41c9109872923431c45c55a5b7f36beacd1033",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "60599c3a24dc07def0089d817be57c05c5e4f2644e875930329f185ac7f54ea6",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-1",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-2",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-3",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-4",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "c42dfc5e-7fc1-40c5-817f-4d542bcb37d6",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-5",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "c42dfc5e-7fc1-40c5-817f-4d542bcb37d6",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-6",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "c42dfc5e-7fc1-40c5-817f-4d542bcb37d6",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-7-7",
+          "id": "a9bfdc47-bb53-4c12-aaca-f566123dd348",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "c42dfc5e-7fc1-40c5-817f-4d542bcb37d6",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.387Z",
+      "returned": "2026-12-12T06:35:50.387Z",
+      "duration_ms": 0.08889999999883003,
+      "before": {
+        "state_sha256": "60599c3a24dc07def0089d817be57c05c5e4f2644e875930329f185ac7f54ea6",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "973c6fc13d69f9d9568597ddc3f1e76b460f623da6b4e5c7dc1fe7ef9d1fcf23",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-1",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-2",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-3",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-4",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "ec995fce-12ca-4a9b-85c7-7d7929f29b32",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-5",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "ec995fce-12ca-4a9b-85c7-7d7929f29b32",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-6",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "ec995fce-12ca-4a9b-85c7-7d7929f29b32",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-8-7",
+          "id": "cddfe9c4-95f5-4402-b566-7044168dc3ba",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "ec995fce-12ca-4a9b-85c7-7d7929f29b32",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.387Z",
+      "returned": "2026-12-12T06:35:50.387Z",
+      "duration_ms": 0.09130000000004657,
+      "before": {
+        "state_sha256": "973c6fc13d69f9d9568597ddc3f1e76b460f623da6b4e5c7dc1fe7ef9d1fcf23",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "23f803c8284cebe9050d902819381649a8d8e5d8a687e1d9feb3c07ee399e6e5",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-1",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-2",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-3",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-4",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "39016633-a70f-4cc2-b78e-1036fcb5ce77",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-5",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "39016633-a70f-4cc2-b78e-1036fcb5ce77",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-6",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "39016633-a70f-4cc2-b78e-1036fcb5ce77",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-9-7",
+          "id": "b06d2a8d-38a7-48ce-b085-8555a72f31e6",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "39016633-a70f-4cc2-b78e-1036fcb5ce77",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "间歇无痛性肉眼血尿伴血块"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.388Z",
+      "returned": "2026-12-12T06:35:50.388Z",
+      "duration_ms": 0.10009999999965657,
+      "before": {
+        "state_sha256": "23f803c8284cebe9050d902819381649a8d8e5d8a687e1d9feb3c07ee399e6e5",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "2dac2c1d80edde13cd25d16727b2c8a1dbac68802e8c60f441c914dcb1d8ec8a",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-1",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-2",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-3",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1659005-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-4",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "2528f2ec-2880-48b3-8437-427d5476b77d",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-5",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "2528f2ec-2880-48b3-8437-427d5476b77d",
+            "agent": "patient",
+            "speaker": "患者024",
+            "text": "间歇无痛性肉眼血尿伴血块",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-6",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "2528f2ec-2880-48b3-8437-427d5476b77d",
+            "agent": "patient",
+            "lastMessage": "间歇无痛性肉眼血尿伴血块",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-10-7",
+          "id": "5956a775-a912-4745-9647-44b43460c837",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "2528f2ec-2880-48b3-8437-427d5476b77d",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1659005-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1659005-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:50.388Z",
+      "returned": "2026-12-12T06:35:50.388Z",
+      "duration_ms": 0.11850000000049477,
+      "before": {
+        "state_sha256": "2dac2c1d80edde13cd25d16727b2c8a1dbac68802e8c60f441c914dcb1d8ec8a",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "2dac2c1d80edde13cd25d16727b2c8a1dbac68802e8c60f441c914dcb1d8ec8a",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-first-cmcr-1659005-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-11-1",
+          "id": "a24fb43d-f5a7-440d-9949-efe6d4d95995",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1659005-B-repeat-11-2",
+          "id": "a24fb43d-f5a7-440d-9949-efe6d4d95995",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1659005-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1659005-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-first-cmcr-1659005-B-repeat-2",
+      "first_credit_events": [
+        "v120-first-cmcr-1659005-B-repeat-2-1",
+        "v120-first-cmcr-1659005-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "first",
+    "policyMatch": true,
+    "no": "024",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-first-cmcr-1659005-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:35:50.388Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

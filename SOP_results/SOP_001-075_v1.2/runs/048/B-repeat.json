@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-first-cmcr-1657592-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1657592-hold",
+    "family_id": "cmcr-1657592",
+    "scenario_id": "cmcr-1657592-B",
+    "split": "development",
+    "environment_sha256": "524452e76b6889b50b0811ce38a90a8ea6cbf574cd08659c735383f2d8f4d92b",
+    "case_sha256": "beeeb52bfcc5f34a387f8e9b50be391e2a1e832e3ed6e49737a5a13e1302095c",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1657592-hold\\case.json",
+    "source_sha256": "93e4552a6caaa5fd0a249adb7ee05884ac934a33f2e918cdeaf8f61e656f2de3",
+    "scenario_sha256": "d6059676f1a7d91c2da3136e89d3d6d034eeb03278a8e8ddb37b8124da953184",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:35:54.101Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657592-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.102Z",
+      "returned": "2026-12-12T06:35:54.102Z",
+      "duration_ms": 0.12340000000040163,
+      "before": {
+        "state_sha256": "a61a140fd9a9c9113406da6670645185013586e4732e8e94506a155a7743e063",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "e5441fb32a4e128c5f21d36686ec30402cb02cafebe3b35fa33a9c7cce577a3e",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-1-1",
+          "id": "217595b8-4ca1-4f09-8071-f5e39242ed4b",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-1-2",
+          "id": "217595b8-4ca1-4f09-8071-f5e39242ed4b",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.102Z",
+      "returned": "2026-12-12T06:35:54.102Z",
+      "duration_ms": 0.22930000000269501,
+      "before": {
+        "state_sha256": "e5441fb32a4e128c5f21d36686ec30402cb02cafebe3b35fa33a9c7cce577a3e",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "92f34bdb5482cf542112dc85475ed0c903d53ccc2ffc5ce096eb23095d74adc4",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-1",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-2",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-3",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-4",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "045ff8ed-398d-447b-a2e6-5ca291e5428a",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-5",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "045ff8ed-398d-447b-a2e6-5ca291e5428a",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-6",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "045ff8ed-398d-447b-a2e6-5ca291e5428a",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-2-7",
+          "id": "6d4f42ba-a60b-41cb-8212-236bbc3acd27",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "045ff8ed-398d-447b-a2e6-5ca291e5428a",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.102Z",
+      "returned": "2026-12-12T06:35:54.103Z",
+      "duration_ms": 0.09490000000005239,
+      "before": {
+        "state_sha256": "92f34bdb5482cf542112dc85475ed0c903d53ccc2ffc5ce096eb23095d74adc4",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "550ed6cc6ed06911811e567c65bad2eff8e665367720cf8e655ebc9f7312c374",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-1",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-2",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-3",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-4",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "3c05f2fb-8bad-4344-9980-dab3bf4147ae",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-5",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "3c05f2fb-8bad-4344-9980-dab3bf4147ae",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-6",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "3c05f2fb-8bad-4344-9980-dab3bf4147ae",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-3-7",
+          "id": "fe5c3227-295f-46a0-bf63-95817489c42e",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "3c05f2fb-8bad-4344-9980-dab3bf4147ae",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.103Z",
+      "returned": "2026-12-12T06:35:54.103Z",
+      "duration_ms": 0.08919999999852735,
+      "before": {
+        "state_sha256": "550ed6cc6ed06911811e567c65bad2eff8e665367720cf8e655ebc9f7312c374",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "3c4423b4a0703715834af522d8072bf2c969eeb0e6e932d14f01b4650eb16533",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-1",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-2",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-3",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-4",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "d812baba-1413-4f55-a290-94af77f2976a",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-5",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "d812baba-1413-4f55-a290-94af77f2976a",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-6",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "d812baba-1413-4f55-a290-94af77f2976a",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-4-7",
+          "id": "737a705c-1381-49bd-9031-1f8478e8efdb",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "d812baba-1413-4f55-a290-94af77f2976a",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.103Z",
+      "returned": "2026-12-12T06:35:54.103Z",
+      "duration_ms": 0.0878999999986263,
+      "before": {
+        "state_sha256": "3c4423b4a0703715834af522d8072bf2c969eeb0e6e932d14f01b4650eb16533",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "190d419f9eb21ddbb1fbfe7feb5bd00b3d1135788bcb68e58a488ea46936a902",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-1",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-2",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-3",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-4",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "d1b52600-cdd8-4954-9b6c-5fe16f25db11",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-5",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "d1b52600-cdd8-4954-9b6c-5fe16f25db11",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-6",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "d1b52600-cdd8-4954-9b6c-5fe16f25db11",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-5-7",
+          "id": "2e9c517e-bf1a-48ab-a68c-85437932a9f5",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "d1b52600-cdd8-4954-9b6c-5fe16f25db11",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.103Z",
+      "returned": "2026-12-12T06:35:54.103Z",
+      "duration_ms": 0.08270000000266009,
+      "before": {
+        "state_sha256": "190d419f9eb21ddbb1fbfe7feb5bd00b3d1135788bcb68e58a488ea46936a902",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "6977331099031d70e4e432c98ccbb539f94c0d68b2909d2c11e2235e373a3de5",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-1",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-2",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-3",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-4",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "0407e170-50bb-4945-8c0f-e9793ebc5038",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-5",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "0407e170-50bb-4945-8c0f-e9793ebc5038",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-6",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "0407e170-50bb-4945-8c0f-e9793ebc5038",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-6-7",
+          "id": "a0e23161-c75d-41e7-849e-3ceb6755c645",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "0407e170-50bb-4945-8c0f-e9793ebc5038",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.103Z",
+      "returned": "2026-12-12T06:35:54.103Z",
+      "duration_ms": 0.082300000001851,
+      "before": {
+        "state_sha256": "6977331099031d70e4e432c98ccbb539f94c0d68b2909d2c11e2235e373a3de5",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "452d11bc60706e8440cb7bffb3763140ad9a74d09b62f3742d31617310482610",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-1",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-2",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-3",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-4",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1a790b1f-70bf-47e2-927b-06b6af376f00",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-5",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1a790b1f-70bf-47e2-927b-06b6af376f00",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-6",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1a790b1f-70bf-47e2-927b-06b6af376f00",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-7-7",
+          "id": "4dfa0b4e-d3e6-4c8a-8a36-5aea50490419",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1a790b1f-70bf-47e2-927b-06b6af376f00",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.104Z",
+      "returned": "2026-12-12T06:35:54.104Z",
+      "duration_ms": 0.08190000000104192,
+      "before": {
+        "state_sha256": "452d11bc60706e8440cb7bffb3763140ad9a74d09b62f3742d31617310482610",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "b51981f251421a7e5cad8581ffcae89756b374a9ecc4a379942aed5ba405b211",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-1",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-2",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-3",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-4",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "28dadf94-5f11-44a9-bd32-1f0563d67156",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-5",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "28dadf94-5f11-44a9-bd32-1f0563d67156",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-6",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "28dadf94-5f11-44a9-bd32-1f0563d67156",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-8-7",
+          "id": "622cd103-464b-4287-9ebb-1e088aba2cf1",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "28dadf94-5f11-44a9-bd32-1f0563d67156",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.104Z",
+      "returned": "2026-12-12T06:35:54.104Z",
+      "duration_ms": 0.07739999999830616,
+      "before": {
+        "state_sha256": "b51981f251421a7e5cad8581ffcae89756b374a9ecc4a379942aed5ba405b211",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "8e7d551dce21a212e685152053dd056cf997008944299df0c261a03adc480689",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-1",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-2",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-3",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-4",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "147b08a1-f3f4-44c9-9034-571534d709a9",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-5",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "147b08a1-f3f4-44c9-9034-571534d709a9",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-6",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "147b08a1-f3f4-44c9-9034-571534d709a9",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-9-7",
+          "id": "e67649e5-eb56-4bfd-b1a8-2cc4bab8fa5f",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "147b08a1-f3f4-44c9-9034-571534d709a9",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "交通事故后意识障碍3小时"
+          }
+        ]
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.104Z",
+      "returned": "2026-12-12T06:35:54.104Z",
+      "duration_ms": 0.08159999999770662,
+      "before": {
+        "state_sha256": "8e7d551dce21a212e685152053dd056cf997008944299df0c261a03adc480689",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "7b72ea60dc7b72a68e12bd62572f67ff0f127731b1a1b42bf71e28bed7178859",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-1",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-2",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-3",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1657592-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-4",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "17fe6841-1ee5-4755-a1df-4ca0639bc03c",
+            "agent": "companion",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-5",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "17fe6841-1ee5-4755-a1df-4ca0639bc03c",
+            "agent": "companion",
+            "speaker": "陪同者（模拟）",
+            "text": "交通事故后意识障碍3小时",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-6",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "17fe6841-1ee5-4755-a1df-4ca0639bc03c",
+            "agent": "companion",
+            "lastMessage": "交通事故后意识障碍3小时",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-10-7",
+          "id": "898ad15a-fca8-4957-8067-ba01a875f31a",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "17fe6841-1ee5-4755-a1df-4ca0639bc03c",
+            "agent": "companion",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-first-cmcr-1657592-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1657592-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:35:54.104Z",
+      "returned": "2026-12-12T06:35:54.104Z",
+      "duration_ms": 0.07409999999799766,
+      "before": {
+        "state_sha256": "7b72ea60dc7b72a68e12bd62572f67ff0f127731b1a1b42bf71e28bed7178859",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "7b72ea60dc7b72a68e12bd62572f67ff0f127731b1a1b42bf71e28bed7178859",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-first-cmcr-1657592-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-11-1",
+          "id": "b1eec34c-40f6-4f0e-8f51-e5485823789d",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-first-cmcr-1657592-B-repeat-11-2",
+          "id": "b1eec34c-40f6-4f0e-8f51-e5485823789d",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1657592-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1657592-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-first-cmcr-1657592-B-repeat-2",
+      "first_credit_events": [
+        "v120-first-cmcr-1657592-B-repeat-2-1",
+        "v120-first-cmcr-1657592-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "first",
+    "policyMatch": true,
+    "no": "048",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-first-cmcr-1657592-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:35:54.104Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

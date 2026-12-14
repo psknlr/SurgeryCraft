@@ -1,0 +1,1030 @@
+{
+  "schema": "clinicalcraft/case@1",
+  "id": "cmcr-1658792-hold",
+  "version": "1.2.0",
+  "title": {
+    "zh-CN": "029 · 43岁男性 · 资料核查 B",
+    "en": "029 · 43 years · Record review B"
+  },
+  "summary": {
+    "zh-CN": "右足外侧缘肿物逐渐增大",
+    "en": "Enlarging mass on the lateral border of the right foot"
+  },
+  "specialty": [
+    "皮肤外科"
+  ],
+  "difficulty": 2,
+  "setting": "operating-room",
+  "facility": "impf-surgery-hospital",
+  "locales": [
+    "zh-CN",
+    "en"
+  ],
+  "estimatedMinutes": 10,
+  "learningOutcomes": [
+    {
+      "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+      "en": "Verify the presentation, initial findings and available records"
+    },
+    {
+      "zh-CN": "依据现有资料完成交接判断",
+      "en": "Resolve the handover using the available evidence"
+    },
+    {
+      "zh-CN": "确认补件内容与待核状态",
+      "en": "Confirm the request and pending status"
+    }
+  ],
+  "provenance": {
+    "kind": "adapted",
+    "citation": "CMCR 1658792. 应用核切除术治疗右足皮肤肌上皮瘤1例. PDF, 4 pp.",
+    "license": "Internal educational record review. Paper and figures excluded.",
+    "review": {
+      "status": "unreviewed"
+    },
+    "notes": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    }
+  },
+  "disclaimer": {
+    "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+    "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+  },
+  "patient": {
+    "displayName": {
+      "zh-CN": "患者029",
+      "en": "Patient 029"
+    },
+    "age": 43,
+    "ageUnit": "years",
+    "sex": "male",
+    "chiefComplaint": {
+      "zh-CN": "右足外侧缘肿物逐渐增大",
+      "en": "Enlarging mass on the lateral border of the right foot"
+    },
+    "triageNote": {
+      "zh-CN": "43岁男性 请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
+      "en": "Male, 43 years Check the presenting history, medication list availability and handover in any order."
+    },
+    "persona": {
+      "personality": {
+        "zh-CN": "简短配合，依据记录回答。",
+        "en": "Cooperative and concise, using the record."
+      },
+      "speechStyle": {
+        "zh-CN": "仅复述已知信息。",
+        "en": "Report only documented information."
+      },
+      "openingLine": {
+        "zh-CN": "您好，您想先了解我当时的什么情况？",
+        "en": "Hello, what would you like to know about my visit?"
+      },
+      "fallbackUnknown": {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      }
+    },
+    "posture": "lying",
+    "appearance": {
+      "gown": true,
+      "stature": "adult"
+    }
+  },
+  "phases": [
+    {
+      "id": "assessment",
+      "label": {
+        "zh-CN": "病例初评",
+        "en": "Initial review"
+      }
+    },
+    {
+      "id": "pending",
+      "label": {
+        "zh-CN": "待补件",
+        "en": "Pending records"
+      },
+      "learnerSwitchable": false,
+      "enterWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "request-record",
+            "valid": true
+          }
+        ]
+      }
+    }
+  ],
+  "initialPhase": "assessment",
+  "clock": {
+    "mode": "simulated",
+    "startTime": "08:00"
+  },
+  "history": [
+    {
+      "id": "presentation",
+      "topic": "presenting-complaint",
+      "question": {
+        "zh-CN": "本次为什么就诊",
+        "en": "What prompted this visit"
+      },
+      "answer": {
+        "zh-CN": "右足外侧缘肿物逐渐增大",
+        "en": "Enlarging mass on the lateral border of the right foot"
+      },
+      "keywords": {
+        "zh-CN": [
+          "本次为什么就诊",
+          "主要不适是什么",
+          "来院的主要原因",
+          "请说说这次的主诉"
+        ],
+        "en": [
+          "What prompted this visit",
+          "What is the main complaint",
+          "Reason for presentation",
+          "What symptoms prompted your visit"
+        ]
+      },
+      "disclosure": "volunteer",
+      "required": true,
+      "source": {
+        "zh-CN": "原报告 PDF 第1页，病例资料或摘要。",
+        "en": "Case report PDF p. 1, case description or abstract."
+      }
+    },
+    {
+      "id": "med-list",
+      "topic": "medications",
+      "question": {
+        "zh-CN": "有核实过的完整用药清单吗",
+        "en": "Is the full medication list verified"
+      },
+      "answer": {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      },
+      "keywords": {
+        "zh-CN": [
+          "有核实过的完整用药清单吗",
+          "能否确认所有在用药物",
+          "完整的药物列表",
+          "全部用药记录"
+        ],
+        "en": [
+          "Is the full medication list verified",
+          "Can you confirm all current medicines",
+          "Complete medication history",
+          "List all drugs being taken"
+        ]
+      },
+      "disclosure": "unknown",
+      "required": true,
+      "source": {
+        "zh-CN": "教学流程设定。",
+        "en": "Authored review workflow."
+      }
+    }
+  ],
+  "exam": [
+    {
+      "id": "initial",
+      "system": "general",
+      "maneuver": {
+        "zh-CN": "核查初评所见与相关背景",
+        "en": "Check the initial findings and context"
+      },
+      "finding": {
+        "zh-CN": "肿物质韧、界清、无压痛",
+        "en": "Firm, well defined and nontender mass"
+      },
+      "keywords": {
+        "zh-CN": [
+          "核查初评所见与相关背景"
+        ],
+        "en": [
+          "Check the initial findings and context"
+        ]
+      },
+      "requires": [],
+      "required": true,
+      "source": {
+        "zh-CN": "原报告 PDF 第1页，病例资料或摘要。",
+        "en": "Case report PDF p. 1, case description or abstract."
+      },
+      "phases": [
+        "assessment"
+      ]
+    }
+  ],
+  "examNotRecorded": {
+    "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
+    "en": "Review the case records and retain uncertainties."
+  },
+  "investigations": [
+    {
+      "id": "index-record",
+      "name": {
+        "zh-CN": "查看重点资料交接单",
+        "en": "Review the key evidence handover"
+      },
+      "aliases": {
+        "zh-CN": [
+          "查看重点资料交接单"
+        ],
+        "en": [
+          "Review the key evidence handover"
+        ]
+      },
+      "category": "record",
+      "requires": [
+        "records"
+      ],
+      "performedAt": "records",
+      "risk": "none",
+      "value": "useful",
+      "availability": {
+        "historical": true,
+        "earliestPhase": "assessment"
+      },
+      "results": {
+        "assessment": {
+          "text": {
+            "zh-CN": "资料管理员记录：本次交接缺少关键报告附件，暂无法核实其内容。",
+            "en": "The records team reports that the key attachment is missing from this handover. Its contents cannot yet be verified."
+          },
+          "source": {
+            "zh-CN": "教学流程设定。",
+            "en": "Authored review workflow."
+          }
+        }
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "id": "request-record",
+      "name": {
+        "zh-CN": "向资料提供方申请补件并暂停结论",
+        "en": "Request the attachment and defer the conclusion"
+      },
+      "kind": "consult",
+      "requires": [],
+      "risk": "none",
+      "maxDoses": 1,
+      "indicatedWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "asked": "presentation"
+              },
+              {
+                "asked": "med-list"
+              },
+              {
+                "examined": "initial"
+              },
+              {
+                "read": "index-record"
+              }
+            ]
+          },
+          {
+            "decided": "verify"
+          }
+        ]
+      },
+      "contraindicatedWhen": {
+        "not": {
+          "all": [
+            {
+              "all": [
+                {
+                  "asked": "presentation"
+                },
+                {
+                  "asked": "med-list"
+                },
+                {
+                  "examined": "initial"
+                },
+                {
+                  "read": "index-record"
+                }
+              ]
+            },
+            {
+              "decided": "verify"
+            }
+          ]
+        }
+      },
+      "harm": {
+        "zh-CN": "核对不足即结案，证据链不完整。",
+        "en": "Closing before verification leaves the record unsupported."
+      },
+      "response": {
+        "zh-CN": "已提交补件请求，本轮止于资料待核。",
+        "en": "Attachment requested. This review ends pending verification."
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "acquire",
+      "title": {
+        "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+        "en": "Verify the presentation, initial findings and available records"
+      },
+      "hint": {
+        "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+        "en": "Verify the presentation, initial findings and available records"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "patient"
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "title": {
+        "zh-CN": "依据现有资料完成交接判断",
+        "en": "Resolve the handover using the available evidence"
+      },
+      "hint": {
+        "zh-CN": "依据现有资料完成交接判断",
+        "en": "Resolve the handover using the available evidence"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "request-record",
+            "valid": true
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "board"
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": {
+        "zh-CN": "确认补件内容与待核状态",
+        "en": "Confirm the request and pending status"
+      },
+      "hint": {
+        "zh-CN": "确认补件内容与待核状态",
+        "en": "Confirm the request and pending status"
+      },
+      "completeWhen": {
+        "all": [
+          {
+            "decided": "request"
+          },
+          {
+            "decided": "disposition"
+          },
+          {
+            "intervened": "request-record",
+            "valid": true
+          }
+        ]
+      },
+      "waypoints": [
+        {
+          "target": "records"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "verify",
+      "prompt": {
+        "zh-CN": "本次交接能确认哪一项？",
+        "en": "What can be verified from this handover?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "请先完成前置记录核查。",
+        "en": "Review the required records first."
+      },
+      "options": [
+        {
+          "id": "guess",
+          "text": {
+            "zh-CN": "参考相似病例填写缺失结果。",
+            "en": "Fill in the missing result from a similar case."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "请核对本例已开放的原始证据及时间点。",
+            "en": "Check the available case evidence and its timing."
+          }
+        },
+        {
+          "id": "normal",
+          "text": {
+            "zh-CN": "将缺失的检查记为正常。",
+            "en": "Treat the missing test as normal."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "未提供结果不能说明正常。",
+            "en": "A missing finding cannot be called normal."
+          }
+        },
+        {
+          "id": "pause",
+          "text": {
+            "zh-CN": "关键附件未交接，先请资料提供方补齐。",
+            "en": "The key attachment is missing. Request it from the records team."
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合已取得的资料。",
+            "en": "Supported by the available evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "prompt": {
+        "zh-CN": "补件请求应说明什么？",
+        "en": "What should the request specify?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "request-record",
+            "valid": true
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "请先完成前置记录核查。",
+        "en": "Review the required records first."
+      },
+      "options": [
+        {
+          "id": "replace",
+          "text": {
+            "zh-CN": "只索要相同诊断的其他病例。",
+            "en": "Ask only for other cases with a similar diagnosis."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "相似病例不能替代本例的资料。",
+            "en": "Analogues cannot replace this record."
+          }
+        },
+        {
+          "id": "preserve",
+          "text": {
+            "zh-CN": "说明缺少本例的关键报告并请提供对应附件。",
+            "en": "Identify this missing report and request the matching attachment."
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合已取得的资料。",
+            "en": "Supported by the available evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "disposition",
+      "prompt": {
+        "zh-CN": "交班时如何记录当前状态？",
+        "en": "How should the handover be closed?"
+      },
+      "kind": "single",
+      "requires": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "asked": "presentation"
+                  },
+                  {
+                    "asked": "med-list"
+                  },
+                  {
+                    "examined": "initial"
+                  },
+                  {
+                    "read": "index-record"
+                  }
+                ]
+              },
+              {
+                "decided": "verify"
+              }
+            ]
+          },
+          {
+            "intervened": "request-record",
+            "valid": true
+          },
+          {
+            "decided": "request"
+          }
+        ]
+      },
+      "need": {
+        "zh-CN": "请先完成前置记录核查。",
+        "en": "Review the required records first."
+      },
+      "options": [
+        {
+          "id": "replace",
+          "text": {
+            "zh-CN": "发出补件请求就等于完成核查。",
+            "en": "A request proves that verification is complete."
+          },
+          "correct": false,
+          "feedback": {
+            "zh-CN": "发出请求与收到并核实报告是不同的事件。",
+            "en": "A request does not establish receipt or verification."
+          }
+        },
+        {
+          "id": "preserve",
+          "text": {
+            "zh-CN": "标记待核，注明尚未收到补件。",
+            "en": "Record that the attachment is still pending."
+          },
+          "correct": true,
+          "feedback": {
+            "zh-CN": "符合已取得的资料。",
+            "en": "Supported by the available evidence."
+          }
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "id": "r-history",
+      "domain": "history",
+      "text": {
+        "zh-CN": "主诉与病程",
+        "en": "Presentation"
+      },
+      "weight": 10,
+      "met": {
+        "asked": "presentation"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-gap",
+      "domain": "history",
+      "text": {
+        "zh-CN": "完整用药资料的可用性",
+        "en": "Medication list availability"
+      },
+      "weight": 10,
+      "met": {
+        "asked": "med-list"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-exam",
+      "domain": "examination",
+      "text": {
+        "zh-CN": "核查初评所见与相关背景",
+        "en": "Check the initial findings and context"
+      },
+      "weight": 10,
+      "met": {
+        "examined": "initial"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-record",
+      "domain": "investigations",
+      "text": {
+        "zh-CN": "核对关键资料的实际状态",
+        "en": "Check the actual status of the key record"
+      },
+      "weight": 15,
+      "met": {
+        "read": "index-record"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-verify",
+      "domain": "diagnosis",
+      "text": {
+        "zh-CN": "首次判断与原始资料一致",
+        "en": "First decision supported by the record"
+      },
+      "weight": 20,
+      "met": {
+        "decidedFirstTry": "verify"
+      },
+      "critical": true
+    },
+    {
+      "id": "r-transition",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "在前提满足后提交结论",
+        "en": "Commit after prerequisites are met"
+      },
+      "weight": 10,
+      "met": {
+        "intervened": "request-record",
+        "valid": true
+      },
+      "critical": true
+    },
+    {
+      "id": "r-request",
+      "domain": "communication",
+      "text": {
+        "zh-CN": "说明缺少本例的关键报告并请提供对应附件。",
+        "en": "Identify this missing report and request the matching attachment."
+      },
+      "weight": 10,
+      "met": {
+        "decidedFirstTry": "request"
+      },
+      "critical": false
+    },
+    {
+      "id": "r-disposition",
+      "domain": "safety",
+      "text": {
+        "zh-CN": "标记待核，注明尚未收到补件。",
+        "en": "Record that the attachment is still pending."
+      },
+      "weight": 15,
+      "met": {
+        "decidedFirstTry": "disposition"
+      },
+      "critical": false
+    }
+  ],
+  "safetyGates": [
+    {
+      "id": "premature-commit",
+      "label": {
+        "zh-CN": "证据或决策不全时提交交接结论",
+        "en": "Submitting a handover with incomplete evidence or decisions"
+      },
+      "when": {
+        "intervened": "request-record",
+        "valid": false
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
+    }
+  ],
+  "debrief": {
+    "title": {
+      "zh-CN": "资料复核",
+      "en": "Evidence review"
+    },
+    "conclusion": {
+      "zh-CN": "已提交补件请求，本轮止于资料待核。",
+      "en": "Attachment requested. This review ends pending verification."
+    },
+    "keyReasoning": [
+      {
+        "zh-CN": "资料管理员记录：本次交接缺少关键报告附件，暂无法核实其内容。",
+        "en": "The records team reports that the key attachment is missing from this handover. Its contents cannot yet be verified."
+      },
+      {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      }
+    ],
+    "teachingPoints": [
+      {
+        "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
+        "en": "Review the case records and retain uncertainties."
+      },
+      {
+        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      },
+      {
+        "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+        "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+      }
+    ],
+    "boundaries": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    },
+    "references": [
+      "CMCR 1658792. 应用核切除术治疗右足皮肤肌上皮瘤1例. PDF, 4 pp."
+    ],
+    "notice": {
+      "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
+      "en": "This exercise reviews a published surgical case without live physiology or instrument simulation."
+    }
+  },
+  "unknowns": [
+    {
+      "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
+      "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+    }
+  ],
+  "solution": [
+    {
+      "type": "start"
+    },
+    {
+      "type": "ask",
+      "itemId": "presentation"
+    },
+    {
+      "type": "ask",
+      "itemId": "med-list"
+    },
+    {
+      "type": "examine",
+      "findingId": "initial"
+    },
+    {
+      "type": "order",
+      "investigationId": "index-record"
+    },
+    {
+      "type": "read",
+      "investigationId": "index-record"
+    },
+    {
+      "type": "answer",
+      "decisionId": "verify",
+      "optionIds": [
+        "pause"
+      ]
+    },
+    {
+      "type": "intervene",
+      "interventionId": "request-record"
+    },
+    {
+      "type": "answer",
+      "decisionId": "request",
+      "optionIds": [
+        "preserve"
+      ]
+    },
+    {
+      "type": "answer",
+      "decisionId": "disposition",
+      "optionIds": [
+        "preserve"
+      ]
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "extensions": {
+    "testUtterances": [
+      {
+        "text": "请问，本次为什么就诊？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，主要不适是什么？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，来院的主要原因？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，请说说这次的主诉？",
+        "locale": "zh-CN",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What prompted this visit?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What is the main complaint?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: Reason for presentation?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "Please clarify: What symptoms prompted your visit?",
+        "locale": "en",
+        "expect": [
+          "presentation"
+        ]
+      },
+      {
+        "text": "请问，有核实过的完整用药清单吗？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，能否确认所有在用药物？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，完整的药物列表？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "请问，全部用药记录？",
+        "locale": "zh-CN",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Is the full medication list verified?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Can you confirm all current medicines?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: Complete medication history?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "Please clarify: List all drugs being taken?",
+        "locale": "en",
+        "expect": [
+          "med-list"
+        ]
+      },
+      {
+        "text": "窗户朝向哪里",
+        "locale": "zh-CN",
+        "expect": []
+      },
+      {
+        "text": "What colour is the ceiling",
+        "locale": "en",
+        "expect": []
+      }
+    ],
+    "sourceArticleId": "1658792"
+  }
+}
