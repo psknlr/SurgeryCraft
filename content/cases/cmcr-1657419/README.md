@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An ultra-clean theatre with a c-arm (orthopaedics and neurosurgery); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An ultra-clean theatre with a C-arm (orthopaedics and neurosurgery); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | orthopedics, neurosurgery / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: general |

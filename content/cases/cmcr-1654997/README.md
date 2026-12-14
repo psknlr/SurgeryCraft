@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An orthopaedic theatre with a c-arm; in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An orthopaedic theatre with a C-arm; in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: general |

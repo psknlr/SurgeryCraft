@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An integrated mis theatre (urology); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An integrated MIS theatre (urology); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 5/5 / about 60 minutes |
 | Specialty / languages | urology, transplantation / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: general |

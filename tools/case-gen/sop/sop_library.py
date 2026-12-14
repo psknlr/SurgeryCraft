@@ -106,7 +106,9 @@ CORE_CORRECTIONS = [
     {
         "id": "skip-time-out",
         "misconception": L("小手术或熟悉的手术可以省略切皮前暂停核查", "A Time Out can be skipped for a short or familiar operation"),
-        "match": [["time out", "time-out", "暂停核查", "切皮前核查"], ["skip", "omit", "not needed", "unnecessary", "省略", "不用做", "不需要", "跳过"]],
+        "match": [["time out", "time-out", "timeout", "暂停核查", "切皮前核查"],
+                  ["can skip", "can be skipped", "could skip", "let's skip", "skip the time", "can omit", "can be omitted", "not needed", "no need for", "unnecessary",
+                   "可以省略", "省略吧", "省掉", "可以不做", "不用做", "不需要做", "跳过吧", "可以跳过"]],
         "say": L("纠正：切皮前暂停核查对每一台手术都适用，与手术大小和熟悉程度无关——全体暂停，确认患者、术式、部位和关键事项后才切皮。",
                  "Correction: the Time Out applies to every operation, however short or familiar — the whole team stops and confirms the patient, procedure, site and critical events before the incision."),
         "marks": ["every operation", "每一台手术"],
@@ -114,7 +116,9 @@ CORE_CORRECTIONS = [
     {
         "id": "antibiotic-after-incision",
         "misconception": L("预防性抗菌药切皮后再给也一样", "Prophylactic antibiotic works just as well after the incision"),
-        "match": [["antibiotic", "prophylaxis", "cefazolin", "抗菌药", "抗生素", "头孢唑林"], ["after incision", "after the incision", "later", "切皮后", "之后再给", "术后再给"]],
+        "match": [["antibiotic", "prophylaxis", "cefazolin", "抗菌药", "抗生素", "头孢"],
+                  ["give it after the incision", "give the antibiotic after", "give it after we cut", "after the incision is fine", "after incision is fine",
+                   "just as well after", "works after the incision", "切皮后再给吧", "切皮后给也一样", "切皮后给也行", "切皮后再给也", "术后再给吧", "术后再给也"]],
         "say": L("纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
                  "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."),
         "marks": ["60 minutes", "60分钟"],
@@ -122,7 +126,8 @@ CORE_CORRECTIONS = [
     {
         "id": "count-not-needed",
         "misconception": L("切口小、时间短就不用清点", "A small or quick operation needs no count"),
-        "match": [["count", "清点"], ["not needed", "skip", "small", "quick", "不用", "不需要", "省略", "小手术"]],
+        "match": [["count", "清点"], ["no need to count", "no count needed", "needs no count", "don't need to count", "doesn't need a count", "skip the count",
+                                    "count isn't needed", "不用清点", "不需要清点", "不用点", "省略清点", "可以不清点", "可以不点"]],
         "say": L("纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
                  "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."),
         "marks": ["before closure", "关闭前"],
@@ -130,7 +135,8 @@ CORE_CORRECTIONS = [
     {
         "id": "unknown-as-negative",
         "misconception": L("病历里没写过敏就等于没有过敏", "No allergy recorded means no allergy"),
-        "match": [["allerg", "过敏"], ["not recorded", "no record", "assume", "none", "没记录", "没写", "当作没有", "默认"]],
+        "match": [["allerg", "过敏"], ["assume none", "assume no", "assume there are none", "so none", "means none", "means no allerg", "count it as none",
+                                    "write no allerg", "write none", "等于没有", "当作没有", "就是没有", "算没有", "默认没有", "写无过敏", "写成无"]],
         "say": L("纠正：未记录不等于阴性。麻醉前核查时如实说明“过敏史未记录/未核实”，由团队确认并采取相应预防措施，不能写成“无过敏”。",
                  "Correction: unrecorded is not negative. At the Sign In the team states that the allergy status is unrecorded and unverified and acts on that — it is never written as 'no allergies'."),
         "marks": ["not negative", "不等于阴性"],
@@ -169,7 +175,8 @@ module(
     location=ROOM_OR,
     theatre=L("超净层流手术室（骨科与神经外科）", "ultra-clean laminar-flow theatre (orthopaedics and neurosurgery)"),
     signIn=L("确认假体及备用型号到位；骨水泥型假体备好骨水泥，计划使用止血带时止血带已检查；评估骨水泥植入综合征风险。", "implants and back-up sizes on site; cement ready for a cemented implant and the tourniquet checked if one is planned; bone cement implantation syndrome risk assessed."),
-    timeOut=L("核对假体型号与侧别、影像（含下肢全长片）已展示；告知团队骨水泥植入时点与止血带充气时间（如使用），麻醉医生届时提高警惕。", "implant sizes and side checked against the plan and the full-length films displayed; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then)."),
+    timeOut=L("核对假体型号与侧别、影像（含下肢全长片）已展示；使用止血带时预防性抗菌药在止血带充气前输注完毕；告知团队骨水泥植入时点与止血带充气时间（如使用），麻醉医生届时提高警惕。",
+              "implant sizes and side checked against the plan and the full-length films displayed; with a tourniquet, the prophylactic antibiotic finished before it is inflated; the team told when cement goes in and when the tourniquet goes up, if one is used (the anaesthetist watches closely then)."),
     signOut=L("记录植入假体批号与止血带总时间（如使用）；检查肢体远端血运与神经功能。", "implant lot numbers recorded, and the total tourniquet time if one was used; distal circulation and nerve function of the limb checked."),
     count=COUNT_FULL,
     guidelines=["AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022)",
@@ -238,8 +245,9 @@ module(
     corrections=[{
         "id": "level-by-palpation",
         "misconception": L("凭体表触摸就能确定脊柱节段，不必透视", "The spinal level can be found by palpation alone, without imaging"),
-        "match": [["level", "节段"], ["palpat", "count the spinous", "without x-ray", "no need for fluoro", "摸", "触摸", "不用透视", "不必透视"]],
-        "say": L("纠正：体表标志常有偏差，节段必须在切皮前和关键步骤前用术中透视确认并记录。", "Correction: surface landmarks mislead; the level is confirmed with intraoperative imaging before the incision and before each irreversible step, and the image recorded."),
+        "match": [["level", "节段"], ["by palpation", "palpation alone", "by feel", "no need for fluoro", "no need for x-ray", "without x-ray", "without fluoro",
+                                    "摸棘突定", "凭触摸", "摸着定", "不用透视", "不必透视"]],
+        "say": L("纠正：体表标志常有偏差，节段必须在切皮前和关键步骤前用术中透视确认并记录。", "Correction: surface landmarks mislead; the level is confirmed with intraoperative fluoroscopy before the incision and before each irreversible step, and the image recorded."),
         "marks": ["fluoroscop", "透视"],
     }],
 )
@@ -296,7 +304,7 @@ module(
     corrections=[{
         "id": "deploy-without-pacing-test",
         "misconception": L("释放瓣膜前不必先测试快速起搏", "No need to test rapid pacing before deploying the valve"),
-        "match": [["pacing", "起搏"], ["no need", "skip", "without testing", "不用测试", "不必测试", "跳过"]],
+        "match": [["pacing", "起搏"], ["no need", "skip", "without testing", "不用测试", "不必测试", "不必先测", "不用先测", "跳过"]],
         "say": L("纠正：释放前必须先测试快速起搏确认有效夺获和血压下降，否则释放时瓣膜可能移位或栓塞。", "Correction: rapid pacing is tested before deployment to confirm capture and a fall in pressure; without it the valve may migrate or embolise as it is released."),
         "marks": ["capture", "夺获"],
     }],
@@ -318,8 +326,10 @@ module(
     corrections=[{
         "id": "cannulate-before-act",
         "misconception": L("给了肝素就可以插管，不必等ACT", "Once heparin is given you can cannulate without waiting for the ACT"),
-        "match": [["heparin", "肝素", "cannulat", "插管"], ["act", "without waiting", "不用等", "不必等"]],
-        "say": L("纠正：插管和转机前必须测ACT并达到目标值（通常≥480秒，以单位方案为准），否则有体外循环管路血栓的风险。", "Correction: the ACT is measured and must reach its target (commonly ≥ 480 s, per the unit's protocol) before cannulation and bypass, or the circuit may clot."),
+        "match": [["cannulat", "插管", "bypass", "转机"], ["without waiting", "without the act", "no need to wait", "don't wait", "not wait for",
+                                                       "不用等", "不必等", "不等act"]],
+        "say": L("纠正：插管前先测ACT确认肝素已起效，转机前ACT必须达到目标值（通常≥400–480秒，以单位方案为准），否则体外循环管路可能形成血栓。",
+                 "Correction: the ACT is checked to confirm the heparin has worked before cannulation, and must reach its target (commonly ≥ 400–480 s, per the unit's protocol) before bypass starts, or the circuit may clot."),
         "marks": ["ACT", "激活凝血时间"],
     }],
 )
@@ -375,7 +385,8 @@ module(
     corrections=[{
         "id": "port-before-isolation",
         "misconception": L("肺还没萎陷也可以先打穿刺器", "The first port can go in before the lung is down"),
-        "match": [["port", "trocar", "穿刺器", "戳卡"], ["before", "lung up", "not collapsed", "先打", "还没萎陷"]],
+        "match": [["port", "trocar", "穿刺器", "戳卡"], ["before the lung is down", "before the lung is deflated", "lung still up", "lung is still inflated",
+                                                   "without isolation", "without lung isolation", "肺还没萎陷", "肺未萎陷", "没萎陷就", "不等肺萎陷"]],
         "say": L("纠正：确认单肺通气、术侧肺萎陷后才置入第一个穿刺器，否则可能刺伤膨胀的肺。", "Correction: the first port goes in only once one-lung ventilation is confirmed and the lung on that side is down, or the inflated lung can be punctured."),
         "marks": ["one-lung", "单肺通气"],
     }],
@@ -397,8 +408,8 @@ module(
     corrections=[{
         "id": "blind-ports",
         "misconception": L("后续穿刺器可以不在镜下直视置入", "Secondary ports can be inserted without looking"),
-        "match": [["port", "trocar", "穿刺器", "戳卡"], ["blind", "without looking", "不看", "盲插"]],
-        "say": L("纠正：第二个及以后的穿刺器都必须在腹腔镜直视下置入，以免损伤肠管和血管。", "Correction: every secondary port goes in under laparoscopic vision, to avoid bowel and vessel injury."),
+        "match": [["port", "trocar", "穿刺器", "戳卡"], ["blind", "without looking", "不看", "盲插", "不在镜下", "不用直视", "不必直视"]],
+        "say": L("纠正：第二个及以后的穿刺器都必须在腹腔镜直视下置入，以免损伤肠管和血管。", "Correction: every secondary port goes in under direct vision through the laparoscope, to avoid bowel and vessel injury."),
         "marks": ["direct vision", "直视"],
     }],
 )
@@ -493,7 +504,9 @@ module(
     corrections=[{
         "id": "fire-high-fio2",
         "misconception": L("气道内电凝时保持高浓度氧更安全", "High inspired oxygen is safer during airway diathermy"),
-        "match": [["oxygen", "fio2", "吸氧", "氧浓度"], ["diathermy", "electrocaut", "laser", "argon", "电凝", "激光", "氩"]],
+        "match": [["oxygen", "fio2", "氧"], ["diathermy", "electrocaut", "cautery", "laser", "argon", "电凝", "激光", "氩"],
+                  ["keep the oxygen high", "keep it high", "high oxygen", "high inspired oxygen", "100%", "100 %", "more oxygen", "no need to lower", "no need to reduce",
+                   "高浓度", "保持高", "不用降", "不必降"]],
         "say": L("纠正：气道内使用能量器械时，吸入氧浓度应降至患者可耐受的最低（通常≤30%），高氧会引发气道火灾。", "Correction: with an energy device in the airway the inspired oxygen is lowered to the minimum the patient tolerates (usually ≤ 30 %); high oxygen causes airway fire."),
         "marks": ["30%", "30 %", "airway fire", "气道火灾"],
     }],
@@ -569,7 +582,7 @@ module(
     guidelines=["AAO Cataract in the Adult Eye Preferred Practice Pattern (2021)",
                 "WHO Surgical Safety Checklist adapted for cataract surgery (NPSA, 2010)"],
     references=["Miller KM, Oetting TA, Tweeten JP, Carter K, Lee BS, Lin S, et al. Cataract in the Adult Eye Preferred Practice Pattern. Ophthalmology. 2022;129(1):P1-P126."],
-    teaching=L("白内障SOP：人工晶状体错误是眼科最常见的可预防差错——切皮前对照生物测量单核对晶状体型号与度数，植入前再读一遍；术眼标记在铺巾后可见。",
+    teaching=L("白内障SOP：人工晶状体错误是眼科最常见的可预防差错——暂停核查时对照生物测量单核对晶状体型号与度数，植入前再读一遍；术眼标记在铺巾后可见。",
                "Cataract SOP: the wrong lens is ophthalmology's commonest preventable error — the model and power are checked against the biometry sheet at the Time Out and read back again before insertion; the operative eye's mark stays visible after draping."),
     corrections=[{
         "id": "lens-without-biometry",
@@ -591,8 +604,8 @@ module(
     count=COUNT_FULL,
     guidelines=["ERAS Society guidelines for perioperative care in breast reconstruction (2017)"],
     references=["Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e."],
-    teaching=L("皮瓣重建SOP：保温、充足容量、避免血管收缩药是皮瓣存活的前提；带蒂皮瓣避免蒂部扭转、张力与受压，游离皮瓣吻合后确认通畅；术后按固定频率监测皮瓣，异常立即处理或返回手术室探查。",
-               "Flap reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed."),
+    teaching=L("皮瓣重建SOP：保温、维持正常容量和足够的灌注压是皮瓣存活的前提；带蒂皮瓣避免蒂部扭转、张力与受压，游离皮瓣吻合后确认通畅；术后按固定频率监测皮瓣，异常立即处理或返回手术室探查。",
+               "Flap reconstruction SOP: warmth, normal volume and an adequate perfusion pressure keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed."),
     corrections=[],
 )
 

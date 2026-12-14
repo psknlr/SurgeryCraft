@@ -87,7 +87,7 @@ def render(b, case, sop):
     w("")
     w("| Case card | Value |")
     w("|---|---|")
-    w(f"| Setting / facility | {cell(en(mod['theatre']).capitalize())}; in the world: {cell(place)}; recovery in the PACU |")
+    w(f"| Setting / facility | {cell(en(mod['theatre'])[:1].upper() + en(mod['theatre'])[1:])}; in the world: {cell(place)}; recovery in the PACU |")
     w(f"| Difficulty / duration | {case['difficulty']}/5 / about {case['estimatedMinutes']} minutes |")
     w(f"| Specialty / languages | {', '.join(case['specialty'])} / zh-CN + en |")
     w(f"| SOP module | `{b['module']}` — {cell(en(mod['name']))} ({cell(zh(mod['name']))}); anaesthesia: {case['extensions']['sop']['anaesthesia']} |")

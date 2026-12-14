@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | An integrated mis theatre (laparoscopy tower, insufflator); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | An integrated MIS theatre (laparoscopy tower, insufflator); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | hepatobiliary-surgery, general-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |

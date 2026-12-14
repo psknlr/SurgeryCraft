@@ -93,7 +93,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** donor and recipient sites, sides, flap design and its blood supply (a pedicled flap's pedicle and arc of rotation, a free flap's recipient vessels and anastomotic plan), expander or implant if any confirmed.
 - **Sign Out:** flap colour, temperature and capillary refill (and the Doppler signal of a free flap), the pedicle free of pressure, monitoring frequency and escalation; donor site, specimens, counts.
 - **Counted items:** needles, sharps, swabs, instruments, the removed expander and its port, and the cotton balls of the ear bolster
-- **Teaching point:** Flap reconstruction SOP: warmth, adequate volume and avoiding vasoconstrictors keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed.
+- **Teaching point:** Flap reconstruction SOP: warmth, normal volume and an adequate perfusion pressure keep a flap alive; a pedicled flap's pedicle is kept free of twist, tension and pressure, a free flap's anastomosis checked for patency; the flap is checked at fixed intervals afterwards and any change is acted on at once, with a return to theatre where needed.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 

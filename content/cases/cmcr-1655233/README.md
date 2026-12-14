@@ -4,7 +4,7 @@
 
 | Case card | Value |
 |---|---|
-| Setting / facility | The hybrid theatre (angiography c-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
+| Setting / facility | The hybrid theatre (angiography C-arm); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## References
 
-1. 刘元庆, 柴育亮, 刘强. 布-加综合征合并病态窦房结综合征行无导线起搏器植入1例报告. 南昌大学学报(医学版). 2024;64(2):105-106. doi:10.13764/j.cnki.ncdm.2024.02.018
+1. 刘元庆, 柴育亮, 刘强. 布-加综合征合并病态窦房结综合征行无导线起搏器植入1例报告. 南昌大学学报（医学版）. 2024;64(2):105-106. doi:10.13764/j.cnki.ncdm.2024.02.018
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
