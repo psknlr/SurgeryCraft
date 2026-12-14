@@ -34,7 +34,7 @@ These are authoring objectives, not validated competency measures.
 - `hpi` — Five years now — any exertion and my chest goes tight and I can't get my breath. Five years ago they found it was dilated cardiomyopathy and said my heart function was grade three. I've taken my tablets all along, but it keeps coming back — the heart failure has flared up several times.
 - `collapse` — I just suddenly went out cold — I don't remember anything after that. My family say it took one shock to bring me round. Whether my heart was racing beforehand, I can't remember.
 - `home-readings` — My pulse is usually 55 to 60 and my blood pressure 90 to 100 over 50 to 60. The doctors say it's too low to put the tablets up any further.
-- `pmh` — Dilated cardiomyopathy diagnosed five years ago, heart function grade three. No other illness that the doctors have told me of.
+- `pmh` — Dilated cardiomyopathy, diagnosed five years ago — heart function grade three.
 - `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
 - `medications` — I used to take furosemide 20 mg, spironolactone 20 mg, metoprolol succinate 47.5 mg and losartan 50 mg, each once a day. From January 2022 the losartan was stopped and changed to sacubitril–valsartan 50 mg twice a day, and dapagliflozin 10 mg once a day was added. Because my blood pressure is low the doses have never been put up.
 - `allergies` — Whether I'm allergic to any medicine — I honestly couldn't say. *(unrecorded: the patient cannot say)*
