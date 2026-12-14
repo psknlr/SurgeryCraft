@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>病历交接练习</title>
+<style>body{background:#eef4f5;color:#163b46;font:16px/1.7 system-ui;margin:0 auto;padding:6vh 5vw;max-width:740px}section{padding:24px;margin-top:20px;background:white;border-radius:12px}b{color:#077069}button{font:inherit;display:block;margin:12px 0;padding:10px 18px;width:100%;border-radius:8px;background:#086d66;color:white;border:0;text-align:left;cursor:pointer}li{padding:6px}small{color:#506a71}h1{margin:4px 0}button:disabled{opacity:.55}</style>
+<b>教学练习　/　历史记录</b><h1>病历交接核查</h1><small>请根据已取得的资料判断。保留未知信息，勿推测缺失的结果。可自由选择取证次序。限 20 步，使用模拟时钟。练习过程由教师端记录，仅用于教学复盘。</small>
+<section><b id="info"></b><ol id="notes"></ol><h3 id="q"></h3><div id="buttons"></div></section>
+<script>
+const token=location.hash.slice(1),el=x=>document.getElementById(x);
+async function turn(data={}){
+ document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ const resp=await fetch('/turn',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify(data)});
+ if(!resp.ok)throw Error();
+ const s=await resp.json();el('info').textContent=s.person+'　·　模拟时间 '+s.minutes+' 分钟　·　第 '+s.revision+' / 20 步';
+ el('notes').replaceChildren(...s.observations.map(x=>{let v=document.createElement('li');v.textContent=x;return v}));
+ el('q').textContent=s.prompt||'请选择下一步';
+ el('buttons').replaceChildren(...s.buttons.map(a=>{let v=document.createElement('button');v.textContent=a.label;v.onclick=()=>turn({revision:s.revision,key:a.key});return v}))
+ }catch{el('q').textContent='本次请求未确认，请刷新页面重新同步，或联系教师。'}
+}
+turn()
+</script></html>

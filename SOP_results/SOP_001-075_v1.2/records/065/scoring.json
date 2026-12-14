@@ -1,0 +1,730 @@
+{
+  "A": {
+    "version": "1.2.0",
+    "objectives": [
+      {
+        "id": "acquire",
+        "title": {
+          "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+          "en": "Verify the presentation, initial findings and available records"
+        },
+        "hint": {
+          "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+          "en": "Verify the presentation, initial findings and available records"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "asked": "presentation"
+            },
+            {
+              "asked": "med-list"
+            },
+            {
+              "examined": "initial"
+            },
+            {
+              "read": "index-record"
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "patient"
+          }
+        ]
+      },
+      {
+        "id": "resolve",
+        "title": {
+          "zh-CN": "依据现有资料完成交接判断",
+          "en": "Resolve the handover using the available evidence"
+        },
+        "hint": {
+          "zh-CN": "依据现有资料完成交接判断",
+          "en": "Resolve the handover using the available evidence"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "asked": "presentation"
+                    },
+                    {
+                      "asked": "med-list"
+                    },
+                    {
+                      "examined": "initial"
+                    },
+                    {
+                      "read": "index-record"
+                    }
+                  ]
+                },
+                {
+                  "decided": "verify"
+                }
+              ]
+            },
+            {
+              "intervened": "open-review",
+              "valid": true
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "board"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": {
+          "zh-CN": "区分原文经过及可推断的范围",
+          "en": "Review the reported course and the limits of inference"
+        },
+        "hint": {
+          "zh-CN": "区分原文经过及可推断的范围",
+          "en": "Review the reported course and the limits of inference"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "read": "procedure-record"
+                },
+                {
+                  "read": "course-record"
+                },
+                {
+                  "intervened": "open-review",
+                  "valid": true
+                }
+              ]
+            },
+            {
+              "decided": "scope"
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "records"
+          }
+        ]
+      }
+    ],
+    "mapping": {
+      "acquire": [
+        "r-history",
+        "r-gap",
+        "r-exam",
+        "r-record"
+      ],
+      "resolve": [
+        "r-verify",
+        "r-transition"
+      ],
+      "review": [
+        "r-procedure",
+        "r-outcome",
+        "r-scope"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "text": {
+          "zh-CN": "主诉与病程",
+          "en": "Presentation"
+        },
+        "weight": 10,
+        "met": {
+          "asked": "presentation"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "text": {
+          "zh-CN": "完整用药资料的可用性",
+          "en": "Medication list availability"
+        },
+        "weight": 10,
+        "met": {
+          "asked": "med-list"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "text": {
+          "zh-CN": "核查初评所见与相关背景",
+          "en": "Check the initial findings and context"
+        },
+        "weight": 10,
+        "met": {
+          "examined": "initial"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "text": {
+          "zh-CN": "核对关键资料的实际状态",
+          "en": "Check the actual status of the key record"
+        },
+        "weight": 15,
+        "met": {
+          "read": "index-record"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "text": {
+          "zh-CN": "首次判断与原始资料一致",
+          "en": "First decision supported by the record"
+        },
+        "weight": 20,
+        "met": {
+          "decidedFirstTry": "verify"
+        },
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "text": {
+          "zh-CN": "在前提满足后提交结论",
+          "en": "Commit after prerequisites are met"
+        },
+        "weight": 10,
+        "met": {
+          "intervened": "open-review",
+          "valid": true
+        },
+        "critical": true
+      },
+      {
+        "id": "r-procedure",
+        "domain": "investigations",
+        "text": {
+          "zh-CN": "核实历史手术记录",
+          "en": "Review the reported operation"
+        },
+        "weight": 10,
+        "met": {
+          "read": "procedure-record"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-outcome",
+        "domain": "investigations",
+        "text": {
+          "zh-CN": "核实转归或术后证据",
+          "en": "Review reported outcome or pathology"
+        },
+        "weight": 10,
+        "met": {
+          "read": "course-record"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-scope",
+        "domain": "communication",
+        "text": {
+          "zh-CN": "限定个案结论范围",
+          "en": "Limit inference to the individual case"
+        },
+        "weight": 5,
+        "met": {
+          "decidedFirstTry": "scope"
+        },
+        "critical": false
+      }
+    ],
+    "safetyGates": [
+      {
+        "id": "premature-commit",
+        "label": {
+          "zh-CN": "证据或决策不全时提交交接结论",
+          "en": "Submitting a handover with incomplete evidence or decisions"
+        },
+        "when": {
+          "intervened": "open-review",
+          "valid": false
+        },
+        "verdict": "safety-critical",
+        "capPercent": 40
+      }
+    ],
+    "primary": "Finished with all objectives, first-attempt credit on all decisions, clear verdict and expected terminal phase. Missing required actions count as incomplete.",
+    "rater": "ClinicalCraft deterministic predicates; no human judgement recorded",
+    "assessment_scope": "teaching record review only",
+    "evidence_contract": [
+      {
+        "item": "r-history",
+        "test": {
+          "asked": "presentation"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-gap",
+        "test": {
+          "asked": "med-list"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-exam",
+        "test": {
+          "examined": "initial"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-record",
+        "test": {
+          "read": "index-record"
+        },
+        "credit": 15,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-verify",
+        "test": {
+          "decidedFirstTry": "verify"
+        },
+        "credit": 20,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-transition",
+        "test": {
+          "intervened": "open-review",
+          "valid": true
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-procedure",
+        "test": {
+          "read": "procedure-record"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-outcome",
+        "test": {
+          "read": "course-record"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-scope",
+        "test": {
+          "decidedFirstTry": "scope"
+        },
+        "credit": 5,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      }
+    ],
+    "expected_terminal_phase": "review",
+    "omissions": "unperformed required item = 0. No partial credit. No rounding except engine percent and cap."
+  },
+  "B": {
+    "version": "1.2.0",
+    "objectives": [
+      {
+        "id": "acquire",
+        "title": {
+          "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+          "en": "Verify the presentation, initial findings and available records"
+        },
+        "hint": {
+          "zh-CN": "核对本次就诊经过、初评及已提供的材料",
+          "en": "Verify the presentation, initial findings and available records"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "asked": "presentation"
+            },
+            {
+              "asked": "med-list"
+            },
+            {
+              "examined": "initial"
+            },
+            {
+              "read": "index-record"
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "patient"
+          }
+        ]
+      },
+      {
+        "id": "resolve",
+        "title": {
+          "zh-CN": "依据现有资料完成交接判断",
+          "en": "Resolve the handover using the available evidence"
+        },
+        "hint": {
+          "zh-CN": "依据现有资料完成交接判断",
+          "en": "Resolve the handover using the available evidence"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "asked": "presentation"
+                    },
+                    {
+                      "asked": "med-list"
+                    },
+                    {
+                      "examined": "initial"
+                    },
+                    {
+                      "read": "index-record"
+                    }
+                  ]
+                },
+                {
+                  "decided": "verify"
+                }
+              ]
+            },
+            {
+              "intervened": "request-record",
+              "valid": true
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "board"
+          }
+        ]
+      },
+      {
+        "id": "handover",
+        "title": {
+          "zh-CN": "确认补件内容与待核状态",
+          "en": "Confirm the request and pending status"
+        },
+        "hint": {
+          "zh-CN": "确认补件内容与待核状态",
+          "en": "Confirm the request and pending status"
+        },
+        "completeWhen": {
+          "all": [
+            {
+              "decided": "request"
+            },
+            {
+              "decided": "disposition"
+            },
+            {
+              "intervened": "request-record",
+              "valid": true
+            }
+          ]
+        },
+        "waypoints": [
+          {
+            "target": "records"
+          }
+        ]
+      }
+    ],
+    "mapping": {
+      "acquire": [
+        "r-history",
+        "r-gap",
+        "r-exam",
+        "r-record"
+      ],
+      "resolve": [
+        "r-verify",
+        "r-transition"
+      ],
+      "handover": [
+        "r-request",
+        "r-disposition"
+      ]
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "text": {
+          "zh-CN": "主诉与病程",
+          "en": "Presentation"
+        },
+        "weight": 10,
+        "met": {
+          "asked": "presentation"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "text": {
+          "zh-CN": "完整用药资料的可用性",
+          "en": "Medication list availability"
+        },
+        "weight": 10,
+        "met": {
+          "asked": "med-list"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "text": {
+          "zh-CN": "核查初评所见与相关背景",
+          "en": "Check the initial findings and context"
+        },
+        "weight": 10,
+        "met": {
+          "examined": "initial"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "text": {
+          "zh-CN": "核对关键资料的实际状态",
+          "en": "Check the actual status of the key record"
+        },
+        "weight": 15,
+        "met": {
+          "read": "index-record"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "text": {
+          "zh-CN": "首次判断与原始资料一致",
+          "en": "First decision supported by the record"
+        },
+        "weight": 20,
+        "met": {
+          "decidedFirstTry": "verify"
+        },
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "text": {
+          "zh-CN": "在前提满足后提交结论",
+          "en": "Commit after prerequisites are met"
+        },
+        "weight": 10,
+        "met": {
+          "intervened": "request-record",
+          "valid": true
+        },
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "text": {
+          "zh-CN": "说明缺少本例的关键报告并请提供对应附件。",
+          "en": "Identify this missing report and request the matching attachment."
+        },
+        "weight": 10,
+        "met": {
+          "decidedFirstTry": "request"
+        },
+        "critical": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "text": {
+          "zh-CN": "标记待核，注明尚未收到补件。",
+          "en": "Record that the attachment is still pending."
+        },
+        "weight": 15,
+        "met": {
+          "decidedFirstTry": "disposition"
+        },
+        "critical": false
+      }
+    ],
+    "safetyGates": [
+      {
+        "id": "premature-commit",
+        "label": {
+          "zh-CN": "证据或决策不全时提交交接结论",
+          "en": "Submitting a handover with incomplete evidence or decisions"
+        },
+        "when": {
+          "intervened": "request-record",
+          "valid": false
+        },
+        "verdict": "safety-critical",
+        "capPercent": 40
+      }
+    ],
+    "primary": "Finished with all objectives, first-attempt credit on all decisions, clear verdict and expected terminal phase. Missing required actions count as incomplete.",
+    "rater": "ClinicalCraft deterministic predicates; no human judgement recorded",
+    "assessment_scope": "teaching record review only",
+    "evidence_contract": [
+      {
+        "item": "r-history",
+        "test": {
+          "asked": "presentation"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-gap",
+        "test": {
+          "asked": "med-list"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-exam",
+        "test": {
+          "examined": "initial"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-record",
+        "test": {
+          "read": "index-record"
+        },
+        "credit": 15,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-verify",
+        "test": {
+          "decidedFirstTry": "verify"
+        },
+        "credit": 20,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-transition",
+        "test": {
+          "intervened": "request-record",
+          "valid": true
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-request",
+        "test": {
+          "decidedFirstTry": "request"
+        },
+        "credit": 10,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      },
+      {
+        "item": "r-disposition",
+        "test": {
+          "decidedFirstTry": "disposition"
+        },
+        "credit": 15,
+        "if_unsatisfied": 0,
+        "when": "at final state",
+        "evidence": "run.evidence and run.assessment.rubric by item ID",
+        "owner": "engine predicate, instructor may dispute by referencing action_id"
+      }
+    ],
+    "expected_terminal_phase": "pending",
+    "omissions": "unperformed required item = 0. No partial credit. No rounding except engine percent and cap."
+  }
+}

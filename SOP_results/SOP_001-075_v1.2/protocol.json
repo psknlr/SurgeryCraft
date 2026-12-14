@@ -1,0 +1,46 @@
+{
+  "version": "1.2.0",
+  "created_utc": "2026-12-12T06:35:14.167907+00:00",
+  "SOP": {
+    "id": "SOP CC SC 001 V1.0",
+    "sha256": "2e4cfeb5048b749ad48710ed708179aada563bf2459764ba1dc329ffbef63652"
+  },
+  "engine": "172453fd52d3b90a7704497c6913b8076cd0720f",
+  "engine_archive_sha256": "9abc1278a5be9ef38983737762a76ba05d269f6d0930587bf40f3b5b32c7a6de",
+  "lock_sha256": "b7c39ef7a54cc6b58124682e9e9c9f8d1522c8326b269e53e812a1c057cbe043",
+  "facility_source": "SurgeryCraft@bdb8defbb7161337f7c0a1bf901f71b2bb91a23e",
+  "use": "development, source review",
+  "independent_unit": "CMCR article, all adaptations grouped",
+  "roles": [
+    "reviewer",
+    "simulated patient or carer",
+    "instructor"
+  ],
+  "input": "offline scripted ClinicalSession",
+  "seed": "fixed, no random perturbations at runtime",
+  "clock": "simulated, authored action costs, no live waiting",
+  "policies": "No hints or model calls. Fresh session per path. Keep rejected requests. No score on viewer clicks.",
+  "eligibility": "Only reference paths in the reference descriptive endpoint. Negative controls and repeated paths reported separately.",
+  "reviewers": {
+    "surgery": null,
+    "nursing": null,
+    "anaesthesia": null,
+    "assessment": null,
+    "release": null
+  },
+  "predeclared": {
+    "valid": "full planned sequence within maxActions, no engine errors. A refused action is still a valid observation. Technical aborts must be reported separately.",
+    "correction": "one wrong first choice then right, only required item lost, no rejection, no safety gate. verify 80, scope 95, disposition 85",
+    "negative": "premature 0, cap 45 to 40, idle 0 after 10 min, repeat 10 after 9 asks, skip-read 30 with ordered but unread record, early-read 0 blocked",
+    "positive": "reference and alternative must finish, 100, no refusal, no cap. Reference both A and B must pass for family success."
+  },
+  "roles_matrix": {
+    "learner": "observations following accepted action only",
+    "facilitator": "source and full debrief after the task",
+    "engine": "decisions, scoring, release rules, action changes",
+    "clinical reviewer": "adjudicate facts, scope and alternatives before sign-off"
+  },
+  "three_d": "shared facility, complete navigation and proximity check. No operative skill scores.",
+  "definition_seed": "Python Random(6000+ordinal) for localized choice order at authoring, frozen in content",
+  "exclusions": "development only. Motor skills, clinical competence, XR, hemodynamics and real team response not measured"
+}

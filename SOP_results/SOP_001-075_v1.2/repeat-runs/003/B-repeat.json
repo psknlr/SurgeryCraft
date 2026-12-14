@@ -1,0 +1,2426 @@
+{
+  "manifest": {
+    "run_id": "v120-second-cmcr-1668573-B-repeat",
+    "subject_id": "script-repeat",
+    "case_id": "cmcr-1668573-hold",
+    "family_id": "cmcr-1668573",
+    "scenario_id": "cmcr-1668573-B",
+    "split": "development",
+    "environment_sha256": "2f613510182d970092468c8afcb81f9ba18a148f4a84d3afb159dca85cab414f",
+    "case_sha256": "cfb4d39824a86eb43dd4330c9726ad0ede001a6624bcb6ca3b0be76ee7cfdb45",
+    "case_version": "1.2.0",
+    "loaded": "D:\\Data\\TCM-dataset\\SOP_001-075_v1.2\\content\\cases\\cmcr-1668573-hold\\case.json",
+    "source_sha256": "90e8f4450ebf168a04e2e37d7cc3d7820ea9b5e8300b9adeb8f62c6e3e22ce48",
+    "scenario_sha256": "31b014718dc1f37f8478bf821663ad63af12a65727ecf64cfa5abf07f14163a1",
+    "scoring_sha256": "429bac31c31a2e151dce92cf40e19bf1551a60a9da84a0867fcfe5b3bb3f9d91",
+    "scoring_version": "1.2.0",
+    "limits": {
+      "maxActions": 20
+    },
+    "perturbation": "withheld key attachment",
+    "started": "2026-12-12T06:36:13.359Z"
+  },
+  "initial": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1668573-hold",
+    "caseVersion": "1.2.0",
+    "started": false,
+    "finished": false,
+    "clock": 0,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 0
+  },
+  "steps": [
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 1,
+        "stage": "assessment",
+        "minute": 0,
+        "accepted": true,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-1",
+      "revision": 1,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "start",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.360Z",
+      "returned": "2026-12-12T06:36:13.360Z",
+      "duration_ms": 0.13699999999880674,
+      "before": {
+        "state_sha256": "9394f6a283a0a8aba541087ad20e48abb467c2a7e2b5db843e0962b61101fca2",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "05aa35bca051b0e7e0e09e79aaed1f1de59d189fbe00fd87e37d0a88a64980da",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-1-1",
+          "id": "a870a6a1-5471-4e20-a7e8-1ca6a9a318da",
+          "seq": 3,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "session.started"
+            },
+            "actionId": "act-1"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-1-2",
+          "id": "a870a6a1-5471-4e20-a7e8-1ca6a9a318da",
+          "seq": 4,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 0,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 1
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 0,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 2,
+        "stage": "assessment",
+        "minute": 1,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-2",
+      "revision": 2,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.360Z",
+      "returned": "2026-12-12T06:36:13.360Z",
+      "duration_ms": 0.4933000000019092,
+      "before": {
+        "state_sha256": "05aa35bca051b0e7e0e09e79aaed1f1de59d189fbe00fd87e37d0a88a64980da",
+        "clock": 0,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [],
+        "score": 0,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "3c36f82dd148e252c7d2ac5bd1e8e49af5dc8f2dc733b47a0390beab14bad917",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-1",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 5,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": true,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-2",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 6,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 0,
+              "to": 1
+            },
+            "actionId": "act-2"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-3",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 7,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 1,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 2
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 1,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-4",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 8,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "5042f0e4-de82-48c7-93c5-b288e0ca57a1",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-5",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 9,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "5042f0e4-de82-48c7-93c5-b288e0ca57a1",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-6",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 10,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "5042f0e4-de82-48c7-93c5-b288e0ca57a1",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-2-7",
+          "id": "a4dfee34-1bb6-4214-8609-76493d917c74",
+          "seq": 11,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "5042f0e4-de82-48c7-93c5-b288e0ca57a1",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 3,
+        "stage": "assessment",
+        "minute": 2,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-3",
+      "revision": 3,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.361Z",
+      "returned": "2026-12-12T06:36:13.361Z",
+      "duration_ms": 0.14930000000094878,
+      "before": {
+        "state_sha256": "3c36f82dd148e252c7d2ac5bd1e8e49af5dc8f2dc733b47a0390beab14bad917",
+        "clock": 1,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "7dab396f56bc362f3ff4d8dbf376e0fce26857cba584435fb3a80b774e374da6",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-1",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 12,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-2",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 13,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 1,
+              "to": 2
+            },
+            "actionId": "act-3"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-3",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 14,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 2,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 3
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 2,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-4",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 15,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "237eac8e-1458-4870-8291-4c78d4b172da",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-5",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 16,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "237eac8e-1458-4870-8291-4c78d4b172da",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-6",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 17,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "237eac8e-1458-4870-8291-4c78d4b172da",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-3-7",
+          "id": "8994e538-4cf9-4570-89ac-fa424bae603d",
+          "seq": 18,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "237eac8e-1458-4870-8291-4c78d4b172da",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 4,
+        "stage": "assessment",
+        "minute": 3,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-4",
+      "revision": 4,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.361Z",
+      "returned": "2026-12-12T06:36:13.361Z",
+      "duration_ms": 0.12309999999706633,
+      "before": {
+        "state_sha256": "7dab396f56bc362f3ff4d8dbf376e0fce26857cba584435fb3a80b774e374da6",
+        "clock": 2,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "f079a048a8d92f4515a8f4c1cda79796d0d5093d8d44e543b37619b21957ec42",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-1",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 19,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-2",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 20,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 2,
+              "to": 3
+            },
+            "actionId": "act-4"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-3",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 21,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 3,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 4
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 3,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-4",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 22,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "02713e79-8390-4564-bcba-f97e7eff95e1",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-5",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 23,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "02713e79-8390-4564-bcba-f97e7eff95e1",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-6",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 24,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "02713e79-8390-4564-bcba-f97e7eff95e1",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-4-7",
+          "id": "c6f9b9e2-28b3-4866-ab6b-5e541455a2d6",
+          "seq": 25,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "02713e79-8390-4564-bcba-f97e7eff95e1",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 5,
+        "stage": "assessment",
+        "minute": 4,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-5",
+      "revision": 5,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.361Z",
+      "returned": "2026-12-12T06:36:13.361Z",
+      "duration_ms": 0.11219999999957508,
+      "before": {
+        "state_sha256": "f079a048a8d92f4515a8f4c1cda79796d0d5093d8d44e543b37619b21957ec42",
+        "clock": 3,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "5461f57dd19f3ad01e5ff07840200c1ce12e069fc983c0aa3f5280e9c9489d67",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-1",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 26,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-2",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 27,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 3,
+              "to": 4
+            },
+            "actionId": "act-5"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-3",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 28,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 4,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 5
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 4,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-4",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 29,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1536c609-503e-4480-8bc6-b9b725e00a45",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-5",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 30,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1536c609-503e-4480-8bc6-b9b725e00a45",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-6",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 31,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1536c609-503e-4480-8bc6-b9b725e00a45",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-5-7",
+          "id": "cd61d50a-6900-401b-b5dd-c8e34a6b33ae",
+          "seq": 32,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1536c609-503e-4480-8bc6-b9b725e00a45",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 6,
+        "stage": "assessment",
+        "minute": 5,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-6",
+      "revision": 6,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.362Z",
+      "returned": "2026-12-12T06:36:13.362Z",
+      "duration_ms": 0.1349999999983993,
+      "before": {
+        "state_sha256": "5461f57dd19f3ad01e5ff07840200c1ce12e069fc983c0aa3f5280e9c9489d67",
+        "clock": 4,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "d1c8c427925d0501b9b6bbd9292adaa18ef7968a9ee4595af4999c260c5cf856",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-1",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 33,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-2",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 34,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 4,
+              "to": 5
+            },
+            "actionId": "act-6"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-3",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 35,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 5,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 6
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 5,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-4",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 36,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "c6c785e5-ee6b-4eca-9ad9-9afe22f74c40",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-5",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 37,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "c6c785e5-ee6b-4eca-9ad9-9afe22f74c40",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-6",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 38,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "c6c785e5-ee6b-4eca-9ad9-9afe22f74c40",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-6-7",
+          "id": "3d80ea89-e916-4e4e-8b8d-5b26a9a7b604",
+          "seq": 39,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "c6c785e5-ee6b-4eca-9ad9-9afe22f74c40",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 7,
+        "stage": "assessment",
+        "minute": 6,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-7",
+      "revision": 7,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.362Z",
+      "returned": "2026-12-12T06:36:13.362Z",
+      "duration_ms": 0.1216999999996915,
+      "before": {
+        "state_sha256": "d1c8c427925d0501b9b6bbd9292adaa18ef7968a9ee4595af4999c260c5cf856",
+        "clock": 5,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "3ed27903c9149d44828436cebbb5451f4a838eae92b297ef40ca154f82f95dd5",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-1",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 40,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-2",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 41,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 5,
+              "to": 6
+            },
+            "actionId": "act-7"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-3",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 42,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 6,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 7
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 6,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-4",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 43,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "a20e53d5-0f0d-4c83-a347-7092a7b9f024",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-5",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 44,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "a20e53d5-0f0d-4c83-a347-7092a7b9f024",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-6",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 45,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "a20e53d5-0f0d-4c83-a347-7092a7b9f024",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-7-7",
+          "id": "34efa257-871c-43cc-9a89-97159fb69bcf",
+          "seq": 46,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "a20e53d5-0f0d-4c83-a347-7092a7b9f024",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 8,
+        "stage": "assessment",
+        "minute": 7,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-8",
+      "revision": 8,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.362Z",
+      "returned": "2026-12-12T06:36:13.362Z",
+      "duration_ms": 0.11079999999856227,
+      "before": {
+        "state_sha256": "3ed27903c9149d44828436cebbb5451f4a838eae92b297ef40ca154f82f95dd5",
+        "clock": 6,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "e783d51c3c23661a6c8224cd126ef97155afe1c0be16d3549bca4e5cca3e5702",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-1",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 47,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-2",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 48,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 6,
+              "to": 7
+            },
+            "actionId": "act-8"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-3",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 49,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 7,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 8
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 7,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-4",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 50,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "1c486c4f-dae0-44df-b4ea-e66be3ca1824",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-5",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 51,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "1c486c4f-dae0-44df-b4ea-e66be3ca1824",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-6",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 52,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "1c486c4f-dae0-44df-b4ea-e66be3ca1824",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-8-7",
+          "id": "f51ceb91-ffb3-4ac9-82f0-5cb40b157556",
+          "seq": 53,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "1c486c4f-dae0-44df-b4ea-e66be3ca1824",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 9,
+        "stage": "assessment",
+        "minute": 8,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-9",
+      "revision": 9,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.363Z",
+      "returned": "2026-12-12T06:36:13.363Z",
+      "duration_ms": 0.1709999999984575,
+      "before": {
+        "state_sha256": "e783d51c3c23661a6c8224cd126ef97155afe1c0be16d3549bca4e5cca3e5702",
+        "clock": 7,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "68337807dfefc3ac41b7f15e45754563d87b3e3d282fa33f894a424a5a718ff3",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-1",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 54,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-2",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 55,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 7,
+              "to": 8
+            },
+            "actionId": "act-9"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-3",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 56,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 8,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 9
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 8,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-4",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 57,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "04df0476-d861-4c9c-b5f7-801070281856",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-5",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 58,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "04df0476-d861-4c9c-b5f7-801070281856",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-6",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 59,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "04df0476-d861-4c9c-b5f7-801070281856",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-9-7",
+          "id": "42f38f23-9866-4cfa-ba1d-38391c5eb6b7",
+          "seq": 60,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "04df0476-d861-4c9c-b5f7-801070281856",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 10,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": true,
+        "published": [
+          {
+            "field": "presentation",
+            "text": "肛周肿物3个多月，近2天增大伴痛"
+          }
+        ]
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-10",
+      "revision": 10,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "ask",
+          "itemId": "presentation",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.363Z",
+      "returned": "2026-12-12T06:36:13.363Z",
+      "duration_ms": 0.10029999999824213,
+      "before": {
+        "state_sha256": "68337807dfefc3ac41b7f15e45754563d87b3e3d282fa33f894a424a5a718ff3",
+        "clock": 8,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "c6ba08a3b9c6211a296c613c27bca5026d791a9b924b0159cb846956bd6efa6b",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": null,
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-1",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 61,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "history.asked",
+              "itemId": "presentation",
+              "firstTime": false,
+              "disclosure": "volunteer"
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-2",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 62,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "time.advanced",
+              "from": 8,
+              "to": 9
+            },
+            "actionId": "act-10"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-3",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 63,
+          "msg": {
+            "type": "state_snapshot",
+            "state": {
+              "schema": "clinicalcraft/session@1",
+              "caseId": "cmcr-1668573-hold",
+              "caseVersion": "1.2.0",
+              "started": true,
+              "finished": false,
+              "clock": 9,
+              "phase": "assessment",
+              "phasesReached": [
+                "assessment"
+              ],
+              "asked": [
+                "presentation"
+              ],
+              "examined": [],
+              "orders": [],
+              "seen": [],
+              "decisions": {},
+              "attempts": [],
+              "interventions": [],
+              "flags": [],
+              "hints": 0,
+              "notes": [],
+              "firedEvents": {},
+              "trendStops": {},
+              "objectivesDone": {},
+              "baselineOverrides": {},
+              "seq": 10
+            },
+            "progress": {
+              "objectives": [
+                {
+                  "id": "acquire",
+                  "done": false,
+                  "current": true
+                },
+                {
+                  "id": "resolve",
+                  "done": false,
+                  "current": false
+                },
+                {
+                  "id": "handover",
+                  "done": false,
+                  "current": false
+                }
+              ],
+              "currentIndex": 0,
+              "done": 0,
+              "total": 3,
+              "complete": false
+            },
+            "vitals": {
+              "minute": 9,
+              "vitals": {
+                "hr": 78,
+                "sbp": 122,
+                "dbp": 76,
+                "rr": 14,
+                "spo2": 98,
+                "temp": 36.8,
+                "map": 91,
+                "rhythm": "sinus"
+              },
+              "alarms": [],
+              "trend": {},
+              "baselineOnly": true
+            },
+            "waypoint": "patient"
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-4",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 64,
+          "msg": {
+            "type": "turn_started",
+            "turnId": "685c2295-46ea-4903-afec-e66f01f5d6b4",
+            "agent": "patient",
+            "synthetic": true
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-5",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 65,
+          "msg": {
+            "type": "agent_message",
+            "turnId": "685c2295-46ea-4903-afec-e66f01f5d6b4",
+            "agent": "patient",
+            "speaker": "患者003",
+            "text": "肛周肿物3个多月，近2天增大伴痛",
+            "grounded": [
+              "presentation"
+            ]
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-6",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 66,
+          "msg": {
+            "type": "turn_complete",
+            "turnId": "685c2295-46ea-4903-afec-e66f01f5d6b4",
+            "agent": "patient",
+            "lastMessage": "肛周肿物3个多月，近2天增大伴痛",
+            "durationMs": 0
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-10-7",
+          "id": "bb1ce6d1-5ea2-4034-ae1e-cbc064223af7",
+          "seq": 67,
+          "msg": {
+            "type": "turn_phase",
+            "turnId": "685c2295-46ea-4903-afec-e66f01f5d6b4",
+            "agent": "patient",
+            "phase": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "session_guard": null,
+      "learner_view": {
+        "sequence": 11,
+        "stage": "assessment",
+        "minute": 9,
+        "accepted": false,
+        "published": []
+      },
+      "action_id": "v120-second-cmcr-1668573-B-repeat-11",
+      "revision": 11,
+      "patient": "cmcr-1668573-hold",
+      "role": "record reviewer",
+      "request": {
+        "type": "clinical_action",
+        "action": {
+          "type": "finish",
+          "by": "learner"
+        }
+      },
+      "requested": "2026-12-12T06:36:13.363Z",
+      "returned": "2026-12-12T06:36:13.363Z",
+      "duration_ms": 0.07660000000032596,
+      "before": {
+        "state_sha256": "c6ba08a3b9c6211a296c613c27bca5026d791a9b924b0159cb846956bd6efa6b",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "after": {
+        "state_sha256": "c6ba08a3b9c6211a296c613c27bca5026d791a9b924b0159cb846956bd6efa6b",
+        "clock": 9,
+        "phase": "assessment",
+        "objectives": [],
+        "credit": [
+          "r-history"
+        ],
+        "score": 10,
+        "safety": "clear",
+        "finished": false
+      },
+      "refused": "v120-second-cmcr-1668573-B-repeat-11-1",
+      "events": [
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-11-1",
+          "id": "88e152fe-9c82-460a-b6b1-83a16f45b628",
+          "seq": 68,
+          "msg": {
+            "type": "clinical_event",
+            "event": {
+              "type": "action.rejected",
+              "action": "finish",
+              "code": "objectives-incomplete",
+              "message": "3 objective(s) still open"
+            }
+          }
+        },
+        {
+          "event_id": "v120-second-cmcr-1668573-B-repeat-11-2",
+          "id": "88e152fe-9c82-460a-b6b1-83a16f45b628",
+          "seq": 69,
+          "msg": {
+            "type": "warning",
+            "message": "无法执行：目标尚未全部完成。"
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "schema": "clinicalcraft/session@1",
+    "caseId": "cmcr-1668573-hold",
+    "caseVersion": "1.2.0",
+    "started": true,
+    "finished": false,
+    "clock": 9,
+    "phase": "assessment",
+    "phasesReached": [
+      "assessment"
+    ],
+    "asked": [
+      "presentation"
+    ],
+    "examined": [],
+    "orders": [],
+    "seen": [],
+    "decisions": {},
+    "attempts": [],
+    "interventions": [],
+    "flags": [],
+    "hints": 0,
+    "notes": [],
+    "firedEvents": {},
+    "trendStops": {},
+    "objectivesDone": {},
+    "baselineOverrides": {},
+    "seq": 10
+  },
+  "assessment": {
+    "caseId": "cmcr-1668573-hold",
+    "caseVersion": "1.2.0",
+    "engine": "5.0.0",
+    "completed": false,
+    "finished": false,
+    "evidence": "source-only",
+    "minutes": 9,
+    "hints": 0,
+    "objectives": [
+      {
+        "id": "acquire",
+        "done": false
+      },
+      {
+        "id": "resolve",
+        "done": false
+      },
+      {
+        "id": "handover",
+        "done": false
+      }
+    ],
+    "history": {
+      "asked": 1,
+      "required": 2,
+      "requiredAsked": 1,
+      "missingRequired": [
+        "med-list"
+      ]
+    },
+    "exam": {
+      "performed": 0,
+      "required": 1,
+      "requiredPerformed": 0,
+      "missingRequired": [
+        "initial"
+      ]
+    },
+    "investigations": {
+      "ordered": 0,
+      "essentialMissing": [],
+      "lowValue": [],
+      "harmful": [],
+      "unread": []
+    },
+    "decisions": [
+      {
+        "id": "verify",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "request",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      },
+      {
+        "id": "disposition",
+        "firstTryCorrect": false,
+        "attempts": 0,
+        "decided": false
+      }
+    ],
+    "safety": {
+      "contraindicated": [],
+      "criticalAlarms": 0,
+      "gates": [],
+      "verdict": "clear"
+    },
+    "rubric": [
+      {
+        "id": "r-history",
+        "domain": "history",
+        "weight": 10,
+        "met": true
+      },
+      {
+        "id": "r-gap",
+        "domain": "history",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-exam",
+        "domain": "examination",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-record",
+        "domain": "investigations",
+        "weight": 15,
+        "met": false
+      },
+      {
+        "id": "r-verify",
+        "domain": "diagnosis",
+        "weight": 20,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-transition",
+        "domain": "safety",
+        "weight": 10,
+        "met": false,
+        "critical": true
+      },
+      {
+        "id": "r-request",
+        "domain": "communication",
+        "weight": 10,
+        "met": false
+      },
+      {
+        "id": "r-disposition",
+        "domain": "safety",
+        "weight": 15,
+        "met": false
+      }
+    ],
+    "score": {
+      "earned": 10,
+      "possible": 100,
+      "percent": 10
+    },
+    "criticalMissed": [
+      "r-verify",
+      "r-transition"
+    ]
+  },
+  "evidence": [
+    {
+      "item": "r-history",
+      "weight": 10,
+      "met": true,
+      "first_credit_action": "v120-second-cmcr-1668573-B-repeat-2",
+      "first_credit_events": [
+        "v120-second-cmcr-1668573-B-repeat-2-1",
+        "v120-second-cmcr-1668573-B-repeat-2-2"
+      ],
+      "credited_at_end": true
+    },
+    {
+      "item": "r-gap",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-exam",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-record",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-verify",
+      "weight": 20,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-transition",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-request",
+      "weight": 10,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    },
+    {
+      "item": "r-disposition",
+      "weight": 15,
+      "met": false,
+      "first_credit_action": null,
+      "first_credit_events": [],
+      "credited_at_end": false
+    }
+  ],
+  "result": {
+    "batch": "second",
+    "policyMatch": true,
+    "no": "003",
+    "mode": "B",
+    "path": "repeat",
+    "run_id": "v120-second-cmcr-1668573-B-repeat",
+    "expected": "no-duplicate-credit",
+    "valid": true,
+    "success": false,
+    "matched": true,
+    "score": 10,
+    "safety": "clear",
+    "completed": false,
+    "finished": false,
+    "phase": "assessment",
+    "minutes": 9,
+    "actions": 11,
+    "warnings_blocked": 0,
+    "refused": 1,
+    "leak": false,
+    "ended": "2026-12-12T06:36:13.363Z",
+    "rejections": [
+      "objectives-incomplete"
+    ],
+    "termination": "finish refused; script ended",
+    "review": null
+  }
+}

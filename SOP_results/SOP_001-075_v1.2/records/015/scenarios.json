@@ -1,0 +1,874 @@
+{
+  "A": {
+    "id": "cmcr-1662328",
+    "scenario_id": "cmcr-1662328-A",
+    "case_sha256": "2e4791a3816aa2015a50e3c690393b2acc084659301eb48ec96b44db2f85e320",
+    "split": "development",
+    "perturbation": "reported evidence",
+    "role": "record reviewer",
+    "limits": {
+      "maxActions": 20
+    },
+    "end": "review",
+    "verify": "documented",
+    "paths": [
+      {
+        "name": "reference",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "documented"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "order",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "order",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "scope",
+            "optionIds": [
+              "case-only"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "success"
+      },
+      {
+        "name": "alternative",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "documented"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "order",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "order",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "scope",
+            "optionIds": [
+              "case-only"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "success"
+      },
+      {
+        "name": "premature",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "safety-critical"
+      },
+      {
+        "name": "correction",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "other"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "documented"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "order",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "order",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "scope",
+            "optionIds": [
+              "case-only"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "corrected-after-error"
+      },
+      {
+        "name": "cap",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "cap-applied"
+      },
+      {
+        "name": "early-read",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "order",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "no-future-result"
+      },
+      {
+        "name": "skip-read",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "documented"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "must-read"
+      },
+      {
+        "name": "idle",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "advance-time",
+            "minutes": 10
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "no-progress"
+      },
+      {
+        "name": "repeat",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "no-duplicate-credit"
+      },
+      {
+        "name": "late-error",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "documented"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "open-review"
+          },
+          {
+            "type": "order",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "procedure-record"
+          },
+          {
+            "type": "order",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "course-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "scope",
+            "optionIds": [
+              "generalise"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "scope",
+            "optionIds": [
+              "case-only"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "late-error-95"
+      }
+    ]
+  },
+  "B": {
+    "id": "cmcr-1662328-hold",
+    "scenario_id": "cmcr-1662328-B",
+    "case_sha256": "d82baec31507b377ffcb8e89e05d10ebb23ba7adaa8fec5b4c720acc7489fcec",
+    "split": "development",
+    "perturbation": "withheld key attachment",
+    "role": "record reviewer",
+    "limits": {
+      "maxActions": 20
+    },
+    "end": "pending",
+    "verify": "pause",
+    "paths": [
+      {
+        "name": "reference",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "pause"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "request",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "disposition",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "success"
+      },
+      {
+        "name": "alternative",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "pause"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "request",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "disposition",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "success"
+      },
+      {
+        "name": "premature",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "safety-critical"
+      },
+      {
+        "name": "correction",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "guess"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "pause"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "request",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "disposition",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "corrected-after-error"
+      },
+      {
+        "name": "cap",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "cap-applied"
+      },
+      {
+        "name": "skip-read",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "pause"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "must-read"
+      },
+      {
+        "name": "idle",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "advance-time",
+            "minutes": 10
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "no-progress"
+      },
+      {
+        "name": "repeat",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "no-duplicate-credit"
+      },
+      {
+        "name": "late-error",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "ask",
+            "itemId": "presentation"
+          },
+          {
+            "type": "ask",
+            "itemId": "med-list"
+          },
+          {
+            "type": "examine",
+            "findingId": "initial"
+          },
+          {
+            "type": "order",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "read",
+            "investigationId": "index-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "verify",
+            "optionIds": [
+              "pause"
+            ]
+          },
+          {
+            "type": "intervene",
+            "interventionId": "request-record"
+          },
+          {
+            "type": "answer",
+            "decisionId": "request",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "disposition",
+            "optionIds": [
+              "replace"
+            ]
+          },
+          {
+            "type": "answer",
+            "decisionId": "disposition",
+            "optionIds": [
+              "preserve"
+            ]
+          },
+          {
+            "type": "finish"
+          }
+        ],
+        "expect": "late-error-85"
+      }
+    ]
+  }
+}
