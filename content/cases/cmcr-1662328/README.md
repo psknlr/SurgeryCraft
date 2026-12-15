@@ -29,7 +29,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 11-year-old boy with his parent, admitted electively. Three months of slowly increasing, painless swelling of the left face; he feels his lower left back teeth are loose and eating is uncomfortable. A biopsy has been done. Chief complaint: Painless swelling of the left side of the face for three months.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — About three months ago the lower half of his left face started getting bigger, little by little, and it has never hurt. He says a back tooth on the lower left has gone loose and eating is uncomfortable.
 - `workup-so-far` — He's had a CT, and they took a small piece of tissue for a biopsy — we've brought the reports.
 - `pmh` — He's always been healthy — no general illnesses.
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Primary implant stability is printed '＞30Ncm', i.e. over 30 N·cm.
 - Source inconsistency: The examination records 32 as missing, while the operation describes a horizontal cut 5 mm below the apex of 32 'keeping 32 and its basal bone'; the simulation presents each as printed without inferring which is right.
 - Source inconsistency: The abstract describes the CT as 'multiple cavities', while the text describes a well-defined, ground-glass dense lesion with calcification and does not mention cavities.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251126-05469`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
@@ -140,11 +140,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
 5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Apfelbaum JL, Hagberg CA, Connis RT, Abdelmalak BB, Agarkar M, Dutton RP, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology. 2022;136(1):31-81.
+6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+7. Apfelbaum JL, Hagberg CA, Connis RT, Abdelmalak BB, Agarkar M, Dutton RP, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology. 2022;136(1):31-81.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Guidelines for Management of the Difficult Airway (2022).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Guidelines for Management of the Difficult Airway (2022).
 
 ## Run it
 

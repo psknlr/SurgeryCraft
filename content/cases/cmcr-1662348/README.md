@@ -134,7 +134,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: CA-125 of 34.20 U/mL (range 0–25) is above the limit, yet the text calls it 'near the upper limit of normal'.
 - Source inconsistency: On examination the uterus is 'the size of 10 weeks', while ultrasound gives a body of 46 × 40 × 31 mm and MRI calls it 'not enlarged'; examination says anteverted, MRI midline.
 - Source inconsistency: At one month the text says 'no particular complaints'; the abstract says 'mild pain with her period, normal ultrasound'.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251213-05745`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

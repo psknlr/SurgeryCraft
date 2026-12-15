@@ -120,7 +120,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 016 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The report describes three stages; the simulation runs stage I on day 2 of the admission (graft harvest, skin graft, nasolabial flap prefabrication and delay), the point the admission data fit; the stage II transfer and stage III division are read in the review. The anaesthetic, position, preparation, tube position and VTE assessment are teaching design; under ASHP 2013 this stage is clean with no implant, so no prophylaxis is given (the report records no antibiotic). Sizing the flap about 10% larger than the defect and pressure dressings for at least 2 weeks come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The text is the PDF's embedded text, checked: age 55, injured August 2023, two thirds of the left ala missing, stage I on day 2, graft about 1.5 × 1.5 cm, flap 0.6 × 6.0 cm, a month between each stage, 5-0 and 7-0 sutures, VSS 0 at 2 years; the test values copied one by one ('μmo1/L' read as μmol/L).
 - To verify: Stage II sutures the ear cartilage to the 'inferior turbinate's outer cartilage'; read as the remaining alar cartilage — the wording is probably a slip.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250910-04253`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

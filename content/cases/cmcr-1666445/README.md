@@ -132,7 +132,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The text is the PDF's embedded text, checked item by item: age 33, 7 hours after injury, admitted 2022-02-10, tourniquet 50 kPa, incision about 15 cm, Tillaux fragment 0.5 × 0.5 cm, K-wires '2.0' and '1.5' (read as mm), 9 locking screws, 2 lag screws, 4 posterior screws, 3 cm above the plafond at 30°, blood loss about 50 ml, day 5, a little over 2 months, 17 months, dorsiflexion 0–17.4°, plantarflexion 0–32°, AOFAS 90 at 20 months.
 - To verify: The five facts in the collaborator's evidence package agree with the PDF.
 - Source inconsistency: Timing: the course says surgery waited for the soft tissues and the discussion says 'about a week'; no exact date is given, and the simulation uses about a week.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250509-01871`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

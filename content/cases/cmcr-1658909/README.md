@@ -91,11 +91,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
+- **Sign In:** the tooth (FDI number) or lesion site checked against the pre-operative imaging (CBCT); local anaesthetic toxicity rescue ready when local anaesthetic is used; any planned microscope, endoscope or piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
 - **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
 - **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted (and a throat pack, if used, removed and recorded); post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles (seven sutures), sharps, swabs, instruments, the robot burs used for 24 and for 25, the MTA carrier and small instruments
-- **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
+- **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; local anaesthetic, when used, is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
 - **Colleagues correct:** The tooth can be identified from memory or description, without the imaging.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -130,18 +130,18 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Text-layer PDF; the numbers were checked against the page images (64 years, over 3 years, grade I mobility, percussion ++, 2 mm, seven sutures, 30 min, 7 days, 3 and 6 months, one year; 13 % and 2 % in the discussion).
 - To verify: The MTA product name is printed 'prooroot MTA'; it should be ProRoot MTA.
 - Source inconsistency: The report's 'to protect the maxillary sinus and the nasal sinus (鼻窦)' — with the imaging description (24 near the nasal floor) — means the nasal cavity; the simulation says nasal floor.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.19749/j.cn.cjgd.1672-2973.2024.01.009` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 郭亚霖, 牛群文, 齐泽秋, 盛晨, 周梦雨, 李华, 等. 口腔手术机器人辅助难治性慢性根尖周炎根尖切除术一例. 中华老年口腔医学杂志. 2024;22(1):47-50.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295.
+1. 郭亚霖, 牛群文, 齐泽秋, 盛晨, 周梦雨, 李华, 等. 口腔手术机器人辅助难治性慢性根尖周炎根尖切除术一例. 中华老年口腔医学杂志. 2024;22(1):47-50. doi:10.19749/j.cn.cjgd.1672-2973.2024.01.009
+2. Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
 Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition).
 

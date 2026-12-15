@@ -6,7 +6,7 @@
 |---|---|
 | Setting / facility | A theatre with a C-arm; in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 4/5 / about 45 minutes |
-| Specialty / languages | pain-medicine / zh-CN + en |
+| Specialty / languages | anesthesiology / zh-CN + en |
 | SOP module | `neuromodulation` — Neuromodulation and intrathecal drug delivery implants (神经调控与鞘内给药系统植入); anaesthesia: sedation |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
 | Source | Dataset item 043 (`dataset/043_1657994_全植入式鞘内药物输注系统治疗陈旧性臂丛神经撕脱伤疼痛1例.zip`); citation below |
@@ -132,11 +132,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The EMG tables were extracted by pdftotext and the column alignment is not fully certain; only the clearer median and ulnar sensory amplitudes are used, and the table prints no units.
 - To verify: The catheter tip at C4–5 (high cervical) is as the report states it; copied for a clinical reviewer to confirm.
 - Source inconsistency: The history gives celecoxib 200 mg once daily from four years ago, while the treatment section gives 200 mg twice daily before admission; in the simulation he reports twice daily as his current dose.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1006-9852.2024.09.013` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 尹天泽, 范丰启, 季锋, 许华. 全植入式鞘内药物输注系统治疗陈旧性臂丛神经撕脱伤疼痛1例. 中国疼痛医学杂志. 2024;30(9):715-718.
+1. 尹天泽, 范丰启, 季锋, 许华. 全植入式鞘内药物输注系统治疗陈旧性臂丛神经撕脱伤疼痛1例. 中国疼痛医学杂志. 2024;30(9):715-718. doi:10.3969/j.issn.1006-9852.2024.09.013
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

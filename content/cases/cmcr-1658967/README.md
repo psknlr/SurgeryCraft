@@ -86,11 +86,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** tooth number (FDI) checked against the CBCT, local anaesthetic toxicity rescue ready, microscope and piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
+- **Sign In:** the tooth (FDI number) or lesion site checked against the pre-operative imaging (CBCT); local anaesthetic toxicity rescue ready when local anaesthetic is used; any planned microscope, endoscope or piezo unit checked; under general anaesthesia, a throat pack placed is recorded and announced to the team.
 - **Time Out:** tooth and side against the imaging, procedure and materials (root-end filling, graft or membrane, guide), and the critical structures near this site (such as the mandibular canal, mental foramen, maxillary sinus or nasal floor) confirmed.
 - **Sign Out:** treated tooth matches the record, sutures and haemostasis, small instruments and needles counted (and a throat pack, if used, removed and recorded); post-operative instructions (cold packs, oral hygiene, review).
 - **Counted items:** needles, sharps, swabs, instruments, piezo tips, sinus-membrane elevators, and the collagen membranes (the pouch and the double cover, each piece counted)
-- **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; the total local anaesthetic is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
+- **Teaching point:** Oral surgery SOP: the wrong tooth is dentistry's wrong-site surgery — the tooth is checked by imaging and FDI number; local anaesthetic, when used, is kept within the weight-based limit with rescue ready; small instruments and needles are counted strictly.
 - **Colleagues correct:** The tooth can be identified from memory or description, without the imaging.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -124,11 +124,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Scanned PDF read by OCR; the key numbers were checked against the page images (42 years, 5 years, 13–17, 1 mm, over 20 mm, 2.5 g, 23 months, implant sizes, 0.5 g, 75.31/9.51/15.18 %, 5 months, 2 weeks, five units, 6 months). The author 许鼎炜 differs from the OCR's 许易炜; the page image was followed.
 - To verify: The insertion torque is printed '35 N/cm'; the unit should be N·cm. The implant maker is printed as 'Ti SLA® company, Switzerland', which is the surface name of the Straumann product.
 - To verify: The Loma Linda pouch reference's authors, title, journal, year, volume and pages are taken from the report's reference [9]; no DOI was checked.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.12056/j.issn.1006-2785.2024.46.5.2023-2319` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 蓝斯群, 汪婷, 俞岚, 刘秋阳, 许鼎炜, 林海燕. 改良“膜袋”技术用于上颌窦膜穿孔修补1例. 浙江医学. 2024;46(5):527, 532.
+1. 蓝斯群, 汪婷, 俞岚, 刘秋阳, 许鼎炜, 林海燕. 改良“膜袋”技术用于上颌窦膜穿孔修补1例. 浙江医学. 2024;46(5):527, 532. doi:10.12056/j.issn.1006-2785.2024.46.5.2023-2319
 2. Proussaefs P, Lozada J. The "Loma Linda pouch": a technique for repairing the perforated sinus membrane. Int J Periodontics Restorative Dent. 2003;23(6):593-597.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
@@ -136,9 +136,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
 7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
 8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

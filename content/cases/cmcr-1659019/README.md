@@ -30,7 +30,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** Baby boy of one month and 25 days, with his parent, admitted on 2 November 2023. An antenatal scan at 33 weeks showed an echo-free mass in the right lung; he was born at 37 weeks, and a chest CT elsewhere showed a cystic lesion in the right posterior mediastinum and hilum, so he was referred here. Chief complaint: Antenatal ultrasound showed an echo-free mass in the right lung; CT after birth showed a mediastinal mass.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — At the 33-week 4D scan in the pregnancy, the doctor said the baby had an echo-free mass at the back of the right lung, about 2.1 by 1.3 centimetres.
 - `birth-ct` — He was born at 37 weeks. After he was born he had a chest CT at another hospital, which said there was something cystic in the right posterior mediastinum and around the hilum, so they sent us here.
 - `pmh` — What illnesses my child has had before — I couldn't list them; it would be in the notes. *(unrecorded: the companion cannot say)*
@@ -92,11 +92,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
+- **Sign In:** ventilation plan (for one-lung ventilation, a double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; positioning aids.
+- **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles (including the 5-0 PDS), Hem-o-lok clips, the 3 mm and 5 mm trocars, sharps and instruments
-- **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -133,20 +133,19 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: OCR checks: '30*度' is 30° on the page image; the author name 张熙晨 follows the page image.
 - Source inconsistency: The introduction says a two-month-old, while the case gives one month and 25 days at admission (about two months at operation).
 - Source inconsistency: The discussion says there were no complications while admitting that the right lower lobe bronchus was injured (sutured during the operation).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1009-6604.2024.12.013` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 陈君如, 刀娅, 杨仕武, 王舒钰, 代如涛, 张熙晨, 等. 基于三维重建技术胸腔镜治疗婴儿复杂解剖支气管源性囊肿1例. 中国微创外科杂志. 2024;24(12):846-848.
+1. 陈君如, 刀娅, 杨仕武, 王舒钰, 代如涛, 张熙晨, 等. 基于三维重建技术胸腔镜治疗婴儿复杂解剖支气管源性囊肿1例. 中国微创外科杂志. 2024;24(12):846-848. doi:10.3969/j.issn.1009-6604.2024.12.013
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
 5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Batchelor TJP, Rasburn NJ, Abdelnour-Berchtold E, Brunelli A, Cerfolio RJ, Gonzalez M, et al. Guidelines for enhanced recovery after lung surgery: recommendations of the Enhanced Recovery After Surgery (ERAS) Society and the European Society of Thoracic Surgeons (ESTS). Eur J Cardiothorac Surg. 2019;55(1):91-115.
+6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+7. Batchelor TJP, Rasburn NJ, Abdelnour-Berchtold E, Brunelli A, Cerfolio RJ, Gonzalez M, et al. Guidelines for enhanced recovery after lung surgery: recommendations of the Enhanced Recovery After Surgery (ERAS) Society and the European Society of Thoracic Surgeons (ESTS). Eur J Cardiothorac Surg. 2019;55(1):91-115.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
 
 ## Run it
 

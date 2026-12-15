@@ -28,7 +28,7 @@ These are authoring objectives, not validated competency measures.
 
 ## Clinical summary (spoilers)
 
-**Presentation.** Man admitted electively in July 2022. First admitted in early 2019, aged 55, with an enlarging, painful lump beside the anus; over the three years since he has been treated repeatedly here and at his local hospital, has taken an oral targeted drug since April, and is now admitted for an operation. Chief complaint: A lump beside the anus for over three months, enlarging and painful for two days (first admission, 2019); readmitted after more than three years of treatment.
+**Presentation.** A man admitted electively in July 2022. First admitted in early 2019, aged 55, with an enlarging, painful lump beside the anus; over the three years since he has been treated repeatedly here and at his local hospital, has taken an oral targeted drug since April, and is now admitted for an operation. Chief complaint: A lump beside the anus for over three months, enlarging and painful for two days (first admission, 2019); readmitted after more than three years of treatment.
 
 **History (as the patient gives it).**
 - `hpi` — At the end of 2018 I felt a hard lump the size of a pea beside my back passage — not sore, not red — and my local hospital said it was an anal fistula. Three months or so later it suddenly started hurting over two days; it grew to about three centimetres and went soft, the skin was red and hot and sore to touch, there was a heavy, dragging feeling down there, and opening my bowels made it worse. So I came in.
@@ -137,7 +137,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The biopsy says well-differentiated adenocarcinoma; the staging MRI queries a mucinous adenocarcinoma.
 - Source inconsistency: The course says three cycles of CapeOX 'after surgery' in July–October 2019, though the radical operation was in July 2022; what 'after surgery' refers to is unclear (perhaps the abscess drainage).
 - Source inconsistency: 'Survival 31 months' has no stated starting point: counted from diagnosis in early 2019 it would end before the July 2022 operation, so it more likely means after surgery.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251231-06110`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

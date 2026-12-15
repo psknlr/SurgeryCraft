@@ -136,12 +136,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The source has a text layer; the reconstruction figures (45 mm, half, 70 mm, 14 mm, 5.66 mm, 30 mm) and the laboratory values were checked.
 - Source inconsistency: The oesophageal involvement is described inconsistently: the abstract and the operation say the muscle layer was invaded, the MRI legend says the muscle layer was not obviously invaded, and the discussion speaks of adventitial adhesion; the simulation copies each as printed.
 - Source inconsistency: The abstract's laryngoscopy places the growth in the 'mid-trachea', the text and legend below the glottis, and the outside report in the 'subglottic main bronchus'; the simulation follows the reconstruction (upper edge 14 mm below the glottis).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20251110-05203`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 赵君杰, 闫静, 任晓勇. 局部晚期甲状腺乳头状癌侵犯气管一期重建气管1例. 中国临床案例成果数据库. 2025;7.
-2. Shindo ML, Caruana SM, Kandil E, et al. Management of invasive well-differentiated thyroid cancer: an American Head and Neck Society consensus statement. Head Neck. 2014;36(10):1379-1390.
+2. Shindo ML, Caruana SM, Kandil E, McCaffrey JC, Orloff LA, Porterfield JR, et al. Management of invasive well-differentiated thyroid cancer: an American Head and Neck Society consensus statement. Head Neck. 2014;36(10):1379-1390.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

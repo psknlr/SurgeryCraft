@@ -129,7 +129,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 133 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic (ultrasound-guided fascia iliaca, PENG and sacral plexus blocks), lateral position on the unaffected side, posterolateral approach and operative steps follow the report; pre-incision antibiotic prophylaxis (the report records only routine post-operative antibiotics), the details of the lateral position and airway readiness during the blocks are teaching design on the guidance. 'Independent before the fracture' comes from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: No DOI is printed; the pages are 73–76 by the layout (page 76 carries the end of the references).
 - To verify: The report abbreviates the pericapsular nerve group block as 'PNGB'; the simulation uses the usual abbreviation, PENG. The report says the hip was extended and externally rotated to expose the proximal femur through the posterolateral approach, unlike the usual flexion, adduction and internal rotation for that approach; the simulation gives it as written.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

@@ -49,7 +49,7 @@ These are authoring objectives, not validated competency measures.
 
 **Records (available from the start).**
 - `xray` AP and lateral radiographs of both knees (report) (essential): AP: complex deformity of both knees; the patellae lie far laterally with no articular surface; the femur is severely internally rotated and the tibia severely externally rotated, giving a twisted knee; an old displaced fracture of the left medial femoral condyle. Lateral: the patellae have dislocated almost to the back and outer side of the femur; tibiofemoral osteoarthritis; no normal trochlea; central wear with bone loss in the tibia and osteophytes at the back of the plateau.
-- `ct` CT reconstruction of both knees (report) (essential): Shows more directly the internal rotation of the femur and the torsional deformity of the tibia (the text says 'tibial internal rotation'); the old fracture of the left medial femoral condyle has not united and its ends are sclerotic.
+- `ct` CT reconstruction of both knees (report) (essential): Shows more directly the internal rotation of the femur and an internally rotated, twisted tibia; the old fracture of the left medial femoral condyle has not united and its ends are sclerotic.
 - `scores` Pre-operative function scores (useful): Knee Society clinical score 24 on the left and 37 on the right, function score 0; WOMAC 144; VAS 6; Tegner score 0.
 
 **Diagnosis.** Congenital dislocation of both patellae (fixed and irreducible) with osteoarthritis and severe flexion–valgus and torsional deformity of both knees; an ununited old fracture of the left medial femoral condyle.
@@ -135,11 +135,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: Tibial rotation: the radiographs and the operative findings say the tibia is severely externally rotated; the CT description says internally rotated.
 - Source inconsistency: Patellar height: the Chinese text and legend describe high-riding patellae after surgery; the English legend says 'normalized patellar height'.
 - Source inconsistency: The discussion puts the difficulty straightening down to weak quadriceps, yet quadriceps power was recorded as grade 5 before surgery.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.12200/j.issn.1003-0034.20230040` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 谢鸿斌, 谢聪钦, 刘宇博, 余方圆. 全膝关节置换术治疗双侧膝骨关节炎合并先天髌骨脱位1例. 中国骨伤. 2024;37(10):1025-1029.
+1. 谢鸿斌, 谢聪钦, 刘宇博, 余方圆. 全膝关节置换术治疗双侧膝骨关节炎合并先天髌骨脱位1例. 中国骨伤. 2024;37(10):1025-1029. doi:10.12200/j.issn.1003-0034.20230040
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

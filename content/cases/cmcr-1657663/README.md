@@ -123,17 +123,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 047 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). He is presented at his return two weeks after embolisation, for the jejunal resection; the first visit's vital signs and general condition, blood count, CTA and angiography are records. His vital signs and examination at this visit are not recorded, so no monitor baseline or examination findings are given. General anaesthesia, the supine position, division of the mesentery, the check of the cut ends, closure of the mesenteric window, abdominal closure, cefazolin, blood preparation and the VTE assessment are teaching design on the guidance; the core of the operation (midline periumbilical incision, the findings, the coils felt and used as the marker, resection and anastomosis of the embolised segment) follows the text. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The source is a scan with OCR errors, checked against the page images: the third author is 毕孝杨 (OCR '毕考杨'), 'ligament of Treitz' (OCR '届氏'), 'dark-red' (OCR '瞳红色'); haemoglobin 56 g/L, white cells 12.77 × 10⁹/L, red cells 2.94 × 10¹²/L, one 3 mm and four 2 mm coils and about 20 cm from the ligament of Treitz match the page.
+- To verify: The source is a scan with OCR errors, checked against the page images: the third author's name (Bi Xiaoyang), 'ligament of Treitz' and 'dark-red', all garbled by the OCR, read correctly on the page; haemoglobin 56 g/L, white cells 12.77 × 10⁹/L, red cells 2.94 × 10¹²/L, one 3 mm and four 2 mm coils and about 20 cm from the ligament of Treitz match the page.
 - To verify: The report does not say what decided the operation at the second visit (no vital signs, haemoglobin or note of continuing melaena), only that he had dizziness, poor appetite and fatigue; the recheck of haemoglobin and blood preparation in the simulation are teaching design.
 - To verify: 'Markedly dilated, gradually worse from below' is read as worse further downstream, consistent with the dark-red content in the lower lumen.
 - To verify: The SOP evidence record (evidence.json) agrees with the text; no disagreement found.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1672-5131.2024.10.065` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 杨福军, 沈芳, 毕孝杨, 帅师, 胡雄, 唐艳隆. 介入栓塞联合手术治疗空肠动脉AVM 1例. 中国CT和MRI杂志. 2024;22(10):186-188.
+1. 杨福军, 沈芳, 毕孝杨, 帅师, 胡雄, 唐艳隆. 介入栓塞联合手术治疗空肠动脉AVM 1例. 中国CT和MRI杂志. 2024;22(10):186-188. doi:10.3969/j.issn.1672-5131.2024.10.065
 2. Gerson LB, Fidler JL, Cave DR, Leighton JA. ACG clinical guideline: diagnosis and management of small bowel bleeding. Am J Gastroenterol. 2015;110(9):1265-1287.
-3. So M, Itatani Y, Obama K, et al. Laparoscopic resection of idiopathic jejunal arteriovenous malformation after metallic coil embolization. Surg Case Rep. 2018;4(1):78.
+3. So M, Itatani Y, Obama K, Tsunoda S, Hisamori S, Hashimoto K, et al. Laparoscopic resection of idiopathic jejunal arteriovenous malformation after metallic coil embolization. Surg Case Rep. 2018;4(1):78.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

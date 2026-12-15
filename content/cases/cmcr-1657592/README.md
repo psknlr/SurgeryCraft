@@ -30,7 +30,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 75-year-old woman admitted on 3 April 2022, 3 hours after a road traffic collision with impaired consciousness. Pulse 80, blood pressure 160/90 mmHg; confused and unable to cooperate fully with examination. Hypertension for 40 years, diabetes for 10 years. Chief complaint: Impaired consciousness for 3 hours after a road traffic collision.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — She was in a road accident three hours ago and she's been muddled ever since — she opens her eyes when you call her, but what she says doesn't make sense. I wasn't there, so I don't know exactly how it happened.
 - `course` — She's been muddled the whole time — whether she's got worse, I honestly can't say.
 - `pmh` — She's had high blood pressure for forty years and diabetes for ten.
@@ -128,11 +128,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The BTF 2006 indications for extradural haematoma are general guidance added by the editor (the source does not cite them); no journal citation or pages are given, for the maintainer to check before adding a formal reference.
 - Source inconsistency: The English abstract places the haematoma over the 'right frontal and parietal lobes' and calls the 80 ml removed at craniotomy 'subdural'; the Chinese text gives a right temporoparietal extradural haematoma of about 80 ml, which the simulation follows.
 - Source inconsistency: The Figure 2c caption calls the first aspiration 'burr-hole drainage', while the text calls it a hard-channel puncture; the simulation follows the text.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.13798/j.issn.1009-153X.2024.05.017` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 刘成云, 杨华, 徐源, 彭瀚, 周兴旺, 向欣. 复合手术治疗急性进展性硬膜外血肿1例. 中国临床神经外科杂志. 2024;29(5):318-320.
+1. 刘成云, 杨华, 徐源, 彭瀚, 周兴旺, 向欣. 复合手术治疗急性进展性硬膜外血肿1例. 中国临床神经外科杂志. 2024;29(5):318-320. doi:10.13798/j.issn.1009-153X.2024.05.017
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
@@ -140,7 +140,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and management of meningiomas (2021); EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021); Brain Trauma Foundation Guidelines for the Surgical Management of Traumatic Brain Injury: surgical management of acute epidural hematomas (2006).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Brain Trauma Foundation Guidelines for the Surgical Management of Traumatic Brain Injury: surgical management of acute epidural hematomas (2006).
 
 ## Run it
 

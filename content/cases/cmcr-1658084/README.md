@@ -130,14 +130,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 040 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). He is presented at the post-chemotherapy admission for surgery, with the vital signs and examination from his first admission. The position, insufflation settings, the order of the lymphadenectomy, extraction and closure, cefazolin, the VTE assessment, the pre-operative recheck of counts and tumour localisation are teaching design on the guidance; the core of the operation (findings, distal gastrectomy, Billroth II, Braun) follows the text. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The source is a scan with OCR errors, checked against the page image: Ki-67 70 % (OCR '709%5+'), stage T1N0Mx, histology 'becoming a well-differentiated adenocarcinoma', white cells 24.30 × 10⁹/L, lymphocytes 20.42 × 10⁹/L and the 1.0 cm node match the page; the third author, OCR'd as '登振波', is 舒振波 on the page.
+- To verify: The source is a scan with OCR errors, checked against the page image: Ki-67 70 % (OCR '709%5+'), stage T1N0Mx, histology 'becoming a well-differentiated adenocarcinoma', white cells 24.30 × 10⁹/L, lymphocytes 20.42 × 10⁹/L and the 1.0 cm node match the page; the third author, garbled by the OCR, is Shu Zhenbo on the page.
 - To verify: CA72-4 is printed as 10.14 with no unit.
 - Source inconsistency: The pathological stage after neoadjuvant chemotherapy is printed as 'clinical TNM T1N0Mx', conventionally ypT1N0; the simulation repeats it with that noted.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1009-9905.2024.09.021` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 刘光帅, 裴论清, 舒振波, 李忠民. 新辅助化疗及手术治疗胃癌合并慢性淋巴细胞白血病1例. 中国现代普通外科进展. 2024;27(9):755-756.
+1. 刘光帅, 裴论清, 舒振波, 李忠民. 新辅助化疗及手术治疗胃癌合并慢性淋巴细胞白血病1例. 中国现代普通外科进展. 2024;27(9):755-756. doi:10.3969/j.issn.1009-9905.2024.09.021
 2. Hallek M, Cheson BD, Catovsky D, Caligaris-Cappio F, Dighiero G, Döhner H, et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. Blood. 2018;131(25):2745-2760.
 3. Lordick F, Carneiro F, Cascinu S, Fleitas T, Haustermans K, Piessen G, et al. Gastric cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol. 2022;33(10):1005-1020.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.

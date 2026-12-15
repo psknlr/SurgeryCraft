@@ -133,11 +133,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: For the distal femoral resection '9.0 mm, 3.7 mm' and the posterior condylar resection 'lateral 7.0 mm, 10.4 mm', the report does not say which side the other figure belongs to; they are copied as printed.
 - Source inconsistency: Approach: the report first describes an anterior midline incision with a medial parapatellar approach and then, straight after, an anterolateral longitudinal incision with Z-shaped division of the retinacular fascia and release of the iliotibial band, without explaining how the two relate.
 - Source inconsistency: Extensor reconstruction: the tendons are said to be moved to the 'superolateral' patella and vastus medialis reattached at the 'superolateral pole', which runs against the usual medial realignment and may be a slip; copied as printed.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.2095-9958.2024.03.13` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 张壮壮, 程晴灏, 张福康, 杨鑫, 樊华, 郭洪章. 机器人辅助全膝关节置换术治疗先天性双侧固定性髌骨脱位合并重度畸形1例报道. 中华骨与关节外科杂志. 2024;17(3):272-276.
+1. 张壮壮, 程晴灏, 张福康, 杨鑫, 樊华, 郭洪章. 机器人辅助全膝关节置换术治疗先天性双侧固定性髌骨脱位合并重度畸形1例报道. 中华骨与关节外科杂志. 2024;17(3):272-276. doi:10.3969/j.issn.2095-9958.2024.03.13
 2. 周宗科, 翁习生, 曲铁兵, 等. 中国髋、膝关节置换术加速康复——围术期管理策略专家共识. 中华骨与关节外科杂志. 2016;9(1):1-9.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

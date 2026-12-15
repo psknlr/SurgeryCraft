@@ -93,11 +93,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** heart team decision documented; defibrillation pads, temporary pacing, bypass/ECMO on standby; blood cross-matched; TOE if planned.
-- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; bail-out to open surgery planned and staffed.
+- **Sign In:** heart team decision documented; defibrillation pads and temporary pacing ready; bypass or ECMO on standby as the heart team planned (or its absence stated); blood cross-matched; TOE if planned.
+- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; the bail-out plan (open surgery or mechanical support, as the hospital can offer) agreed and staffed.
 - **Sign Out:** valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned.
 - **Counted items:** guidewires, sheaths, balloon or stent delivery systems, sharps and swabs
-- **Teaching point:** TAVI SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
+- **Teaching point:** Transcatheter valve SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
 - **Colleagues correct:** No need to test rapid pacing before deploying the valve.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -112,7 +112,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — For transapical TAVR, what most needs its own plan beforehand? **Key:** Apex: purse-strings, low-pressure closure
 - **`positioning`** — The Xcor valve is at the aortic valve on its rail and the support arms are about to open. What sets the release depth? **Key:** The marker level with the pigtail at the sinus floor
 - **`postop`** — What are the post-procedure priorities? (Select all that apply) **Key:** Watch the chest wound, drain and apical bleeding / ECG monitoring for heart block and arrhythmia / Echo before discharge and at 30 days; analgesia and early mobilisation
-- **`evidence`** — What does this one case show? **Key:** One case: apical Xcor treated a four-cusp valve
+- **`evidence`** — What does this one case show? **Key:** One case: transapical Xcor in a four-cusp valve
 
 ## The reported course (opened in the review phase)
 
@@ -131,11 +131,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The angiogram (13 years ago) and stent (4 years ago) follow the report's 'respectively 13 and 4 years ago'.
 - To verify: The working diagnosis abbreviation is printed as 'quartered aortic valve, Q AV'; read as quadricuspid aortic valve.
 - Source inconsistency: An ejection fraction of 54 % sits beside NYHA class IV without explanation, and the report gives no reason for choosing the transapical route.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.13498/j.cnki.chin.j.ecc.2024.01.09` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 张勇军, 毛予, 王义为, 马燕燕, 金屏, 刘洋, 等. 应用Xcor瓣膜系统行经心尖的经导管主动脉瓣置换术1例. 中国体外循环杂志. 2024;22(1):41-43.
+1. 张勇军, 毛予, 王义为, 马燕燕, 金屏, 刘洋, 等. 应用Xcor瓣膜系统行经心尖的经导管主动脉瓣置换术1例. 中国体外循环杂志. 2024;22(1):41-43. doi:10.13498/j.cnki.chin.j.ecc.2024.01.09
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

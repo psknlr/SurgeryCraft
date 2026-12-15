@@ -136,8 +136,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 廖有刚, 李俊, 贺凯, 王耀东. 1例高分化精索脂肪肉瘤1年内3次手术治疗报告并文献复习. 现代泌尿外科杂志. 2024;29(5):453-455. doi:10.3969/j.issn.1009-8291.2024.05.015
 2. Gronchi A, Miah AB, Dei Tos AP, Abecassis N, Bajpai J, Bauer S, et al. Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2021;32(11):1348-1365.
-3. Khandekar MJ, Raut CP, Hornick JL, et al. Paratesticular liposarcoma: unusual patterns of recurrence and importance of margins. Ann Surg Oncol. 2013;20(7):2148-2155.
-4. Coleman J, Brennan MF, Alektiar K, et al. Adult spermatic cord sarcomas: management and results. Ann Surg Oncol. 2003;10(6):669-675.
+3. Khandekar MJ, Raut CP, Hornick JL, Wang Q, Alexander BM, Baldini EH. Paratesticular liposarcoma: unusual patterns of recurrence and importance of margins. Ann Surg Oncol. 2013;20(7):2148-2155.
+4. Coleman J, Brennan MF, Alektiar K, Russo P. Adult spermatic cord sarcomas: management and results. Ann Surg Oncol. 2003;10(6):669-675.
 5. Montgomery E, Buras R. Incidental liposarcomas identified during hernia repair operations. J Surg Oncol. 1999;71(1):50-53.
 6. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 7. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

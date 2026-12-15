@@ -122,11 +122,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 036 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the endovascular intervention module). The angiography, FFR and balloon steps and numbers come from the report; the access (right femoral), local anaesthesia, heparin and ACT, antiplatelet loading and haemostasis are teaching design based on the guidance, each labelled. The angiographic findings sit in the procedure steps, because they belong to the procedure. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Amlodipine besylate dose: the OCR reads '3 mg' but the page image shows 5 mg, which the case uses. Author names follow the page image (the OCR misreads them). The pre-dilation balloon brand is hard to read on the image, so the case gives only the sizes.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1674-4055.2024.08.23` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 寇晓庆, 甘义荣, 王延震, 王沛, 谢定雄, 张钲. FFR指导下经乳内动脉桥血管行前降支远端血运重建1例. 中国循证心血管医学杂志. 2024;16(8):1009,1016.
+1. 寇晓庆, 甘义荣, 王延震, 王沛, 谢定雄, 张钲. FFR指导下经乳内动脉桥血管行前降支远端血运重建1例. 中国循证心血管医学杂志. 2024;16(8):1009,1016. doi:10.3969/j.issn.1674-4055.2024.08.23
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

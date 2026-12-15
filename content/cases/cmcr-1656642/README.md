@@ -96,11 +96,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
+- **Sign In:** ventilation plan (for one-lung ventilation, a double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; positioning aids.
+- **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles, sharps and instruments; the patch, clavicle fixation, pedicle screws, rods and cross-link; the cement kit — counted at the end of each stage
-- **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)

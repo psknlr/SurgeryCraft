@@ -133,7 +133,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The citation line gives the DOI as 10.3760/cma.j.cmcr20260105-00050 (with 'j.'), the DOI field on the first page as 10.3760/cma.cmcr20260105-00050; the simulation uses the DOI field.
 - Source inconsistency: The pathology text places the tumour 'in the muscularis propria', while the legend of Figure 2A says the lesion 'arises from the lamina propria of the mucosa'.
 - Source inconsistency: Endoscopy estimated about 1.5 cm; histology measured the tumour at about 1.2 cm (the specimen with its surrounding tissue was about 2.6 × 3.0 cm).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20260105-00050`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

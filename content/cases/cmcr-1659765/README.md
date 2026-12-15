@@ -93,11 +93,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
+- **Sign In:** ventilation plan (for one-lung ventilation, a double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; positioning aids.
+- **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles (including the 3-0 barbed suture), polyester felt pledgets and patch offcuts, sharps and instruments
-- **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -128,11 +128,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 020 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thoracic surgery (thoracoscopic or open) module). Antibiotic prophylaxis (cefazolin, with non-absorbable felt implanted), perioperative renal protection and analgesia, pressure care and VTE prophylaxis are teaching design based on the guidance; the anaesthetic, position and abdominal compression, the indocyanine green technique and the repair steps are as reported. The report records no examination, so the simulation has no examination items. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The covering material is printed as '可吸收聚乙二醇酸材料' (absorbable 'polyethylene glycol acid'), probably meaning polyglycolic acid (PGA) sheets; the simulation keeps the printed wording with a note.
+- To verify: The covering material is printed as absorbable 'polyethylene glycol acid', probably meaning polyglycolic acid (PGA) sheets; the simulation keeps the printed wording with a note.
 - To verify: The English title prints 'fluoroscopic thoracoscopy' for fluorescence thoracoscopy; kept as printed.
 - Source inconsistency: The follow-up says PD restarted on day 20 (3 bags, 1.3 L dwell each) and also that on day 20, after another ultrasound, the pre-operative prescription (2 bags a day) resumed — both on day 20, so the sequence is unclear.
-- Source inconsistency: The discussion says an X-ray found the effusion, while the case section describes two chest CTs; it also says 'half a year of PD', against just over five months at admission.
-- DOI: none given — not verified as registered, so not cited.
+- Source inconsistency: The discussion says an X-ray found the effusion, while the case section describes two chest CTs; the diagnosis section says 'half a year of PD', against just over five months at admission; the text says the effusion was 'slightly' larger two weeks later, the Figure 1 caption 'markedly'.
+- DOI: the source prints `10.3760/cma.cmcr20251118-05330`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

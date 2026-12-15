@@ -6,7 +6,7 @@
 |---|---|
 | Setting / facility | A theatre with a C-arm; in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 4/5 / about 45 minutes |
-| Specialty / languages | pain-medicine / zh-CN + en |
+| Specialty / languages | anesthesiology / zh-CN + en |
 | SOP module | `neuromodulation` — Neuromodulation and intrathecal drug delivery implants (神经调控与鞘内给药系统植入); anaesthesia: sedation |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
 | Source | Dataset item 005 (`dataset/005_1667709_脊髓电刺激植入术治疗痛性糖尿病周围神经病变合并糖尿病胃轻瘫1例.zip`); citation below |
@@ -141,7 +141,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Whether mecobalamin and lipoic acid were still being taken before admission is unclear from the report.
 - To verify: The pain lies roughly in the 6th to 8th intercostal territories while the lead tips sit at T1–T2; the report says the test covered the pain well and does not explain the level chosen — copied as reported, for a clinical reviewer to confirm.
 - Source inconsistency: The source repeats words in two places ('改为改为', '糖尿病史尿病史'), typesetting slips that do not change the content.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251119-05360`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

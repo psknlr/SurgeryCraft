@@ -29,7 +29,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 83-year-old man who injured his left shoulder in a fall about 4 weeks ago and had emergency vascular and fracture surgery; he has dementia and was delirious and agitated at night after the operation. Now stable and prepared for a planned second operation; a family member is with him. Chief complaint: Pain and loss of movement in the left shoulder after surgery for a fracture of the upper humerus.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — About a month ago he fell at home and landed on his left shoulder. It hurt badly and he couldn't move the arm; he walked into the emergency department himself. The X-ray showed a broken left upper arm bone. About ten hours after he was admitted he went pale and the pulse at his wrist got weak — the artery in his armpit was injured — and he had emergency surgery that day to join the artery and put a plate on the bone.
 - `delirium` — The day after the operation they said he was anaemic and his protein was low, and he had blood and albumin. At night he became muddled, restless and thrashing about; he wouldn't listen and wouldn't keep the sling on properly. On the fourth day the X-ray showed the bone had come off the plate. He's had nearly a month to settle since then, and he's steadier now.
 - `numbness` — After the fall he said his left hand was numb and couldn't feel properly. How it is now — he can't say clearly and we're not sure either.
@@ -134,7 +134,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The repository entry gives no volume, issue or pages (its header reads '2026,8'); it is cited as volume 8, as for other entries.
 - To verify: The day-1 red cell reference range is printed as 3.5–9.5 ×10¹²/L (the white cell range of Table 1, where red cells are 4.3–5.8), probably a typesetting error; the simulation does not quote it.
 - Source inconsistency: The text reports the failure on the day-4 radiographs, while the discussion says the fixation failed within three days of the operation.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250915-04361`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

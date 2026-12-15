@@ -140,7 +140,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The anaesthetic MDT note readies '4 g of fibrinogen'; the pre-operative preparation lists '10 U of cryoprecipitate'.
 - Source inconsistency: The operative account places the bleeding in the posterior placental bed; the discussion describes active bleeding from the right lateral wall of the lower segment.
 - Source inconsistency: The baby was 'observed 24 hours in the neonatal unit', yet breastfeeding began at 6 hours with rooming-in.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251231-06031`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

@@ -123,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 029 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The local anaesthetic dose limit and weighing, the position, haemostasis, the dressing, the decision against prophylaxis and the VTE assessment are teaching design on the guidance; the pre-operative diagnosis follows the admission working diagnosis (mucinous cyst?), and the final diagnosis appears only in the reviewed pathology. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a scan; numbers were checked against the page images: OCR read Ki67 '3%+' as 39 %, and the simulation follows the page (3 %); the 3.5 × 3.0 × 0.5 cm lump, the incision of about 6.0 cm, 18 years of smoking at ten a day, sutures out at 14 days and seven months of follow-up match the page. No DOI is printed, so source.doi is left empty.
 - Source inconsistency: The immunohistochemistry gives SSTR2 the Chinese name for 'human epidermal growth factor receptor 2' (SSTR2 is somatostatin receptor 2); the simulation gives only the abbreviation SSTR2 and draws nothing further from it.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

@@ -146,7 +146,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: In the blood count the neutrophil (95.30 %) and lymphocyte (12.12 %) percentages add up to more than 100 %; this is as printed and is copied unchanged.
 - Source inconsistency: The text calls the contrast study a thoracic MRI, while the Figure 4 caption calls it a lumbar contrast MRI; the simulation follows the text.
 - Source inconsistency: The history records no fatigue but a self-reported weight loss whose amount is not recorded.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250801-03531`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

@@ -96,11 +96,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** heart team decision documented; defibrillation pads, temporary pacing, bypass/ECMO on standby; blood cross-matched; TOE if planned.
-- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; bail-out to open surgery planned and staffed.
+- **Sign In:** heart team decision documented; defibrillation pads and temporary pacing ready; bypass or ECMO on standby as the heart team planned (or its absence stated); blood cross-matched; TOE if planned.
+- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; the bail-out plan (open surgery or mechanical support, as the hospital can offer) agreed and staffed.
 - **Sign Out:** valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned.
 - **Counted items:** guidewires, sheaths, balloon or stent delivery systems, sharps and swabs
-- **Teaching point:** TAVI SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
+- **Teaching point:** Transcatheter valve SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
 - **Colleagues correct:** No need to test rapid pacing before deploying the valve.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
@@ -136,11 +136,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The side of the axillary artery is not recorded; the closing sentence says the femoral artery and vein were sutured, without describing repair of the axillary cutdown.
 - Source inconsistency: The case section gives STS 14 and an ejection fraction of 25 %; the discussion gives STS 15 and 28 %.
 - Source inconsistency: The discussion blames the collapse partly on a relatively long pacing run after the second valve; the case section attributes it to under-expansion and does not mention pacing time.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.12007/j.issn.0258-4646.2024.08.016` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 梁长彬, 李福杭, 高远, 张海山, 郭亮. 经腋动脉入路紧急体外膜肺氧合支持下经导管主动脉瓣置换术1例报道. 中国医科大学学报. 2024;53(8):763-765.
+1. 梁长彬, 李福杭, 高远, 张海山, 郭亮. 经腋动脉入路紧急体外膜肺氧合支持下经导管主动脉瓣置换术1例报道. 中国医科大学学报. 2024;53(8):763-765. doi:10.12007/j.issn.0258-4646.2024.08.016
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

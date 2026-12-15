@@ -137,7 +137,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The contrast CT (4 July 2025) text says 'a small nodular protrusion in the right upper lobe', whereas the Figure 2 caption, every other study and the procedure place it in the left upper lobe bronchus; size 3 × 4.5 mm in the text, 4.5 × 3.0 mm in the caption.
 - Source inconsistency: The follow-up CT is dated '2024-10-16', before the July 2025 procedure; as a '3-month' scan it should be October 2025. The 'bronchoscopy (2025-07-07)' report already contains the snare resection, basket retrieval and APC, while the treatment section describes a diagnostic bronchoscopy first and then resection under GA in theatre after a hospital-wide consultation; the two dates are not given separately.
 - Source inconsistency: Moxifloxacin is described as given 'by susceptibility' yet 'empirically'; the pathology report lists fat, fibrous tissue and stratified columnar epithelium, while the discussion also mentions smooth muscle.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251226-05955`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

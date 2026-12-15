@@ -135,11 +135,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The scoliosis is read as T10 to S1 from the figure legend (OCR: 'To ~ S', 'Tue ~ Si').
 - Source inconsistency: The discussion calls SEDT-PA autosomal recessive, caused by homozygous or compound heterozygous WISP3 variants, yet the result for her and her sister says only 'heterozygous WISP3 mutation', without saying whether it is compound heterozygous.
 - Source inconsistency: The discussion gives follow-up at 2, 4 and 8 weeks; the results give 2, 4, 8, 12 and 16 weeks.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1009-6604.2024.09.011` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 刘宁宁, 耿霄, 李子剑. 机器人辅助全髋关节置换术治疗晚发性脊柱骨骺发育不良伴进行性骨关节炎1例. 中国微创外科杂志. 2024;24(9):647-650.
+1. 刘宁宁, 耿霄, 李子剑. 机器人辅助全髋关节置换术治疗晚发性脊柱骨骺发育不良伴进行性骨关节炎1例. 中国微创外科杂志. 2024;24(9):647-650. doi:10.3969/j.issn.1009-6604.2024.09.011
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

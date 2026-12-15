@@ -128,13 +128,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## Adaptation notes
 
 - Adapted from SurgeryCraft dataset item 041 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the colorectal and pelvic floor surgery module). The positioning details (stoma protection, catheter), prophylaxis, the correction of anaemia and low albumin, the presacral drain and perineal closure and the VTE assessment are teaching design on the guidance; the operative steps follow the text in order. The danger of a rectal examination and the vaginal findings come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The source is a scan, checked against the page images: the fourth author is 张蔚 (OCR '张草'); the middle of the tumour is 'like a thickened septum (膈膜)' (OCR '脑膜'); the ultrasound 12.6 × 11.2 × 6.4 cm, MRI 7.4 × 7.2 cm, incision about 12.0 cm, 500 mL bladder fill and the 10.5 × 6.5 × 6.0 cm tumour match the page.
+- To verify: The source is a scan, checked against the page images: the fourth author is Zhang Wei (garbled by the OCR); the middle of the tumour is 'like a thickened septum' (the OCR read 'meninges'); the ultrasound 12.6 × 11.2 × 6.4 cm, MRI 7.4 × 7.2 cm, incision about 12.0 cm, 500 mL bladder fill and the 10.5 × 6.5 × 6.0 cm tumour match the page.
 - To verify: Imatinib timing: the case says it began in 2014 and the discussion says '8 years' of imatinib (2014–2022), which agree; the discussion's 'no drug treatment in the first 10 years' also fits a 2004 diagnosis.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1009-9905.2024.05.022` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 尚丹丹, 尚培中, 宋创业, 张蔚. 折刀位切除直肠残端复发性间质瘤1例. 中国现代普通外科进展. 2024;27(5):417-418.
+1. 尚丹丹, 尚培中, 宋创业, 张蔚. 折刀位切除直肠残端复发性间质瘤1例. 中国现代普通外科进展. 2024;27(5):417-418. doi:10.3969/j.issn.1009-9905.2024.05.022
 2. Casali PG, Blay JY, Abecassis N, Bajpai J, Bauer S, Biagini R, et al. Gastrointestinal stromal tumours: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2022;33(1):20-33.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 076 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The anaesthetic, position, antibiotic prophylaxis, access and ports, exposure, haemostasis and closure are teaching design based on the guidance; the intra-operative glucose values, ICG dose and the fluorescence findings are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The report says only that the pancreatic tissue was marked and the tumour excised, not whether it was an enucleation or a local excision with a rim of pancreas; the simulation calls it a local excision.
 - Source inconsistency: The tumour's size differs in three places: 1.0 × 1.1 cm on CT, 1.5 × 1.0 cm at operation and 1.2 × 1.0 × 0.5 cm in the gross specimen (figure legend); CT places it in the head–neck, the operation in the neck. The simulation gives each as the report does.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

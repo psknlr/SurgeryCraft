@@ -134,7 +134,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: '氩气高频电' is rendered as the 'argon high-frequency electrosurgical unit'; the equipment and whether argon plasma coagulation was also used are not stated.
 - Source inconsistency: The discussion says the nodule was found 'at a health check', while the case section says it was found on a CT for right-sided chest pain (shingles); the simulation follows the case section.
 - Source inconsistency: The paraffin report says 'infiltrating epithelioid tumour cells, mucoepidermoid carcinoma not excluded, immunohistochemistry advised', no immunohistochemistry result is given, yet the final diagnosis is bronchial papilloma; the abstract calls the May 2025 CT 'improved' while the text says no clear nodule at one year.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251012-04770`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

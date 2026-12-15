@@ -130,11 +130,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: '筛区径路' refers to entering the mastoid through its cribriform area (Macewen's triangle); kept as printed.
 - Source inconsistency: The case section says the graft was set between the stumps 'with end-to-end anastomosis', while the discussion says the original bony canal held the graft so that 'the ends needed no suturing'; the simulation presents both.
 - Source inconsistency: The post-operative left bone-conduction thresholds (25, 30, 15, 5 dB) are worse than the air-conduction thresholds (15, 20, 10, 0 dB), which is not physiologically plausible and may be a transcription error; reproduced as printed.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.11798/j.issn.1007-1520.202423108` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 武舜钰, 程寅, 王天宇, 蔡博宇, 林柏键, 刘环海, 等. 面神经鞘瘤切除同期耳大神经桥接1例. 中国耳鼻咽喉颅底外科杂志. 2024;30(5):107-109.
+1. 武舜钰, 程寅, 王天宇, 蔡博宇, 林柏键, 刘环海, 等. 面神经鞘瘤切除同期耳大神经桥接1例. 中国耳鼻咽喉颅底外科杂志. 2024;30(5):107-109. doi:10.11798/j.issn.1007-1520.202423108
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

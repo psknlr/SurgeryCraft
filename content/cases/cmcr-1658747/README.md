@@ -132,7 +132,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Which groin had a dissection and which a biopsy is inferred from the node counts; the text says only 'groin lymph node dissection + biopsy'.
 - To verify: The ten years of smoking come from the discussion, with no daily amount; the side of the 29 January 2023 node biopsy is not recorded.
 - Source inconsistency: After the first cycle the case section says the lesion 'shrank slightly' and the assessment was 'stable disease', while the discussion says 'no obvious change'; the simulation gives both as written and does not choose between them.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3872/j.issn.1007-385x.2024.10.014`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

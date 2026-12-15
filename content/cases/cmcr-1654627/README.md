@@ -141,7 +141,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 李骞, 涂志坚, 李传富, 李江涛, 戴小明, 陈国栋. Davinci机器人前入路原位右半肝切除术一例. 肝胆胰外科杂志. 2024;36(1):44-47. doi:10.11952/j.issn.1007-1954.2024.01.009
-2. Lai EC, Fan ST, Lo CM, et al. Anterior approach for difficult major right hepatectomy. World J Surg. 1996;20(3):314-318.
+2. Lai EC, Fan ST, Lo CM, Chu KM, Liu CL. Anterior approach for difficult major right hepatectomy. World J Surg. 1996;20(3):314-318.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

@@ -94,9 +94,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead protection.
-- **Time Out:** device model and route confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on.
-- **Sign Out:** pacing threshold, sensing and impedance recorded, device programming and fluoroscopy dose noted; post-procedure ECG monitoring and access-site checks.
+- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead aprons on when fluoroscopy is planned.
+- **Time Out:** device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used.
+- **Sign Out:** pacing threshold, sensing and impedance recorded with the device programming, and the fluoroscopy time and dose when fluoroscopy was used; post-procedure ECG monitoring and access-site checks.
 - **Counted items:** guidewires, peel-away sheaths, stylets, needles, sharps, swabs and instruments (each side's field counted)
 - **Teaching point:** Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving.
 
@@ -122,7 +122,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## What the report does not say
 
 - Allergies, fasting time, previous operations, family history and smoking or alcohol are not recorded in the report.
-- Height and weight, the circumstances of the VF episode, coronary assessment and the device models are not recorded.
+- Height and weight, the circumstances of the VF episode, coronary assessment and the ICD and CCM generator models are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
@@ -130,7 +130,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 038 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report records the lead models, sites and test values but not the anaesthetic, prophylaxis, pocket handling or closure: local anaesthesia, cefazolin, the pocket and closure steps are teaching design based on the guidance; the lead spacing, the 7.5 V CCM output and the combined test come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Numbers checked against the page images (the OCR garbles drug names and 'heart failure'): leads 6935 (65 cm) and 5076 (58 cm); 1,120/720/710 Ω, 0.9/0.9/0.7 V at 0.42 ms; BNP 408 pg/mL; 11,089 ectopics, 22 runs of VT, the longest 10 s.
 - Source inconsistency: Ejection fraction: 0.24 in the abstract and the decision paragraph, 0.25 in the echo report; figure 2's M-mode (Teichholz) values are 30.6, 37.0, 41.6 and 47.4 %, not the text's 0.25, 0.31, 0.42 and 0.44; the text gives the left ventricle as 80 mm, figure 2 an end-diastolic diameter of 7.81 cm. The examination records an irregular rhythm while the ECG shows sinus tachycardia.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.13333/j.cnki.cjcpe.2024.04.011`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

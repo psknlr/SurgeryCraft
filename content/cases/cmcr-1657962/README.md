@@ -29,7 +29,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 7-year-old girl with her parent, admitted electively. Hearing in both ears began to fail at six months and has worsened; hearing aids in both ears since age 3. Over the past year her parents have noticed a marked decline and the aids no longer help much. Chief complaint: Hearing difficulty in both ears noticed more than six years ago.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — She passed her newborn hearing screen. At six months we found she wasn't hearing well, and it got steadily worse. At three she was diagnosed with severe sensorineural deafness in both ears, got two hearing aids and did auditory-verbal training — she can manage simple conversation, but her speech isn't clear and she understands speech poorly. At six we noticed her hearing had dropped again and the aids weren't doing much.
 - `side-preference` — She says the left hearing aid isn't as good as the right one.
 - `behaviour` — The rehabilitation centre did questionnaires: she gets into conflicts easily, doesn't do as she's told, can't manage her temper, leaves things unfinished, can't concentrate, can't stick at learning, and her school results aren't good. Her rehab training has never gone very well.
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The questionnaire names and abbreviations ('AP' for auditory grading, 'CAP' for speech intelligibility) seem mismatched with common usage (CAP usually denotes Categories of Auditory Performance); the simulation reproduces them as printed.
 - Source inconsistency: The rehabilitation assessment is dated 16 August 2011, before she was born (she was 7 in 2019); the date cannot be right and is reproduced with this note.
 - Source inconsistency: The audiometry and abstract say profound bilateral sensorineural loss, while the discussion says severe; the simulation uses the audiometry (profound).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3969/j.issn.1672-4933.2024.06.022`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
@@ -140,10 +140,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
 5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

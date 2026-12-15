@@ -132,7 +132,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 吴毅, 王超, 李晓刚, 肖萌萌, 罗成华. 腹膜后副神经节瘤联合下腔静脉切除免重建1例. 中华普通外科杂志. 2025;40(12):987. doi:10.3760/cma.j.cn113855-20250926-00484
 2. 唐茂盛, 陈小兵, 罗成华, 等. 累及下腔静脉腹膜后肿瘤患者行下腔静脉部分整段切除免重建术式的安全性评估. 第二军医大学学报. 2021;42(6):693-697.
-3. Palacios AR, Schmeuser BN, Midenberg E, et al. Resection of retroperitoneal tumors with inferior vena cava involvement without caval reconstruction. J Surg Oncol. 2022;126(7):1306-1315.
+3. Palacios AR, Schmeusser BN, Midenberg E, Patil D, Xie L, Nabavizadeh R, et al. Resection of retroperitoneal tumors with inferior vena cava involvement without caval reconstruction. J Surg Oncol. 2022;126(7):1306-1315.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

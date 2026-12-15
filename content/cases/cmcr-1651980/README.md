@@ -134,7 +134,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 139 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The protective details of the prone jack-knife position and antibiotic prophylaxis are teaching design on the guidance; sending the contents for culture at decompression follows the culture result the report gives. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF; its numbers (14.8 × 7.3 × 7.6 cm; 13.9, 7.3 and 6.8 cm; a 10 cm incision; 12.0 × 9.0 × 3.0 cm; EF 72 %; 0.6 cm nodules; 6–8 voids a day; days 1, 4, 7 and 10) are entered as printed.
 - Source inconsistency: The MRI report gives 14.8 × 7.3 × 7.6 cm at the largest section, a figure legend gives 13.9, 7.3 and 6.8 cm on another coronal view, and the (decompressed) specimen measured 12.0 × 9.0 × 3.0 cm; the simulation lists each as printed without reconciling them.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20250227-00773`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

@@ -197,6 +197,26 @@ def age_years(p):
     return p["age"] / per_year
 
 
+def core_guidance(b):
+    """The core protocol's guidelines and references for this patient: NICE NG89 covers only patients aged 16 and over,
+    so a child's case does not cite it (the brief's own `vte` text says how a child is assessed)."""
+    adult = age_years(b["patient"]) >= 16
+    keep = lambda x: adult or "NG89" not in x  # noqa: E731
+    return [g for g in sop.CORE_GUIDELINES if keep(g)], [r for r in sop.CORE_REFERENCES if keep(r)]
+
+
+def ventilated_vitals(b, base):
+    """The monitor once the airway is secured and the patient ventilated (simulated): the brief's `vitals.ventilated`
+    when it gives one; else a ventilator rate for the patient's age, end-tidal CO2 36 mmHg, and an SpO2 of at least 97 %
+    only for a patient who starts at 90 % or more (a cyanotic child's saturation is not corrected by ventilation)."""
+    given = b["vitals"].get("ventilated")
+    if given:
+        return {"etco2": 36, **given}
+    years = age_years(b["patient"])
+    rr = 30 if years < 1 else 22 if years < 6 else 18 if years < 12 else 12
+    return {"rr": rr, "etco2": 36, "spo2": max(97, base["spo2"]) if base["spo2"] >= 90 else base["spo2"]}
+
+
 def companion_speaks(b):
     """True when the companion answers the history: the patient cannot talk, or a child's parent answers for them."""
     p = b["patient"]
@@ -220,6 +240,17 @@ def history(b):
         if h.get("speaker"):
             item["speaker"] = h["speaker"]
         item["source"] = T(h["source"]) if h.get("source") else source_note(b)
+        spec = STD_HISTORY.get(h["id"])
+        if spec:  # a case answer for a standard question: it keeps the standard keywords, safety datum and test utterances
+            item["keywords"] = {k: list(dict.fromkeys(spec["kw"][k] + item["keywords"][k])) for k in ("zh-CN", "en")}
+            ex = {k: [x for x in spec["ex"][k] + item.get("excludeKeywords", {}).get(k, []) if x not in item["keywords"][k]] for k in ("zh-CN", "en")}
+            if any(ex.values()):
+                item["excludeKeywords"] = ex
+            if spec.get("safety") and "safety" not in item:
+                item["safety"] = {"datum": spec["safety"]}
+            item["required"] = item["required"] or h["id"] in ("pmh", "allergies", "medications")
+            for loc, text in spec["utt"]:
+                utts.append({"text": text, "locale": loc, "expect": [h["id"]]})
         out.append(item)
         ids.add(h["id"])
     child = b["patient"].get("companion", {}) and b["patient"]["companion"].get("answersHistory")
@@ -356,8 +387,11 @@ def build(b):
     I.append(dict(
         id="vte-assessment", name=L("静脉血栓栓塞（VTE）与出血风险评估、预防方案", "Assess VTE and bleeding risk and set the prophylaxis plan"), kind="other",
         aliases=L(["血栓风险评估", "VTE评估", "血栓预防"], ["vte assessment", "thromboprophylaxis plan", "dvt prophylaxis plan", "vte risk"]), requires=[], risk="none", maxDoses=1,
-        response=T(b.get("vte") or L("已按NICE NG89评估VTE与出血风险，记录机械预防（弹力袜/间歇充气加压）和药物预防的时机与禁忌（教学步骤：不涉及具体药物与剂量）。",
-                                     "VTE and bleeding risk assessed per NICE NG89; mechanical prophylaxis (stockings or intermittent pneumatic compression) and the timing and contraindications of drug prophylaxis recorded (teaching step: no drug or dose is modelled).")),
+        response=T(b.get("vte") or (L("已按NICE NG89评估VTE与出血风险，记录机械预防（弹力袜/间歇充气加压）和药物预防的时机与禁忌（教学步骤：不涉及具体药物与剂量）。",
+                                      "VTE and bleeding risk assessed per NICE NG89; mechanical prophylaxis (stockings or intermittent pneumatic compression) and the timing and contraindications of drug prophylaxis recorded (teaching step: no drug or dose is modelled).")
+                                    if age_years(b["patient"]) >= 16 else
+                                    L("儿童VTE风险个体化评估（NICE NG89仅适用于16岁及以上）：记录危险因素（中心静脉导管、制动、感染等）与出血风险，早期活动；是否需要机械或药物预防由团队个体化决定（教学步骤：不涉及具体药物与剂量）。",
+                                      "VTE risk assessed individually for a child (NICE NG89 covers only those aged 16 and over): risk factors (central lines, immobility, infection) and bleeding risk recorded, early mobilisation; mechanical or drug prophylaxis decided case by case (teaching step: no drug or dose is modelled)."))),
         indicatedWhen={"phase": "preop"}))
     # theatre
     I.append(dict(
@@ -443,7 +477,7 @@ def build(b):
             aliases=TL(abx.get("aliases")) if abx.get("aliases") else L(["预防性抗菌药", "术前抗生素"], ["antibiotic prophylaxis", "prophylactic antibiotic"]),
             dose=T(abx["dose"]), doseSpec=dose, requires=["iv-access"], risk="moderate", maxDoses=1,
             response=join(T(abx["text"]) if abx.get("text") else L("预防性抗菌药已在切皮前60分钟内开始输注。", "Prophylactic antibiotic started within the 60 minutes before the incision."),
-                          None if abx.get("recorded") else L("（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
+                          None if abx.get("recorded") or says_unrecorded(abx.get("text")) else L("（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
                                                              "(The report does not record prophylaxis; this follows the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)")),
             indicatedWhen={"all": [{"phase": "theatre"}, {"asked": "allergies"}]}, contraindicatedWhen={"not": {"asked": "allergies"}},
             harm=L("未询问过敏史就给预防性抗菌药：过敏状态未经核对。", "Prophylaxis given without asking about allergies: the allergy status was never checked.")))
@@ -555,7 +589,7 @@ def build(b):
     review_decs = [d["id"] for d in b["decisions"] if d["phase"] == "review"]
     recovery_decs = [d["id"] for d in b["decisions"] if d["phase"] == "recovery"]
     workup = all_of([*(f"asked:{x}" for x in req_hist), *(f"examined:{x}" for x in req_exam), *(f"read:{x}" for x in essential)])
-    hints = b.get("hints", {})
+    hints = b.get("hints") or {}
     O = [
         dict(id="workup", title=L("术前评估：病史、查体与资料核对", "Pre-operative evaluation: history, examination and records"),
              hint=T(hints.get("workup")) if hints.get("workup") else L("问清现病史、既往史、用药与过敏；查体；在病历终端读取已有的检查报告。", "Take the history, medicines and allergies; examine; read the existing reports at a records terminal."),
@@ -689,7 +723,7 @@ def build(b):
     base.update(rec)
     events = []
     if amode["nonVerbal"]:
-        events.append(dict(id="ev-ventilated", when={"intervened": "anaesthesia"}, setVitals={"rr": 12, "etco2": 36, "spo2": max(97, base["spo2"])}, severity="info", speaker="narrator",
+        events.append(dict(id="ev-ventilated", when={"intervened": "anaesthesia"}, setVitals=ventilated_vitals(b, base), severity="info", speaker="narrator",
                            message=L("麻醉医生：气道已建立，机械通气，呼末二氧化碳36 mmHg（模拟值）", "Anaesthetist: airway secured and ventilated, end-tidal CO₂ 36 mmHg (simulated value)")))
     for e in b.get("events", []):
         ev = dict(id=e["id"], when=all_of(e["when"]), severity=e.get("severity", "info"), speaker=e.get("speaker", "narrator"), message=T(e["message"]))
@@ -728,7 +762,7 @@ def build(b):
 
     # ---------------------------------------------------------------- debrief
     db = b["debrief"]
-    refs = [citation(b, with_doi=True)] + list(db.get("references", [])) + sop.CORE_REFERENCES + [r for r in mod["references"] if r not in db.get("references", [])]
+    refs = [citation(b, with_doi=True)] + list(db.get("references", [])) + core_guidance(b)[1] + [r for r in mod["references"] if r not in db.get("references", [])]
     DB = dict(
         title=L(f"复盘：{T(op['short'])['zh-CN']}", f"Debrief: {T(op['short'])['en']}"),
         conclusion=T(db["conclusion"]),
@@ -864,7 +898,7 @@ def build(b):
 
     # ---------------------------------------------------------------- the case
     src = b["source"]
-    guidelines = list(dict.fromkeys([*sop.CORE_GUIDELINES, *mod["guidelines"], *db.get("guidelines", [])]))
+    guidelines = list(dict.fromkeys([*core_guidance(b)[0], *mod["guidelines"], *db.get("guidelines", [])]))
     doi = verified_doi(b)
     case = {
         "schema": "clinicalcraft/case@1",
@@ -923,7 +957,7 @@ def build(b):
             "datasetNumber": num,
             "sourceArticleId": art,
             "historicalReview": True,
-            "sop": {"module": b["module"], "steps": step_ids, "closure": closure, "theatre": mod["theatre"], "anaesthesia": mode,
+            "sop": {"module": b["module"], "steps": step_ids, "closure": closure, "theatre": T(b["operation"]["theatre"]) if b["operation"].get("theatre") else mod["theatre"], "anaesthesia": mode,
                     "marking": marking, "antibioticProphylaxis": has_abx, "specimen": bool(specimen)},
             "embodied": {},
             "testUtterances": std_utts + [{"text": u["text"], "locale": u["locale"], "expect": u["expect"], **({"alsoOk": u["alsoOk"]} if u.get("alsoOk") else {})} for u in b["utterances"]],
@@ -980,6 +1014,17 @@ def citation(b, with_doi):
 
 
 _DOIS = None
+
+
+def says_unrecorded(text):
+    """True when a brief's own antibiotic text already says the report does not record the prophylaxis, so the
+    generic note is not added a second time ("原报告未记录预防用药，教学设定", "原报告未记录；教学设定")."""
+    if not text:
+        return False
+    zh = T(text)["zh-CN"]
+    drug = r"(预防|抗菌|抗生素|用药|药物)"
+    return bool(re.search(drug + r"[^。；]{0,20}未记录|未记录[^。；]{0,20}" + drug, zh)
+                or re.search(r"原报告未记录[，,；;、]\s*(属)?教学设定", zh))
 
 
 def verified_doi(b):

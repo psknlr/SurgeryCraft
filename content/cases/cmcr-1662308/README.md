@@ -29,7 +29,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** Girl of nine months, with her parent. Three months of recurrent cough and sputum, choking on feeds and blue lips; worse with fever up to 38.5 °C for three days, referred after a heart scan at the local hospital. Weight 8 kg. Chief complaint: Recurrent cough with sputum for three months, worse with fever for three days.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — Three months ago, after a cold, she started coughing up phlegm — white and sticky at first, then yellow. She kept choking on her milk and wouldn't feed, her nostrils were flaring and her lips went blue. The local hospital treated her and she got a bit better.
 - `recent` — Three days ago it got worse again, with a fever up to 38.5. We cooled her at home and gave her an antibiotic by mouth and a cold medicine — I can't remember exactly what — and nothing helped. We went back to the local hospital, they did a heart scan and said it was pulmonary valve stenosis, and sent us here.
 - `birth` — She came early — our first, born here by caesarean at just 24 weeks and 2 days, weighing only 680 grams. The doctors said the placenta and cord were fine and she wasn't short of oxygen in the womb. She's always been smaller and thinner than other babies her age, and slower to develop.
@@ -135,21 +135,20 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The structured SOP record (evidence.json) follows the abstract ('intermittent cough and fever for 3 days'); the body text gives three months of cough with three days of worsening and fever, which this case follows.
 - To verify: 'Hegar' is this case's rendering of the report's 'No. 8 / No. 10 probe'; the report does not name the dilator type.
 - Source inconsistency: Abstract: 37.8 °C, SpO2 85 % and 'cough and fever for 3 days'; body: 37.1 °C, 65 % off and 85 % on oxygen, three months of symptoms. Atrial communication: a 3.8 mm PFO on echo, a 9 mm ASD on CT and a 2 mm aneurysmal PFO at surgery. Patch: 'glutaraldehyde-treated autologous pericardium' in the operation note but a 'bovine pericardial transannular patch' in the discussion, which also says the valve was preserved. Platelets '37 × 10^12/L' in the text against ×10^9/L in figure 4; 'haemoglobin fell to 8 g/L' is probably a typo; the troponin unit (4.446 ng/L) is doubtful. The ligamentum appears twice in the operation note (divided at the start, divided and oversewn at the end).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250507-01841`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 盛开, 安玉琼, 关新强, 张燕春. 手术治疗肺动脉瓣狭窄伴肢端缺血坏死1例. 中国临床案例成果数据库. 2026;8.
-2. Blais S, Marelli A, Vanasse A, et al. Comparison of long-term outcomes of valve-sparing and transannular patch procedures for correction of tetralogy of Fallot. JAMA Netw Open. 2021;4(7):e2118141.
+2. Blais S, Marelli A, Vanasse A, Dahdah N, Dancea A, Drolet C, et al. Comparison of long-term outcomes of valve-sparing and transannular patch procedures for correction of tetralogy of Fallot. JAMA Netw Open. 2021;4(7):e2118141.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
 6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Wahba A, Milojevic M, Boer C, De Somer FMJJ, Gudbjartsson T, van den Goor J, et al. 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery. Eur J Cardiothorac Surg. 2020;57(2):210-251.
+7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+8. Wahba A, Milojevic M, Boer C, De Somer FMJJ, Gudbjartsson T, van den Goor J, et al. 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery. Eur J Cardiothorac Surg. 2020;57(2):210-251.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2019 EACTS/EACTA/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013); 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2019 EACTS/EACTA/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013); 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery.
 
 ## Run it
 

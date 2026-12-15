@@ -90,9 +90,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead protection.
-- **Time Out:** device model and route confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on.
-- **Sign Out:** pacing threshold, sensing and impedance recorded, device programming and fluoroscopy dose noted; post-procedure ECG monitoring and access-site checks.
+- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead aprons on when fluoroscopy is planned.
+- **Time Out:** device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used.
+- **Sign Out:** pacing threshold, sensing and impedance recorded with the device programming, and the fluoroscopy time and dose when fluoroscopy was used; post-procedure ECG monitoring and access-site checks.
 - **Counted items:** stylets, locking stylets, the snare, sheaths, guidewires, needles, sharps, swabs and instruments
 - **Teaching point:** Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving.
 
@@ -127,12 +127,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Checked against the page image: the cultures grew 'G⁺' organisms; the PRAETORIAN steps read 'ratio ≤ 1, 30 points; ×1; ×1', total 30; snare model LR-NES002.
 - To verify: The inferior vena cava route for the snare comes from the caption of figure 2D ('dual-coil ICD lead removed via the IVC'); the text does not give the access site.
 - Source inconsistency: Age of the single-coil lead: 'six months ago' in the history, 'implanted for seven months' in the discussion. The discussion calls the Holter 'pre-operative', while the case text places it after the extraction.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.13333/j.cnki.cjcpe.2024.02.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 曾光, 李支娣, 张晶, 邹卓艺, 王审, 何浪. 肥厚型心肌病患者12年除颤导线拔除及全皮下埋藏式心脏转复除颤器植入一例. 中国心脏起搏与心电生理杂志. 2024;38(2):121-123.
-2. Blomström-Lundqvist C, Traykov V, Erba PA, et al. European Heart Rhythm Association (EHRA) international consensus document on how to prevent, diagnose, and treat cardiac implantable electronic device infections. Eur Heart J. 2020;41(21):2012-2032.
+1. 曾光, 李支娣, 张晶, 邹卓艺, 王审, 何浪. 肥厚型心肌病患者12年除颤导线拔除及全皮下埋藏式心脏转复除颤器植入一例. 中国心脏起搏与心电生理杂志. 2024;38(2):121-123. doi:10.13333/j.cnki.cjcpe.2024.02.010
+2. Blomström-Lundqvist C, Traykov V, Erba PA, Burri H, Nielsen JC, Bongiorni MG, et al. European Heart Rhythm Association (EHRA) international consensus document on how to prevent, diagnose, and treat cardiac implantable electronic device infections-endorsed by the Heart Rhythm Society (HRS), the Asia Pacific Heart Rhythm Society (APHRS), the Latin American Heart Rhythm Society (LAHRS), International Society for Cardiovascular Infectious Diseases (ISCVID), and the European Society of Clinical Microbiology and Infectious Diseases (ESCMID) in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). Eur Heart J. 2020;41(21):2012-2032.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

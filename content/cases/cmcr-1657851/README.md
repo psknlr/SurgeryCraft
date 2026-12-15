@@ -125,13 +125,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 045 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The anaesthetic (local infiltration), position, management while waiting for frozen sections, donor site, graft fixation, the decision against prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps follow the text and Fig 3. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The text does not say how many Mohs stages were taken; the defect of about 5 × 5.5 cm is larger than a 2.5 cm lesion plus 5 mm on each side (about 3.5 cm), and the difference is not explained (perhaps the earlier scar or further stages).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.12144/zgmfskin202402113` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 毕兆华, 谢凯, 刘国艳, 陈声利, 郭璇. Mohs显微描记手术治疗小汗腺汗孔癌一例. 中国麻风皮肤病杂志. 2024;40(2):113-115.
-2. Le NS, Janik S, Liu DT, et al. Eccrine porocarcinoma of the head and neck: meta-analysis of 120 cases. Head Neck. 2020;42(9):2644-2659.
-3. Miyamoto K, Yanagi T, Maeda T, et al. Diagnosis and management of porocarcinoma. Cancers (Basel). 2022;14(21):5232.
+1. 毕兆华, 谢凯, 刘国艳, 陈声利, 郭璇. Mohs显微描记手术治疗小汗腺汗孔癌一例. 中国麻风皮肤病杂志. 2024;40(2):113-115. doi:10.12144/zgmfskin202402113
+2. Le NS, Janik S, Liu DT, Grasl S, Faisal M, Pammer J, et al. Eccrine porocarcinoma of the head and neck: meta-analysis of 120 cases. Head Neck. 2020;42(9):2644-2659.
+3. Miyamoto K, Yanagi T, Maeda T, Ujiie H. Diagnosis and management of porocarcinoma. Cancers (Basel). 2022;14(21):5232.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.

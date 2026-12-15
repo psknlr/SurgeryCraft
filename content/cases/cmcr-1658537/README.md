@@ -137,11 +137,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The hormone results say 'only adrenaline raised' and list a raised normetanephrine and urinary noradrenaline, yet conclude 'no clear hormone excess'; the simulation gives them as written, and the diagnosis decision does not rest on that conclusion.
 - Source inconsistency: The discussion calls 'fast in, slow out' typical of malignancy, then uses it to 'exclude metastasis'; the histology shows a phaeochromocytoma with an intact capsule and Ki67 about 1 %, which the authors nonetheless describe as having 'some malignant tendency'.
 - Source inconsistency: The tumour measured about 4.5 × 3.0 cm at exploration and 3.8 × 3.0 × 1.5 cm on histology; the node total in the text is 42 (39 + 3).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1674-4136.2024.02.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 魏潇, 邓正明, 徐彦, 江志伟. 达芬奇机器人辅助切除胃恶性肿瘤合并肾上腺嗜铬细胞瘤1例. 中国肿瘤外科杂志. 2024;16(2):153-158.
+1. 魏潇, 邓正明, 徐彦, 江志伟. 达芬奇机器人辅助切除胃恶性肿瘤合并肾上腺嗜铬细胞瘤1例. 中国肿瘤外科杂志. 2024;16(2):153-158. doi:10.3969/j.issn.1674-4136.2024.02.010
 2. Lenders JW, Duh QY, Eisenhofer G, Gimenez-Roqueplo AP, Grebe SK, Murad MH, et al. Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2014;99(6):1915-1942.
 3. Mortensen K, Nilsson M, Slim K, Schäfer M, Mariette C, Braga M, et al. Consensus guidelines for enhanced recovery after gastrectomy: Enhanced Recovery After Surgery (ERAS®) Society recommendations. Br J Surg. 2014;101(10):1209-1229.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.

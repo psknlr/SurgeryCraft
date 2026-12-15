@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The title and abstract speak of a 'posterior midline small incision', while the text and Fig 1C describe two left paramedian incisions, 2 cm and 10 cm from the midline; the simulation follows the text.
 - Source inconsistency: The English abstract calls it an 'intra- and extra-medullary lesion', the Chinese an intra- and extraspinal (canal) communicating mass; the simulation follows the Chinese.
 - Source inconsistency: The text cites 'Fig 2A, 2B' and 'Fig 3A–E', but the article has only Figure 1 (A–K).
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.13798/j.issn.1009-153X.2024.03.007`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

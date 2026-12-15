@@ -141,7 +141,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The abstract says nutrition 'moderate', the examination 'good'.
 - Source inconsistency: Embolisation timing: the treatment section says a week before surgery, the discussion 'within 72 hours before surgery'; Figure 5 is a schematic of another patient captioned with coil embolisation and resection 3 days later. The simulation follows the treatment section (a week).
 - Source inconsistency: The title calls it a 'cystic' (pouch-like) neurofibroma; the diagnosis and discussion call it plexiform.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251224-05918`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

@@ -54,8 +54,14 @@ The wording of the checklist follows the WHO Surgical Safety Checklist (2009). S
 the Joint Commission Universal Protocol. Monitoring follows the ASA basic monitoring standard;
 fasting, the ASA 2023 practice guideline. Prophylaxis follows ASHP/IDSA/SIS/SHEA 2013 and WHO 2018
 (within 60 minutes before the incision, 120 for vancomycin or a fluoroquinolone). VTE assessment
-follows NICE NG89; retained items, AORN; recovery, ASA postanesthetic care. These are the
-`CORE_GUIDELINES` of the library.
+follows NICE NG89 for patients aged 16 and over; a child's case does not cite NG89, and its VTE step
+states how a child is assessed. Retained items follow AORN; recovery, ASA postanesthetic care. These
+are the `CORE_GUIDELINES` of the library.
+
+A module's checklist items must fit every case that uses it: an item that holds only for some
+operations is worded as a condition ("when fluoroscopy is used", "for a cemented implant"), and
+guidance that fits only some operations (such as endodontic guidance for apical surgery) is cited by
+those briefs, not by the module.
 
 ### Specialty modules
 
@@ -160,7 +166,8 @@ as unverified. Unrecorded allergy and fasting data must be managed as unknown be
 used.
 
 **DOIs.** A case's DOI is given only after it was confirmed registered at doi.org
-(`tools/case-gen/sop/dois.json`, written by `verify_dois.py`).
+(`tools/case-gen/sop/dois.json`, written by `verify_dois.py`). A DOI printed in the source but not
+found registered is named in the README's adaptation notes and not cited.
 
 The source PDFs are in `dataset/`. They are not copied into the content pack.
 

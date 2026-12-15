@@ -130,7 +130,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Pre-operative spinous percussion tenderness is inferred from the follow-up note that it had 'markedly lessened'; the report records no separate pre-operative examination.
 - To verify: The 0.75 % lidocaine concentration was checked against the page image; the DOI is the page header's '10. 3969 ／ j.issn.1674⁃2591. 2024. 04. 012' with spacing removed.
 - To verify: The expert consensus is cited from the source's reference [8] as printed and has not been checked separately.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3969/j.issn.1674-2591.2024.04.012`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

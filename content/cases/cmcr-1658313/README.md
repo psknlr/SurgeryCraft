@@ -91,9 +91,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead protection.
-- **Time Out:** device model and route confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on.
-- **Sign Out:** pacing threshold, sensing and impedance recorded, device programming and fluoroscopy dose noted; post-procedure ECG monitoring and access-site checks.
+- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead aprons on when fluoroscopy is planned.
+- **Time Out:** device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used.
+- **Sign Out:** pacing threshold, sensing and impedance recorded with the device programming, and the fluoroscopy time and dose when fluoroscopy was used; post-procedure ECG monitoring and access-site checks.
 - **Counted items:** guidewires, sheaths, balloon or stent delivery systems, sharps and swabs
 - **Teaching point:** Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving.
 
@@ -127,11 +127,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 037 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that a pacemaker was implanted after the electrophysiology study, with no operative detail: local anaesthesia, the side, dual-chamber pacing, lead positions, cefazolin and every operative step are teaching design based on the ESC 2021 pacing guideline and usual practice, each labelled. The EP study is presented as a pre-operative report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Author names, the HV of 102 ms and metoprolol succinate 23.75 mg were checked against the page image (the OCR misreads them). The Strauss reference is printed as 2010 in the report; the citation used here is Am J Cardiol 2011;107(6):927-934 — please verify.
 - Source inconsistency: The text gives the admission ECG as complete AV block at 37/min, but figure 2's caption reads 'sinus rhythm, complete left bundle branch block'. The highest blood pressure, '170/150 mmHg', is probably a typo, so in conversation she only says 170. The history says 'no cerebrovascular disease', yet the other hospital diagnosed lacunar infarction.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: `10.3969/j.issn.1674-4055.2024.07.28` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
-1. 刘德蕊, 吕树志, 王晓东, 李学斌. 真性CLBBB植入起搏器1例. 中国循证心血管医学杂志. 2024;16(7):875,885.
+1. 刘德蕊, 吕树志, 王晓东, 李学斌. 真性CLBBB植入起搏器1例. 中国循证心血管医学杂志. 2024;16(7):875,885. doi:10.3969/j.issn.1674-4055.2024.07.28
 2. Strauss DG, Selvester RH, Wagner GS. Defining left bundle branch block in the era of cardiac resynchronization therapy. Am J Cardiol. 2011;107(6):927-934.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

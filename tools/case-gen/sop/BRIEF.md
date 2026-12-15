@@ -103,11 +103,14 @@ abdomen, neurological, skin, musculoskeletal, lymphatic, genitourinary, breast, 
 (essential for those the diagnosis rests on, else useful), `aliases`, `text`, optional `values` (lab table:
 `{"analyte": {zh,en}, "value": number, "unit": "…", "refLow", "refHigh", "flag": "H"/"L"}`), `note`, `date` ({zh,en}
 or a plain string), `solution: true` for a useful report the reference path must still order and read (one a decision
-before the operation depends on, such as the ECG behind a risk decision; essential reports are always read).
+before the operation depends on, such as the ECG behind a risk decision; essential reports are always read). A report
+can be read only once it is ordered in the assessment phase, so any useful report a pre-operative decision rests on
+needs `solution: true`, or the reference path reaches that decision without it.
 
 **diagnosis** — the working diagnosis as the report states it.
 
-**operation** — `name` (full), `short` (phase label), `site` (with side), `marking` (true when there is a side, a level
+**operation** — `name` (full), `short` (phase label), optional `theatre` ({zh, en}: the teaching setting, when the
+module's own — e.g. "the hybrid theatre, bypass on standby" — does not fit the case), `site` (with side), `marking` (true when there is a side, a level
 or a specific site to mark; false for midline/single-organ/natural-orifice procedures), `imaging` (what is displayed at
 the Time Out), `anaesthesia` (`mode`: general, neuraxial, regional, sedation or local; `text` adds case detail, and says
 when the report does not record the technique; optional `name` replaces the mode's name with the technique the report
@@ -130,7 +133,8 @@ id is a plain content word (`tourniquet`, `exposure`, `tibial-cut`).
 
 **hazards** — 1 or 2 tempting unsafe acts specific to this case (forcing a fused hip, deploying a valve without a
 pacing test, ligating a vessel before identifying it…): `id`, `name`, `aliases` (distinct from the steps' aliases),
-`kind`, `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default always unsafe), `harm` (why it is
+`kind`, `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default `"always"`: always unsafe; otherwise a
+list of condition shorthands, as for events — any other single string is refused), `harm` (why it is
 dangerous, the safe alternative), `response` (what happens: the team calls a stop). Each becomes a safety-critical gate.
 
 **decisions** — 5 to 7, each with 4 options (one key, or `"kind": "multiple"` with several), feedback for every option

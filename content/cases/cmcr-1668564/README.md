@@ -30,7 +30,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 61-year-old man admitted from the emergency department. Sudden right-sided weakness and slurred speech one hour ago; a head CT and intravenous treatment were given in the emergency department, with little improvement. His family are with him. Chief complaint: Right-sided weakness and slurred speech for one hour.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — Just an hour ago, out of nowhere, his right arm and leg suddenly went weak and his speech went slurred. We brought him straight in.
 - `associated` — He never passed out — he's been awake the whole time. He didn't complain of a headache or dizziness, and he hasn't been sick or vomited.
 - `ed-treatment` — They did a CT of his brain first and said there was no bleeding, then put up a drip to dissolve the clot. Since it finished he doesn't really seem much better.
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: Checked against the page images: the stent is an Abbott 8–6 × 40 mm carotid stent (the text layer reads '86×40mm'); the filter a Covidien SpiderFX 6.0 mm; the retriever 6.0 × 30 mm, the dilatation balloon 5.0 × 30 mm and the pre-dilatation balloon 2.0 × 15 mm. Weight is not recorded; 72 mg at 0.9 mg/kg implies about 80 kg, not used as a weight in the simulation.
 - To verify: The brand of the 2.0 mm pre-dilatation balloon is kept in the Chinese text only (its English brand name is uncertain).
 - Source inconsistency: The DSA result reads 'severe stenosis at the origin of the left ICA' under investigations but 'subtotal occlusion' in the abstract and diagnostic basis; the imaging paragraph keeps an editor's note asking for core and hypoperfusion volumes (the hospital's system could not calculate them); the captions of figures 8 ('vessel reopened') and 9 ('the retrieved thrombus') do not match the order the text cites them in; pathological signs are 'not elicited' in the abstract and 'negative' in the text.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251202-05558`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

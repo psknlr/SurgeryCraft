@@ -1,0 +1,306 @@
+{
+  "num": 51,
+  "articleId": "1657582",
+  "module": "cranial",
+  "source": {
+    "titleZh": "3D Slicer三维重建技术辅助手术治疗枕骨大孔区硬脑膜动静脉瘘：附1例报道并文献复习",
+    "titleEn": "Surgical treatment assisted by three-dimensional image reconstruction based on 3D Slicer software for dural arteriovenous fistula in the foramen magnum: a case report and literature review",
+    "authors": ["崔昊", "王奎重", "王小刚", "徐广振", "王伯栋", "朱伟杰"],
+    "journal": "中国临床神经外科杂志",
+    "journalEn": "Chinese Journal of Clinical Neurosurgery",
+    "year": 2024,
+    "volume": "29",
+    "issue": "2",
+    "pages": "84-87",
+    "doi": "10.13798/j.issn.1009-153X.2024.02.005"
+  },
+  "meta": {
+    "title": {"zh": "双下肢麻木、疼痛1个月", "en": "Numbness and pain in both legs for a month"},
+    "summary": {"zh": "50岁男性，双下肢麻木及疼痛不适1个月入院。完成术前评估，按围术期SOP完成手术与核查。", "en": "A 50-year-old man admitted with a month of numbness and pain in both legs. Evaluate him, then take him through the operation by the perioperative SOP."},
+    "specialty": ["neurosurgery"],
+    "difficulty": 4,
+    "minutes": 45,
+    "tags": ["legs", "numbness", "pain", "adult"]
+  },
+  "patient": {
+    "name": {"zh": "蒋先生（化名）", "en": "Mr Jiang (pseudonym)"},
+    "age": 50,
+    "sex": "male",
+    "chiefComplaint": {"zh": "双下肢麻木及疼痛不适1个月", "en": "Numbness and pain in both legs for 1 month"},
+    "triageNote": {"zh": "50岁男性，2021年6月15日入院。双下肢麻木及疼痛不适1个月；否认近期头部外伤，否认抗凝、抗血小板药物治疗史。", "en": "50-year-old man admitted on 15 June 2021 with a month of numbness and pain in both legs; he denies any recent head injury and any anticoagulant or antiplatelet treatment."},
+    "openingLine": {"zh": "医生，我这两条腿又麻又疼，已经一个月了，一直不舒服。", "en": "Doctor, both my legs have been numb and painful for a month now, and it just won't settle."},
+    "personality": {"zh": "配合，话不多；想弄清楚腿到底是怎么回事。", "en": "Cooperative and quiet; he wants to understand what is wrong with his legs."},
+    "speechStyle": {"zh": "回答简短，有一说一。", "en": "Answers briefly and plainly."},
+    "affect": "calm",
+    "fallbackUnknown": {"zh": "这个我不太清楚。", "en": "I'm not sure about that."},
+    "appearance": {"hairStyle": "short", "hair": "#2a2521", "build": "average"}
+  },
+  "vitals": {"recorded": {}},
+  "history": [
+    {"id": "hpi", "topic": "hpi", "required": true, "disclosure": "volunteer",
+     "q": {"zh": "腿是怎么不舒服？", "en": "Tell me about your legs."},
+     "a": {"zh": "一个月前开始的，两条腿发麻，还疼，一直不舒服。", "en": "It started a month ago — both legs went numb, and they hurt too. They've been uncomfortable ever since."},
+     "kw": {"zh": ["腿", "发麻", "麻木", "疼", "什么时候开始", "怎么开始"], "en": ["legs", "numb", "numbness", "pain", "howdiditstart", "whendiditstart"]},
+     "ex": {"zh": ["外伤", "受伤", "药"], "en": ["injury", "medicines", "medications"]}},
+    {"id": "trauma", "topic": "hpi", "required": false,
+     "q": {"zh": "最近头部受过伤吗？", "en": "Have you injured your head recently?"},
+     "a": {"zh": "没有，最近头没受过伤。", "en": "No, I haven't hurt my head recently."},
+     "kw": {"zh": ["外伤", "受伤", "撞到头", "摔"], "en": ["injury", "head injury", "trauma", "hityourhead"]}}
+  ],
+  "std": {
+    "medications": {"required": true,
+      "a": {"zh": "抗凝药、抗血小板的药（比如阿司匹林）我都没吃过。别的药……我说不上来。", "en": "I've never taken blood thinners or antiplatelet medicine like aspirin. Anything else... I couldn't tell you."},
+      "kw": {"zh": ["吃什么药", "用药", "抗凝", "阿司匹林", "药物"], "en": ["medications", "medicines", "blood thinners", "aspirin", "anticoagulant"]}}
+  },
+  "exam": [
+    {"id": "consciousness-pupils", "system": "neurological", "required": false,
+     "maneuver": {"zh": "意识与瞳孔", "en": "Consciousness and pupils"},
+     "kw": {"zh": ["意识", "神志", "瞳孔", "对光反射"], "en": ["conscious", "consciousness", "pupils", "light reflex"]},
+     "finding": {"zh": "神志清楚；双侧瞳孔等大、等圆，直径约3 mm，对光反射灵敏。", "en": "Alert; pupils equal and round, about 3 mm, reacting briskly to light."}, "abnormal": false},
+    {"id": "neck", "system": "neck", "required": false,
+     "maneuver": {"zh": "颈项强直", "en": "Neck stiffness"},
+     "kw": {"zh": ["颈项强直", "颈强直", "脑膜刺激征"], "en": ["neck stiffness", "meningism", "nuchal rigidity"]},
+     "finding": {"zh": "颈项无强直。", "en": "No neck stiffness."}, "abnormal": false},
+    {"id": "motor", "system": "neurological", "required": true,
+     "maneuver": {"zh": "四肢肌力、肌张力与病理征", "en": "Limb power, tone and pathological signs"},
+     "kw": {"zh": ["肌力", "肌张力", "病理征", "巴氏征", "运动检查"], "en": ["power", "strength", "tone", "babinski", "plantar", "motor examination"]},
+     "finding": {"zh": "四肢肌力、肌张力正常，病理征未引出。", "en": "Power and tone normal in all four limbs; no pathological signs elicited."}, "abnormal": false}
+  ],
+  "investigations": [
+    {"id": "mri-spine", "name": {"zh": "脊柱MRI", "en": "Spine MRI"}, "category": "imaging", "value": "essential",
+     "aliases": {"zh": ["脊柱MRI", "颈椎MRI", "磁共振", "核磁"], "en": ["spine mri", "mri", "cervical mri", "mri scan"]},
+     "text": {"zh": "延髓至颈5水平颈髓异常信号，考虑脊髓炎性病变；颈3/4、颈4/5、颈5/6椎间盘突出；颈椎退行性变。", "en": "Abnormal signal in the cord from the medulla down to C5, thought to be inflammatory myelitis; disc protrusions at C3/4, C4/5 and C5/6; cervical degeneration."}},
+    {"id": "mri-contrast", "name": {"zh": "颈椎增强MRI", "en": "Contrast-enhanced cervical MRI"}, "category": "imaging", "value": "essential",
+     "aliases": {"zh": ["增强MRI", "增强磁共振", "颈椎增强"], "en": ["contrast mri", "enhanced mri", "gadolinium mri"]},
+     "text": {"zh": "延髓及颈髓异常信号，符合急性脊髓炎表现。", "en": "Abnormal signal in the medulla and cervical cord, consistent with acute myelitis."}},
+    {"id": "dsa", "name": {"zh": "全脑血管造影（DSA）", "en": "Cerebral angiography (DSA)"}, "category": "imaging", "value": "essential",
+     "aliases": {"zh": ["DSA", "血管造影", "脑血管造影", "椎动脉造影"], "en": ["dsa", "angiography", "angiogram", "catheter angiogram"]},
+     "text": {"zh": "双侧颈内动脉、双侧颈外动脉、右侧椎动脉造影未见异常；左侧椎动脉造影示枕骨大孔区硬脑膜动静脉瘘，由脑膜后动脉多个分支供血，经小脑表面及数支硬脑膜迂曲扩张的皮质静脉引流，汇入左侧横窦、岩上窦及基底窦，迂曲的硬脊膜前、后静脉也参与引流；左侧小脑后下动脉（PICA）靠近瘘口走行且迂曲。", "en": "Both internal carotids, both external carotids and the right vertebral artery are normal. The left vertebral injection shows a dural arteriovenous fistula at the foramen magnum, fed by several branches of the posterior meningeal artery and draining through tortuous, dilated cortical veins over the cerebellum and along the dura into the left transverse sinus, the superior petrosal sinus and the basilar sinus; tortuous anterior and posterior spinal dural veins also drain it. The left posterior inferior cerebellar artery (PICA) runs close to the fistula and is tortuous."}},
+    {"id": "slicer-3d", "name": {"zh": "3D Slicer多模态三维重建", "en": "3D Slicer multimodal reconstruction"}, "category": "imaging", "value": "useful",
+     "aliases": {"zh": ["3D Slicer", "三维重建", "多模态重建"], "en": ["3d slicer", "3d reconstruction", "multimodal reconstruction"]},
+     "text": {"zh": "将颅脑薄层CT、CTA、DSA数据以DICOM格式导入3D Slicer重建：供血动脉（红色）、瘘口（粉红色）、正常PICA（绿色）；瘘口位于枕部后正中的枕骨大孔上区域，靠近硬脑膜。", "en": "Thin-slice head CT, CTA and DSA data imported as DICOM into 3D Slicer: feeding arteries in red, the fistula in pink and the normal PICA in green; the fistula lies in the posterior midline just above the foramen magnum, close to the dura."}}
+  ],
+  "diagnosis": {"zh": "枕骨大孔区硬脑膜动静脉瘘（左侧脑膜后动脉多支供血，经皮质静脉引流入左侧横窦、岩上窦及基底窦，并经硬脊膜前、后静脉引流；原报告分型为Borden Ⅲ型、Cognard Ⅴ型），引起延髓至颈5的静脉充血性脊髓病变（MRI曾考虑急性脊髓炎）；颈3~6椎间盘突出与颈椎退变为伴随所见。", "en": "A dural arteriovenous fistula at the foramen magnum (fed by several branches of the left posterior meningeal artery, draining through cortical veins into the left transverse, superior petrosal and basilar sinuses and through the anterior and posterior spinal dural veins; classed in the report as Borden III, Cognard V), causing venous congestive myelopathy from the medulla to C5 (first read on MRI as acute myelitis); the C3–C6 disc protrusions and cervical degeneration are incidental."},
+  "operation": {
+    "name": {"zh": "枕颈部后正中入路显微镜下枕骨大孔区硬脑膜动静脉瘘瘘口灼闭切除术（3D Slicer三维重建辅助定位，术中吲哚菁绿荧光造影）", "en": "Microsurgical coagulation and excision of a foramen magnum dural arteriovenous fistula by a posterior midline occipitocervical approach, localised with 3D Slicer reconstruction and checked with intra-operative indocyanine green angiography"},
+    "short": {"zh": "枕骨大孔区硬脑膜动静脉瘘显微手术", "en": "Microsurgery for the foramen magnum dural fistula"},
+    "site": {"zh": "枕骨大孔区（枕部后正中、枕骨大孔上方近硬脑膜处）", "en": "the foramen magnum (posterior midline, just above the foramen, close to the dura)"},
+    "marking": true,
+    "imaging": {"zh": "左侧椎动脉DSA与3D Slicer三维重建", "en": "the left vertebral DSA and the 3D Slicer reconstruction"},
+    "anaesthesia": {"mode": "general",
+      "text": {"zh": "（原报告未记录麻醉方式；本模拟设为全身麻醉，属教学设定。术中吲哚菁绿荧光造影时由麻醉医生按术者要求经静脉推注。）", "en": "(The report does not record the anaesthetic; the simulation uses a general anaesthetic — teaching design. For the intra-operative indocyanine green angiography the anaesthetist gives the dye intravenously when the surgeon asks.)"}},
+    "position": {
+      "name": {"zh": "俯卧位，头架固定", "en": "Prone, head in pins"},
+      "aliases": {"zh": ["俯卧位", "头架固定", "翻身俯卧"], "en": ["prone", "head in pins", "turn prone"]},
+      "text": {"zh": "（原报告未记录体位；本模拟设为俯卧位、头钉头架固定、头部轻度前屈以张开枕颈间隙，胸部与髂部垫枕、眼部不受压，属教学设定。）", "en": "(The report does not record the position; the simulation places him prone with the head in a pin holder, slightly flexed to open the occipitocervical gap, bolsters under the chest and pelvis and no pressure on the eyes — teaching design.)"}},
+    "antibiotic": {"name": {"zh": "头孢唑林（预防性）", "en": "Cefazolin (prophylaxis)"},
+      "aliases": {"zh": ["头孢唑林", "预防性抗菌药", "术前抗生素"], "en": ["cefazolin", "antibiotic prophylaxis", "prophylactic antibiotic"]},
+      "dose": {"zh": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g；原报告未记录体重，先称重），切皮前60分钟内输完；手术超过4小时或失血超过1500 ml时追加", "en": "Cefazolin 2 g IV (3 g if 120 kg or more; his weight is not recorded, so he is weighed first), finished within 60 minutes before the incision; redosed after 4 hours or with more than 1500 ml blood loss"},
+      "amount": 2, "unit": "g", "route": "IV",
+      "text": {"zh": "开颅（枕下）手术：头孢唑林2 g于切皮前60分钟内静脉输完（原报告未记录预防用药，教学设定）。", "en": "Suboccipital craniotomy: cefazolin 2 g IV within the 60 minutes before the incision (prophylaxis is not recorded in the report — teaching design)."}},
+    "signIn": {"zh": "本例：手术显微镜、显微双极、吲哚菁绿荧光造影设备与ICG到位；3D Slicer重建图像已在手术间显示；否认抗凝、抗血小板药。", "en": "This case: operating microscope, micro-bipolar, the indocyanine green (ICG) angiography system and the dye on site; the 3D Slicer reconstruction is displayed in theatre; he takes no anticoagulant or antiplatelet drugs."},
+    "timeOut": {"zh": "本例：瘘口位于枕部后正中、枕骨大孔上方近硬脑膜处，主要供血为左侧脑膜后动脉；左侧PICA迂曲、靠近瘘口，必须辨认并保护；计划先开右侧硬脑膜，再开左侧；ICG已备好。", "en": "This case: the fistula is in the posterior midline just above the foramen magnum, close to the dura, fed mainly by the left posterior meningeal artery; the left PICA is tortuous and close to it and must be identified and protected; the plan is to open the right dura first, then the left; ICG is ready."},
+    "requires": ["surgery"]
+  },
+  "vte": {"zh": "已按NICE NG89评估：枕下开颅手术，四肢肌力正常、术后可早期活动；术中及术后机械预防，药物预防待出血风险评估后由神经外科决定（教学设定：原报告未记录血栓预防；不涉及具体剂量）。", "en": "Assessed per NICE NG89: suboccipital craniotomy, normal limb power and early mobilisation expected; mechanical prophylaxis during and after the operation, with drug prophylaxis left to the neurosurgeons once the bleeding risk is judged (teaching design: VTE prophylaxis is not recorded in the report; no dose is modelled)."},
+  "steps": [
+    {"id": "incision", "name": {"zh": "枕颈部后正中切口", "en": "Posterior midline occipitocervical incision"},
+     "aliases": {"zh": ["切开", "后正中切口", "切皮"], "en": ["incision", "midline incision", "skin incision"]},
+     "response": {"zh": "沿枕颈部后正中切开（切口长度原报告未记录）。", "en": "A posterior midline occipitocervical incision is made (its length is not recorded)."}},
+    {"id": "exposure", "name": {"zh": "显露枕骨大孔、寰椎后弓与后枕部硬脑膜", "en": "Expose the foramen magnum, the posterior arch of C1 and the posterior occipital dura"},
+     "aliases": {"zh": ["显露", "暴露枕骨大孔", "寰椎后弓"], "en": ["exposure", "expose the foramen magnum", "posterior arch of atlas"]},
+     "response": {"zh": "分离枕下肌群，显露枕骨大孔和寰椎后弓，暴露后枕部硬脑膜（骨窗大小原报告未记录）。", "en": "The suboccipital muscles are separated, the foramen magnum and the posterior arch of C1 exposed, and the posterior occipital dura uncovered (the size of the bone opening is not recorded)."}},
+    {"id": "right-dura", "name": {"zh": "显微镜下先从右侧剪开硬脑膜，显示瘘口穿出硬脑膜处", "en": "Open the dura from the right under the microscope and show where the fistula pierces it"},
+     "aliases": {"zh": ["右侧硬脑膜", "剪开硬脑膜", "开硬膜"], "en": ["open the right dura", "open the dura", "durotomy"]},
+     "response": {"zh": "主要供血来自左侧脑膜后动脉，故显微镜下从右侧硬脑膜进入，再向上方延伸，显示DAVF穿过硬脑膜处。", "en": "As the main supply comes from the left posterior meningeal artery, the dura is entered on the right under the microscope and the opening extended upwards, showing where the fistula passes through the dura."}},
+    {"id": "left-dura", "name": {"zh": "剪开左侧硬脑膜，辨认并保护左侧PICA", "en": "Open the left dura and identify and protect the left PICA"},
+     "aliases": {"zh": ["左侧硬脑膜", "辨认PICA", "保护小脑后下动脉"], "en": ["open the left dura", "identify pica", "protect pica"]},
+     "response": {"zh": "剪开左侧硬脑膜，见小脑表面多根迂曲扩张的血管；辨认并保护左侧PICA。", "en": "The left dura is opened, showing many tortuous, dilated vessels over the cerebellum; the left PICA is identified and protected."}},
+    {"id": "feeders", "name": {"zh": "游离并切断脑膜后动脉发出的细小供血动脉", "en": "Free and divide the fine feeders from the posterior meningeal artery"},
+     "aliases": {"zh": ["切断供血动脉", "供血动脉", "游离供血"], "en": ["divide the feeders", "feeding arteries", "cut the feeders"]},
+     "response": {"zh": "游离并切断脑膜后动脉发出的细小供血动脉（原文此处印作“硬脑膜后动脉”）。", "en": "The fine feeding branches of the posterior meningeal artery are freed and divided (printed here as 'posterior dural artery' in the report)."}},
+    {"id": "disconnect", "name": {"zh": "双极电凝灼闭并切除瘘口及引流静脉起始部", "en": "Coagulate and excise the fistula and the origin of the draining vein with bipolar"},
+     "aliases": {"zh": ["灼闭瘘口", "切除瘘口", "断开引流静脉"], "en": ["coagulate the fistula", "excise the fistula", "disconnect the draining vein"]},
+     "needs": ["decided:disconnect"],
+     "response": {"zh": "双极电凝烧灼并切除瘘口和引流静脉起始部。", "en": "The fistula and the first part of the draining vein are coagulated with bipolar and excised."}},
+    {"id": "explore", "name": {"zh": "探查引流静脉起始部有无其他供血", "en": "Check the start of the draining vein for any other feeder"},
+     "aliases": {"zh": ["探查", "检查其他供血", "残余供血"], "en": ["explore", "check for other feeders", "residual feeders"]},
+     "response": {"zh": "探查引流静脉起始部，未发现其他供血动脉。", "en": "The start of the draining vein is explored; no other feeding artery is found."}},
+    {"id": "icg", "name": {"zh": "术中吲哚菁绿荧光造影确认瘘口消失", "en": "Intra-operative ICG angiography to confirm the fistula is gone"},
+     "aliases": {"zh": ["吲哚菁绿", "ICG造影", "荧光造影"], "en": ["icg", "indocyanine green", "fluorescence angiography"]},
+     "response": {"zh": "经静脉注射吲哚菁绿行荧光造影，DAVF消失（图1F）。", "en": "Indocyanine green is given intravenously for fluorescence angiography: the fistula no longer fills (Fig 1F)."}},
+    {"id": "closure", "closure": true, "name": {"zh": "缝合硬脑膜，逐层关闭切口", "en": "Close the dura and the wound in layers"},
+     "aliases": {"zh": ["缝合", "关闭切口", "关颅"], "en": ["close", "closure", "close the wound"]},
+     "response": {"zh": "严密缝合硬脑膜，逐层缝合肌肉、筋膜和皮肤（关闭方式原报告未记录，教学设定）。", "en": "The dura is closed watertight and muscle, fascia and skin closed in layers (closure is not recorded — teaching design)."}}
+  ],
+  "hazards": [
+    {"id": "steroid-pulse", "name": {"zh": "按急性脊髓炎给予大剂量激素冲击", "en": "Give a high-dose steroid pulse for 'acute myelitis'"},
+     "aliases": {"zh": ["激素冲击", "甲泼尼龙冲击", "大剂量激素"], "en": ["steroid pulse", "high-dose methylprednisolone", "iv steroids"]},
+     "kind": "medication", "risk": "high", "scope": "preop",
+     "harm": {"zh": "MRI上的“脊髓炎”实为瘘口经髓周静脉引流造成的静脉充血性水肿；激素不针对病因，可能加重静脉充血性脊髓病，并延误闭塞瘘口。", "en": "The 'myelitis' on MRI is venous congestive oedema from the fistula draining into the perimedullary veins; steroids do not treat the cause, may worsen congestive myelopathy, and delay closing the fistula."},
+     "response": {"zh": "上级医生拦下医嘱：“DSA已经看到瘘了，这不是脊髓炎——激素先别用。”", "en": "The senior stops the order: 'The angiogram shows a fistula — this isn't myelitis. No steroids.'"}},
+    {"id": "coag-veins", "name": {"zh": "先电凝小脑表面迂曲扩张的血管", "en": "Coagulate the dilated vessels over the cerebellum first"},
+     "aliases": {"zh": ["电凝静脉", "电凝扩张血管", "烧小脑表面血管"], "en": ["coagulate the veins", "burn the dilated vessels", "coagulate cortical veins"]},
+     "kind": "procedure", "risk": "high", "scope": "operation",
+     "harm": {"zh": "这些是动脉化的引流静脉；瘘口未断开就闭塞远端静脉，会使静脉压更高，导致出血或静脉性梗死，瘘口却仍然存在。应在瘘口及引流静脉起始部断开。", "en": "These are arterialised draining veins; occluding them downstream while the fistula still flows raises venous pressure further, causing haemorrhage or venous infarction, and the fistula persists. Disconnect at the fistula and the start of the draining vein."},
+     "response": {"zh": "主刀停下：“这些是引流静脉，别烧——先找瘘口，在起始部断。”", "en": "The surgeon stops: 'Those are draining veins — leave them. Find the fistula and disconnect at the vein's start.'"}},
+    {"id": "sacrifice-pica", "name": {"zh": "未辨认清楚就电凝瘘口旁迂曲的动脉", "en": "Coagulate the tortuous artery beside the fistula before identifying it"},
+     "aliases": {"zh": ["电凝迂曲动脉", "烧掉旁边的动脉", "不辨认就电凝"], "en": ["coagulate the tortuous artery", "burn the nearby artery", "coagulate without identifying"]},
+     "kind": "procedure", "risk": "high", "scope": "operation",
+     "harm": {"zh": "左侧PICA迂曲且紧贴瘘口；误闭塞PICA可致延髓外侧和小脑梗死。应对照三维重建（绿色PICA）辨认并保护后再处理供血动脉。", "en": "The left PICA is tortuous and right beside the fistula; occluding it by mistake can infarct the lateral medulla and cerebellum. Identify and protect it against the reconstruction (PICA in green) before dealing with the feeders."},
+     "response": {"zh": "助手提醒：“等一下，那可能是PICA——对一下三维重建再动。”", "en": "The assistant warns: 'Wait — that could be the PICA. Check it against the 3D model first.'"}}
+  ],
+  "decisions": [
+    {"id": "diagnosis", "phase": "assessment",
+     "requires": ["asked:hpi", "examined:motor", "read:mri-spine", "read:dsa"],
+     "prompt": {"zh": "什么最能解释他的双下肢症状和延髓至颈5的脊髓信号改变？", "en": "What best explains his leg symptoms and the cord signal change from the medulla to C5?"},
+     "need": {"zh": "先问清病史、检查四肢肌力，并阅读脊柱MRI和DSA。", "en": "Take the history, examine limb power, and read the spine MRI and the DSA first."},
+     "options": [
+       {"id": "davf-congestion", "correct": true, "text": {"zh": "枕骨大孔区硬脑膜动静脉瘘致脊髓充血", "en": "Cord venous congestion from a foramen magnum dural AV fistula"},
+        "feedback": {"zh": "正确：DSA示枕骨大孔区DAVF经硬脊膜前、后静脉引流，脊髓静脉高压造成延髓至颈5的充血性水肿；MRI上像“脊髓炎”，原报告强调此类信号应做DSA以免误诊。", "en": "Correct: the DSA shows a foramen magnum fistula draining into the anterior and posterior spinal dural veins; venous hypertension causes congestive oedema from the medulla to C5, which looks like 'myelitis' on MRI — the report stresses that such signal calls for a DSA to avoid misdiagnosis."}},
+       {"id": "myelitis", "correct": false, "text": {"zh": "急性横贯性脊髓炎，应尽快给予激素冲击", "en": "Acute transverse myelitis needing urgent high-dose steroids"},
+        "feedback": {"zh": "不对：DSA已找到瘘口和髓周静脉引流；按脊髓炎用激素不针对病因，还可能加重静脉充血。", "en": "No: the DSA shows a fistula with perimedullary drainage; steroids for 'myelitis' miss the cause and may worsen the venous congestion."}},
+       {"id": "spondylotic", "correct": false, "text": {"zh": "颈3~6椎间盘突出引起的脊髓型颈椎病", "en": "Cervical spondylotic myelopathy from the C3–C6 disc protrusions"},
+        "feedback": {"zh": "不对：信号向上延伸到延髓，超出椎间盘突出节段；突出与退变是伴随所见。", "en": "No: the signal reaches up into the medulla, beyond the disc levels; the protrusions and degeneration are incidental."}},
+       {"id": "demyelination", "correct": false, "text": {"zh": "多发性硬化等中枢神经脱髓鞘疾病", "en": "Multiple sclerosis or another demyelinating disease"},
+        "feedback": {"zh": "不对：DSA的血管病变已能解释全部影像表现，不需要另找原因。", "en": "No: the vascular lesion on the DSA explains the whole picture; there is no need for a second cause."}}
+     ]},
+    {"id": "plan", "phase": "assessment",
+     "requires": ["decided:diagnosis"],
+     "prompt": {"zh": "瘘口经皮质静脉和髓周静脉引流（Borden Ⅲ型、Cognard Ⅴ型），供血动脉细小迂曲，左侧PICA靠近瘘口。怎么治疗？", "en": "The fistula drains into cortical and perimedullary veins (Borden III, Cognard V); its feeders are fine and tortuous, and the left PICA runs close by. How do you treat it?"},
+     "need": {"zh": "先作出诊断。", "en": "Make the diagnosis first."},
+     "options": [
+       {"id": "microsurgery", "correct": true, "text": {"zh": "显微手术断开瘘口及引流静脉起始部", "en": "Microsurgical disconnection of the fistula and draining-vein origin"},
+        "feedback": {"zh": "符合本例：有皮质静脉引流的DAVF具有侵袭性，需要积极治疗；供血动脉细小迂曲、引流复杂时，显微手术灼闭瘘口比血管内治疗更安全有效。", "en": "As in this case: a fistula with cortical venous drainage is aggressive and needs active treatment; with fine, tortuous feeders and complex drainage, microsurgical disconnection is safer and more effective than endovascular treatment."}},
+       {"id": "embolise", "correct": false, "text": {"zh": "经细小迂曲的脑膜后动脉分支行栓塞治疗", "en": "Transarterial embolisation through the posterior meningeal branches"},
+        "feedback": {"zh": "不对：供血动脉细小迂曲，导管难以到位，且PICA靠近瘘口，栓塞材料反流有误栓风险。", "en": "No: the feeders are fine and tortuous, hard to catheterise, and with the PICA close by any reflux of embolic material risks occluding it."}},
+       {"id": "observe", "correct": false, "text": {"zh": "未出血，先观察并定期复查MRI", "en": "Watch with serial MRI, as it has never bled"},
+        "feedback": {"zh": "不对：原报告引用的数据显示，伴皮质静脉引流的DAVF年出血率8.1%、非出血性神经功能障碍年发生率6.9%、年病死率10.4%；他已有脊髓病变。", "en": "No: the report cites, for fistulas with cortical venous drainage, a yearly haemorrhage rate of 8.1%, non-haemorrhagic deficit 6.9% and mortality 10.4%; and he already has myelopathy."}},
+       {"id": "radiosurgery", "correct": false, "text": {"zh": "立体定向放射外科，等待瘘口逐渐闭塞", "en": "Stereotactic radiosurgery, waiting for the fistula to close"},
+        "feedback": {"zh": "不对：放射外科起效需要很长时间，期间脊髓静脉充血会持续加重。", "en": "No: radiosurgery takes a long time to work, and the cord congestion keeps progressing meanwhile."}}
+     ]},
+    {"id": "risk", "phase": "preop",
+     "requires": ["decided:plan"],
+     "prompt": {"zh": "瘘口位置深、供血动脉细小迂曲，二维DSA难以准确判断瘘口相对头皮和骨性结构的位置。术前最需要专门计划的是什么？", "en": "The fistula is deep, its feeders fine and tortuous, and the 2D DSA cannot place it accurately against the scalp and bone. What most needs its own plan before surgery?"},
+     "need": {"zh": "先定下治疗方案。", "en": "Settle the treatment plan first."},
+     "options": [
+       {"id": "slicer-plan", "correct": true, "text": {"zh": "三维重建融合CT、CTA与DSA定位瘘口", "en": "Fuse thin CT, CTA and DSA into a 3D model to place the fistula"},
+        "feedback": {"zh": "正确：本例用3D Slicer将薄层CT、CTA、DSA重建，标出供血动脉、瘘口与PICA，确定瘘口位于枕部后正中、枕骨大孔上方近硬脑膜处，据此选择枕颈部后正中入路。", "en": "Correct: here 3D Slicer combined thin CT, CTA and DSA, marked the feeders, the fistula and the PICA, and placed the fistula in the posterior midline above the foramen magnum, close to the dura — which chose the posterior midline occipitocervical approach."}},
+       {"id": "2d-only", "correct": false, "text": {"zh": "只凭二维DSA，按骨性标志来估计瘘口的位置", "en": "Estimate its site from the 2D DSA and bony landmarks alone"},
+        "feedback": {"zh": "不对：原报告指出单凭DSA确定入路精准度不够，术中寻找瘘口困难。", "en": "No: the report notes that planning from the DSA alone is not precise enough, and the fistula is then hard to find."}},
+       {"id": "wide-search", "correct": false, "text": {"zh": "大骨瓣开颅，术中逐一探查寻找瘘口", "en": "A wide suboccipital craniotomy to search for it in surgery"},
+        "feedback": {"zh": "不对：盲目扩大暴露延长手术、增加损伤，仍可能找不到细小的瘘口。", "en": "No: a blind, wide exposure lengthens the operation and adds injury, and the small fistula may still be missed."}},
+       {"id": "occlude-va", "correct": false, "text": {"zh": "术前先闭塞左侧椎动脉主干以减少瘘口血流", "en": "Occlude the left vertebral artery first to cut the fistula's flow"},
+        "feedback": {"zh": "危险：左侧椎动脉供应PICA和脑干，闭塞主干可致后循环梗死，且不能闭合瘘口。", "en": "Dangerous: the left vertebral artery supplies the PICA and brainstem; occluding it risks a posterior-circulation stroke and does not close the fistula."}}
+     ]},
+    {"id": "disconnect", "phase": "operation", "after": "disconnect",
+     "requires": ["intervened:feeders"],
+     "prompt": {"zh": "左侧PICA已辨认保护，细小供血动脉已切断，小脑表面仍有多根迂曲扩张的血管。下一步在哪里断开？", "en": "The left PICA is identified and protected and the fine feeders divided; tortuous, dilated vessels still cover the cerebellum. Where do you disconnect next?"},
+     "need": {"zh": "先切断细小供血动脉。", "en": "Divide the fine feeders first."},
+     "options": [
+       {"id": "fistula-vein-origin", "correct": true, "text": {"zh": "灼闭并切除瘘口及引流静脉起始部", "en": "Coagulate and excise the fistula and the draining vein's origin"},
+        "feedback": {"zh": "正确：DAVF的治疗关键是断开瘘口与引流静脉起始部；本例灼闭切除后，探查未见其他供血，ICG证实瘘口消失。", "en": "Correct: the key is to disconnect the fistula at the start of the draining vein; here, after coagulation and excision, no other feeder was found and ICG confirmed the fistula gone."}},
+       {"id": "cortical-veins", "correct": false, "text": {"zh": "电凝小脑表面迂曲扩张的皮质静脉", "en": "Coagulate the dilated, tortuous veins over the cerebellar surface"},
+        "feedback": {"zh": "危险：这些是动脉化的引流静脉，瘘口未断就闭塞远端会致出血或静脉性梗死。", "en": "Dangerous: they are arterialised draining veins; occluding them downstream with the fistula still open risks haemorrhage or venous infarction."}},
+       {"id": "feeders-only", "correct": false, "text": {"zh": "只切断供血动脉，引流静脉保留不动", "en": "Divide only the feeding arteries and leave the vein alone"},
+        "feedback": {"zh": "不对：只断供血动脉，瘘口可由其他细小分支继续供血而复发。", "en": "No: with only the feeders cut, other small branches can keep the fistula open and it recurs."}},
+       {"id": "clip-pica", "correct": false, "text": {"zh": "夹闭瘘口旁迂曲的左侧小脑后下动脉", "en": "Clip the tortuous left PICA running beside the fistula"},
+        "feedback": {"zh": "危险：PICA是正常动脉，闭塞可致延髓外侧和小脑梗死。", "en": "Dangerous: the PICA is a normal artery; occluding it infarcts the lateral medulla and cerebellum."}}
+     ]},
+    {"id": "postop", "phase": "recovery", "kind": "multiple",
+     "prompt": {"zh": "术后到随访，哪些是重点？（多选）", "en": "From the operation to follow-up, what matters? (Select all that apply)"},
+     "need": {"zh": "先完成离室前核查与交接。", "en": "Finish the Sign Out and the handover first."},
+     "options": [
+       {"id": "neuro-check", "correct": true, "text": {"zh": "定时检查下肢感觉、肌力及吞咽呛咳", "en": "Check leg sensation, power and swallowing at set times"},
+        "feedback": {"zh": "正确：手术在延髓与颈髓交界处，需及早发现神经功能变化和后组颅神经受累（教学设定）。", "en": "Correct: the operation is at the junction of medulla and cord, so changes in neurology and lower cranial nerve function must be caught early (teaching design)."}},
+       {"id": "csf-wound", "correct": true, "text": {"zh": "观察切口与脑脊液漏", "en": "Watch the wound for a CSF leak"},
+        "feedback": {"zh": "正确：硬脑膜已打开，需警惕切口脑脊液漏。", "en": "Correct: the dura was opened, so watch for a CSF leak from the wound."}},
+       {"id": "repeat-dsa", "correct": true, "text": {"zh": "随访复查MRI与DSA确认瘘口闭塞", "en": "Repeat MRI and DSA at follow-up to confirm closure"},
+        "feedback": {"zh": "正确：本例3个月复查MRI示水肿消失，DSA示DAVF完全闭塞。", "en": "Correct: at three months the MRI showed the oedema gone and the DSA showed the fistula completely closed."}},
+       {"id": "steroids", "correct": false, "text": {"zh": "加用大剂量激素消除脊髓水肿", "en": "High-dose steroids to clear the cord oedema"},
+        "feedback": {"zh": "不对：水肿来自静脉充血，瘘口断开后会逐渐消退，激素不适用。", "en": "No: the oedema is venous congestion and settles once the fistula is closed; steroids have no place."}},
+       {"id": "skip-dsa", "correct": false, "text": {"zh": "术中ICG已证实消失，不必再做DSA", "en": "ICG showed it gone, so no DSA is needed"},
+        "feedback": {"zh": "不对：ICG只显示术野表面的血管；DSA仍是确认闭塞的金标准。", "en": "No: ICG shows only the vessels on the surface of the field; DSA remains the standard for confirming closure."}}
+     ]},
+    {"id": "evidence", "phase": "review",
+     "requires": ["read:followup-record"],
+     "prompt": {"zh": "这一例能说明什么？", "en": "What does this one case show?"},
+     "need": {"zh": "先阅读原报告的随访记录。", "en": "Read the reported follow-up first."},
+     "options": [
+       {"id": "one-patient", "correct": true, "text": {"zh": "一例患者3个月时瘘口闭塞、症状减轻", "en": "One patient: fistula occluded and symptoms eased at 3 months"},
+        "feedback": {"zh": "正确：仅一例，随访3个月；症状是“减轻”而非消失，长期结果未知。", "en": "Correct: one patient, three months of follow-up; the symptoms eased rather than disappeared, and the long-term result is unknown."}},
+       {"id": "slicer-faster", "correct": false, "text": {"zh": "证明3D Slicer能缩短手术时间", "en": "It proves 3D Slicer shortens the operation"},
+        "feedback": {"zh": "不对：没有对照，也未报告手术时间，作者的结论只是推断。", "en": "No: there is no comparison and no operating time is reported; the authors' conclusion is an inference."}},
+       {"id": "surgery-first", "correct": false, "text": {"zh": "证明枕骨大孔区DAVF都应首选手术", "en": "It shows surgery should be first choice for every such fistula"},
+        "feedback": {"zh": "不对：治疗方式取决于供血与引流特点，一例不能推广。", "en": "No: the choice depends on the feeders and drainage, and one case cannot be generalised."}},
+       {"id": "full-recovery", "correct": false, "text": {"zh": "证明脊髓功能已完全恢复正常", "en": "It shows his cord function fully returned to normal"},
+        "feedback": {"zh": "不对：原报告只写麻木和疼痛“减轻”。", "en": "No: the report says only that the numbness and pain eased."}}
+     ]}
+  ],
+  "events": [
+    {"id": "ev-pica", "when": ["intervened:left-dura"], "severity": "info", "speaker": "narrator",
+     "message": {"zh": "左侧硬脑膜下，一条迂曲的动脉绕到瘘口旁边——三维重建中标为绿色的左侧PICA。", "en": "Under the left dura a tortuous artery loops up beside the fistula — the left PICA, shown green on the 3D model."}}
+  ],
+  "handover": {"zh": "枕颈部后正中入路显微镜下枕骨大孔区DAVF瘘口灼闭切除术后：左侧PICA已保护，引流静脉起始部未见其他供血，术中ICG示瘘口消失；定时检查下肢感觉、肌力及吞咽呛咳；观察切口与脑脊液漏；计划随访复查MRI与DSA。", "en": "After microsurgical coagulation and excision of the foramen magnum dural fistula by a posterior midline occipitocervical approach: the left PICA protected, no other feeder at the start of the draining vein, and ICG showed the fistula gone; check leg sensation, power and swallowing at set times; watch the wound for a CSF leak; MRI and DSA planned at follow-up."},
+  "review": {
+    "operation": {"zh": "为制定入路并精准定位瘘口，将颅脑薄层CT、CTA、DSA数据导入3D Slicer重建，显示瘘口位于枕部后正中的枕骨大孔上区域并靠近硬脑膜，决定采取枕颈部后正中入路：暴露枕骨大孔和寰椎后弓及后枕部硬脑膜。因主要供血动脉为左侧脑膜后动脉，显微镜下从右侧硬脑膜进入，再向上方延伸，显示DAVF穿过硬脑膜处；剪开左侧硬脑膜，见小脑表面多根迂曲扩张的血管，辨认并保护左侧PICA；游离并切断脑膜后动脉发出的细小供血动脉，双极电凝烧灼并切除瘘口和引流静脉起始部；探查引流静脉起始部未发现其他供血动脉；术中吲哚菁绿荧光造影确认DAVF消失。", "en": "To plan the approach and locate the fistula precisely, thin-slice head CT, CTA and DSA were reconstructed in 3D Slicer, showing the fistula in the posterior midline above the foramen magnum, close to the dura; a posterior midline occipitocervical approach was chosen, exposing the foramen magnum, the posterior arch of C1 and the posterior occipital dura. As the main feeder was the left posterior meningeal artery, the dura was entered on the right under the microscope and the opening extended upwards to show where the fistula passed through the dura; the left dura was then opened, showing many tortuous dilated vessels over the cerebellum, and the left PICA was identified and protected; the fine feeders from the posterior meningeal artery were freed and divided, and the fistula and the start of the draining vein coagulated with bipolar and excised; no other feeder was found at the start of the draining vein; intra-operative indocyanine green angiography confirmed the fistula was gone."},
+    "followup": {"zh": "术后3个月，双下肢麻木及疼痛均有减轻；复查MRI示脑干和脊髓水肿消失，DSA示DAVF完全闭塞。", "en": "At three months the numbness and pain in both legs had eased; MRI showed the brainstem and cord oedema gone, and DSA showed the fistula completely closed."}
+  },
+  "learningOutcomes": [
+    {"zh": "认识延伸至延髓的长节段脊髓信号改变可能是硬脑膜动静脉瘘所致静脉充血，而非脊髓炎，并说明为何需要完整DSA", "en": "Recognise that long cord signal change reaching the medulla may be venous congestion from a dural fistula rather than myelitis, and explain why a complete DSA is needed"},
+    {"zh": "根据引流方式（皮质静脉与髓周静脉引流）判断DAVF的侵袭性并选择治疗", "en": "Judge a dural fistula's aggressiveness from its drainage (cortical and perimedullary veins) and choose treatment"},
+    {"zh": "说明三维重建在定位深部小瘘口、设计入路中的作用", "en": "Explain how 3D reconstruction helps locate a small deep fistula and plan the approach"},
+    {"zh": "按WHO核查与颅脑手术SOP完成手术：在瘘口与引流静脉起始部断开，保护PICA，以ICG确认", "en": "Take the operation through the WHO checklist and the cranial SOP: disconnect at the fistula and the start of the draining vein, protect the PICA and confirm with ICG"},
+    {"zh": "说明单个病例报告能说明和不能说明的内容", "en": "State what a single case report can and cannot show"}
+  ],
+  "debrief": {
+    "conclusion": {"zh": "50岁男性，双下肢麻木疼痛1个月，MRI示延髓至颈5异常信号、考虑急性脊髓炎；完整DSA发现左侧脑膜后动脉供血、经皮质静脉和髓周静脉引流的枕骨大孔区DAVF（Borden Ⅲ型、Cognard Ⅴ型）。3D Slicer重建定位瘘口后，经枕颈部后正中入路显微镜下保护左侧PICA，灼闭切除瘘口及引流静脉起始部，ICG示瘘口消失。3个月时症状减轻，MRI水肿消失，DSA示完全闭塞。", "en": "A 50-year-old man with a month of numbness and pain in both legs had MRI signal change from the medulla to C5, read as acute myelitis; a complete DSA found a foramen magnum dural fistula fed by the left posterior meningeal artery and draining into cortical and perimedullary veins (Borden III, Cognard V). After 3D Slicer reconstruction placed the fistula, a posterior midline occipitocervical approach under the microscope protected the left PICA and coagulated and excised the fistula and the start of the draining vein; ICG showed it gone. At three months his symptoms had eased, the MRI oedema had resolved and the DSA showed complete closure."},
+    "keyReasoning": [
+      {"zh": "长节段脊髓信号向上延伸到延髓、又无其他原因可解释时，要想到颅颈交界区DAVF，做包括双侧颈内、颈外和椎动脉的完整DSA。", "en": "Long cord signal change reaching up into the medulla with no other explanation should raise a craniocervical dural fistula and prompt a complete DSA of both internal carotid, external carotid and vertebral arteries."},
+      {"zh": "皮质静脉和髓周静脉引流说明DAVF具侵袭性，需要积极闭塞瘘口。", "en": "Cortical and perimedullary venous drainage mark the fistula as aggressive, needing active closure."},
+      {"zh": "手术的目标是断开瘘口与引流静脉起始部，而不是闭塞远端扩张的静脉。", "en": "The surgical target is the fistula and the start of the draining vein, not the dilated veins downstream."}
+    ],
+    "teachingPoints": [
+      {"zh": "影像报告“脊髓炎”时，先排除血管性病因再考虑激素。", "en": "When imaging says 'myelitis', rule out a vascular cause before reaching for steroids."},
+      {"zh": "瘘口旁迂曲的动脉先辨认（对照三维重建），PICA必须保护。", "en": "Identify any tortuous artery beside the fistula against the 3D model; the PICA must be kept."},
+      {"zh": "术中ICG可即时确认，术后仍需DSA随访确认闭塞。", "en": "ICG gives an immediate check in theatre, but DSA at follow-up confirms closure."}
+    ],
+    "boundaries": {"zh": "原报告未记录生命体征、既往史、过敏史、体重、麻醉方式、体位、预防性抗菌药、骨窗与硬脑膜关闭方式、出血量与血栓预防，也未说明入院前是否用过激素；模拟中的这些内容为教学设定或保留未知。", "en": "The report does not record vital signs, past history, allergies, weight, the anaesthetic, the position, antibiotic prophylaxis, the bone opening or dural closure, blood loss or VTE prophylaxis, nor whether he had steroids before admission; those parts of the simulation are teaching design or left unknown."},
+    "unknowns": [
+      {"zh": "入院前是否按脊髓炎用过激素，是否做过腰椎穿刺。", "en": "Whether he was given steroids for 'myelitis' before admission, and whether a lumbar puncture was done."},
+      {"zh": "下肢感觉检查的具体结果与大小便功能。", "en": "The detailed sensory findings in the legs and his bladder and bowel function."},
+      {"zh": "既往史、过敏史与烟酒史。", "en": "Past history, allergies, smoking and alcohol."}
+    ],
+    "references": ["Lee SK, Hetts SW, Halbach V, terBrugge K, Ansari SA, Albani B, et al. Standard and guidelines: intracranial dural arteriovenous shunts. J Neurointerv Surg. 2017;9(5):516-523."],
+    "guidelines": ["Standard and guidelines: intracranial dural arteriovenous shunts (J Neurointerv Surg, 2017)"]
+  },
+  "unknowns": [
+    {"zh": "既往史、手术史、过敏史、禁食时间、家族史与烟酒史原报告均未记录；用药只记录了否认抗凝、抗血小板药。", "en": "Past medical and surgical history, allergies, fasting time, family history and smoking or alcohol are not recorded; of his medicines, the report records only that he takes no anticoagulant or antiplatelet drug."},
+    {"zh": "下肢感觉检查结果与大小便功能原报告未记录。", "en": "The sensory findings in the legs and his bladder and bowel function are not recorded."},
+    {"zh": "麻醉方式、体位、预防性抗菌药、出血量与血栓预防原报告未记录。", "en": "The anaesthetic, position, antibiotic prophylaxis, blood loss and VTE prophylaxis are not recorded."}
+  ],
+  "npc": {
+    "nurse": {"zh": "俯卧位，头架固定，胸部和髂部垫好，眼睛不受压。显微镜、显微双极、吲哚菁绿和荧光模块都备好了；三维重建图像已经投到屏幕上。", "en": "Prone, head in pins, chest and pelvis supported, eyes free. Microscope, micro-bipolar, ICG and the fluorescence module are ready, and the 3D reconstruction is up on the screen."},
+    "attending": {"zh": "瘘口在枕骨大孔上方后正中、靠近硬脑膜。主要供血在左边，所以先从右侧开硬脑膜，看清瘘口穿出的地方，再开左侧。左侧PICA就在旁边，先认出来保护好；小脑表面那些扩张的是引流静脉，别烧——在瘘口和引流静脉起始部断开，最后ICG确认。", "en": "The fistula is in the midline just above the foramen magnum, close to the dura. The main feeder is on the left, so we open the right dura first, see where the fistula comes through, then open the left. The left PICA is right next to it — identify and protect it first. The dilated vessels on the cerebellum are draining veins — don't burn them; disconnect at the fistula and the start of the vein, then check with ICG."},
+    "anaesthetist": {"zh": "全麻，俯卧位头架固定。术中要做ICG时告诉我，我从静脉推注；切开硬脑膜后注意血压平稳。", "en": "General anaesthetic, prone in pins. Tell me when you want the ICG and I'll push it intravenously; I'll keep the blood pressure steady once the dura is open."}
+  },
+  "utterances": [
+    {"text": "两条腿发麻是从什么时候开始的？", "locale": "zh-CN", "expect": ["hpi"]},
+    {"text": "When did the numbness in your legs start?", "locale": "en", "expect": ["hpi"]},
+    {"text": "最近有没有摔过或者撞到头？", "locale": "zh-CN", "expect": ["trauma"]},
+    {"text": "Any recent head injury?", "locale": "en", "expect": ["trauma"]},
+    {"text": "您平时吃阿司匹林之类的药吗？", "locale": "zh-CN", "expect": ["medications"]},
+    {"text": "Are you on any blood thinners?", "locale": "en", "expect": ["medications"]}
+  ],
+  "notes": {
+    "adaptation": {"zh": "全身麻醉、俯卧位头架固定、预防性抗菌药、硬脑膜与切口关闭及血栓预防为依据指南的教学设定；3D Slicer重建、枕颈部后正中入路、先右后左打开硬脑膜、保护左侧PICA、灼闭切除瘘口与引流静脉起始部、ICG确认及随访按原报告。原报告未记录麻醉、体位与关闭方式。保留cranial模块：手术在枕骨大孔区硬脑膜内进行，属颅颈交界区开颅（枕下）手术。", "en": "General anaesthesia, the prone position in pins, antibiotic prophylaxis, the dural and wound closure and VTE prophylaxis are teaching design on the guidance; the 3D Slicer reconstruction, the posterior midline occipitocervical approach, opening the dura right then left, protecting the left PICA, coagulating and excising the fistula and the draining-vein origin, the ICG check and the follow-up are as reported. The anaesthetic, position and closure are not recorded. The cranial module is kept: the operation is intradural at the foramen magnum, a suboccipital (craniocervical) craniotomy."},
+    "toVerify": [
+      {"zh": "术中“从右侧硬脑膜进入，再向顶部延伸”中的“顶部”理解为向上（头侧）延伸。", "en": "'Entered on the right dura, then extended to the top (顶部)' is read as extending upwards (cranially)."},
+      {"zh": "参考文献与指南条目取自原文参考文献[10]（Lee SK等，2017）；其发布机构原文未写明，故只按原文题名引用。", "en": "The reference and guideline entry come from the article's reference [10] (Lee SK et al., 2017); the issuing society is not named in the article, so it is cited by its printed title only."}
+    ],
+    "contradictions": [
+      {"zh": "手术经过中供血动脉印作“硬脑膜后动脉”，其余各处均为“脑膜后动脉”；模拟按“脑膜后动脉”。", "en": "The operative text prints the feeder as the 'posterior dural artery', everywhere else the 'posterior meningeal artery'; the simulation uses posterior meningeal artery."},
+      {"zh": "伦理学声明的审批日期为2024年4月7日，晚于收稿（2023年6月4日）与修回（2023年10月20日）日期。", "en": "The ethics statement gives an approval date of 7 April 2024, after the article was received (4 June 2023) and revised (20 October 2023)."}
+    ]
+  }
+}

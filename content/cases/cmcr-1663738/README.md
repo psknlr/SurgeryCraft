@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The abstract gives 'laparoscopic exploration + resection of V, VI, VIII + cholecystectomy'; the text gives 'converted to open … + abdominal lymphadenectomy' without the cholecystectomy.
 - Source inconsistency: The discussion speaks of 'no extrahepatic involvement', an 'R0 resection' and 'stage IE', yet 2 of 4 nodes at stations 12, 13 and 16 were involved and the capsule was invaded.
 - Source inconsistency: The MRI calls it a 'cystic lesion'; the contrast ultrasound calls it 'solid'.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251219-05820`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

@@ -87,7 +87,8 @@ def render(b, case, sop):
     w("")
     w("| Case card | Value |")
     w("|---|---|")
-    w(f"| Setting / facility | {cell(en(mod['theatre'])[:1].upper() + en(mod['theatre'])[1:])}; in the world: {cell(place)}; recovery in the PACU |")
+    theatre = en(case["extensions"]["sop"]["theatre"])  # the module's teaching setting, or the brief's own
+    w(f"| Setting / facility | {cell(theatre[:1].upper() + theatre[1:])}; in the world: {cell(place)}; recovery in the PACU |")
     w(f"| Difficulty / duration | {case['difficulty']}/5 / about {case['estimatedMinutes']} minutes |")
     w(f"| Specialty / languages | {', '.join(case['specialty'])} / zh-CN + en |")
     w(f"| SOP module | `{b['module']}` — {cell(en(mod['name']))} ({cell(zh(mod['name']))}); anaesthesia: {case['extensions']['sop']['anaesthesia']} |")
@@ -112,8 +113,8 @@ def render(b, case, sop):
     w("")
     w(f"**Presentation.** {en(p['triageNote'])} Chief complaint: {en(p['chiefComplaint']).rstrip('.')}.")
     w("")
-    w("**History (as the patient gives it).**")
     who = "the companion" if speaks else "the patient"
+    w(f"**History (as {who} gives it).**")
     for h in case["history"]:
         mark = f" *(unrecorded: {who} cannot say)*" if h["disclosure"] == "unknown" else ""
         w(f"- `{h['id']}` — {en(h['answer'])}{mark}")
@@ -211,7 +212,13 @@ def render(b, case, sop):
     for x in notes.get("contradictions", []):
         w(f"- Source inconsistency: {en(x)}")
     doi = case["provenance"].get("doi")
-    w(f"- DOI: {'`' + doi + '` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py)' if doi else 'none given — not verified as registered, so not cited'}.")
+    printed = (b["source"].get("doi") or "").strip()
+    if doi:
+        w(f"- DOI: `{doi}` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).")
+    elif printed:
+        w(f"- DOI: the source prints `{printed}`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.")
+    else:
+        w("- DOI: none printed in the source.")
     w("")
     w("## References")
     w("")

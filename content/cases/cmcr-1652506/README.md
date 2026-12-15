@@ -133,7 +133,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 137 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). Antibiotic prophylaxis and redosing, warming and fluid management, protection of the right arm and VTE prophylaxis are teaching design on the guidance; the steps and numbers follow the report. The caesarean is taken from the caesarean scar recorded on examination. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source has a text layer; the circumferences were checked against Table 1. The table's '左时上10 cm' is read as '10 cm above the left elbow'.
 - Source inconsistency: The text calls the arm improvement 'limited', yet Table 1 shows 10–16% reductions at several right-arm levels; the simulation reports both as printed.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250416-01535`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
