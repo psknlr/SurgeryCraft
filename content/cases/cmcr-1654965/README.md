@@ -138,7 +138,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The examination records a positive right Hoffmann's sign and, in the same passage, 'pathological reflexes not elicited'; the simulation gives the specific signs (Hoffmann positive, Babinski and clonus negative) and leaves out the blanket statement.
 - Source inconsistency: CT gives 60 % and 70 % canal narrowing at C4/5 and C5/6, while the discussion says the cord was 75 % compressed; the OPLL spans C4–C7 (three levels) yet the operation records only a C5 corpectomy (C4–C6), without saying how C6/7 was managed, while the post-operative CT is reported to show the OPLL completely removed.
 - Source inconsistency: The report grades the cord injury Frankel C, yet he walked onto the ward with grade 4 power in the right leg and normal power on the left, which by the Frankel definitions fits grade D (useful motor function kept) better; the simulation keeps the report's grade.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

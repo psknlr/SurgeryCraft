@@ -69,7 +69,7 @@ for(const row of debug? index.slice(0,1):index.slice(Number(process.argv[6]||0),
  const qa={checkpoints:[],no,mode,id:v.id,strict:val.ok,errors:val.errors,warnings:val.warnings,verify:ver.ok,issues:ver.issues,utterances:test,isolation,spatial};
  checks.push(qa);
  for (const path of v.paths){
-  const run_id='v120-'+batch+'-'+v.scenario_id+'-'+path.name,opts={caseDef:def,settings:settings('clinical'),sessionId:run_id,retry:false};
+  const run_id='v121-'+batch+'-'+v.scenario_id+'-'+path.name,opts={caseDef:def,settings:settings('clinical'),sessionId:run_id,retry:false};
   const manifest={run_id,subject_id:'script-'+path.name,case_id:v.id,family_id:id,scenario_id:v.scenario_id,split:v.split,environment_sha256:envHash,case_sha256:v.case_sha256,case_version:def.version,loaded:file,source_sha256:row.sha256,scenario_sha256:await sha(join(meta,'scenarios.json')),scoring_sha256:await sha(join(meta,'scoring.json')),scoring_version:protocol.version,limits:v.limits,perturbation:v.perturbation,started:new Date().toISOString()};
   const s=await createSession(opts),initial=structuredClone(s.state),steps=[];
   for(const [j,action] of path.actions.entries()){

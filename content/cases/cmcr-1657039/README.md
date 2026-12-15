@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 陈琼, 孔文, 袁晓东, 庄少勇, 薛蔚, 黄翼然, 等. 工作台保肾手术治疗孤立肾肾癌合并肾静脉癌栓1例报告. 现代泌尿外科杂志. 2024;29(11):1028-1029. doi:10.3969/j.issn.1009-8291.2024.11.020
 2. Kemmer H, Siemer S, Stöckle M. Nephrectomy, work bench surgery, and autotransplantation: a case of a solitary left kidney with an extensive centrally located renal cell carcinoma and a tumour thrombus entering the vena cava. Eur Urol. 2007;52(5):1518-1520.
-3. Stewart GD, Welsh SJ, Ursprung S, et al. A phase II study of neoadjuvant axitinib for reducing the extent of venous tumour thrombus in clear cell renal cell cancer with venous invasion (NAXIVA). Br J Cancer. 2022;127(6):1051-1060.
+3. Stewart GD, Welsh SJ, Ursprung S, Gallagher FA, Jones JO, Shields J, et al. A phase II study of neoadjuvant axitinib for reducing the extent of venous tumour thrombus in clear cell renal cell cancer with venous invasion (NAXIVA). Br J Cancer. 2022;127(6):1051-1060.
 4. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024.
 5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 6. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.

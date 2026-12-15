@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 080 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the arthroscopic surgery module). The anaesthetic technique, the judgement that prophylaxis is not indicated, tourniquet time records, irrigation pressure and the VTE assessment are teaching design on the guidance; the operative steps and figures are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is OCR of a scan with many garbled characters; the ranges of motion, 12 mm × 14 mm, 15 mm, 5 cm and AOFAS 52 and 66 were checked against the page images. No DOI is printed.
 - Source inconsistency: The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

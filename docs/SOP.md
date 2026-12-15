@@ -1,13 +1,13 @@
-# The perioperative SOP cases (dataset items 061–150)
+# The perioperative SOP cases (dataset items 001–150)
 
-Dataset items 061 to 150 are played as **SOP cases**. Each one is a published surgical case report
+Dataset items 001 to 150 are played as **SOP cases**. Each one is a published surgical case report
 from `dataset/` turned into a bilingual ClinicalCraft case (`content/cases/cmcr-<articleId>`). The
 learner takes the patient through the IMPF hospital's **standard operating procedure** for an
 operation: evaluation, consent, the WHO checklist, the operation's own steps in order, the counts,
 recovery, then a review of what the report actually describes.
 
 Item 126 is not an SOP case. It is the operable laparoscopic cholecystectomy of
-[CASE_126.md](CASE_126.md), built on ClinicalCraft's operative-field model. The other 89 items
+[CASE_126.md](CASE_126.md), built on ClinicalCraft's operative-field model. The other 149 items
 share the protocol below. The case list, with each case's module and anaesthetic, is
 [SOP_CASES.md](SOP_CASES.md) (generated).
 
@@ -54,12 +54,18 @@ The wording of the checklist follows the WHO Surgical Safety Checklist (2009). S
 the Joint Commission Universal Protocol. Monitoring follows the ASA basic monitoring standard;
 fasting, the ASA 2023 practice guideline. Prophylaxis follows ASHP/IDSA/SIS/SHEA 2013 and WHO 2018
 (within 60 minutes before the incision, 120 for vancomycin or a fluoroquinolone). VTE assessment
-follows NICE NG89; retained items, AORN; recovery, ASA postanesthetic care. These are the
-`CORE_GUIDELINES` of the library.
+follows NICE NG89 for patients aged 16 and over; a child's case does not cite NG89, and its VTE step
+states how a child is assessed. Retained items follow AORN; recovery, ASA postanesthetic care. These
+are the `CORE_GUIDELINES` of the library.
+
+A module's checklist items must fit every case that uses it: an item that holds only for some
+operations is worded as a condition ("when fluoroscopy is used", "for a cemented implant"), and
+guidance that fits only some operations (such as endodontic guidance for apical surgery) is cited by
+those briefs, not by the module.
 
 ### Specialty modules
 
-A case names one of 27 **specialty modules**, such as `arthroplasty`, `spine`, `cardiac-cpb`,
+A case names one of 29 **specialty modules**, such as `arthroplasty`, `spine`, `cardiac-cpb`,
 `laparoscopic`, `dental` or `ophthalmic`. The module adds what its specialty's standards ask of
 the same checkpoints:
 
@@ -68,6 +74,8 @@ the same checkpoints:
 - lung isolation in thoracic surgery;
 - the bypass circuit and heparinisation in cardiac surgery;
 - the pneumoperitoneum in laparoscopy;
+- the neonatal team and haemorrhage readiness at a caesarean birth;
+- facial nerve monitoring in ear surgery, with no long-acting relaxant after intubation;
 - the instruments it counts (guidewires and sheaths in endovascular work, cotton pellets in dental
   and eye surgery, cottonoids in cranial and spine surgery);
 - the guidance it rests on;
@@ -158,7 +166,8 @@ as unverified. Unrecorded allergy and fasting data must be managed as unknown be
 used.
 
 **DOIs.** A case's DOI is given only after it was confirmed registered at doi.org
-(`tools/case-gen/sop/dois.json`, written by `verify_dois.py`).
+(`tools/case-gen/sop/dois.json`, written by `verify_dois.py`). A DOI printed in the source but not
+found registered is named in the README's adaptation notes and not cited.
 
 The source PDFs are in `dataset/`. They are not copied into the content pack.
 
@@ -199,7 +208,7 @@ Everything is in `tools/case-gen/sop/`:
 
 | file | what |
 |---|---|
-| `sop_library.py` | the core protocol, anaesthesia modes, core corrections and the 27 modules |
+| `sop_library.py` | the core protocol, anaesthesia modes, core corrections and the 29 modules |
 | `build_sop_cases.py` | brief → `case.json` + `README.md` for each case, and `docs/SOP_CASES.md`; `--check` fails when any is out of date |
 | `readme_sop.py` | the facilitator README of a case |
 | `briefs/NNN.json` | one brief per dataset item: what the report says, the operation's steps, decisions, hazards, utterances |

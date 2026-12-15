@@ -135,7 +135,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The source has a text layer; the chemotherapy doses (epirubicin 130 mg, docetaxel 125 mg) and the receptor values were checked. 'The intra-operative frozen section was negative' does not say which specimen; the simulation applies it to the tissue behind the nipple.
 - Source inconsistency: The post-chemotherapy MRI compares with 'the February 2022 films', though the first MRI was in September 2022; the discussion's 'diagnosed two years ago' roughly fits a September 2022 diagnosis and 19 months' follow-up.
 - Source inconsistency: The report classes the tumour as Luminal A (Ki-67 about 15%, PR 30%); guidelines differ on the Ki-67 cut-off between Luminal A and B, so the simulation copies the report's label.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20250408-01361`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

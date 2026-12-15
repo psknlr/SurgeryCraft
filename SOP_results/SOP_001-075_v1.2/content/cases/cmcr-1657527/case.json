@@ -1,17 +1,17 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1657527",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "title": {
     "zh-CN": "053 · 53岁女性 · 资料核查 A",
-    "en": "053 · 53 years · Record review A"
+    "en": "053 · Female, 53 years · Record review A"
   },
   "summary": {
     "zh-CN": "活动后气促20余年，加重1个月",
     "en": "Exertional breathlessness for over twenty years, worse for a month"
   },
   "specialty": [
-    "心脏介入"
+    "cardiology"
   ],
   "difficulty": 2,
   "setting": "operating-room",
@@ -64,8 +64,8 @@
       "en": "Exertional breathlessness for over twenty years, worse for a month"
     },
     "triageNote": {
-      "zh-CN": "53岁女性 请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
-      "en": "Female, 53 years Check the presenting history, medication list availability and handover in any order."
+      "zh-CN": "53岁女性。请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
+      "en": "Female, 53 years. Check the presenting history, medication list availability and handover in any order."
     },
     "persona": {
       "personality": {
@@ -81,8 +81,8 @@
         "en": "Hello, what would you like to know about my visit?"
       },
       "fallbackUnknown": {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "这个我说不清楚。",
+        "en": "I'm not sure about that, I'm afraid."
       }
     },
     "posture": "lying",
@@ -109,27 +109,19 @@
       "enterWhen": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "open-review",
@@ -185,8 +177,8 @@
         "en": "Is the full medication list verified"
       },
       "answer": {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "我用过哪些药说不全，也没有一份核对过的完整用药单。",
+        "en": "I can't tell you every medicine I take, and there's no checked full list of them."
       },
       "keywords": {
         "zh-CN": [
@@ -243,7 +235,7 @@
   ],
   "examNotRecorded": {
     "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
-    "en": "Review the case records and retain uncertainties."
+    "en": "This review covers the case records only; anything they do not record stays unknown."
   },
   "investigations": [
     {
@@ -288,14 +280,15 @@
       "id": "procedure-record",
       "name": {
         "zh-CN": "调阅原报告手术记录",
-        "en": "Retrieve reported operation"
+        "en": "Retrieve the reported operation record"
       },
       "aliases": {
         "zh-CN": [
           "调阅原报告手术记录"
         ],
         "en": [
-          "Retrieve reported operation"
+          "Retrieve reported operation",
+          "Retrieve the reported operation record"
         ]
       },
       "category": "record",
@@ -326,14 +319,15 @@
       "id": "course-record",
       "name": {
         "zh-CN": "调阅原报告术后资料",
-        "en": "Retrieve reported postoperative record"
+        "en": "Retrieve the reported post-operative record"
       },
       "aliases": {
         "zh-CN": [
           "调阅原报告术后资料"
         ],
         "en": [
-          "Retrieve reported postoperative record"
+          "Retrieve reported postoperative record",
+          "Retrieve the reported post-operative record"
         ]
       },
       "category": "record",
@@ -375,20 +369,16 @@
       "indicatedWhen": {
         "all": [
           {
-            "all": [
-              {
-                "asked": "presentation"
-              },
-              {
-                "asked": "med-list"
-              },
-              {
-                "examined": "initial"
-              },
-              {
-                "read": "index-record"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
           },
           {
             "decided": "verify"
@@ -399,20 +389,16 @@
         "not": {
           "all": [
             {
-              "all": [
-                {
-                  "asked": "presentation"
-                },
-                {
-                  "asked": "med-list"
-                },
-                {
-                  "examined": "initial"
-                },
-                {
-                  "read": "index-record"
-                }
-              ]
+              "asked": "presentation"
+            },
+            {
+              "asked": "med-list"
+            },
+            {
+              "examined": "initial"
+            },
+            {
+              "read": "index-record"
             },
             {
               "decided": "verify"
@@ -476,27 +462,19 @@
       "completeWhen": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "open-review",
@@ -523,18 +501,14 @@
       "completeWhen": {
         "all": [
           {
-            "all": [
-              {
-                "read": "procedure-record"
-              },
-              {
-                "read": "course-record"
-              },
-              {
-                "intervened": "open-review",
-                "valid": true
-              }
-            ]
+            "read": "procedure-record"
+          },
+          {
+            "read": "course-record"
+          },
+          {
+            "intervened": "open-review",
+            "valid": true
           },
           {
             "decided": "scope"
@@ -562,9 +536,6 @@
             "asked": "presentation"
           },
           {
-            "asked": "med-list"
-          },
-          {
             "examined": "initial"
           },
           {
@@ -585,8 +556,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "请核对本例已开放的原始证据及时间点。",
-            "en": "Check the available case evidence and its timing."
+            "zh-CN": "与交接单的记录不符，请重新核对已开放的资料。",
+            "en": "This does not match the handover record; check the available evidence again."
           }
         },
         {
@@ -598,7 +569,7 @@
           "correct": false,
           "feedback": {
             "zh-CN": "本轮的关键记录已提供，可直接核对。",
-            "en": "The attachment is present for comparison."
+            "en": "The key record is in this handover, so it can be checked now."
           }
         },
         {
@@ -609,8 +580,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "符合已取得的资料。",
-            "en": "Supported by the available evidence."
+            "zh-CN": "正确：与交接单的记录一致。",
+            "en": "Correct: this is what the handover record shows."
           }
         }
       ]
@@ -644,37 +615,37 @@
         {
           "id": "case-only",
           "text": {
-            "zh-CN": "仅就本病例记录以下结果。 术后次日可步行40米，22个月复诊血氧饱和度较前下降",
-            "en": "Limit this conclusion to this report. Walked 40 metres the next day with lower oxygen saturation at 22-month review"
+            "zh-CN": "仅为本病例的记录：术后次日可步行40米，22个月复诊血氧饱和度较前下降。",
+            "en": "Recorded for this case only: Walked 40 metres the next day with lower oxygen saturation at 22-month review."
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "符合已取得的资料。",
-            "en": "Supported by the available evidence."
+            "zh-CN": "正确：这是本病例术后记录的结果，只适用于本例。",
+            "en": "Correct: this is the recorded outcome for this patient, and it applies to this case only."
           }
         },
         {
           "id": "generalise",
           "text": {
-            "zh-CN": "可由此推算其他患者的成功率。",
-            "en": "Infer a success rate for other patients from this report."
+            "zh-CN": "同类患者均可预期：术后次日可步行40米，22个月复诊血氧饱和度较前下降。",
+            "en": "Expected in similar patients: Walked 40 metres the next day with lower oxygen saturation at 22-month review."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "一例记录无法估计人群成功率。",
-            "en": "A single case cannot establish a population success rate."
+            "zh-CN": "单个病例不能推断其他患者的结局。",
+            "en": "A single case cannot predict outcomes in other patients."
           }
         },
         {
           "id": "predict",
           "text": {
-            "zh-CN": "可将术后所见当作入院时已知的事实。",
-            "en": "Treat later findings as known at presentation."
+            "zh-CN": "入院初评时已知：术后次日可步行40米，22个月复诊血氧饱和度较前下降。",
+            "en": "Known at the first assessment: Walked 40 metres the next day with lower oxygen saturation at 22-month review."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "术后发现发生在初评之后。",
-            "en": "Later findings were unavailable at intake."
+            "zh-CN": "这是术后记录的结果，入院初评时尚不可知。",
+            "en": "This is a post-operative finding; it was not known at the first assessment."
           }
         }
       ]
@@ -821,8 +792,8 @@
       "en": "Evidence review"
     },
     "conclusion": {
-      "zh-CN": "植入D-shant心房分流器 术后次日可步行40米，22个月复诊血氧饱和度较前下降",
-      "en": "D-shant interatrial shunt implantation Walked 40 metres the next day with lower oxygen saturation at 22-month review"
+      "zh-CN": "植入D-shant心房分流器；术后次日可步行40米，22个月复诊血氧饱和度较前下降。",
+      "en": "D-shant interatrial shunt implantation. Walked 40 metres the next day with lower oxygen saturation at 22-month review."
     },
     "keyReasoning": [
       {
@@ -830,18 +801,18 @@
         "en": "Pulmonary arterial hypertension with right heart failure"
       },
       {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "用药史未经核实，交接结论应注明“用药清单待核”，不能写成“无用药”。",
+        "en": "The medication history is unverified, so the handover says 'medication list to be verified', never 'no medicines'."
       }
     ],
     "teachingPoints": [
       {
         "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
-        "en": "Review the case records and retain uncertainties."
+        "en": "This review covers the case records only; anything they do not record stays unknown."
       },
       {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "资料中没有经过核实的完整用药清单，应如实记为未知。",
+        "en": "The records hold no verified full medication list; it is recorded as unknown."
       },
       {
         "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
@@ -862,8 +833,8 @@
   },
   "unknowns": [
     {
-      "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-      "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      "zh-CN": "资料中没有经过核实的完整用药清单，应如实记为未知。",
+      "en": "The records hold no verified full medication list; it is recorded as unknown."
     }
   ],
   "solution": [

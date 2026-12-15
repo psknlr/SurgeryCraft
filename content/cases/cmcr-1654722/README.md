@@ -130,7 +130,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 112 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The anaesthetic drugs, antibiotic prophylaxis, the ACT check and target, and how the site is marked are teaching design based on the guidance. The report places the TOE probe and defibrillation pads after positioning; the simulation folds them into the anaesthetic step's text. 'No previous chest surgery' comes from the report's selection criteria for the operation, which he met; the history does not state it separately. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR values (annulus 28 mm, sinuses 40 mm, ascending aorta 38 mm, 75 %, 39.5 mm, LA 38 mm, LV 73 mm, EF 51 %, incision about 5.0 cm, clamp 86 min, bypass 126 min, 21 h, 180 mL, 38 h, day 3, day 6, EF 60 %) were checked against the page images; the second author's name reads 胡馗 on the image.
 - Source inconsistency: The source names neither the type nor the size of the prosthesis, yet the follow-up says anticoagulation was on target; the simulation does not infer the type. Figure 2D appears to show a mechanical bileaflet valve, which would fit, but the text never says so.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: none printed in the source.
 
 ## References
 

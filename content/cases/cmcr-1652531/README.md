@@ -95,9 +95,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead protection.
-- **Time Out:** device model and route confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on.
-- **Sign Out:** pacing threshold, sensing and impedance recorded, device programming and fluoroscopy dose noted; post-procedure ECG monitoring and access-site checks.
+- **Sign In:** external defibrillation/pacing pads on and connected; programmer, catheters and device models on site; lead aprons on when fluoroscopy is planned.
+- **Time Out:** device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used.
+- **Sign Out:** pacing threshold, sensing and impedance recorded with the device programming, and the fluoroscopy time and dose when fluoroscopy was used; post-procedure ECG monitoring and access-site checks.
 - **Counted items:** guidewires, peel-away sheaths, stylets, needles, sharps, swabs and instruments
 - **Teaching point:** Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving.
 
@@ -132,7 +132,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 135 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that an ICD was implanted uneventfully, with no operative detail: the anaesthetic, the side (the usual left), the steps, lead testing and programming and the prophylaxis are written from standard transvenous ICD technique as teaching design (the brief's 'the report's own steps' cannot be met; each step says so). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The device type (single- or dual-chamber or subcutaneous) is not recorded; the simulation assumes a transvenous single defibrillation lead — check against the original operation note if available.
 - Source inconsistency: The abstract says coronary angiography showed no stenosis while the text says coronary CT angiography did, and figure 3's caption says angiography; the 'symptoms and signs' section says the ECG was found at a check-up while the history says family screening; the red cell count is printed in ×10⁹/L (presumably ×10¹²/L); the English affiliation says Department of Endocrinology while the Chinese says cardiology; the discussion calls the 32-year-old 'middle-aged'.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20251029-05016`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

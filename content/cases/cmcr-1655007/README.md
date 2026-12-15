@@ -30,7 +30,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 49-year-old woman admitted as an emergency on 10 September 2023. Small-cell lung cancer; chest tightness and breathlessness since 2 September, today suddenly and persistently worse and comatose, saturations below 80 % and as low as 60 %. Intubated during resuscitation and transferred to interventional vascular surgery. Chief complaint: Chest tightness and breathlessness for eight days, suddenly worse with loss of consciousness.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — From 2 September she said her chest felt tight and she couldn't get her breath; a CT said lymph nodes in the middle of the chest had grown and were pressing on the lung artery. Today it suddenly got worse and didn't ease — she got more and more breathless and then I couldn't wake her, so we rushed to the emergency department.
 - `cancer` — Two and a half years ago they found small-cell cancer in the left lung. She had two courses of chemotherapy first (etoposide and lobaplatin), then a keyhole operation under general anaesthetic to take out the lower lobe of the left lung — the pathology was small-cell cancer. Then six more courses of chemotherapy, radiotherapy to the chest and the brain, and after that anlotinib tablets. In April the CT showed it had progressed, so she had three cycles of etoposide, nedaplatin and envafolimab, and her bone marrow was badly suppressed during that — it took treatment to recover.
 - `pmh` — Apart from the lung cancer she's always been healthy.

@@ -133,7 +133,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Adapted from SurgeryCraft dataset item 102 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the arthroscopic surgery module). The anaesthetic, the beach-chair position, the portals and the irrigation pressure are teaching design on the guidance; no routine prophylaxis for a clean arthroscopy without implants (the report records none). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR text was checked against the page images item by item (0.5 × 1.5 cm, 0.5 × 1.0 cm, 0.5 × 0.5 cm, 0.3 cm, WBC 10.14 × 10⁹/L, neutrophils 88.21 %, lymphocytes 7.90 %, urate 397 μmol/L, allopurinol 50 mg twice daily, sodium bicarbonate 0.5 g three times daily).
 - Source inconsistency: The density measures 0.5 × 1.5 cm on the CT report and 0.5 × 1.0 cm on the radiograph, and the deposit 0.5 × 0.5 cm at arthroscopy; the simulation gives each as reported.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.11675/j.issn.0253-4304.2024.09.22`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

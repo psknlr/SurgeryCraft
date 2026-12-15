@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The skin defect is 16 × 10 cm in the text and 18 × 10 cm in the English abstract; the time since injury is 3 h in the text and 2 h in the English abstract; the English abstract misprints the diagnosis as type 'ⅡC'.
 - Source inconsistency: Follow-up is 1 year in the text and 3 years in the abstracts.
 - Source inconsistency: The text says the left anterolateral thigh flap was sutured to the 'left leg' defect, but the recipient is the right leg; the simulation uses the right leg.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20251022-04935`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

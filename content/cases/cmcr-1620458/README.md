@@ -132,7 +132,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - To verify: The source has a text layer; the lesion sizes (83 × 50 mm, 72 × 50 mm), the bone flaps, the blood loss and the post-operative values were checked.
 - Source inconsistency: The outside CT is 'a right frontal lesion' in the abstract and 'bilateral frontal lesions' in the text. The pathology says 'both frontotemporal', though the left lesion was frontal.
 - Source inconsistency: The day-1 CT is described as 'good clearance of the haematoma', though no haematoma was described before surgery; the final diagnosis includes 'brain herniation', though no herniation signs are described.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20250711-02801`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
@@ -144,7 +144,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and management of meningiomas (2021); EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021); WHO Classification of Tumours of the Central Nervous System, 5th edition (2021).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021); WHO Classification of Tumours of the Central Nervous System, 5th edition (2021).
 
 ## Run it
 

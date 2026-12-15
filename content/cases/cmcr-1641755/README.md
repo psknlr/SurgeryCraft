@@ -139,7 +139,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The abstract says preparation was completed 'the next day', while the text has conservative care from day 2, the decision on day 4 and surgery on day 5 (English abstract: admitted 22 February, operated 26 February 2022); the discussion says '48 h of conservative treatment'. The simulation follows the main text.
 - Source inconsistency: Imaging puts the cyst in the sacral canal at S1 (maximum diameter about 2.8 cm); at operation the mass was 1.5 × 3 × 1.5 cm in the right L5–S1 root canal, and the discussion equates the 4 ml with these dimensions. Both are given as the source states them.
 - Source inconsistency: The admission note 'has not passed urine or stool' gives no duration, and catheterisation or residual volume is not recorded.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20251031-05055`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

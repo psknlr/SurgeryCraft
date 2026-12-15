@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The mass is sized differently throughout: about 50 × 50 mm on examination, 41 × 32 × 52 mm on MRI, 49 × 32 × 37 mm on ultrasound, 40 × 35 × 53 mm at operation and '44 × 35 × 53 mm' in the abstract. Each is given as the source states it.
 - Source inconsistency: The abstract says the MRI signal 'fits a schwannoma', whereas the MRI report in the text favours a haemangioma; the abstract calls the mass firm, the operation note soft. The MRI follows the report in the text; the text's examination gives no consistency, so the examination uses the abstract's 'firm' and the operative finding the text's 'soft'.
 - Source inconsistency: The operation note describes layered closure and a drain, then 'after removal of the mass a flap was designed and sutured', without the type of flap or a clear order; the simulation combines them in the closing step.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.cmcr20250921-04509`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

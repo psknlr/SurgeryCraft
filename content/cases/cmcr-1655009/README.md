@@ -100,11 +100,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** heart team decision documented; defibrillation pads, temporary pacing, bypass/ECMO on standby; blood cross-matched; TOE if planned.
-- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; bail-out to open surgery planned and staffed.
+- **Sign In:** heart team decision documented; defibrillation pads and temporary pacing ready; bypass or ECMO on standby as the heart team planned (or its absence stated); blood cross-matched; TOE if planned.
+- **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; the bail-out plan (open surgery or mechanical support, as the hospital can offer) agreed and staffed.
 - **Sign Out:** valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned.
 - **Counted items:** guidewires, sheaths, balloon or stent delivery systems, sharps and swabs
-- **Teaching point:** TAVI SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
+- **Teaching point:** Transcatheter valve SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
 - **Colleagues correct:** No need to test rapid pacing before deploying the valve.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)

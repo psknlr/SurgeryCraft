@@ -33,7 +33,7 @@
 #      (tools/operative/build_suite_case126.py --check), then `clinicalcraft bench operative` with the reference and
 #      scripted-llm agents, both at 100 % with no hidden-state leak.
 #   7. the team benchmark of Case 126 (`clinicalcraft bench team`): every team scenario passes against its `expect`.
-#   8. the perioperative SOP cases (dataset items 061–150 but 126; docs/SOP.md): generated files up to date
+#   8. the perioperative SOP cases (dataset items 001–150 but 126; docs/SOP.md): generated files up to date
 #      (tools/case-gen/sop/build_sop_cases.py --check), `cases validate --strict` and `cases verify` of every one, and
 #      the collection test (tools/sop-cases.test.ts): the protocol, the route through the hospital and the grounding
 #      labels of every case, and every case run in the world on the headless autopilot to 100 % with safety clear.
@@ -160,7 +160,7 @@ done
 echo "== Case 126: team benchmark (every team scenario must pass)"
 (cd "$CC" && CLINICALCRAFT_HOME="$SETTINGS_HOME" npm run -s cc -- bench team --case cmcr-1654623 --out "$OUT/team" --lang en)
 
-echo "== SOP cases (dataset items 061–150): generated, validated, verified, the protocol and the world"
+echo "== SOP cases (dataset items 001–150): generated, validated, verified, the protocol and the world"
 python3 "$HERE/case-gen/sop/build_sop_cases.py" --check
 mapfile -t SOP_IDS < <(python3 -I -c 'import json, pathlib, sys
 for f in sorted(pathlib.Path(sys.argv[1]).glob("*/case.json")):

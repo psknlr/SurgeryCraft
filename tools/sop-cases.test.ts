@@ -1,7 +1,7 @@
 /**
- * The perioperative SOP cases (dataset items 061–150 but 126; docs/SOP.md), on ClinicalCraft's runtime.
+ * The perioperative SOP cases (dataset items 001–150 but 126; docs/SOP.md), on ClinicalCraft's runtime.
  *
- *   - the collection: one case per brief, every item from 061 to 150 but 126, each loaded without issues;
+ *   - the collection: one case per brief, every item from 001 to 150 but 126, each loaded without issues;
  *   - the protocol of every case: the core stages and their order (consent before marking, the Sign In before the
  *     anaesthetic, the Time Out before the first operative step, the count before closure, the Sign Out last), the
  *     critical rubric items and the safety gate on an early anaesthetic;
@@ -27,8 +27,8 @@ import { loadContent } from "./node/content.js";
 const ROOT = process.env.SURGERYCRAFT_ROOT ?? "";
 const BRIEFS = `${ROOT}/tools/case-gen/sop/briefs`;
 const FACILITY = "impf-surgery-hospital";
-/** Dataset items of the collection: 061–150, but 126 (docs/CASE_126.md). */
-const ITEMS = Array.from({ length: 90 }, (_, i) => 61 + i).filter((n) => n !== 126);
+/** Dataset items of the collection: 001–150, but 126 (docs/CASE_126.md). */
+const ITEMS = Array.from({ length: 150 }, (_, i) => 1 + i).filter((n) => n !== 126);
 
 type Json = Record<string, any>;
 type Content = { cases: CaseDefinition[]; facility: NonNullable<Parameters<typeof makeSession>[0]>["facility"]; catalogs: NonNullable<Parameters<typeof makeSession>[0]>["catalogs"]; issues: unknown[] };
@@ -51,7 +51,7 @@ const flat = (x: unknown): string => JSON.stringify(x);
 const dois: Json = JSON.parse(readFileSync(`${ROOT}/tools/case-gen/sop/dois.json`, "utf8"));
 
 describe("SOP cases · the collection", () => {
-  it("one case for each dataset item from 061 to 150 but 126, one brief for each, every case loaded without issues", async () => {
+  it("one case for each dataset item from 001 to 150 but 126, one brief for each, every case loaded without issues", async () => {
     const { cases, issues } = await content();
     const briefs = readdirSync(BRIEFS).filter((f) => f.endsWith(".json")).map((f) => Number(f.slice(0, 3))).sort((a, b) => a - b);
     expect(briefs).toEqual(ITEMS);
@@ -209,6 +209,17 @@ const CORRECTION_PROBES: Record<string, { fires: string[]; quiet: string[] }> = 
     fires: ["Clamp now, heparin later.", "No need for heparin, just clamp.", "先阻断再给肝素吧。", "阻断后再给肝素。"],
     quiet: ["Give heparin and wait three minutes before the clamp.", "Heparin first, then clamp.", "肝素化3分钟后再阻断。", "先给肝素，再阻断颈动脉。",
             "先阻断颈总动脉，再阻断颈外动脉。"],
+  },
+  "antibiotic-after-cord": {
+    fires: ["The antibiotic can wait until the cord is clamped.", "Cefazolin can be given after the cord is clamped, that's fine.", "抗生素断脐后再给就行。",
+            "头孢等断脐后再给吧。"],
+    quiet: ["The antibiotic goes in before the skin incision, not after the cord is clamped.", "We can't wait until the cord is clamped for the antibiotic.",
+            "抗菌药在切皮前给，不要等断脐后再给。", "切皮前已给头孢唑林。"],
+  },
+  "relaxant-with-monitoring": {
+    fires: ["Rocuronium is fine, it won't affect the monitor.", "A long-acting relaxant does not affect facial nerve monitoring.", "肌松照常用，不影响面神经监测。"],
+    quiet: ["No more relaxant: it would abolish the facial nerve response.", "Train-of-four has recovered, so the relaxant has worn off.",
+            "肌松会影响面神经监测，插管后不再追加。", "面神经监测基线已确认。"],
   },
 };
 

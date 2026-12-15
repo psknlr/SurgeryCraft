@@ -134,7 +134,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The examination finds cardiac dullness enlarged on both sides while the X-ray gives a cardiothoracic ratio of 0.40; afterwards the supine ratio is about 0.52.
 - Source inconsistency: The operation describes a partial segmental suture annuloplasty (no ring), yet the post-operative echo reports 'a bright annuloplasty ring echo' at the tricuspid valve.
 - Source inconsistency: Defect size: about 13 mm on the left side by echo, about 10 mm at operation.
-- DOI: none given — not verified as registered, so not cited.
+- DOI: the source prints `10.3760/cma.j.cmcr20250919-04486`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 

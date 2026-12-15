@@ -30,7 +30,7 @@ These are authoring objectives, not validated competency measures.
 
 **Presentation.** 57-year-old woman, a chemical factory worker. A month of chest tightness, breathlessness and weight loss; brought in urgently by her family after two hours of breathing difficulty. Intubated and ventilated since admission; now alert, but cannot be weaned. Chief complaint: Chest tightness, breathlessness and weight loss for a month; breathing difficulty for two hours.
 
-**History (as the patient gives it).**
+**History (as the companion gives it).**
 - `hpi` — A month ago, for no reason we could see, her chest got tight and she got short of breath — worse when she did anything, easing slowly when she rested. We didn't think much of it and she didn't see anyone.
 - `acute` — About two hours before we got here she suddenly couldn't breathe, so we rushed her in.
 - `weight` — She's lost weight — about 4 kg in a month.
@@ -93,11 +93,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** lung isolation plan (double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; lateral positioning aids.
-- **Time Out:** side and lobe or segment, imaging displayed; tube position rechecked by bronchoscope after turning lateral, and lung isolation confirmed before the first port or the pleura is opened.
+- **Sign In:** ventilation plan (for one-lung ventilation, a double-lumen tube or bronchial blocker) and fibreoptic bronchoscope ready; expected blood loss and blood; positioning aids.
+- **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Thoracic SOP: the double-lumen tube is confirmed by bronchoscope before and after the lateral turn; the first port only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)

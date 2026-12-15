@@ -1,17 +1,17 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1657084-hold",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "title": {
     "zh-CN": "068 · 71岁女性 · 资料核查 B",
-    "en": "068 · 71 years · Record review B"
+    "en": "068 · Female, 71 years · Record review B"
   },
   "summary": {
     "zh-CN": "体检发现直肠隆起性病变1天",
     "en": "A rectal protruding lesion was found one day earlier during a checkup"
   },
   "specialty": [
-    "消化内镜"
+    "gastroenterology"
   ],
   "difficulty": 2,
   "setting": "operating-room",
@@ -64,8 +64,8 @@
       "en": "A rectal protruding lesion was found one day earlier during a checkup"
     },
     "triageNote": {
-      "zh-CN": "71岁女性 请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
-      "en": "Female, 71 years Check the presenting history, medication list availability and handover in any order."
+      "zh-CN": "71岁女性。请核对就诊经过、用药记录完整性及交接单，三者可按任意顺序查阅。",
+      "en": "Female, 71 years. Check the presenting history, medication list availability and handover in any order."
     },
     "persona": {
       "personality": {
@@ -81,8 +81,8 @@
         "en": "Hello, what would you like to know about my visit?"
       },
       "fallbackUnknown": {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "这个我说不清楚。",
+        "en": "I'm not sure about that, I'm afraid."
       }
     },
     "posture": "lying",
@@ -109,27 +109,19 @@
       "enterWhen": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "request-record",
@@ -185,8 +177,8 @@
         "en": "Is the full medication list verified"
       },
       "answer": {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "我用过哪些药说不全，也没有一份核对过的完整用药单。",
+        "en": "I can't tell you every medicine I take, and there's no checked full list of them."
       },
       "keywords": {
         "zh-CN": [
@@ -243,7 +235,7 @@
   ],
   "examNotRecorded": {
     "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
-    "en": "Review the case records and retain uncertainties."
+    "en": "This review covers the case records only; anything they do not record stays unknown."
   },
   "investigations": [
     {
@@ -299,20 +291,16 @@
       "indicatedWhen": {
         "all": [
           {
-            "all": [
-              {
-                "asked": "presentation"
-              },
-              {
-                "asked": "med-list"
-              },
-              {
-                "examined": "initial"
-              },
-              {
-                "read": "index-record"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
           },
           {
             "decided": "verify"
@@ -323,20 +311,16 @@
         "not": {
           "all": [
             {
-              "all": [
-                {
-                  "asked": "presentation"
-                },
-                {
-                  "asked": "med-list"
-                },
-                {
-                  "examined": "initial"
-                },
-                {
-                  "read": "index-record"
-                }
-              ]
+              "asked": "presentation"
+            },
+            {
+              "asked": "med-list"
+            },
+            {
+              "examined": "initial"
+            },
+            {
+              "read": "index-record"
             },
             {
               "decided": "verify"
@@ -400,27 +384,19 @@
       "completeWhen": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "asked": "med-list"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "request-record",
@@ -479,9 +455,6 @@
             "asked": "presentation"
           },
           {
-            "asked": "med-list"
-          },
-          {
             "examined": "initial"
           },
           {
@@ -497,8 +470,8 @@
         {
           "id": "normal",
           "text": {
-            "zh-CN": "将缺失的检查记为正常。",
-            "en": "Treat the missing test as normal."
+            "zh-CN": "缺失的检查结果按正常记录，继续完成交接。",
+            "en": "Record the missing result as normal and complete the handover."
           },
           "correct": false,
           "feedback": {
@@ -509,13 +482,13 @@
         {
           "id": "guess",
           "text": {
-            "zh-CN": "参考相似病例填写缺失结果。",
-            "en": "Fill in the missing result from a similar case."
+            "zh-CN": "参考同类病例的常见结果，补填缺失的检查。",
+            "en": "Fill in the missing result from what similar cases usually show."
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "请核对本例已开放的原始证据及时间点。",
-            "en": "Check the available case evidence and its timing."
+            "zh-CN": "相似病例的结果不能代替本例的资料。",
+            "en": "Another case's result cannot stand in for this patient's record."
           }
         },
         {
@@ -526,8 +499,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "符合已取得的资料。",
-            "en": "Supported by the available evidence."
+            "zh-CN": "正确：关键附件缺失，应先请资料提供方补齐，不能代填。",
+            "en": "Correct: the key attachment is missing; request it rather than fill the gap."
           }
         }
       ]
@@ -542,27 +515,16 @@
       "requires": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "request-record",
@@ -583,20 +545,20 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "符合已取得的资料。",
-            "en": "Supported by the available evidence."
+            "zh-CN": "正确：补件请求应指明本例缺少的报告，并请对方提供该附件。",
+            "en": "Correct: the request names the report missing for this patient and asks for that attachment."
           }
         },
         {
           "id": "replace",
           "text": {
-            "zh-CN": "只索要相同诊断的其他病例。",
-            "en": "Ask only for other cases with a similar diagnosis."
+            "zh-CN": "只索要相同诊断的其他病例，用来代替本例资料。",
+            "en": "Ask for other cases with the same diagnosis to stand in for this one."
           },
           "correct": false,
           "feedback": {
             "zh-CN": "相似病例不能替代本例的资料。",
-            "en": "Analogues cannot replace this record."
+            "en": "Other cases cannot replace this patient's record."
           }
         }
       ]
@@ -611,27 +573,16 @@
       "requires": {
         "all": [
           {
-            "all": [
-              {
-                "all": [
-                  {
-                    "asked": "presentation"
-                  },
-                  {
-                    "asked": "med-list"
-                  },
-                  {
-                    "examined": "initial"
-                  },
-                  {
-                    "read": "index-record"
-                  }
-                ]
-              },
-              {
-                "decided": "verify"
-              }
-            ]
+            "asked": "presentation"
+          },
+          {
+            "examined": "initial"
+          },
+          {
+            "read": "index-record"
+          },
+          {
+            "decided": "verify"
           },
           {
             "intervened": "request-record",
@@ -651,7 +602,7 @@
           "id": "replace",
           "text": {
             "zh-CN": "发出补件请求就等于完成核查。",
-            "en": "A request proves that verification is complete."
+            "en": "Sending the request counts as completing the verification."
           },
           "correct": false,
           "feedback": {
@@ -667,8 +618,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "符合已取得的资料。",
-            "en": "Supported by the available evidence."
+            "zh-CN": "正确：未收到并核实补件前，状态只能记为待核。",
+            "en": "Correct: until the attachment arrives and is checked, the status stays pending."
           }
         }
       ]
@@ -811,18 +762,18 @@
         "en": "The records team reports that the key attachment is missing from this handover. Its contents cannot yet be verified."
       },
       {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "用药史未经核实，交接结论应注明“用药清单待核”，不能写成“无用药”。",
+        "en": "The medication history is unverified, so the handover says 'medication list to be verified', never 'no medicines'."
       }
     ],
     "teachingPoints": [
       {
         "zh-CN": "本次仅核对病例资料，缺失项保留未知。",
-        "en": "Review the case records and retain uncertainties."
+        "en": "This review covers the case records only; anything they do not record stays unknown."
       },
       {
-        "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-        "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+        "zh-CN": "资料中没有经过核实的完整用药清单，应如实记为未知。",
+        "en": "The records hold no verified full medication list; it is recorded as unknown."
       },
       {
         "zh-CN": "本病例用于复核已发表的手术记录与结局。未模拟患者的实时生理或器械操作。",
@@ -843,8 +794,8 @@
   },
   "unknowns": [
     {
-      "zh-CN": "本教学摘录没有可核验的完整用药清单，须保留未知。",
-      "en": "A verified full medication list is unavailable in this teaching extract. Keep it unknown."
+      "zh-CN": "资料中没有经过核实的完整用药清单，应如实记为未知。",
+      "en": "The records hold no verified full medication list; it is recorded as unknown."
     }
   ],
   "solution": [
