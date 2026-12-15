@@ -921,7 +921,7 @@ def build(b):
             "authors": src["authors"],
             "license": "Educational adaptation; source publication and images retain their original rights.",
             "notes": join(L(f"依据SurgeryCraft数据集第{num:03d}例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与{mod['name']['zh-CN']}专科模块）进行的手术室病例。",
-                            f"Adapted from SurgeryCraft dataset item {num:03d} into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the {mod['name']['en'].lower()} module). "),
+                            f"Adapted from SurgeryCraft dataset item {num:03d} into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the {mid_sentence(mod['name'])['en']} module). "),
                           T(b["notes"]["adaptation"]) if b.get("notes", {}).get("adaptation") else None,
                           L("化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。", " Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.")),
             "review": {

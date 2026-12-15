@@ -74,7 +74,8 @@ specialty, or `pediatric-surgery`), `difficulty` 1–5, `minutes`, `tags` (lower
 
 **patient** — `name`, `age`, `ageUnit` (years/months/days), `sex`, optional `weightKg`, `heightCm` (only if recorded),
 `chiefComplaint`, `triageNote` (the nurse's handover: age, sex, why admitted — no diagnosis), `openingLine`,
-`personality`, `speechStyle`, `affect`, `fallbackUnknown`, `appearance` (`hairStyle`, `hair` colour, `build`,
+`personality`, `speechStyle`, `affect` (one of `calm`, `anxious`, `distressed`, `in-pain`, `drowsy`, `irritable`,
+`frightened`, `breathless`, `confused`; default `calm`), `fallbackUnknown`, `appearance` (`hairStyle`, `hair` colour, `build`,
 `stature` child/teen/infant for children), optional `concerns` (only what the report supports).
 Children: `consentWith` (`{"zh": "患儿父母", "en": "the child's parents"}`), `companion` (`role` parent, `name`,
 `persona`, `answersHistory: true`), and for an infant or toddler who cannot answer `nonVerbal: true` with
@@ -128,12 +129,13 @@ an intra-operative image is a step's text), optional `count` (counted items), `s
 first act after the Time Out (local anaesthetic infiltration first for a local case; tourniquet; access…) to closure:
 `id`, `name`, `aliases`, `response` (what is done and found, as reported, with every number from the report), optional
 `after` (default: the previous step), `needs` (extra conditions, e.g. `"decided:<intraop decision>"`), `requires`,
-`kind`, `risk`, `scope`, `weight` (rubric weight, default 1), `harm`. Mark the closing step `"closure": true`. A step's
+`kind` (default `procedure`; one of `medication`, `oxygen`, `fluid`, `procedure`, `positioning`, `monitoring`, `consult`,
+`disposition`, `airway`, `other`), `risk`, `scope`, `weight` (rubric weight, default 1), `harm`. Mark the closing step `"closure": true`. A step's
 id is a plain content word (`tourniquet`, `exposure`, `tibial-cut`).
 
 **hazards** — 1 or 2 tempting unsafe acts specific to this case (forcing a fused hip, deploying a valve without a
 pacing test, ligating a vessel before identifying it…): `id`, `name`, `aliases` (distinct from the steps' aliases),
-`kind`, `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default `"always"`: always unsafe; otherwise a
+`kind` (as for steps), `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default `"always"`: always unsafe; otherwise a
 list of condition shorthands, as for events — any other single string is refused), `harm` (why it is
 dangerous, the safe alternative), `response` (what happens: the team calls a stop). Each becomes a safety-critical gate.
 

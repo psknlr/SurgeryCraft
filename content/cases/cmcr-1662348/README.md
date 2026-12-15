@@ -6,7 +6,7 @@
 |---|---|
 | Setting / facility | An integrated MIS theatre (laparoscopy tower, insufflator); in the world: the first operating room by room kind (OR 7, emergency and obstetric), from the pre-operative holding bay; recovery in the PACU |
 | Difficulty / duration | 3/5 / about 40 minutes |
-| Specialty / languages | gynaecology / zh-CN + en |
+| Specialty / languages | gynecology / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
 | Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
 | Source | Dataset item 014 (`dataset/014_1662348_先天性Ⅱ型残角子宫手术切除1例.zip`); citation below |
