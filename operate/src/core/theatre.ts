@@ -6,7 +6,7 @@ import { Body, type Anaesthesia, type Baseline } from "./body.ts";
 import { Field, rot, type Event, type FieldSpec, type Hit, type Margin, type Name, type Piece, type Slit, type Tube } from "./field.ts";
 import { USUAL, WORDS, type Goal } from "./goals.ts";
 import { noise3, seeded } from "./noise.ts";
-import { capsule, rough, sphere, type Sdf } from "./sdf.ts";
+import { blend, capsule, rough, sphere, type Sdf } from "./sdf.ts";
 import { tissueOf } from "./tissue.ts";
 import { TOOLS, type Tool } from "./tools.ts";
 import { add, clamp, cross, dist, dot, ease, len, lerp3, mad, mul, norm, smooth, sub, type V3 } from "./vec.ts";
@@ -778,8 +778,19 @@ export class Theatre {
         this.carrying.piece.out = true;
       }
       /* what comes away is a lobule, solid and lumpy, and not a shell of the hole it left */
-      const rad = Math.max(0.6 * lob, 0.62 * R), ball = rough(sphere(c, rad), 0.3 * lob, lob * 0.85, 3.1);
-      const box = 1.6 * rad + lob;
+      const rad = Math.max(0.6 * lob, 0.62 * R);
+      const n = 2 + Math.floor(Math.random() * 3);                       /* two to four lobules, held together by what is left of their septa */
+      const bits: Sdf[] = [];
+      let wide = rad;
+      for (let i = 0; i < n; i++) {
+        const r = rad * (0.5 + 0.55 * Math.random()), off = rad * 0.85;
+        const at: V3 = i === 0 ? c : [c[0] + (Math.random() - 0.5) * 2 * off, c[1] + (Math.random() - 0.5) * 2 * off, c[2] + (Math.random() - 0.5) * 2 * off];
+        bits.push(sphere(at, r));
+        wide = Math.max(wide, dist(at, c) + r);
+      }
+      const clump = bits.reduce((a, b) => blend(rad * 0.45, a, b));
+      const ball = rough(clump, 0.42 * lob, lob * 0.6, 3.1);             /* its torn face, ragged at the scale of the septa */
+      const box = 1.5 * wide + lob;
       const piece = f.crumb(ball, [c[0] - box, c[1] - box, c[2] - box], [c[0] + box, c[1] + box, c[2] + box], Math.max(0.45, Math.min(vol.vol.h, lob / 3)), layer.kind, c);
       piece.axis = norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]);
       this.carrying = { piece, until: this.t + 0.8 + 0.3 * Math.random() };

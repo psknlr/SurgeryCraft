@@ -21,7 +21,7 @@ const flapEdge = (x: number, y: number): number => (Math.pow(Math.abs((x - 6) / 
 const skin = blend(9, footSkin(0), tube([[8, 178, 6], [8, 110, 9], [7, 46, 9]], 26));
 const outer = lay(F, skin);
 const limb: Limb = {
-  solid: outer, lo: [-172, -58, -98], hi: [152, 58, 14], h: 2.2, fat: 5, deep: [{ kind: "periosteum", t: 1.3, near: 26 }], c: [-4, -3], long: 206, wide: 62, cutLong: 0.9, max: 30, depth: 11, line: (x) => -23 + 0.0010 * (x - 6) ** 2 * 0.9,
+  solid: outer, lo: [-172, -58, -98], hi: [152, 58, 14], h: 2.2, fat: 5, bare: true, deep: [{ kind: "periosteum", t: 1.6, near: 30 }], c: [-4, -3], long: 206, wide: 62, cutLong: 0.9, max: 30, depth: 11, line: (x) => -23 + 0.0010 * (x - 6) ** 2 * 0.9,
   floor: (x, y) => -42.5 + 1.4 * Math.sin(x * 0.05) - 0.06 * Math.abs(y), room: lay(F, blend(5, grow(bag0, 3.4), grow(tibiaLow, 2))),
   front: [{ kind: "scar", in: both((x, y, z) => -outer(x, y, z) - 2.6, (x, y) => Math.abs(flapEdge(x, y)) - 2 - 0.7 * Math.sin(x * 0.3)) }, { kind: "limb-flap", in: both((x, y, z) => -outer(x, y, z) - 2.2, flapEdge) }],
   name: ["the skin and the healed flap", "皮肤与已成活皮瓣"], slit: ["the incision, along the inner edge of the flap", "沿皮瓣内侧缘的切口"],

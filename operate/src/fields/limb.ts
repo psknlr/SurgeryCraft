@@ -173,6 +173,8 @@ export interface Limb {
   deep?: { kind: string; t: number; near?: number; only?: Sdf }[];
   /** What fills below them. Muscle, unless the site has no muscle belly. */
   under?: string;
+  /** No deep fascia over this site: the anteromedial shin has none, the bone lies under the skin and its fat. */
+  bare?: boolean;
   /** How much of the length the cut line has. */
   cutLong?: number; max?: number; depth?: number;
   /** The line of the cut where it is not through the middle of the wound; what lies in the skin before the usual layers (a flap, a scar). */
@@ -187,8 +189,9 @@ export function skinOf(l: Limb): { shut: VolSpec; held: VolSpec; slit: SlitSpec;
   const t = l.skin ?? 1.9, g = mouth(l), outer = rough(l.solid, 0.22, 9, 3);
   const top = (x: number, y: number): number => onto(l.solid, [x, y, l.hi[2] + 4], [0, 0, -1], l.hi[2] - l.lo[2] + 6)[2];
   const layers = (more: VolSpec["layers"] = []): VolSpec["layers"] => {
-    const out: VolSpec["layers"] = [...(l.front ?? []), { kind: "skin", in: rind(outer, t) }, { kind: "fat", in: rind(rough(outer, 0.5, 6, 8), t + l.fat) }, { kind: "fascia", in: rind(outer, t + l.fat + 1.5) }];
-    let d = t + l.fat + 1.5;
+    const out: VolSpec["layers"] = [...(l.front ?? []), { kind: "skin", in: rind(outer, t) }, { kind: "fat", in: rind(rough(outer, 0.5, 6, 8), t + l.fat) }];
+    if (!l.bare) out.push({ kind: "fascia", in: rind(outer, t + l.fat + 1.5) });
+    let d = t + l.fat + (l.bare ? 0 : 1.5);
     for (const sh of l.deep ?? []) {
       d += sh.t;
       const shell = rind(outer, d), near = sh.near, only = sh.only;      /* a sheet that only lies round the wound, or in one place, where the approach meets it */
