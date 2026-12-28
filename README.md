@@ -34,6 +34,9 @@ SurgeryCraft is a bilingual surgical content pack for [ClinicalCraft](https://gi
 | [Team scenarios](tools/case126-team.test.ts) | Eleven scripted situations in Case 126 | Instrument handoff, counting discrepancies and recovery after interruption |
 | [Handoff review](SOP_results/SOP_001-075_v1.2/README.md) | 75 of the 149 perioperative sources, 19 scripted paths each | Repeatability under complete and incomplete records |
 | [Thoracoscopy station](docs/THORACOSCOPY.md) | A 17-step equipment exercise on a manikin | Device prerequisites, instrument selection and state changes |
+| [Operative field](operate/README.md) | A hands-on operation for each of the 149 perioperative cases | Whether the recorded steps can be carried out, not only decided |
+
+Every recorded operative step of those 149 cases can also be [done by hand](operate/README.md), on tissue that is cut, clipped, drilled and sutured with a pointer, while the patient's body answers. The module is not wired into the engine yet; [INTEGRATION.md](operate/docs/INTEGRATION.md) states what the two sides have to agree on. No clinician has reviewed it, and each case lists what it supplies where its report is silent.
 
 The collection has **150 distinct source cases**. Language versions, variants, repeated seeds, team scenarios and the [3D equipment review](SOP_results/SOP_001-075_3D_v1.3/) reuse sources. Report these units separately.
 
@@ -127,6 +130,7 @@ The `reference` and `scripted-llm` controls replay known actions. They check the
 | Hospital layout and interaction | [Eight operating rooms and supporting units](docs/SURGICAL_FLOOR.md) · [Design references](docs/STANDARDS.md) · [Exterior](docs/EXTERIOR.md) · [Device rules](docs/INTERACTIONS.md) |
 | Case authoring | [Perioperative protocol](docs/SOP.md) · [Case generator](tools/case-gen/sop/) · [Case 126 specification](content/cases/cmcr-1654623/case.json) · [Historical v3 demo](dataset/case-126-v3/README.md) |
 | Equipment and geometry | [Equipment models](docs/MODELS.md) · [Blender sources](tools/blender/) · [Anatomy attribution](content/assets/cases/cmcr-1654623/LICENSES.md) |
+| Operative field | [Module](operate/README.md) · [Authoring](operate/docs/AUTHORING.md) · [Physiology and its sources](operate/docs/PHYSIOLOGY.md) · [Engine integration](operate/docs/INTEGRATION.md) |
 | Validation | [Integration script](tools/check.sh) · [Browser scenarios](tools/browser-demos.mjs) · [Team tests](tools/case126-team.test.ts) · [SOP tests](tools/sop-cases.test.ts) |
 | Data and permissions | [Source inventory](dataset/README.md) · [Video dataset terms](docs/DATASETS.md) · [Handoff review licenses](SOP_results/SOP_001-075_v1.2/review/LICENSES.md) · [3D review licenses](SOP_results/SOP_001-075_3D_v1.3/LICENSES.md) |
 

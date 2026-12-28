@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operate</title>
+<meta name="claude:search" content="A hands-on surgery simulator. Choose a recorded operation and do every step by hand on 3D tissue: cut, saw, drill, clip, place implants and stitch, while a patient monitor responds. English and Chinese. Dark teal operating theatre look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theatre.css">
+</head>
+<body>
+<main id="menu">
+  <header>
+    <div>
+      <h1 data-t="title">Operate</h1>
+      <p data-t="lead"></p>
+      <p id="count" aria-live="polite">…</p>
+    </div>
+    <button type="button" class="lang" data-t="lang"></button>
+  </header>
+  <nav id="jump"><button type="button" class="quiet" data-to="pairs" data-t="before"></button><button type="button" class="quiet" data-to="rated" data-t="ratings"></button><button type="button" class="quiet" data-to="check" data-t="check"></button></nav>
+  <div id="browse">
+  <div class="find"><input id="find" type="search" autocomplete="off" aria-label="Find"></div>
+  <div id="cases"></div>
+  </div>
+  <section id="pairs" hidden>
+    <h2 data-t="before"></h2>
+    <p data-t="beforenote"></p>
+    <div id="pairlist"></div>
+  </section>
+  <section id="rated" hidden>
+    <h2 data-t="ratings"></h2>
+    <p data-t="ratingsnote"></p>
+    <table id="ratings"><thead><tr><th data-t="operation"></th><th data-t="hands"></th><th data-t="look"></th><th data-t="bodyR"></th><th data-t="why"></th></tr></thead><tbody></tbody></table>
+  </section>
+  <section id="check" hidden>
+    <h2 data-t="check"></h2>
+    <p data-t="checknote"></p>
+    <div id="checklist"></div>
+  </section>
+  <footer data-t="care"></footer>
+</main>
+
+<!-- the theatre is put here by the page script (src/ui/theatre.ts), so that the page and a host app share one copy -->
+<script src="app.js"></script>
+<script>sc("ui/app").start();</script>
+</body>
+</html>
