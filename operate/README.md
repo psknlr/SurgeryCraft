@@ -41,7 +41,9 @@ node --experimental-transform-types --no-warnings tools/compare.ts /tmp/audit   
 - [AUTHORING.md](docs/AUTHORING.md) — how a case is written, the rules of content, the known limits of the engine.
 - [PHYSIOLOGY.md](docs/PHYSIOLOGY.md) — every number behind the monitor, with the published source for each, and
   where the model departs from the literature.
-- [INTEGRATION.md](docs/INTEGRATION.md) — what the engine and this module have to agree on to run these in the game.
+- [INTEGRATION.md](docs/INTEGRATION.md) — `host/index.ts`, the way into an operation from the game, and what the two
+  sides agree on. ClinicalCraft shows these in a window of its own when it is built with
+  `CLINICALCRAFT_HANDS_ON=../SurgeryCraft/operate`.
 
 ## Status
 

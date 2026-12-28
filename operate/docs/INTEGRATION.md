@@ -4,8 +4,9 @@ The perioperative cases already run in ClinicalCraft: each one is a protocol who
 learner works through the hospital. This module adds the operation itself to those same cases, so that a step the
 engine now records as a decision can instead be done with the hands, on tissue, and reported back.
 
-Nothing here is wired into the engine yet. This page says what the two sides have to agree on, and what the page in
-`page/` already does, so that the engine side can be written against something that works.
+The engine side is written: ClinicalCraft's `docs/HANDS_ON.md` is the same contract from its side, and its web client
+shows a case's operation in a window of its own when the build is told where this directory is. This page says what
+the two sides agree on and what each already does.
 
 ## What matches what
 
@@ -18,7 +19,26 @@ Nothing here is wired into the engine yet. This page says what the two sides hav
 - **A goal** is one thing the hands do inside a step: a cut, a clip, a stitch, a reading. Goals are this module's own.
   The engine does not need to know them.
 
-## The contract
+## The way in
+
+`host/index.ts` is what a host application imports:
+
+```ts
+import { mount, operationOf } from "../SurgeryCraft/operate/host/index.ts";
+
+operationOf("cmcr-1657430");           // 61, or null when that case has no operation here
+const live = await mount(element, "cmcr-1657430", {
+  onStep: (stepId) => host.act({ type: "intervene", interventionId: stepId }),
+  lang: "en",
+});
+live.resize(); live.pause(true); live.dispose();
+```
+
+`mount` owns everything inside the element it is given, including its look (`page/theatre.css`, every rule scoped to
+`#theatre`), and it loads the case's own file itself. ClinicalCraft bundles this file from source when it is built
+with `CLINICALCRAFT_HANDS_ON=../SurgeryCraft/operate`; it never fetches code from a content pack at run time.
+
+## The contract underneath
 
 The host creates a `Theatre` for a case, shows it in a canvas, and listens:
 
@@ -43,11 +63,11 @@ to complete the current step without the hands.
 ## Loading a case
 
 Case modules register their anatomy, instruments and implants by name when they are imported. The names are shared
-across groups of operations, so two cases can register the same name for different things. The page therefore clears
+across groups of operations, so two cases can register the same name for different things. A bundler also caches a module, so
+re-importing a case's file does not register its names again. `src/core/registry.ts` keeps what each case added and
+puts it back when that case is opened again, which is what `host/index.ts` does. The page instead clears
 the registries and re-imports the case's modules each time a case is opened (`scCase` in `tools/bundle.py`; the
-registries and their `resetTissues` and `resetTools` in `src/core`, `resetProps` in `src/view/props.ts`). An engine that loads cases as ES
-modules has to do the same, or the names have to be made unique per file first. This is the one thing that will bite
-whoever wires it up.
+registries and their `resetTissues` and `resetTools` in `src/core`, `resetProps` in `src/view/props.ts`). Either way the names stay the case's own.
 
 ## What the engine does not have to do
 
