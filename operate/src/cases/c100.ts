@@ -35,7 +35,7 @@ const boneAll = union(T.atlas, T.axis, T.c3, T.c4), backC1 = move(T.atlas, UP);
 const bed = (k: 1 | -1): Sdf => cut(chips(both(ellipsoid([k * 5.6, 7.4, 9.4], [4.8, 9.6, 4.6]), (x) => 1.4 - k * x), 2.6, k + 3), grow(union(backC1, T.axis), 0.05));
 
 function field(): FieldSpec {
-  const w = back({ top: TOP, fat: 5, len: 52, at: [0, 3], w: 92, h: 88, floor: -4, slot: 2.4, max: 37, h0: 1.12, dome: 7 });
+  const w = back({ top: TOP, fat: 5, neck: true, len: 52, at: [0, 3], w: 92, h: 88, floor: -4, slot: 2.4, max: 37, h0: 1.12, dome: 7 });
   const skull = rough(ellipsoid([0, 56, -6], [44, 32, 31]), 0.4, 7, 2), strip = cut(cling(union(boneAll, skull), { by: 2.4, wide: 26, bed: (x, y) => 8.5 - 0.004 * x * x - 0.1 * Math.max(0, y - 14), floor: (x) => (Math.abs(x) > 9 ? -1 - (Math.abs(x) - 9) * 0.2 : 3.4) }), grow(T.dura, 0.4));
   const shave = (s: Sdf, half: number, y0: number, z0: number): Sdf => (x, y, z) => Math.max(-s(x, y, z) - 1.15, Math.abs(x) - half, y0 - y, z0 - z);
   const deep = cut((x, y, z) => { const t = -7 - 0.012 * Math.max(0, Math.abs(x) - 8) ** 2 + 1.1 * fbm3(x / 6, y / 8, 1, 2); return Math.max(z - t, t - 6 - z); }, grow(union(boneAll, T.dura), 0.25));

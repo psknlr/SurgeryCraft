@@ -31,7 +31,7 @@ function neck(): FieldSpec {
   const ink = (len: number): V3[] => [-0.5, -0.25, 0, 0.25, 0.5].map((k): V3 => [0.3 * Math.sin(k * 7), k * len, 0.2]);
   return {
     ...upright(122, 30, 0.08, [xc, Y]), down: [-SN * 0.9, 0, -CS],
-    volumes: [{ id: "wall", name: n("the back and side of the neck", "颈后外侧"), solid: skin, lo: [xc - 70, Y - 49, zc - 14], hi: [xc + 68, Y + 49, 66], h: 1.45, layers: [{ kind: "skin", in: (x, y, z) => -outside(x, y, z) - 2.2 }, { kind: "fat", in: (x, y, z) => -outside(x, y, z) - 8 }, { kind: "fascia", in: (x, y, z) => -outside(x, y, z) - 9.8 }, { kind: "muscle" }], fibre: [0.3, 1, 0] }],
+    volumes: [{ id: "wall", name: n("the back and side of the neck", "颈后外侧"), solid: skin, lo: [xc - 70, Y - 49, zc - 14], hi: [xc + 68, Y + 49, 66], h: 1.45, layers: [{ kind: "skin", in: (x, y, z) => -outside(x, y, z) - 2.2 }, { kind: "fat", in: (x, y, z) => -outside(x, y, z) - 8 }, { kind: "fascia", in: (x, y, z) => -outside(x, y, z) - 9.8 }, { kind: "muscle", in: (x, y, z) => -outside(x, y, z) - 22 }, { kind: "fascia", in: (x, y, z) => -outside(x, y, z) - 23.4 }, { kind: "muscle" }], fibre: [0.3, 1, 0] }],  /* the back of the neck has two muscle planes, with their own plane between them */
     slits: [
       { id: "medial", name: n("the cut 2 cm from the midline, 4 cm long", "距中线2 cm切口（长4 cm）"), path: [-1, -0.5, 0, 0.5, 1].map((k): V3 => [m.at[0], Y + k * 20, m.at[2]]), out: m.out, depth: 32, max: 20, in: ["wall"], thread: "nylon" },
       { id: "lateral", name: n("the cut 10 cm from the midline, 2 cm long", "距中线10 cm切口（长2 cm）"), path: [-1, -0.5, 0, 0.5, 1].map((k): V3 => [l.at[0], Y + k * 10, l.at[2]]), out: l.out, depth: 32, max: 16, in: ["wall"], thread: "nylon" },
@@ -49,7 +49,7 @@ function neck(): FieldSpec {
 }
 /** Through the inner cut, down the microscope: the left C2 and C3 laminae, the canal and the joint. */
 function medial(): FieldSpec {
-  const wall = back({ top: 47, fat: 7, len: 44, w: 92, h: 78, floor: 4, slot: 3.5, max: 27, h0: 1.5, dome: 5, at: [-15, Y] });
+  const wall = back({ top: 47, fat: 7, neck: true, len: 44, w: 92, h: 78, floor: 4, slot: 3.5, max: 27, h0: 1.5, dome: 5, at: [-15, Y] });
   const all = eaten, keep = both(all, joint), rest = cut(all, grow(joint, -0.7));
   const dura = (free: boolean): Sdf => cut(neckTheca(C, { rx: 9, rz: 6, bare: ["C3L"], squeeze: free ? undefined : { at: [-13.5, Y, 1.2], r: 12 } }), grow(free ? waist : whole, 0.4), 0.8);
   const lo: V3 = [-36, -16, -24], hi: V3 = [12, 34, 36];

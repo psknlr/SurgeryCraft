@@ -32,7 +32,7 @@ const step = (n: number, x = 0.56, y = 0.5): void => {
   }
 };
 s.step(0.01);
-step(40);
+step(+(process.env.SETTLE ?? 40));
 s.resize(w, h);
 const t3 = Date.now();
 s.draw();

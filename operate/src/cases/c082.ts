@@ -18,7 +18,7 @@ const inner = cut(both(scaphoid, (x, y, z) => t(x, y, z) - GAP0 + 0.5 * jag(x, y
 const space = both(grow(scaphoid, -0.35), (x, y, z) => Math.max(GAP0 - 1.6 - t(x, y, z), t(x, y, z) - GAP1 - 1.6)), room = cut(space, union(inner, outer));
 
 const limb: Limb = {
-  solid: inn(handSkin), lo: [-70, -58, -62], hi: [86, 56, 8], h: 1.3, fat: 2.6, skin: 1.4, c: [2, -3], long: 38, wide: 31, turn: 1.42, cutLong: 0.92, max: 15, depth: 6,
+  solid: inn(handSkin), lo: [-70, -58, -62], hi: [86, 56, 8], h: 1.3, fat: 2.6, skin: 1.4, deep: [{ kind: "limb-retinaculum", t: 0.9 }, { kind: "tendon", t: 3.0 }], c: [2, -3], long: 38, wide: 31, turn: 1.42, cutLong: 0.92, max: 15, depth: 6,
   floor: (x, y) => -18.6 + 0.6 * Math.sin(x * 0.3) - 0.10 * Math.max(0, y - 4), room: inn(grow(union(scaphoid, both(union(radiusLow, carpals), (x) => 1 - x)), 1.7)),
   name: ["the skin over the wrist", "腕背桡侧皮肤"], slit: ["the crosswise cut at the wrist crease", "腕横纹平面背桡侧横切口"],
 };

@@ -34,6 +34,10 @@ sh tools/hand.sh 61            # a simulated hand plays every goal; must end "ok
 sh tools/all.sh                # every case, four at a time, one line each
 sh tools/few.sh 61 0 6 14      # renders after those goals to /tmp/shots/61.jpg, to look at
 node --experimental-transform-types --no-warnings tools/compare.ts /tmp/audit   # record beside what the player does
+EVERY=5 sh tools/slot.sh xvfb-run -a node --experimental-transform-types --no-warnings tools/removal.ts 24 12 /tmp/shots/r 900 620 6
+                               # stills right through one removal, not only at its end
+xvfb-run -a node --experimental-transform-types --no-warnings tools/look.ts tools/fatlab.ts /tmp/fat.png
+                               # a slab of fat with a bed taken out of it, to judge the look of fat by itself
 ```
 
 ## Reading

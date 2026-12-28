@@ -260,6 +260,8 @@ export class Piece {
   fade = 1;
   /** Bends about a hinge instead of moving whole (a flap). */
   hinge: { at: V3; along: V3; up: V3; length: number } | null = null;
+  /** A lump that came away in the hand: it is drawn, but nothing can be done to it and it stops nothing. */
+  crumb = false;
   constructor(readonly vol: Volume, readonly name: Name | undefined, readonly centre: V3, readonly reach = 0) {}
 }
 
@@ -598,7 +600,7 @@ export class Field {
     }
     if (o.pieces !== false)
       for (const p of this.pieces) {
-        if (p.out) continue;
+        if (p.out || p.crumb) continue;
         const c = p.centre, back = (q: V3): V3 => add(rot(sub(q, add(c, p.move)), p.axis, -p.turn), c);
         const t = p.hinge ? null : p.vol.ray(back(from), rot(dir, p.axis, -p.turn));
         if (t === null || (best && t >= best.t + 0.6 * this.unit)) continue;
@@ -751,6 +753,26 @@ export class Field {
     }
     return w;
   }
+  private crumbs = 0;
+  /**
+   * A lump that came away in the hand: a small volume of its own, drawn like the tissue it was, which can be carried,
+   * dropped and then forgotten. It is not part of the field any more, so nothing is measured against it.
+   */
+  crumb(shape: Sdf, lo: V3, hi: V3, h: number, kind: string, at: V3): Piece {
+    const vol = new Volume({ id: `crumb-${this.crumbs++}`, solid: shape, lo, hi, h: Math.max(h, 0.4), layers: [{ kind }] });
+    vol.touchAll();
+    const q = new Piece(vol, undefined, at, 0);
+    q.crumb = true;
+    this.pieces.push(q);
+    // the ones that have gone are forgotten, so that a long clearance does not carry its crumbs with it
+    if (this.pieces.length > 36) {
+      const i = this.pieces.findIndex((x) => x.out && x.fade <= 0);
+      if (i >= 0) this.pieces.splice(i, 1);
+    }
+    this.epoch++;
+    this.shapes++;
+    return q;
+  }
   /** A vessel or duct opened at a place. */
   breach(id: string, u: number, share: number, how: "cut" | "torn" | "pierced" | "burn" = "cut"): void {
     const t = this.tubes.get(id)!;
@@ -826,7 +848,11 @@ export class Field {
     for (const q of this.pieces) {
       q.move = lerp3(q.move, q.goal, ease(12, dt));
       q.turn += (q.turnGoal - q.turn) * ease(6, dt);
-      if (q.out) q.fade = Math.max(0, q.fade - dt * 2.2);
+      if (q.out) {
+        /* a lump dropped from the hand falls out of the wound and is gone: it does not dissolve where it lies */
+        if (q.crumb) { if (dist(q.move, q.goal) < 2.2 * this.unit) q.fade = 0; }
+        else q.fade = Math.max(0, q.fade - dt * 2.2);
+      }
     }
     for (const q of this.props.values()) q.phase += (q.goalPhase - q.phase) * ease(5, dt);
   }

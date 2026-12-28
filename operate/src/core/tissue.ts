@@ -2,7 +2,7 @@
  * What each tissue is: how it looks (read by the shader), how it yields, bleeds and stops X-rays. Colours are linear.
  * Stiffness (kPa) and vascularity follow the ranges in docs/PHYSIOLOGY.md; the looks extend Case 126's tissue shader.
  */
-export type Pattern = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type Pattern = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type RGB = readonly [number, number, number];
 /** Which tools take it: soft tissue, tough (tendon, cartilage, scar), bone, tooth, metal/plastic (none). */
 export type Hard = "soft" | "tough" | "bone" | "tooth" | "none";
@@ -44,7 +44,7 @@ const t = (a0: RGB, b0: RGB, o: Partial<Tissue> = {}, pale = b0[1] > 0.6 && b0[0
 export const TISSUES = {
   skin: t([0.50, 0.29, 0.20], [0.60, 0.385, 0.28], { c: [0.5, 0.17, 0.12], under: [0.85, 0.22, 0.11], thin: 0.5, pattern: 4, size: 1.1, relief: [0.03, 0.05, 0.05], rough: 0.52, wet: 0.12, kPa: 150, ooze: 1.1 }),
   dermis: t([0.72, 0.47, 0.38], [0.80, 0.60, 0.50], { pattern: 2, size: 1.2, relief: [0.02, 0.06, 0.06], wet: 0.7, kPa: 120, ooze: 1.3 }),
-  fat: t([0.395, 0.210, 0.060], [0.75, 0.56, 0.175], { c: [0.42, 0.022, 0.018], under: [0.88, 0.45, 0.10], thin: 0.75, pattern: 1, size: 4.2, vessels: 0.55, sheet: 30, relief: [0.16, 0.07, 0.02], rough: 0.33, wet: 0.95, kPa: 2.5, ooze: 0.5, mu: 0.018, oil: 1 }),
+  fat: t([0.46, 0.215, 0.05], [0.87, 0.555, 0.135], { c: [0.42, 0.022, 0.018], under: [0.88, 0.45, 0.10], thin: 0.75, pattern: 1, size: 4.2, vessels: 0.55, sheet: 30, relief: [0.16, 0.07, 0.02], rough: 0.33, wet: 0.95, kPa: 2.5, ooze: 0.4, mu: 0.018, oil: 1 }),
   areolar: t([0.62, 0.30, 0.22], [0.76, 0.50, 0.38], { oil: 0.25, pattern: 2, size: 1.6, vessels: 0.5, sheet: 26, relief: [0.05, 0.10, 0.06], wet: 0.7, thin: 0.7, kPa: 1, ooze: 0.25 }),
   fascia: t([0.60, 0.44, 0.38], [0.82, 0.70, 0.62], { pattern: 2, size: 0.9, relief: [0.02, 0.07, 0.04], rough: 0.38, wet: 0.95, thin: 0.3, kPa: 350, hard: "tough", ooze: 0.1 }),
   muscle: t([0.30, 0.040, 0.028], [0.45, 0.095, 0.060], { under: [0.8, 0.10, 0.05], pattern: 2, size: 1.5, vessels: 0.25, sheet: 45, relief: [0.05, 0.13, 0.05], rough: 0.45, wet: 0.8, kPa: 25, ooze: 1.6 }),

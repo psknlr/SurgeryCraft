@@ -17,7 +17,7 @@ const pm = rough(both(tibiaLow, (x, y, z) => Math.max(wedge(x, y, z) + 0.3, -4.2
 void inPM;
 
 const skin = footSkin(0), limb: Limb = {
-  solid: lay(F, skin), lo: [-118, -92, -122], hi: [118, 66, 20], h: 1.85, fat: 4.5, c: [-6, -5], long: 152, wide: 60, turn: 0.03, cutLong: 0.98, max: 24, depth: 9,
+  solid: lay(F, skin), lo: [-118, -92, -122], hi: [118, 66, 20], h: 1.85, fat: 4.5, deep: [{ kind: "limb-retinaculum", t: 0.8 }, { kind: "tendon", t: 3.4, near: 30 }], c: [-6, -5], long: 152, wide: 60, turn: 0.03, cutLong: 0.98, max: 24, depth: 9,
   floor: (x, y) => -35.5 + 1.2 * Math.sin(x * 0.07) - 0.10 * Math.max(0, -y - 14) + 0.05 * Math.max(0, x - 30), room: lay(F, blend(6, grow(fibulaLow, 2.4), grow(both(tibiaLow, (x) => -6 - x), 2))),
   name: ["the skin behind the outer ankle", "外踝后方皮肤与皮下组织"], slit: ["the posterolateral incision, 15 cm", "后外侧纵行切口（约15 cm）"],
 };

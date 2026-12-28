@@ -29,7 +29,7 @@ function field(): FieldSpec {
   return {
     ...camera(136, { target: [-1, 1, -16], tilt: 0.16 }),
     volumes: [S.shut, S.held,
-      { id: "femur", name: n("the neck of the femur", "股骨颈"), solid: inn(femur), ...B([-62, -68, -34], [92, 34, 34]), h: 1.05, moves: 0, layers: [{ kind: "limb-eggshell", in: rough(both(grow(cy, 2.7), (x, y, z) => -F(x, y, z) - 1.3), 1.6, 4, 5) }, { kind: "limb-rawbone", in: grow(cy, 2.2) }, ...femurLayers(Q, (s) => s === Q.whole ? F : inn(s), {}).filter((l) => l.kind !== "periosteum")] },
+      { id: "femur", name: n("the neck of the femur", "股骨颈"), solid: inn(femur), ...B([-62, -68, -34], [92, 34, 34]), h: 1.05, moves: 0, layers: [{ kind: "limb-eggshell", in: rough(both(grow(cy, 2.7), (x, y, z) => -F(x, y, z) - 1.3), 1.6, 4, 5) }, { kind: "limb-rawbone", in: grow(cy, 2.2) }, ...femurLayers(Q, (s) => s === Q.whole ? F : inn(s), {})]  /* the neck keeps its periosteum outside the thinned window */ },
       { id: "capsule", name: n("the capsule of the hip", "髋关节囊"), solid: cap, ...B([-52, -58, -24], [26, 16, 10]), h: 0.95, moves: 0.3, hidden: true, fibre: [-0.6, 0.8, 0], layers: [{ kind: "limb-ligament" }] },
       { id: "film", name: n("the fat over the capsule", "关节囊前方脂肪组织"), solid: film, lo: [-60, -42, -46], hi: [52, 50, -6], h: 1.25, moves: 0.6, loose: true, hidden: true, layers: [{ kind: "fat", in: rough(() => -0.2, 2.4, 8, 6) }, { kind: "limb-film" }] },
       { id: "contents", name: n("the contents of the cyst", "囊内容物"), solid: rough(union(grow(cy, -1.9), both(grow(cy, -0.3), both(lid, (_x, _y, z) => C0[2] + 5 - z))), 0.9, 3.4, 3), ...box1, h: 0.95, moves: 0.3, loose: true, layers: [{ kind: "limb-membrane", in: septa }, { kind: "limb-abc" }] },
