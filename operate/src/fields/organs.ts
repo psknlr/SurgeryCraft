@@ -21,9 +21,9 @@ import { colon } from "./parts.ts";
 
 /* ---------------- tissues, set for the theatre lamps ---------------- */
 
-addTissue("caul", "mesentery", { a: [0.50, 0.27, 0.095], b: [0.645, 0.42, 0.185], c: [0.44, 0.03, 0.028], under: [0.85, 0.32, 0.07], pattern: 1, size: 9, vessels: 1, sheet: 52, relief: [0.17, 0.09, 0.02], wet: 1, rough: 0.38 });
+addTissue("caul", "mesentery", { a: [0.395, 0.210, 0.060], b: [0.715, 0.534, 0.167], c: [0.44, 0.03, 0.028], under: [0.86, 0.42, 0.10], pattern: 1, size: 5.5, vessels: 1, sheet: 52, relief: [0.20, 0.10, 0.02], wet: 1, rough: 0.34 });
 addTissue("lining", "peritoneum", { a: [0.475, 0.200, 0.125], b: [0.590, 0.315, 0.20], c: [0.40, 0.035, 0.04], vessels: 0.9, sheet: 62, relief: [0.07, 0.05, 0.02], rough: 0.42, wet: 1, thin: 0.5 });
-addTissue("retrofat", "fat", { a: [0.45, 0.225, 0.095], b: [0.605, 0.365, 0.175], c: [0.42, 0.03, 0.03], size: 5, vessels: 0.8, sheet: 46, relief: [0.14, 0.08, 0.02], wet: 0.95 });
+addTissue("retrofat", "fat", { a: [0.357, 0.190, 0.054], b: [0.675, 0.504, 0.157], c: [0.42, 0.03, 0.03], size: 4.2, vessels: 0.8, sheet: 46, relief: [0.17, 0.09, 0.02], wet: 0.95 });
 addTissue("gland", "pancreas", { a: [0.50, 0.235, 0.125], b: [0.635, 0.365, 0.205], c: [0.46, 0.04, 0.035], under: [0.8, 0.34, 0.16], size: 4.4, vessels: 0.55, sheet: 34, relief: [0.17, 0.09, 0.02], rough: 0.4, wet: 0.95 });
 addTissue("gut", "serosa", { a: [0.50, 0.215, 0.165], b: [0.60, 0.315, 0.235], c: [0.48, 0.045, 0.045], vessels: 0.95, sheet: 44, relief: [0.05, 0.05, 0.02], rough: 0.36 });
 addTissue("gastric", "stomach", { a: [0.52, 0.215, 0.165], b: [0.625, 0.325, 0.24], c: [0.48, 0.045, 0.045], vessels: 0.8, sheet: 84, relief: [0.05, 0.05, 0.02], rough: 0.36 });
@@ -53,7 +53,7 @@ addTissue("trunk", "artery", { a: [0.50, 0.165, 0.12], b: [0.61, 0.285, 0.20], c
 addTissue("caval", "vein", { a: [0.085, 0.058, 0.088], b: [0.155, 0.108, 0.135], c: [0.32, 0.04, 0.06], under: [0.3, 0.1, 0.28], vessels: 0.4, sheet: 30, relief: [0.04, 0.03, 0.01] });
 addTissue("bileduct", "duct", { a: [0.34, 0.27, 0.125], b: [0.46, 0.37, 0.20], c: [0.5, 0.06, 0.05], under: [0.55, 0.48, 0.14], vessels: 0.8, sheet: 16 });
 addTissue("scarred", "areolar", { a: [0.52, 0.27, 0.205], b: [0.655, 0.42, 0.32], c: [0.5, 0.04, 0.04], under: [0.8, 0.3, 0.2], vessels: 0.9, sheet: 24, size: 1.7, relief: [0.08, 0.11, 0.05], rough: 0.42, wet: 0.95, kPa: 10, ooze: 0.8 });
-addTissue("lymph", "omentum" as Kind, { a: [0.47, 0.21, 0.085], b: [0.61, 0.35, 0.165], c: [0.42, 0.03, 0.028], size: 3.6, vessels: 1, sheet: 22, relief: [0.2, 0.1, 0.03], wet: 1 });
+addTissue("lymph", "omentum" as Kind, { oil: 0.3, a: [0.47, 0.21, 0.085], b: [0.61, 0.35, 0.165], c: [0.42, 0.03, 0.028], size: 3.6, vessels: 1, sheet: 22, relief: [0.2, 0.1, 0.03], wet: 1 });
 addTissue("hardMass", "carcinoma", { a: [0.40, 0.205, 0.145], b: [0.57, 0.375, 0.27], c: [0.42, 0.03, 0.03], under: [0.7, 0.28, 0.2], size: 6, vessels: 1, sheet: 24, relief: [0.17, 0.10, 0.03], rough: 0.42, wet: 0.95 });
 
 addTissue("fistula", "necrosis", { a: [0.022, 0.030, 0.012], b: [0.095, 0.105, 0.040], c: [0.12, 0.03, 0.02], pattern: 0, size: 5, relief: [0.06, 0.05, 0.02], rough: 0.4, wet: 1 });

@@ -26,7 +26,7 @@ addTissue("atrium", "heart", { a: [0.25, 0.070, 0.066], b: [0.40, 0.165, 0.135],
 addTissue("aortic", "artery", { a: [0.52, 0.27, 0.19], b: [0.62, 0.41, 0.31], c: [0.46, 0.05, 0.045], under: [0.85, 0.28, 0.16], vessels: 0.5, sheet: 26, size: 1.3, relief: [0.03, 0.04, 0.02], rough: 0.4, ooze: 1.2 });
 addTissue("pulmonary", "artery", { a: [0.44, 0.19, 0.17], b: [0.57, 0.33, 0.28], c: [0.34, 0.035, 0.05], under: [0.7, 0.2, 0.2], vessels: 0.45, sheet: 30, size: 1.4, relief: [0.04, 0.05, 0.02], ooze: 1.2 });
 addTissue("caval", "vein", { a: [0.17, 0.085, 0.13], b: [0.31, 0.17, 0.215], under: [0.42, 0.12, 0.25], relief: [0.05, 0.05, 0.02], ooze: 1.2 });
-addTissue("epifat", "fat", { a: [0.46, 0.20, 0.050], b: [0.66, 0.42, 0.135], size: 3.6, relief: [0.16, 0.07, 0.02], ooze: 0.3 });
+addTissue("epifat", "fat", { a: [0.363, 0.193, 0.055], b: [0.686, 0.512, 0.160], size: 3.6, relief: [0.16, 0.07, 0.02], ooze: 0.3 });
 addTissue("coronary", "artery", { a: [0.40, 0.060, 0.045], b: [0.52, 0.13, 0.09], ooze: 6 });
 addTissue("cardiacVein", "vein", { a: [0.13, 0.045, 0.085], b: [0.22, 0.085, 0.13], ooze: 3 });
 addTissue("cavityWall", "endocardium", { a: [0.44, 0.120, 0.090], b: [0.57, 0.245, 0.185], under: [0.8, 0.2, 0.12], thin: 0.45, vessels: 0.2, sheet: 34, relief: [0.09, 0.08, 0.02], ooze: 1.2 });

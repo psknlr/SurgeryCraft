@@ -30,7 +30,7 @@ addTissue("sponge", "gel", { a: [0.44, 0.33, 0.22], b: [0.57, 0.46, 0.34], c: [0
 addTissue("web", "cyst", { a: [0.40, 0.36, 0.355], b: [0.56, 0.53, 0.53], c: [0.42, 0.04, 0.045], under: [0.55, 0.60, 0.72], thin: 0.9, vessels: 0.8, sheet: 15, rough: 0.2, wet: 1, relief: [0.03, 0.02, 0.01] });
 addTissue("sleeve", "nerve", { a: [0.54, 0.38, 0.27], b: [0.68, 0.53, 0.41], c: [0.45, 0.04, 0.04], vessels: 0.8, sheet: 8, size: 0.7, hard: "soft" });
 addTissue("glue", "gel", { a: [0.40, 0.31, 0.20], b: [0.55, 0.46, 0.32], under: [0.8, 0.6, 0.42], thin: 0.95, pattern: 0, size: 4, relief: [0.03, 0.02, 0.005], rough: 0.1, wet: 1 });
-addTissue("lobes", "fat", { a: [0.47, 0.25, 0.06], b: [0.63, 0.44, 0.15], size: 1.7, sheet: 14, vessels: 0.8, relief: [0.24, 0.12, 0.03] });
+addTissue("lobes", "fat", { a: [0.372, 0.197, 0.056], b: [0.655, 0.489, 0.153], size: 1.7, sheet: 14, vessels: 0.8, relief: [0.24, 0.12, 0.03] });
 
 addTool("microscissors", "scissors", "Micro scissors", "显微剪", { r: 1.1 });
 addTool("pituitary", "rongeur", "Pituitary rongeur", "髓核钳", { takes: ["soft", "tough"] });

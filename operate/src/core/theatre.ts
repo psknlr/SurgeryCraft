@@ -5,8 +5,8 @@
 import { Body, type Anaesthesia, type Baseline } from "./body.ts";
 import { Field, rot, type Event, type FieldSpec, type Hit, type Margin, type Name, type Piece, type Slit, type Tube } from "./field.ts";
 import { USUAL, WORDS, type Goal } from "./goals.ts";
-import { seeded } from "./noise.ts";
-import { capsule, sphere, type Sdf } from "./sdf.ts";
+import { noise3, seeded } from "./noise.ts";
+import { capsule, rough, sphere, type Sdf } from "./sdf.ts";
 import { tissueOf } from "./tissue.ts";
 import { TOOLS, type Tool } from "./tools.ts";
 import { add, clamp, cross, dist, dot, ease, len, lerp3, mad, mul, norm, smooth, sub, type V3 } from "./vec.ts";
@@ -370,9 +370,24 @@ export class Theatre {
     const { pts, step } = this.pointsOf(id);
     return Math.max(1, pts.length * step ** 3);
   }
+  /** What the tissue of a region is made of: how fatty, and how big its lobules are. */
+  private regionTissue(id: string): { oil: number; lob: number } {
+    const r = this.regionOf(id), v = this.field.vols.get(r.in), { pts } = this.pointsOf(id);
+    if (!v || !pts.length) return { oil: 0, lob: 3 };
+    // the fattiest thing in it: a veil over fat is still fat to clear
+    let oil = 0, lob = 3;
+    for (let i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 16))) {
+      const t = tissueOf(v.vol.layerAt(pts[i]).kind);
+      if (t.oil > oil) (oil = t.oil), (lob = t.size);
+    }
+    return { oil, lob: Math.max(lob, 2 * v.vol.h) };
+  }
   private takeRegion(id: string, dry: number): void {
-    const r = this.regionOf(id);
-    this.field.take(r.in, r.region, r.lo, r.hi, { at: mul(add(r.lo, r.hi), 0.5), dry: 0.25 * dry });
+    const r = this.regionOf(id), { oil, lob } = this.regionTissue(id);
+    // fat comes away lobule by lobule: its bed is left lumpy, with strands of the septa standing at the edges
+    const shape = oil > 0.35 ? rough(r.region, 0.45 * lob * oil, lob * 0.8, 3.1) : r.region;
+    const spare = oil > 0.35 ? (x: number, y: number, z: number): boolean => r.region(x, y, z) > -0.9 * lob && noise3(x / (lob * 0.9) + 7.7, y / (lob * 0.9), z / (lob * 0.9)) > 0.5 : undefined;
+    this.field.take(r.in, shape, r.lo, r.hi, { at: mul(add(r.lo, r.hi), 0.5), dry: 0.25 * dry, spare, oil });
   }
   private fillRegion(id: string, layer: number, share: number): void {
     const r = this.regionOf(id), v = this.field.vols.get(r.in)!;
@@ -684,7 +699,9 @@ export class Theatre {
       return;
     }
     const give = T.work === "burr" ? 1 : clamp(1.15 - Math.log10(tis.kPa + 1) * 0.16, 0.35, 1.15);
-    let R = r, depth = Math.min(r * 0.9, (T.speed ?? 8) * U * give * dt * (inside < r * 0.4 ? 1 : 0.16) + vol.vol.h * 0.12);
+    // fat gives way between its lobules: blunt strokes part it and take little, a blade opens it, and energy renders it
+    const fatty = tis.oil, bite = fatty <= 0 ? 1 : T.work === "blunt" ? 0.72 : T.work === "energy" ? 1.3 : 0.92;
+    let R = r, depth = Math.min(r * 0.9, (T.speed ?? 8) * U * give * bite * dt * (inside < r * 0.4 ? 1 : 0.16) + vol.vol.h * 0.12);
     if (area && area.in === h.vol && inside < r) {
       // enough of a brush that the marked area is about ten seconds' steady work
       const size = this.regionSize((g as { region: string }).region);
@@ -692,10 +709,15 @@ export class Theatre {
       depth = clamp((size * dt) / 7.5 / (2 * R * R), vol.vol.h * 0.1, R * 0.9);
     }
     const c = mad(h.rest, h.n, R - depth);
-    const brush = sphere(c, R), lo: V3 = [c[0] - R - 1, c[1] - R - 1, c[2] - R - 1], hi: V3 = [c[0] + R + 1, c[1] + R + 1, c[2] + R + 1];
+    const round = sphere(c, R), lo: V3 = [c[0] - R - 1, c[1] - R - 1, c[2] - R - 1], hi: V3 = [c[0] + R + 1, c[1] + R + 1, c[2] + R + 1];
+    // fat comes away in lobules, so what is left is lumpy, not scooped smooth
+    const lob = Math.max(tis.size, 2 * vol.vol.h), brush = fatty > 0.35 ? rough(round, Math.min(0.42 * lob, 0.5 * R) * fatty, lob * 0.8, 3.1) : round;
     // the far side of the marked area can be felt: the instrument does not run on through it
     const held: Sdf = area && area.in === h.vol ? (x, y, z) => Math.max(brush(x, y, z), area.region(x, y, z) - 0.35 * r) : brush;
-    const got = f.take(h.vol, held, lo, hi, { at: h.rest, dry: T.dry ?? 1 });
+    // blunt strokes separate the lobules and leave the strands between them standing
+    const strands = fatty > 0.35 && (T.work === "blunt" || T.work === "shears") && R > 1.2 * vol.vol.h;
+    const spare = strands ? (x: number, y: number, z: number): boolean => noise3(x / (lob * 0.9) + 7.7, y / (lob * 0.9), z / (lob * 0.9)) > 0.42 : undefined;
+    const got = f.take(h.vol, held, lo, hi, { at: h.rest, dry: (T.dry ?? 1) * (fatty > 0.35 && T.work === "energy" ? 0.55 : 1), spare, oil: fatty });
     if (inside > r * 0.7) {
       this.g.outside = (this.g.outside ?? 0) + got;
       if (vol.spec.critical && this.g.outside > Math.max(18 * U ** 3, 90 * vol.vol.h ** 3)) {

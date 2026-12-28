@@ -25,8 +25,8 @@ addTissue("centralTendon", "pericardium", { a: [0.47, 0.285, 0.235], b: [0.58, 0
 addTissue("thinPeritoneum", "peritoneum", { a: [0.55, 0.265, 0.195], b: [0.655, 0.385, 0.29], c: [0.42, 0.04, 0.05], vessels: 0.85, sheet: 66, relief: [0.07, 0.05, 0.02], rough: 0.36, wet: 1, thin: 0.55, kPa: 40 });
 addTissue("veinVeil", "peritoneum", { a: [0.40, 0.205, 0.195], b: [0.53, 0.31, 0.275], c: [0.36, 0.04, 0.05], vessels: 0.5, sheet: 60, relief: [0.04, 0.03, 0.01], rough: 0.34, wet: 1, thin: 0.5, kPa: 40 });
 addTissue("arteryVeil", "peritoneum", { a: [0.58, 0.20, 0.14], b: [0.68, 0.33, 0.23], c: [0.5, 0.05, 0.045], vessels: 0.5, sheet: 60, relief: [0.03, 0.03, 0.01], rough: 0.34, wet: 1, thin: 0.5, kPa: 40 });
-addTissue("omentum", "mesentery", { a: [0.565, 0.315, 0.115], b: [0.69, 0.465, 0.215], c: [0.44, 0.03, 0.028], under: [0.85, 0.32, 0.07], pattern: 1, size: 6.5, vessels: 1, sheet: 44, relief: [0.17, 0.08, 0.02], wet: 1, rough: 0.36 });
-addTissue("fatVeil", "omentum" as Kind, { a: [0.565, 0.335, 0.175], b: [0.665, 0.45, 0.265], c: [0.42, 0.04, 0.045], size: 5, relief: [0.08, 0.05, 0.02], vessels: 0.8, sheet: 50 });
+addTissue("omentum", "mesentery", { a: [0.437, 0.232, 0.066], b: [0.745, 0.557, 0.174], c: [0.44, 0.03, 0.028], under: [0.87, 0.44, 0.10], pattern: 1, size: 5, vessels: 1, sheet: 44, relief: [0.20, 0.09, 0.02], wet: 1, rough: 0.36 });
+addTissue("fatVeil", "omentum" as Kind, { a: [0.437, 0.232, 0.066], b: [0.715, 0.534, 0.167], c: [0.42, 0.04, 0.045], size: 3.6, relief: [0.11, 0.06, 0.02], vessels: 0.8, sheet: 50 });
 addTissue("hepar", "liver", { a: [0.118, 0.036, 0.026], b: [0.172, 0.058, 0.039], under: [0.36, 0.08, 0.045], thin: 0.1, relief: [0.05, 0.035, 0.014], rough: 0.42, wet: 0.7 });
 addTissue("islet", "tumour", { a: [0.33, 0.10, 0.075], b: [0.47, 0.20, 0.15], c: [0.38, 0.02, 0.03], under: [0.65, 0.14, 0.09], thin: 0.3, size: 3, vessels: 0.9, sheet: 14, relief: [0.08, 0.04, 0.01], rough: 0.36, wet: 1, kPa: 40 });
 addTissue("silicone", "cyst", { a: [0.52, 0.54, 0.53], b: [0.62, 0.64, 0.62], c: [0.4, 0.4, 0.4], under: [0.6, 0.6, 0.6], vessels: 0, relief: [0, 0, 0.002], rough: 0.3, wet: 0.6, kPa: 900, hard: "none", ooze: 0 });
@@ -49,7 +49,7 @@ addTissue("treated", "carcinoma", { a: [0.24, 0.10, 0.065], b: [0.37, 0.22, 0.13
 addTissue("gall", "gallbladder", { a: [0.23, 0.235, 0.155], b: [0.34, 0.315, 0.20], c: [0.38, 0.03, 0.03], under: [0.40, 0.34, 0.12], thin: 0.4, vessels: 0.8, sheet: 34, relief: [0.04, 0.03, 0.01], rough: 0.32 });
 addTissue("belly", "stomach", { a: [0.50, 0.215, 0.165], b: [0.61, 0.325, 0.245], c: [0.46, 0.045, 0.045], under: [0.75, 0.22, 0.14], thin: 0.35, vessels: 0.7, sheet: 74, relief: [0.05, 0.04, 0.015], rough: 0.38, wet: 0.95 });
 addTissue("lobules", "pancreas", { a: [0.54, 0.31, 0.19], b: [0.66, 0.45, 0.29], c: [0.44, 0.04, 0.035], under: [0.8, 0.35, 0.18], thin: 0.4, size: 3.4, vessels: 0.55, sheet: 30, relief: [0.16, 0.08, 0.02], rough: 0.4 });
-addTissue("nodes", "omentum" as Kind, { a: [0.50, 0.26, 0.11], b: [0.62, 0.40, 0.20], c: [0.44, 0.03, 0.028], size: 3.4, vessels: 1, sheet: 20, relief: [0.2, 0.1, 0.03], wet: 1 });
+addTissue("nodes", "omentum" as Kind, { oil: 0.3, a: [0.50, 0.26, 0.11], b: [0.62, 0.40, 0.20], c: [0.44, 0.03, 0.028], size: 3.4, vessels: 1, sheet: 20, relief: [0.2, 0.1, 0.03], wet: 1 });
 addTissue("jejunal", "serosa", { a: [0.48, 0.215, 0.165], b: [0.585, 0.315, 0.24], c: [0.46, 0.045, 0.045], under: [0.72, 0.21, 0.14], thin: 0.35, vessels: 0.95, sheet: 34, relief: [0.05, 0.05, 0.02], rough: 0.38 });
 addTissue("invaded", "carcinoma", { a: [0.42, 0.185, 0.14], b: [0.60, 0.41, 0.32], c: [0.42, 0.03, 0.03], under: [0.7, 0.28, 0.2], size: 5, vessels: 1, sheet: 16, relief: [0.14, 0.09, 0.03], rough: 0.42, wet: 0.95 });
 addTissue("womb", "uterus", { a: [0.49, 0.185, 0.145], b: [0.60, 0.285, 0.225], c: [0.44, 0.035, 0.04], under: [0.78, 0.2, 0.13], thin: 0.35, vessels: 0.75, sheet: 58, relief: [0.04, 0.03, 0.012], rough: 0.36, wet: 0.95 });
@@ -160,8 +160,12 @@ export function land(s: Sdf, at: V3, dir: V3, lift = 0): V3 {
 export const slope = (s: Sdf, q: V3, e = 1.2): V3 => norm([s(q[0] + e, q[1], q[2]) - s(q[0] - e, q[1], q[2]), s(q[0], q[1] + e, q[2]) - s(q[0], q[1] - e, q[2]), s(q[0], q[1], q[2] + e) - s(q[0], q[1], q[2] - e)]);
 /** Where the scope stands: from `at` to `to`; `size` the width of the picture there. */
 export const scope = (at: V3, to: V3, size: number, down: V3, fov = 58): Pick<FieldSpec, "view" | "size" | "camera" | "down"> => ({ view: "scope", size, camera: { at, target: to, up: [0, 1, 0], fov }, down });
-/** Patches on a surface: where noise of this size runs above `over` (lesions, fat seen through, bruising). */
-export const patches = (size: number, over: number, seed = 0): Sdf => (x, y, z) => (over - fbm3(x / size + seed, y / size + seed * 0.7, z / size, 2)) * size * 0.6;
+/**
+ * Patches on a surface: where noise of this size runs above `over` (lesions, fat seen through, bruising). The edge
+ * carries a lobule-sized fringe, because fat ends in a scallop of its own lobules and never in a drawn line.
+ */
+export const patches = (size: number, over: number, seed = 0, fringe = 0.3): Sdf => (x, y, z) =>
+  (over - fbm3(x / size + seed, y / size + seed * 0.7, z / size, 2)) * size * 0.6 - fringe * size * 0.55 * fbm3(x / (size * 0.17) + 3.3, y / (size * 0.17), z / (size * 0.17), 2);
 
 /* ---------------- the skin: ports in, ports out ---------------- */
 

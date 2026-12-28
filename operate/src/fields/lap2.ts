@@ -41,7 +41,7 @@ addTissue("sheathing", "fascia", { a: [0.50, 0.36, 0.29], b: [0.63, 0.49, 0.41],
 addTissue("detrusor", "bladder", { a: [0.46, 0.165, 0.125], b: [0.57, 0.265, 0.205], c: [0.44, 0.04, 0.045], under: [0.75, 0.2, 0.13], pattern: 2, size: 2.4, vessels: 0.9, sheet: 40, relief: [0.05, 0.06, 0.02] });
 addTissue("vesicalLining", "urothelium", { a: [0.52, 0.25, 0.185], b: [0.64, 0.375, 0.29], c: [0.5, 0.05, 0.045], relief: [0.09, 0.05, 0.015], size: 7 });
 addTissue("swollenNode", "tumour", { a: [0.42, 0.20, 0.145], b: [0.55, 0.32, 0.24], c: [0.44, 0.04, 0.04], under: [0.65, 0.25, 0.17], vessels: 1, sheet: 13, relief: [0.05, 0.03, 0.01], rough: 0.34, wet: 1, ooze: 1.6 });
-addTissue("perirenal", "omentum" as Kind, { a: [0.52, 0.29, 0.10], b: [0.64, 0.43, 0.20], size: 9, vessels: 0.6, sheet: 60, relief: [0.2, 0.08, 0.02] });
+addTissue("perirenal", "omentum" as Kind, { a: [0.403, 0.214, 0.061], b: [0.715, 0.534, 0.167], size: 5.5, vessels: 0.6, sheet: 60, relief: [0.24, 0.10, 0.025] });
 Object.assign(MATS, { polymer: { c: [0.34, 0.20, 0.50], metal: 0, rough: 0.3, coat: 0.7 }, lumen: { c: [0.13, 0.022, 0.02], metal: 0, rough: 0.35, coat: 0.8 }, membrane: { c: [0.42, 0.40, 0.34], metal: 0, rough: 0.15, coat: 1, alpha: 0.62 }, collagen: { c: [0.56, 0.49, 0.38], metal: 0, rough: 0.5, coat: 0.55 }, glue: { c: [0.50, 0.42, 0.24], metal: 0, rough: 0.12, coat: 1, alpha: 0.6 }, powder: { c: [0.66, 0.63, 0.55], metal: 0, rough: 0.95, coat: 0 }, rubber: { c: [0.40, 0.17, 0.062], metal: 0, rough: 0.45, coat: 0.5 } });
 
 /* ---------------- instruments ---------------- */

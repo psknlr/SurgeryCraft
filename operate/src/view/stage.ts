@@ -171,7 +171,7 @@ export class Stage {
   private kindTable(): Tex {
     const K = new Float32Array(8 * KINDS.length * 4);
     KINDS.forEach((k, j) => {
-      const t = TISSUES[k], r = [[...t.a, t.pattern], [...t.b, t.size], [...t.c, t.vessels], [...t.under, t.thin], [...t.relief, t.sheet], [t.rough, t.wet, Math.min(1, t.ooze / 1.2), 0]];
+      const t = TISSUES[k], r = [[...t.a, t.pattern], [...t.b, t.size], [...t.c, t.vessels], [...t.under, t.thin], [...t.relief, t.sheet], [t.rough, t.wet, Math.min(1, t.ooze / 1.2), t.oil]];
       r.forEach((v, i) => K.set(v, (j * 8 + i) * 4));
     });
     return texture(this.gl, 8, KINDS.length, "rgba32f", K);

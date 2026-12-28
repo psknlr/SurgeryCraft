@@ -711,10 +711,10 @@ export class Field {
     this.epoch++;
   }
   /** Tissue taken away anywhere. Reports what was cut, and lets it ooze. */
-  take(id: string, shape: Sdf, lo: V3, hi: V3, o: { dry?: number; at: V3 }): number {
+  take(id: string, shape: Sdf, lo: V3, hi: V3, o: { dry?: number; at: V3; spare?: (x: number, y: number, z: number) => boolean; oil?: number }): number {
     const v = this.vols.get(id);
     if (!v || v.hidden) return 0;
-    const got = v.vol.carve(shape, lo, hi);
+    const got = v.vol.carve(shape, lo, hi, o.spare);
     if (got.total <= 0) return 0;
     this.shapes++;
     this.blood.touch();
@@ -724,8 +724,10 @@ export class Field {
     for (let i = 0; i < got.by.length; i++) ooze += (tissueOf(v.vol.layers[i].kind).ooze * got.by[i]) / bite / 100;
     ooze *= o.dry ?? 1;
     if (ooze > 0.0005) {
-      const w = this.now(o.at, id), near = this.blood.sources.find((s) => s.kind === "ooze" && s.open > 0.1 && dist(s.at, w) < 4 * this.unit);
-      if (near) near.size = Math.min(near.size + ooze, 9 * this.unit ** 2);
+      // fat bleeds from the small vessels in its strands: a few points of their own, rather than one weeping face
+      const apart = (o.oil ?? 0) > 0.35 ? 2 * this.unit : 4 * this.unit, most = (o.oil ?? 0) > 0.35 ? 3.5 * this.unit ** 2 : 9 * this.unit ** 2;
+      const w = this.now(o.at, id), near = this.blood.sources.find((s) => s.kind === "ooze" && s.open > 0.1 && dist(s.at, w) < apart);
+      if (near) near.size = Math.min(near.size + ooze, most);
       else this.blood.open(`ooze-${this.blood.sources.length}`, this.reachable(w), "ooze", ooze);
     }
     return got.total;

@@ -31,16 +31,21 @@ export interface Tissue {
   ooze: number;
   /** X-ray attenuation (1/mm, about 70 kVp). */
   mu: number;
+  /**
+   * How fatty it is, 0 to 1: lobules in pale septa rather than a grain, oil rather than water on a cut face, and
+   * tissue that tears between its lobules and renders instead of charring. Read by the shader and by the hands.
+   */
+  oil: number;
 }
 /** Pale tissue under theatre lamps blows out to white: its tones are set for the light it is seen in. */
 const seen = (c: RGB): RGB => (c.map((x) => 0.96 * x ** 1.35) as unknown as RGB);
-const t = (a0: RGB, b0: RGB, o: Partial<Tissue> = {}, pale = b0[1] > 0.6 && b0[0] > 0.72): Tissue => ({ a: pale ? seen(a0) : a0, b: pale ? seen(b0) : b0, c: [0.4, 0.022, 0.02], under: [0.75, 0.16, 0.08], thin: 0.4, pattern: 0, size: 6, vessels: 0, sheet: 40, relief: [0.05, 0.05, 0.02], rough: 0.44, wet: 0.8, kPa: 5, hard: "soft", ooze: 0.4, mu: 0.021, ...o });
+const t = (a0: RGB, b0: RGB, o: Partial<Tissue> = {}, pale = b0[1] > 0.6 && b0[0] > 0.72): Tissue => ({ a: pale ? seen(a0) : a0, b: pale ? seen(b0) : b0, c: [0.4, 0.022, 0.02], under: [0.75, 0.16, 0.08], thin: 0.4, pattern: 0, size: 6, vessels: 0, sheet: 40, relief: [0.05, 0.05, 0.02], rough: 0.44, wet: 0.8, kPa: 5, hard: "soft", ooze: 0.4, mu: 0.021, oil: 0, ...o });
 
 export const TISSUES = {
   skin: t([0.50, 0.29, 0.20], [0.60, 0.385, 0.28], { c: [0.5, 0.17, 0.12], under: [0.85, 0.22, 0.11], thin: 0.5, pattern: 4, size: 1.1, relief: [0.03, 0.05, 0.05], rough: 0.52, wet: 0.12, kPa: 150, ooze: 1.1 }),
   dermis: t([0.72, 0.47, 0.38], [0.80, 0.60, 0.50], { pattern: 2, size: 1.2, relief: [0.02, 0.06, 0.06], wet: 0.7, kPa: 120, ooze: 1.3 }),
-  fat: t([0.50, 0.19, 0.045], [0.72, 0.43, 0.115], { c: [0.42, 0.022, 0.018], under: [0.85, 0.27, 0.05], thin: 0.7, pattern: 1, size: 3, vessels: 0.7, sheet: 30, relief: [0.2, 0.09, 0.02], rough: 0.4, wet: 0.85, kPa: 2.5, ooze: 0.5, mu: 0.018 }),
-  areolar: t([0.62, 0.30, 0.22], [0.76, 0.50, 0.38], { pattern: 2, size: 1.6, vessels: 0.5, sheet: 26, relief: [0.05, 0.10, 0.06], wet: 0.7, thin: 0.7, kPa: 1, ooze: 0.25 }),
+  fat: t([0.395, 0.210, 0.060], [0.75, 0.56, 0.175], { c: [0.42, 0.022, 0.018], under: [0.88, 0.45, 0.10], thin: 0.75, pattern: 1, size: 4.2, vessels: 0.55, sheet: 30, relief: [0.16, 0.07, 0.02], rough: 0.33, wet: 0.95, kPa: 2.5, ooze: 0.5, mu: 0.018, oil: 1 }),
+  areolar: t([0.62, 0.30, 0.22], [0.76, 0.50, 0.38], { oil: 0.25, pattern: 2, size: 1.6, vessels: 0.5, sheet: 26, relief: [0.05, 0.10, 0.06], wet: 0.7, thin: 0.7, kPa: 1, ooze: 0.25 }),
   fascia: t([0.60, 0.44, 0.38], [0.82, 0.70, 0.62], { pattern: 2, size: 0.9, relief: [0.02, 0.07, 0.04], rough: 0.38, wet: 0.95, thin: 0.3, kPa: 350, hard: "tough", ooze: 0.1 }),
   muscle: t([0.30, 0.040, 0.028], [0.45, 0.095, 0.060], { under: [0.8, 0.10, 0.05], pattern: 2, size: 1.5, vessels: 0.25, sheet: 45, relief: [0.05, 0.13, 0.05], rough: 0.45, wet: 0.8, kPa: 25, ooze: 1.6 }),
   tendon: t([0.66, 0.55, 0.45], [0.86, 0.78, 0.68], { pattern: 2, size: 0.6, relief: [0.01, 0.06, 0.05], rough: 0.32, wet: 1, thin: 0.25, kPa: 900, hard: "tough", ooze: 0.05 }),
@@ -49,7 +54,7 @@ export const TISSUES = {
   stomach: t([0.56, 0.22, 0.16], [0.66, 0.34, 0.24], { c: [0.50, 0.050, 0.045], under: [0.78, 0.20, 0.12], thin: 0.45, vessels: 0.6, sheet: 80, relief: [0.08, 0.06, 0.03], wet: 0.95, kPa: 10, ooze: 1.2 }),
   taenia: t([0.60, 0.33, 0.24], [0.70, 0.46, 0.35], { pattern: 2, size: 1.1, vessels: 0.3, sheet: 40, under: [0.85, 0.3, 0.2], relief: [0.04, 0.06, 0.03], wet: 1, kPa: 30, ooze: 0.6 }),
   peritoneum: t([0.50, 0.17, 0.12], [0.62, 0.28, 0.20], { c: [0.34, 0.035, 0.04], vessels: 0.6, sheet: 90, relief: [0.08, 0.05, 0.02], rough: 0.5, wet: 0.85, kPa: 60, ooze: 0.2 }),
-  mesentery: t([0.60, 0.33, 0.12], [0.74, 0.50, 0.22], { under: [0.85, 0.35, 0.09], thin: 0.75, pattern: 1, size: 4.5, vessels: 0.9, sheet: 52, relief: [0.13, 0.05, 0.02], wet: 0.95, kPa: 3, ooze: 0.6 }),
+  mesentery: t([0.456, 0.280, 0.116], [0.76, 0.58, 0.245], { under: [0.88, 0.46, 0.12], thin: 0.8, pattern: 1, size: 5, vessels: 0.9, sheet: 52, relief: [0.11, 0.045, 0.02], rough: 0.33, wet: 1, kPa: 3, ooze: 0.6, oil: 0.9 }),
   liver: t([0.165, 0.030, 0.020], [0.225, 0.050, 0.031], { under: [0.55, 0.07, 0.03], thin: 0.18, size: 9, relief: [0.05, 0.05, 0.025], rough: 0.46, wet: 0.55, kPa: 5, ooze: 4 }),
   cirrhotic: t([0.21, 0.055, 0.026], [0.32, 0.11, 0.045], { under: [0.55, 0.12, 0.03], thin: 0.2, pattern: 1, size: 5, relief: [0.22, 0.05, 0.025], wet: 0.6, kPa: 18, ooze: 5 }),
   spleen: t([0.115, 0.020, 0.030], [0.185, 0.034, 0.044], { under: [0.4, 0.05, 0.06], thin: 0.15, size: 6, relief: [0.04, 0.04, 0.02], wet: 0.7, kPa: 4, ooze: 6 }),

@@ -144,6 +144,23 @@ float vessel(vec3 p, vec3 n, float scale) {
   vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; vec3 q = p * scale; vec3 k = step(vec3(0.0), n) * 0.43; /* each side its own */
   return texture(uVessels, q.yz + k.x).r * w.x + texture(uVessels, q.zx + 0.37 + k.y).r * w.y + texture(uVessels, q.xy + 0.71 + k.z).r * w.z;
 }
+vec3 hash3(vec3 c) {
+  vec3 q = fract(c * vec3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yxz + 33.33);
+  return fract((q.xxy + q.yxx) * q.zyx);
+}
+/** Fat in its lobules: the way to the middle of the one under this point (xyz), how far in it lies (w, 0 at a septum). */
+vec4 lobule(vec3 p) {
+  vec3 i = floor(p), f = p - i, best = vec3(0.0);
+  float d1 = 9.0, d2 = 9.0;
+  for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec3 g = vec3(float(x), float(y), float(z)), r = g + 0.18 + 0.64 * hash3(i + g) - f;
+    float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; best = r; }
+    else if (d < d2) d2 = d;
+  }
+  return vec4(best, sqrt(d2) - sqrt(d1));
+}
 struct T { vec3 c; vec3 g; vec3 f; float rough; float wet; float thin; vec3 under; };
 float gPix;
 T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine) {
@@ -153,7 +170,31 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
   float m = smoothstep(-0.45, 0.55, lo.a + 0.35 * mid.a);
   vec3 g = lo.xyz * re.x + mid.xyz * re.y + hi.xyz * re.z + fine.xyz * re.z * 0.6, film = g * 0.55 + mid.xyz * 0.04 + hi.xyz * 0.045;
   vec3 col = mix(a.rgb, b.rgb, m);
-  if (pat == 1) {
+  if (pat == 1 && ro.w > 0.5) {
+    /* fat: lobules each in a pale septum, no two the same, oily where they are opened */
+    float oil = ro.w;
+    vec4 warp = N(p * 0.55 / s + 11.3), warp2 = N(p * 1.7 / s + 4.9);
+    vec3 q = p / s + warp.xyz * 0.55 + warp2.xyz * 0.16;        /* lobules of all sizes, in no order */
+    vec4 lb = lobule(q);
+    vec3 hh = hash3(floor(q + lb.xyz) + 3.7);
+    vec4 sub = N(q * 3.1 + 2.1);
+    float thin = 0.022 + 0.05 * hh.y + 0.03 * sub.a;            /* a septum is a thread, and not everywhere the same */
+    float deep = smoothstep(0.0, thin, lb.w) * (0.72 + 0.28 * smoothstep(0.0, 0.3, lb.w));
+    vec3 body = mix(a.rgb, b.rgb, 0.52 + 0.46 * hh.x) * (0.95 + 0.10 * sub.a);
+    vec3 pale = vec3(0.80, 0.70, 0.52) * (0.8 + 0.5 * dot(b.rgb, vec3(0.3, 0.52, 0.18)));
+    vec3 septum = mix(mix(b.rgb, pale, 0.44), c3.rgb * 1.6 + 0.06, 0.18 * hh.z);  /* a thread of blood runs in some of them */
+    col = mix(septum, body, deep);
+    col = mix(col, body * 1.04 + 0.01, 0.3 * raw);              /* a cut face: lobules opened, their walls cut across */
+    vec3 dir = normalize(lb.xyz + 1e-4);                        /* each lobule stands proud, the septum lies in its crease */
+    float crease = 1.0 - smoothstep(0.0, 0.42, lb.w);
+    g = dir * re.x * 2.6 * crease + sub.xyz * re.y * 1.1 + hi.xyz * re.z + fine.xyz * 0.02;
+    film = dir * re.x * 1.5 * crease + hi.xyz * 0.05 + fine.xyz * 0.03;
+    /* the oil stands on the lobules and not in the clefts between them */
+    t.rough = mix(t.rough, mix(0.40, mix(0.27, 0.19, raw), deep) * (0.88 + 0.24 * hh.z), 0.62 * oil);
+    t.wet = max(t.wet * (1.0 - 0.45 * oil), (0.3 + 0.48 * deep) * (0.74 + 0.22 * oil));
+    t.under = mix(t.under, b.rgb * 1.15 + 0.04, 0.18 * oil);
+    t.thin = mix(t.thin, min(1.0, t.thin + 0.1), oil);
+  } else if (pat == 1) {
     vec4 l1 = N(p / s + mid.xyz * 0.22), l2 = N(p * 2.15 / s + l1.xyz * 0.12 + 1.7);
     float gr = smoothstep(0.0, 0.32, abs(l1.a)) * (0.55 + 0.45 * smoothstep(0.0, 0.3, abs(l2.a)));
     col = mix(a.rgb, b.rgb, gr); col = mix(col, b.rgb * 1.08, 0.35 * smoothstep(0.0, 0.7, lo.a + 0.3 * hi.a));
@@ -220,7 +261,14 @@ void main() {
   float weep = raw * perf * (1.0 - uDry);
   t.c = mix(t.c, t.c * vec3(1.02, 0.55, 0.50) + vec3(0.012, 0.0, 0.0), 0.75 * weep * smoothstep(-0.35, 0.45, mid.a + 0.5 * hi.a));
   t.wet = mix(t.wet, max(t.wet, 0.85), raw * step(0.001, perf));
-  if (uChar > 0.0) { float ch = uChar * raw * smoothstep(0.0, 0.5, mid.a + 0.6 * hi.a); t.c = mix(t.c, mix(vec3(0.34, 0.20, 0.10), vec3(0.05, 0.03, 0.02), smoothstep(0.1, 0.7, hi.a + 0.5 * fine.a)), ch * 0.8); t.wet *= 1.0 - 0.5 * ch; }
+  if (uChar > 0.0) {
+    float ch = uChar * raw * smoothstep(0.0, 0.5, mid.a + 0.6 * hi.a), fatty = texelFetch(uKinds, ivec2(5, uKind[0]), 0).w;
+    /* fat renders where it is burnt: it browns, shrinks back and runs, rather than going to black ash */
+    vec3 burnt = mix(mix(vec3(0.34, 0.20, 0.10), vec3(0.05, 0.03, 0.02), smoothstep(0.1, 0.7, hi.a + 0.5 * fine.a)), mix(vec3(0.46, 0.26, 0.07), vec3(0.17, 0.085, 0.022), smoothstep(0.15, 0.8, hi.a + 0.5 * fine.a)), fatty);
+    t.c = mix(t.c, burnt, ch * 0.8);
+    t.wet *= 1.0 - 0.5 * ch * (1.0 - 0.8 * fatty);
+    t.rough = mix(t.rough, 0.18, 0.5 * ch * fatty);
+  }
   /* what an operation leaves on everything: a thin smear, more in the hollows */
   if (uMess > 0.0) { float skin = step(3.5, texelFetch(uKinds, ivec2(0, uKind[a]), 0).w) * step(texelFetch(uKinds, ivec2(0, uKind[a]), 0).w, 4.5);
     float e = uMess * (1.0 - skin) * smoothstep(0.02, 0.62, lo.a * 0.75 + mid.a * 0.55 + 0.30 * hi.a + 0.55 * (0.72 - vInfo.y)); float hard = step(0.9, wa) * step(texelFetch(uKinds, ivec2(5, uKind[a]), 0).z, 0.02); e *= 1.0 - 0.45 * hard;

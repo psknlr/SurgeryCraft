@@ -37,7 +37,7 @@ addTissue("soft-skin", "skin", { a: [0.50, 0.285, 0.195], b: [0.60, 0.375, 0.268
 addTissue("soft-pale", "skin", { a: [0.53, 0.315, 0.22], b: [0.625, 0.40, 0.29], size: 1.4, thin: 0.55 });
 addTissue("soft-red", "skin", { a: [0.50, 0.215, 0.15], b: [0.60, 0.30, 0.21], under: [0.9, 0.16, 0.09], size: 1.5 });
 addTissue("soft-dermis", "dermis", { a: [0.50, 0.255, 0.20], b: [0.60, 0.375, 0.305], c: [0.42, 0.04, 0.03], relief: [0.02, 0.06, 0.05], size: 1.1, wet: 0.75 });
-addTissue("soft-fat", "fat", { a: [0.47, 0.20, 0.050], b: [0.655, 0.405, 0.125], c: [0.40, 0.024, 0.018], size: 4.2, vessels: 0.45, sheet: 34, relief: [0.20, 0.09, 0.02] });
+addTissue("soft-fat", "fat", { a: [0.372, 0.197, 0.056], b: [0.681, 0.509, 0.159], c: [0.40, 0.024, 0.018], size: 4.2, vessels: 0.45, sheet: 34, relief: [0.20, 0.09, 0.02] });
 addTissue("soft-fascia", "fascia", { a: [0.46, 0.30, 0.25], b: [0.60, 0.455, 0.385], c: [0.42, 0.04, 0.035], size: 1.4, vessels: 0.4, sheet: 38, relief: [0.03, 0.07, 0.03], rough: 0.32, wet: 1 });
 addTissue("soft-muscle", "muscle", { a: [0.20, 0.026, 0.019], b: [0.33, 0.066, 0.043], size: 2.6, vessels: 0.2, relief: [0.06, 0.16, 0.05] });
 addTissue("soft-web", "areolar", { a: [0.46, 0.20, 0.115], b: [0.60, 0.355, 0.215], c: [0.42, 0.03, 0.03], pattern: 0, size: 1.8, vessels: 0.9, sheet: 15, relief: [0.16, 0.16, 0.08], rough: 0.32, wet: 1, thin: 0.7 });
@@ -598,7 +598,7 @@ export const bust = (o: Bust = {}): Flat => {
   };
 };
 addTissue("soft-areola", "skin", { a: [0.34, 0.145, 0.105], b: [0.45, 0.225, 0.17], c: [0.35, 0.11, 0.09], under: [0.8, 0.2, 0.13], size: 1.2, relief: [0.07, 0.09, 0.05], rough: 0.5, wet: 0.2 });
-addTissue("soft-breast", "fat", { a: [0.60, 0.41, 0.19], b: [0.70, 0.56, 0.38], c: [0.55, 0.06, 0.04], pattern: 1, size: 5.5, vessels: 0.7, sheet: 16, relief: [0.2, 0.12, 0.04], wet: 1, rough: 0.3 });
+addTissue("soft-breast", "fat", { oil: 0.55, a: [0.60, 0.41, 0.19], b: [0.70, 0.56, 0.38], c: [0.55, 0.06, 0.04], pattern: 1, size: 5.5, vessels: 0.7, sheet: 16, relief: [0.2, 0.12, 0.04], wet: 1, rough: 0.3 });
 addTissue("soft-duct", "mucosa", { a: [0.60, 0.33, 0.26], b: [0.72, 0.50, 0.42], c: [0.55, 0.06, 0.06], vessels: 0.7, sheet: 4, size: 1.2, wet: 1, relief: [0.05, 0.07, 0.03] });
 export const areola = (s: 1 | -1, r = 19): Flat => (x, y) => Math.hypot(x - NIPPLE(s)[0], y - NIPPLE(s)[1]) - r - 1.4 * noise3(x / 4, y / 4, 2);
 addTissue("soft-skin-calm", "skin", { a: [0.525, 0.305, 0.212], b: [0.585, 0.362, 0.258], c: [0.5, 0.17, 0.12], under: [0.85, 0.24, 0.12], size: 1.7 });

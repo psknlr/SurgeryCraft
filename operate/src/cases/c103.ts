@@ -19,7 +19,7 @@ addTissue("parotid-lobe", "parotid", { a: [0.40, 0.205, 0.115], b: [0.56, 0.335,
 addTissue("parotid-warthin", "tumour", { a: [0.255, 0.105, 0.080], b: [0.385, 0.190, 0.145], c: [0.42, 0.022, 0.026], under: [0.6, 0.2, 0.14], thin: 0.45, size: 9, vessels: 1, sheet: 11, relief: [0.03, 0.03, 0.01], rough: 0.17, wet: 1, ooze: 5 });
 addTissue("parotid-strap", "muscle", { a: [0.225, 0.040, 0.030], b: [0.37, 0.105, 0.072], c: [0.3, 0.015, 0.015], relief: [0.05, 0.13, 0.05], size: 2.1, vessels: 0.5, sheet: 26, wet: 0.9 });
 addTissue("parotid-fascia", "fascia", { a: [0.44, 0.245, 0.185], b: [0.57, 0.39, 0.31], c: [0.42, 0.03, 0.03], under: [0.8, 0.4, 0.28], thin: 0.75, size: 4, vessels: 1, sheet: 19, relief: [0.03, 0.06, 0.02], rough: 0.24, wet: 1, ooze: 2 });
-addTissue("parotid-flap", "fat", { a: [0.42, 0.205, 0.055], b: [0.56, 0.33, 0.105], c: [0.42, 0.03, 0.02], under: [0.8, 0.3, 0.07], pattern: 1, size: 5, vessels: 0.9, sheet: 26, relief: [0.14, 0.08, 0.02], rough: 0.36, wet: 1 });
+addTissue("parotid-flap", "fat", { oil: 0.6, a: [0.42, 0.205, 0.055], b: [0.56, 0.33, 0.105], c: [0.42, 0.03, 0.02], under: [0.8, 0.3, 0.07], pattern: 1, size: 5, vessels: 0.9, sheet: 26, relief: [0.14, 0.08, 0.02], rough: 0.36, wet: 1 });
 addTissue("parotid-nerve", "nerve", { a: [0.52, 0.405, 0.275], b: [0.66, 0.545, 0.40], c: [0.46, 0.04, 0.04], under: [0.85, 0.6, 0.4], thin: 0.3, vessels: 0.8, sheet: 7, size: 0.7, relief: [0.03, 0.08, 0.03], rough: 0.24, wet: 1 });
 addTissue("parotid-hair", "skin", { a: [0.27, 0.155, 0.110], b: [0.42, 0.265, 0.195], c: [0.10, 0.07, 0.06], size: 0.9, vessels: 0.1, relief: [0.03, 0.05, 0.05], rough: 0.55, wet: 0 });
 
