@@ -474,8 +474,25 @@ export class Theatre {
     this.warn();
     if (this.over) return;
     this.work(dt, i);
+    this.carry();
     this.listen();
     this.was = i.down;
+  }
+
+  /** A lump in the hand rides with the instrument, then is let go and is gone. */
+  private carry(): void {
+    const c = this.carrying;
+    if (!c) return;
+    if (this.t > c.until || !this.tool.takes) {
+      c.piece.goal = mad(c.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 4 * this.field.unit);
+      c.piece.out = true;
+      this.carrying = null;
+      return;
+    }
+    // it rides out of the wound, towards whoever is looking, and turns a little as it goes
+    const cam = this.field.spec.camera, out = norm(sub(cam.at, cam.target));
+    c.piece.goal = sub(mad(this.tip, out, 9 * this.field.unit), c.piece.centre);
+    c.piece.turnGoal = 0.5;
   }
 
   /** Loss that matters is said out loud, once at each mark. */
@@ -652,6 +669,8 @@ export class Theatre {
   /** Everything with an edge: takes tissue away where it is, whatever that is. */
   /** Where a pull on fat began, so that what it holds gives along the whole stroke. */
   private pullFrom: V3 | null = null;
+  /** The lump the hand is carrying clear, and when it lets go of it. */
+  private carrying: { piece: Piece; until: number } | null = null;
   private sharp(h: Hit, dt: number, i: Input): void {
     const f = this.field, T = this.tool, U = f.unit, r = T.r * U, g = this.goal;
     this.busy = true;
@@ -751,6 +770,18 @@ export class Theatre {
     const strands = fatty > 0.5 && g?.do !== "eat" && T.work === "blunt" && R > 1.2 * vol.vol.h;
     // strands stand at the edge of a bite, where the septa held; the middle of it comes away whole
     const spare = strands ? (x: number, y: number, z: number): boolean => brush(x, y, z) > -0.4 * R && noise3(x / (lob * 0.8) + 7.7, y / (lob * 0.8), z / (lob * 0.8)) > 0.62 : undefined;
+    // what the pull tore off comes away in the hand: a lump of its own, to be carried clear and dropped
+    if (gave) {
+      if (this.carrying) {
+        this.carrying.piece.goal = mad(this.carrying.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 4 * U);
+        this.carrying.piece.out = true;
+      }
+      const was = (x: number, y: number, z: number): number => vol.vol.at(x, y, z);
+      const lump: Sdf = (x, y, z) => Math.max(held(x, y, z), was(x, y, z));
+      const piece = f.crumb(lump, lo, hi, Math.max(vol.vol.h, lob / 4), layer.kind, h.rest);
+      piece.axis = norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]);
+      this.carrying = { piece, until: this.t + 0.8 + 0.3 * Math.random() };
+    }
     const got = f.take(h.vol, held, lo, hi, { at: h.rest, dry: (T.dry ?? 1) * (fatty > 0.35 && T.work === "energy" ? 0.55 : 1), spare, oil: fatty });
     if (inside > r * 0.7) {
       this.g.outside = (this.g.outside ?? 0) + got;

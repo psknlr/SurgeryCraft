@@ -16,6 +16,12 @@ setBook(JSON.parse(fs.readFileSync(new URL("../src/cases/book.json", import.meta
 await import(`../src/cases/c${num.padStart(3, "0")}.ts`);
 const gl = makeContext(+W, +H), t = new Theatre(caseOf(opsList().find((o) => o.num === +num)!)), s = new Stage(gl as unknown as WebGL2RenderingContext);
 s.resize(+W, +H);
+// EYE=0.45 brings the camera that much of the way in towards what it looks at, for a closer view
+const eye = +(process.env.EYE ?? 0);
+if (eye > 0) {
+  const c = t.field.spec.camera;
+  c.at = [0, 1, 2].map((k) => c.at[k] + (c.target[k] - c.at[k]) * eye) as [number, number, number];
+}
 s.open(t);
 fs.mkdirSync(dir, { recursive: true });
 

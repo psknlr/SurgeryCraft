@@ -238,8 +238,9 @@ export class Stage {
         else v.blocks.set(b, new Mesh(this.gl, d));
       }
     };
-    for (const [id, v] of f.vols) if (!v.hidden) each(id, v.vol, f.slitted(id));
+    // a piece in the hand is meshed first: it is small, and it is what the operator is watching
     for (const p of f.pieces) each(p.vol.id, p.vol, false);
+    for (const [id, v] of f.vols) if (!v.hidden) each(id, v.vol, f.slitted(id));
     // a taken piece no longer needs drawing
     for (const p of f.pieces)
       if (p.out && p.fade <= 0) {
