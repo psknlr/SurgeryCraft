@@ -484,7 +484,7 @@ export class Theatre {
     const c = this.carrying;
     if (!c) return;
     if (this.t > c.until || !this.tool.takes) {
-      c.piece.goal = mad(c.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 4 * this.field.unit);
+      c.piece.goal = mad(c.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 24 * this.field.unit);
       c.piece.out = true;
       this.carrying = null;
       return;
@@ -774,12 +774,13 @@ export class Theatre {
     // what the pull tore off comes away in the hand: a lump of its own, to be carried clear and dropped
     if (gave) {
       if (this.carrying) {
-        this.carrying.piece.goal = mad(this.carrying.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 4 * U);
+        this.carrying.piece.goal = mad(this.carrying.piece.goal, norm(this.field.spec.down ?? [0, 0, -1]), 24 * U);
         this.carrying.piece.out = true;
       }
-      const was = (x: number, y: number, z: number): number => vol.vol.at(x, y, z);
-      const lump: Sdf = (x, y, z) => Math.max(held(x, y, z), was(x, y, z));
-      const piece = f.crumb((x, y, z) => lump(x, y, z) - 0.45 * U, lo, hi, Math.max(vol.vol.h, lob / 4), layer.kind, h.rest);
+      /* what comes away is a lobule, solid and lumpy, and not a shell of the hole it left */
+      const rad = Math.max(0.6 * lob, 0.62 * R), ball = rough(sphere(c, rad), 0.3 * lob, lob * 0.85, 3.1);
+      const box = 1.6 * rad + lob;
+      const piece = f.crumb(ball, [c[0] - box, c[1] - box, c[2] - box], [c[0] + box, c[1] + box, c[2] + box], Math.max(0.45, Math.min(vol.vol.h, lob / 3)), layer.kind, c);
       piece.axis = norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]);
       this.carrying = { piece, until: this.t + 0.8 + 0.3 * Math.random() };
     }
@@ -821,6 +822,22 @@ export class Theatre {
     const fr = s.frame(u);
     return { u, t: dot(sub(at, fr.c), fr.l), at, out: fr.o };
   }
+  /** A line drawn on the skin is gone where the blade has been through it. */
+  private inkCut(slit: { spec: { id: string; path: V3[] }; cut: Float32Array | number[] }): void {
+    this.inked ??= new Set<string>();
+    if (this.inked.has(slit.spec.id)) return;
+    let deep = 0;
+    for (const c of slit.cut) deep = Math.max(deep, c);
+    if (deep < 1.2) return;
+    this.inked.add(slit.spec.id);
+    for (const [id, p] of this.field.props) {
+      const along = p.spec.args?.along as V3[] | undefined;
+      if (!p.shown || !along?.length || !/ink/.test(p.spec.model)) continue;
+      const near = along.some((q) => slit.spec.path.some((r) => dist(q, r) < 9));
+      if (near) this.field.show(id, false);
+    }
+  }
+  private inked?: Set<string>;
   /** The blade in the line of a planned wound: the slower the stroke, the deeper it goes. */
   private incise(slit: Slit, u: number, off: number, dt: number): void {
     const f = this.field, T = this.tool, U = f.unit, G = this.g, L = slit.curve.length;
@@ -842,6 +859,7 @@ export class Theatre {
       deep = Math.max(deep, slit.cut[k]);
     }
     this.groove(slit, clamp(mid - reach, 0, 1), clamp(mid + reach, 0, 1), deep, T.dry ?? 1);
+    this.inkCut(slit);
     // leaning on it past the depth wanted: it goes into what lies beneath
     if (slit.read(slit.cut, u) >= to * 0.999 && speed < 5 * U) {
       G.dwell = (G.dwell ?? 0) + dt;

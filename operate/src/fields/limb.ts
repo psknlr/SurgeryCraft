@@ -170,7 +170,7 @@ export interface Limb {
   /** Extra tissues seen in the floor, before muscle. */
   bed?: VolSpec["layers"];
   /** Sheets that lie under the fascia everywhere, each a shell of its own thickness (mm): a retinaculum, the tendons under it, the periosteum where the bone is subcutaneous. */
-  deep?: { kind: string; t: number; near?: number }[];
+  deep?: { kind: string; t: number; near?: number; only?: Sdf }[];
   /** What fills below them. Muscle, unless the site has no muscle belly. */
   under?: string;
   /** How much of the length the cut line has. */
@@ -191,8 +191,9 @@ export function skinOf(l: Limb): { shut: VolSpec; held: VolSpec; slit: SlitSpec;
     let d = t + l.fat + 1.5;
     for (const sh of l.deep ?? []) {
       d += sh.t;
-      const shell = rind(outer, d), near = sh.near;                      /* a sheet that only lies round the wound, where the approach meets it */
-      out.push({ kind: sh.kind, in: near === undefined ? shell : (x, y, z) => Math.max(shell(x, y, z), g(x, y) - near) });
+      const shell = rind(outer, d), near = sh.near, only = sh.only;      /* a sheet that only lies round the wound, or in one place, where the approach meets it */
+      const bound: Sdf | undefined = only ?? (near === undefined ? undefined : (x, y) => g(x, y) - near);
+      out.push({ kind: sh.kind, in: bound === undefined ? shell : (x, y, z) => Math.max(shell(x, y, z), bound(x, y, z)) });
     }
     return [...out, ...more, { kind: l.under ?? "muscle" }];
   };

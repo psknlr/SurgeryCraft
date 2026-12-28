@@ -374,7 +374,7 @@ export function cling(all: Sdf, o: { by?: number; wide?: number; floor?: (x: num
 /* ---------------- the wound ---------------- */
 
 /** Skin, fat, fascia and the back muscles over the spine, parted by a midline cut. The muscle is freed as far as `slot` from the midline, so that the opening shows its cut wall. `top`: height of the skin at the midline. */
-export function back(o: { top: number; fat?: number; len: number; w: number; h: number; floor?: number; slot?: number; max?: number; cut?: number; h0?: number; at?: [number, number]; dome?: number; roof?: number; id?: string; name?: Name; thread?: SlitSpec["thread"] }): { volume: VolSpec; slit: SlitSpec; skin: (x: number, y: number) => number } {
+export function back(o: { top: number; fat?: number; len: number; w: number; h: number; floor?: number; slot?: number; max?: number; cut?: number; h0?: number; at?: [number, number]; dome?: number; roof?: number; id?: string; neck?: boolean; name?: Name; thread?: SlitSpec["thread"] }): { volume: VolSpec; slit: SlitSpec; skin: (x: number, y: number) => number } {
   const fat = o.fat ?? 9, floor = o.floor ?? 6, slot = o.slot ?? 4, roof = o.roof ?? o.top - fat - 4.5, [cx, cy] = o.at ?? [0, 0], id = o.id ?? "wall";
   const skin = (x: number, y: number): number => o.top - (o.dome ?? 9) * (2 * x / o.w) ** 2 - 2.5 * Math.exp(-((x / 7) ** 2)) + 1.1 * Math.exp(-(((Math.abs(x) - 24) / 14) ** 2)) + 0.5 * Math.sin(y * 0.07 + x * 0.03);
   const solid0: Sdf = rough((x, y, z) => { const t = skin(x, y), a = Math.abs(x - cx), s = slot * (1 + 0.35 * noise3(y / 13, z / 9, x > 0 ? 3 : 8)) + 1.6 * noise3(y / 5, z / 5, 1); return Math.max(z - t, floor - z, Math.min(s - a, roof - z)) * 0.93; }, 0.22, 10, 4);
@@ -382,7 +382,12 @@ export function back(o: { top: number; fat?: number; len: number; w: number; h: 
   const pt = (k: number): V3 => [cx, cy + k * o.len, skin(cx, cy + k * o.len)];
   return {
     skin,
-    volume: { id, name: o.name ?? n("the back muscles", "椎旁肌"), solid: (x, y, z) => Math.max(solid0(x, y, z), edge(x, y, z)), lo: [-o.w / 2, -o.h / 2, floor - 3], hi: [o.w / 2, o.h / 2, o.top + 5], h: o.h0 ?? 1.9, fibre: [0.12, 1, 0.1], layers: [{ kind: "skin", in: (x, y, z) => skin(x, y) - z - 2.1 }, { kind: "fat", in: (x, y, z) => skin(x, y) - z - 2.1 - fat }, { kind: "fascia", in: (x, y, z) => skin(x, y) - z - 4.1 - fat }, { kind: "muscle" }] },
+    volume: { id, name: o.name ?? n("the back muscles", "椎旁肌"), solid: (x, y, z) => Math.max(solid0(x, y, z), edge(x, y, z)), lo: [-o.w / 2, -o.h / 2, floor - 3], hi: [o.w / 2, o.h / 2, o.top + 5], h: o.h0 ?? 1.9, fibre: [0.12, 1, 0.1], layers: o.neck
+      /* the back of the neck: the nuchal fascia, the ligament in the midline, and the two muscle planes with their own plane between them */
+      ? [{ kind: "skin", in: (x, y, z) => skin(x, y) - z - 2.1 }, { kind: "fat", in: (x, y, z) => skin(x, y) - z - 2.1 - fat }, { kind: "fascia", in: (x, y, z) => skin(x, y) - z - 4.1 - fat },
+         { kind: "tendon", in: (x, y) => Math.abs(x - cx) - 3.2 - 0.5 * Math.sin(y * 0.09) },
+         { kind: "muscle", in: (x, y, z) => skin(x, y) - z - 17 - fat }, { kind: "fascia", in: (x, y, z) => skin(x, y) - z - 18.4 - fat }, { kind: "muscle" }]
+      : [{ kind: "skin", in: (x, y, z) => skin(x, y) - z - 2.1 }, { kind: "fat", in: (x, y, z) => skin(x, y) - z - 2.1 - fat }, { kind: "fascia", in: (x, y, z) => skin(x, y) - z - 4.1 - fat }, { kind: "muscle" }] },
     slit: { id: "wound", name: n("the midline incision", "后正中切口"), path: [pt(-0.5), pt(-0.25), pt(0), pt(0.25), pt(0.5)], out: [0, 0, 1], depth: o.cut ?? o.top - floor + 1, max: o.max ?? 62, in: [id], thread: o.thread ?? "nylon" },
   };
 }

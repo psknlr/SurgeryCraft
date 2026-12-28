@@ -848,7 +848,11 @@ export class Field {
     for (const q of this.pieces) {
       q.move = lerp3(q.move, q.goal, ease(12, dt));
       q.turn += (q.turnGoal - q.turn) * ease(6, dt);
-      if (q.out) q.fade = Math.max(0, q.fade - dt * 2.2);
+      if (q.out) {
+        /* a lump dropped from the hand falls out of the wound and is gone: it does not dissolve where it lies */
+        if (q.crumb) { if (dist(q.move, q.goal) < 2.2 * this.unit) q.fade = 0; }
+        else q.fade = Math.max(0, q.fade - dt * 2.2);
+      }
     }
     for (const q of this.props.values()) q.phase += (q.goalPhase - q.phase) * ease(5, dt);
   }

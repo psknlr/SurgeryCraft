@@ -19,7 +19,7 @@ const horns = rough(box([-29.6, -8.6, -4], [5.4, 14, 9], 2), 0.6, 3, 2), roof = 
 
 /** `deep`: the same place through the microscope, as the first part left it. */
 function field(deep = false): FieldSpec {
-  const top = 43, wall = back({ top, fat: 8, len: 82, w: 142, h: 112, floor: -8, slot: 3.4, roof: 33, max: 80, h0: deep ? 1.6 : 1.7, dome: 6, at: [0, -9] });
+  const top = 43, wall = back({ top, fat: 8, neck: true, len: 82, w: 142, h: 112, floor: -8, slot: 3.4, roof: 33, max: 80, h0: deep ? 1.6 : 1.7, dome: 6, at: [0, -9] });
   const bones = deep ? cut(cut(eaten, horns), roof) : eaten;
   const strip = cut(cling(bones0, { by: 2.8, wide: 62, bed: (x) => 9 - 0.006 * x * x, floor: (x) => (x < -24 ? -13 : x > 24 ? -4 : 4) }), grow(tumour, 0.4));
   const lo: V3 = deep ? [-38, -34, -24] : [-38, -51, -24], hi: V3 = deep ? [6, 14, 22] : [27, 28, 39];
