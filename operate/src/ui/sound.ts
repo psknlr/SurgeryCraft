@@ -91,6 +91,7 @@ export class Sound {
       case "sealed": this.tone("sine", 740, 0.04, 0.12); break;
       case "knot": this.hiss("bandpass", 1400, 1.5, 0.08, 0.12); break;
       case "grasp": this.hiss("bandpass", 1900, 3, 0.09, 0.05); break;
+      case "tear": this.hiss("bandpass", 700, 1.2, 0.17, 0.045); break;
     }
   }
 }

@@ -247,6 +247,8 @@ export class Theatre {
   private release(): void {
     this.field.soft.holds.delete("hand");
     this.field.soft.holds.delete("poke");
+    this.field.soft.holds.delete("tug");
+    this.pullFrom = null;
     this.held = null;
     this.from = null;
     this.busy = false;
@@ -386,7 +388,7 @@ export class Theatre {
     const r = this.regionOf(id), { oil, lob } = this.regionTissue(id);
     // fat comes away lobule by lobule: its bed is left lumpy, with strands of the septa standing at the edges
     const shape = oil > 0.35 ? rough(r.region, 0.45 * lob * oil, lob * 0.8, 3.1) : r.region;
-    const spare = oil > 0.35 ? (x: number, y: number, z: number): boolean => r.region(x, y, z) > -0.9 * lob && noise3(x / (lob * 0.9) + 7.7, y / (lob * 0.9), z / (lob * 0.9)) > 0.5 : undefined;
+    const spare = oil > 0.35 ? (x: number, y: number, z: number): boolean => r.region(x, y, z) > -0.75 * lob && noise3(x / (lob * 0.9) + 7.7, y / (lob * 0.9), z / (lob * 0.9)) > 0.58 : undefined;
     this.field.take(r.in, shape, r.lo, r.hi, { at: mul(add(r.lo, r.hi), 0.5), dry: 0.25 * dry, spare, oil });
   }
   private fillRegion(id: string, layer: number, share: number): void {
@@ -552,7 +554,7 @@ export class Theatre {
     const h = this.hit;
     // tissue gives under the tip
     if (i.down && h && h.vol && ["blade", "blunt", "probe", "suck", "burr", "inject", "swab", "energy"].includes(T.work)) f.soft.holds.set("poke", { at: h.rest, to: mul(h.n, -1.1 * U), r: 6 * U, grip: 0.5 });
-    else f.soft.holds.delete("poke");
+    else { f.soft.holds.delete("poke"); f.soft.holds.delete("tug"); this.pullFrom = null; }
 
     if (g?.do === "cut" && (T.work === "blade" || T.work === "energy" || T.work === "shears")) {
       const s = f.slit(g.slit), w = this.onWound(s, i), off = Math.max(0, Math.abs(w.t) - s.read(s.gape, w.u) / 2);
@@ -648,6 +650,8 @@ export class Theatre {
   }
 
   /** Everything with an edge: takes tissue away where it is, whatever that is. */
+  /** Where a pull on fat began, so that what it holds gives along the whole stroke. */
+  private pullFrom: V3 | null = null;
   private sharp(h: Hit, dt: number, i: Input): void {
     const f = this.field, T = this.tool, U = f.unit, r = T.r * U, g = this.goal;
     this.busy = true;
@@ -708,22 +712,52 @@ export class Theatre {
       R = clamp(Math.cbrt(size) * 0.17, r, r * 3.2);
       depth = clamp((size * dt) / 7.5 / (2 * R * R), vol.vol.h * 0.1, R * 0.9);
     }
+    const lob = Math.max(tis.size, 2 * vol.vol.h);
+    // fat is not cut so much as pulled: it stretches after the instrument, then a lobule parts and comes away at once
+    const tug = fatty > 0.5 && g?.do !== "eat" && (T.work === "blunt" || T.work === "shears" || T.work === "grasp"); // taking a lump out is sharp work: it does not wait on the pull
+    let gave = false;
+    if (tug) {
+      const give = 0.07 + 0.08 * fatty, hold = 0.5 * fatty; // what the lobules hold back until they part
+      this.g.owe = (this.g.owe ?? 0) + depth * hold;
+      this.g.pull = (this.g.pull ?? 0) + dt;
+      const drag: V3 = this.last && this.last.vol === h.vol ? sub(h.rest, this.last.rest) : [0, 0, 0];
+      this.pullFrom ??= h.rest;
+      const far = Math.min(len(drag), 0.5 * U) / Math.max(len(drag), 1e-6);  // a stretch, not a shove
+      f.soft.holds.set("tug", { at: h.rest, to: mad(mul(drag, far), h.n, -0.45 * U), r: Math.max(2.4 * lob, 5 * U), grip: 0.3 * clamp(this.g.pull / give, 0, 1) });
+      if (this.g.pull < give) depth *= 1 - hold; // while it is still stretching, only its skin comes away
+      else {
+        f.soft.holds.delete("tug");
+        this.cue("tear");
+        // what the pull earned comes away at once: deeper, and wider where the depth cannot hold it
+        const want = depth + this.g.owe;
+        depth = Math.min(want, R * 0.95);
+        R = Math.max(R, 0.6 * lob) * Math.min(1.6, Math.sqrt(want / Math.max(depth, 1e-6)));
+        this.g.owe = 0;
+        this.g.pull = 0;
+        gave = true;
+      }
+    }
     const c = mad(h.rest, h.n, R - depth);
-    const round = sphere(c, R), lo: V3 = [c[0] - R - 1, c[1] - R - 1, c[2] - R - 1], hi: V3 = [c[0] + R + 1, c[1] + R + 1, c[2] + R + 1];
+    // what the pull held gives along the stroke, not only under the tip
+    const from = gave && this.pullFrom && dist(this.pullFrom, h.rest) < 6 * R ? mad(this.pullFrom, h.n, R - depth) : c;
+    if (gave) this.pullFrom = null;
+    const round: Sdf = from === c ? sphere(c, R) : capsule(from, c, R);
+    const lo: V3 = [Math.min(c[0], from[0]) - R - 1, Math.min(c[1], from[1]) - R - 1, Math.min(c[2], from[2]) - R - 1], hi: V3 = [Math.max(c[0], from[0]) + R + 1, Math.max(c[1], from[1]) + R + 1, Math.max(c[2], from[2]) + R + 1];
     // fat comes away in lobules, so what is left is lumpy, not scooped smooth
-    const lob = Math.max(tis.size, 2 * vol.vol.h), brush = fatty > 0.35 ? rough(round, Math.min(0.42 * lob, 0.5 * R) * fatty, lob * 0.8, 3.1) : round;
+    const brush = fatty > 0.35 ? rough(round, Math.min(0.42 * lob, 0.5 * R) * fatty, lob * 0.8, 3.1) : round;
     // the far side of the marked area can be felt: the instrument does not run on through it
     const held: Sdf = area && area.in === h.vol ? (x, y, z) => Math.max(brush(x, y, z), area.region(x, y, z) - 0.35 * r) : brush;
     // blunt strokes separate the lobules and leave the strands between them standing
-    const strands = fatty > 0.35 && (T.work === "blunt" || T.work === "shears") && R > 1.2 * vol.vol.h;
-    const spare = strands ? (x: number, y: number, z: number): boolean => noise3(x / (lob * 0.9) + 7.7, y / (lob * 0.9), z / (lob * 0.9)) > 0.42 : undefined;
+    const strands = fatty > 0.5 && g?.do !== "eat" && T.work === "blunt" && R > 1.2 * vol.vol.h;
+    // strands stand at the edge of a bite, where the septa held; the middle of it comes away whole
+    const spare = strands ? (x: number, y: number, z: number): boolean => brush(x, y, z) > -0.4 * R && noise3(x / (lob * 0.8) + 7.7, y / (lob * 0.8), z / (lob * 0.8)) > 0.62 : undefined;
     const got = f.take(h.vol, held, lo, hi, { at: h.rest, dry: (T.dry ?? 1) * (fatty > 0.35 && T.work === "energy" ? 0.55 : 1), spare, oil: fatty });
     if (inside > r * 0.7) {
       this.g.outside = (this.g.outside ?? 0) + got;
       if (vol.spec.critical && this.g.outside > Math.max(18 * U ** 3, 90 * vol.vol.h ** 3)) {
         this.g.outside = -1e9;
         f.say({ type: "hurt", id: h.vol, how: T.work === "energy" ? "burn" : "cut", name: vol.spec.name, at: h.world });
-      } else if (this.g.outside > 90 * U ** 3) {
+      } else if (this.g.outside > 90 * U ** 3 * Math.max(1, (R / r) ** 2)) {
         this.g.outside = -400 * U ** 3;
         this.note("outside", nm("That is outside the marked area.", "已超出标记范围。"), true);
       }
