@@ -41,7 +41,7 @@ function field(): FieldSpec {
       { id: "patellar-tendon", name: n("the patellar tendon", "髌腱"), kind: "tendon", pts: [[P[0] + 1, P[1] - 14, P[2] - 1], [P[0] + 6, P[1] - 26, P[2]], [-34, -36, 21], [-14, -58, 21], [-2, -70, 15], [-1, -78, 6]], r: (u) => 5.6 - 1.2 * Math.sin(Math.PI * u), moves: 0, critical: true, hidden: true },
       { id: "popliteal", name: n("the popliteal artery", "腘动脉"), kind: "artery", pts: [[4, -20, -60], [3, -50, -58], [2, -90, -44]], r: 3, flow: "artery", critical: true },
     ],
-    slits: [{ id: "wound", name: n("the midline incision", "膝前正中切口"), path: [[0, 60, -30], [1, 53, -10], [2, 34, 11], [3, 8, 18], [2, -30, 20], [1, -62, 20], [0, -88, 18]], out: [[0, 0.95, 0.3], [0, 0.55, 0.83], [0, 0.05, 1], [0, 0, 1], [0, -0.05, 1]], depth: 26, max: 78, in: ["skin"], thread: "nylon" }],
+    slits: [{ id: "wound", name: n("the midline incision", "膝前正中切口"), path: [[0, 60, -30], [1, 53, -10], [2, 34, 11], [3, 8, 18], [2, -30, 20], [1, -62, 20], [0, -88, 18]], out: [[0, 0.95, 0.3], [0, 0.55, 0.83], [0, 0.05, 1], [0, 0, 1], [0, -0.05, 1]], depth: 26, max: 78, in: ["skin"], spring: 0.22, thread: "nylon" }],  /* a knee wound sits open once its capsule is divided */
     regions: {
       release: { in: "loose", region: box([0, -41, -10], [45, 20, 40]), lo: [-40, -56, -40], hi: [40, -26, 24], name: n("the plateau, clear of menisci and fat pad", "清除半月板与脂肪垫后的胫骨平台") },
       spurs: { in: "femur", region: spurs, lo: [-44, -40, -36], hi: [46, 32, -4], name: n("the osteophytes on both borders", "两侧缘骨赘") },

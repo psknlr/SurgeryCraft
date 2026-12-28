@@ -185,7 +185,7 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
     vec3 body = mix(a.rgb, b.rgb, 0.42 + 0.56 * hh.x + 0.2 * (hb.x - 0.5)) * (0.95 + 0.1 * sub.a) * site;
     body = mix(body, body * vec3(1.06, 0.86, 0.74), 0.5 * hh.y);  /* some lobules carry more blood than others */
     vec3 pale = vec3(0.70, 0.49, 0.33) * (0.85 + 0.45 * dot(b.rgb, vec3(0.3, 0.52, 0.18)));  /* a septum is pale, but it is tissue: never white */
-    vec3 septum = mix(mix(b.rgb, pale, 0.44), c3.rgb * 1.6 + 0.06, 0.18 * hh.z) * site;
+    vec3 septum = mix(mix(b.rgb, pale, 0.44), c3.rgb * 1.6 + 0.06, 0.18 * hh.z) * site * (1.0 + 0.22 * raw);  /* the partings are tissue, never shadow */
     col = mix(septum, body, deep * (0.66 + 0.34 * wide));
     /* the small vessels that run in the septa */
     float thread = (1.0 - deep) * smoothstep(0.6, 1.0, vessel(p, n, 2.6 / re.w)) * (0.3 + 0.7 * hh.z);
@@ -193,7 +193,7 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
     col = mix(col, body * 1.04 + 0.01, 0.3 * raw);                   /* a cut face: lobules opened, their walls cut across */
     vec3 dir = normalize(lb.xyz + 1e-4), dirB = normalize(big.xyz + 1e-4);
     float crease = 1.0 - smoothstep(0.0, 0.42, lb.w), cleft = 1.0 - smoothstep(0.0, 0.3, big.w);
-    g = lb.xyz * re.x * 13.0 + dir * re.x * 0.9 * crease + dirB * re.x * 0.9 * cleft + sub.xyz * re.y * 1.6 + hi.xyz * re.z * 1.4 + fine.xyz * 0.03;  /* a lobule is a little dome, deepest at its wall */
+    g = (lb.xyz * re.x * 13.0 + dir * re.x * 0.9 * crease + dirB * re.x * 0.9 * cleft) * (1.0 - 0.5 * raw) + sub.xyz * re.y * 1.6 + hi.xyz * re.z * 1.4 + fine.xyz * 0.03;  /* a lobule is a little dome, deepest at its wall; a cut face is sliced across and lies flatter */
     film = lb.xyz * re.x * 7.0 + dir * re.x * 0.5 * crease + dirB * re.x * 0.4 * cleft + hi.xyz * 0.06 + fine.xyz * 0.04;
     /* the oil stands on the lobules and not in the clefts between them */
     t.rough = mix(t.rough, mix(0.48, mix(0.30, 0.21, raw), deep * wide) * (0.88 + 0.24 * hh.z), 0.7 * oil);
@@ -213,6 +213,16 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
     col = mix(a.rgb, b.rgb, smoothstep(-0.42, 0.5, st + 0.25 * lo.a));
     vec3 gg = b1.xyz * re.y * 1.5 + b2.xyz * re.z * 1.5; gg -= f * dot(gg, f) * 0.94;
     g = lo.xyz * re.x + gg; film = g * 0.8 + mid.xyz * 0.03;
+    if (raw > 0.04) {
+      /* cut across the grain: each bundle shows its end, in the pale sheath that holds it */
+      vec4 cel = lobule(p / (s * 2.2) + 3.3);
+      float sheath = smoothstep(0.0, 0.085, cel.w);
+      vec3 pale2 = mix(b.rgb, vec3(0.80, 0.73, 0.66) * (0.45 + 0.9 * dot(b.rgb, vec3(0.35, 0.45, 0.2))), 0.55);
+      vec3 face = mix(pale2, mix(a.rgb, b.rgb, 0.3 + 0.5 * hash3(floor(p / (s * 2.2) + 3.3 + cel.xyz)).x), sheath);
+      col = mix(col, face, 0.8 * raw);
+      g = mix(g, cel.xyz * re.y * 5.0 + fine.xyz * 0.05, 0.75 * raw);
+      film = mix(film, cel.xyz * re.y * 2.0, 0.6 * raw);
+    }
   } else if (pat == 3) {
     vec4 b1 = N(p / s), b2 = N(p * 1.9 / s + 2.3); float v = b1.a * 0.8 + b2.a * 0.5;
     float strut = smoothstep(-0.30, 0.34, v);

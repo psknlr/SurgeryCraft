@@ -788,8 +788,14 @@ export class Theatre {
         bits.push(sphere(at, r));
         wide = Math.max(wide, dist(at, c) + r);
       }
-      const clump = bits.reduce((a, b) => blend(rad * 0.45, a, b));
-      const ball = rough(clump, 0.42 * lob, lob * 0.6, 3.1);             /* its torn face, ragged at the scale of the septa */
+      for (let i = 0; i < 1 + Math.floor(Math.random() * 2); i++) {     /* a strand or two of septum, still hanging from it */
+        const w: V3 = [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5];
+        const end = mad(c, norm(w), rad * (1.5 + Math.random()));
+        bits.push(capsule(c, end, rad * 0.16));
+        wide = Math.max(wide, dist(end, c) + rad * 0.2);
+      }
+      const clump = bits.reduce((a, b) => blend(rad * 0.22, a, b));
+      const ball = rough(clump, 0.42 * lob, lob * 0.55, 3.1);            /* its torn face, ragged at the scale of the septa */
       const box = 1.5 * wide + lob;
       const piece = f.crumb(ball, [c[0] - box, c[1] - box, c[2] - box], [c[0] + box, c[1] + box, c[2] + box], Math.max(0.45, Math.min(vol.vol.h, lob / 3)), layer.kind, c);
       piece.axis = norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]);
@@ -1722,7 +1728,10 @@ export class Theatre {
       }
       case "open": {
         const s = f.slit(g.slit);
-        for (const w of [-1, 1]) out.push({ at: mad(s.curve.at(0.5), s.across(0.5), w * 2 * f.unit), kind: "edge", to: mad(s.curve.at(0.5), s.across(0.5), w * (s.spec.max / 2 + 2 * f.unit)) });
+        /* the edge to take hold of is where the wound stands open now, not a fixed step from its line */
+        const wide0 = s.read(s.gape, 0.5);                               /* a wound already standing wide is taken by its edge; a narrow one as before */
+        const half = wide0 > 10 ? Math.max(0, wide0 / 2 - 2 * f.unit) : 0;
+        for (const w of [-1, 1]) out.push({ at: mad(s.curve.at(0.5), s.across(0.5), w * (half + 2 * f.unit)), kind: "edge", to: mad(s.curve.at(0.5), s.across(0.5), w * (half + s.spec.max / 2 + 2 * f.unit)) });  /* the draw is as far as ever, from wherever it is taken */
         break;
       }
       case "clear": case "eat": case "pack": {
