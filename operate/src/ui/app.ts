@@ -9,9 +9,13 @@ import { add, dist, len, mul, type V3 } from "../core/vec.ts";
 import { Stage } from "../view/stage.ts";
 import { Monitor } from "./monitor.ts";
 import { Sound } from "./sound.ts";
+import { THEATRE_HTML } from "./theatre.ts";
 import { MODULES, UI } from "./words.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
+/** Where the theatre is mounted: the page's body, or a host app's element (host.ts). */
+let mountRoot: HTMLElement = document.body;
+let playing = false;
 const keep = (k: string, v?: string): string | null => {
   try {
     if (v === undefined) return localStorage.getItem(`sc-operate-${k}`);
@@ -44,8 +48,10 @@ interface Manifest {
   bar: { hands: number; look: number; body: number };
 }
 
-/** Brings in the file that holds a case (tools/build.sh writes it). */
+/** Brings in the file that holds a case (tools/build.sh writes it for the page). */
 declare const scCase: (num: number) => Promise<void>;
+/** A host app loads the case files its own way (host.ts); the page uses the loader above. */
+let load: (num: number) => Promise<void> = (num) => scCase(num);
 const sound = new Sound();
 let pics: Record<string, { at: [number, number, number]; step: string }> = {}, checks: Record<string, { synthetic: string[]; basis: string[] }> | null = null;
 /** A picture out of the sheets of sixteen. */
@@ -168,14 +174,15 @@ function table(): void {
 /* ---------------- operating ---------------- */
 
 async function open(num: number): Promise<void> {
-  document.body.className = "playing";
+  playing = true;
+  mountRoot.classList.add("playing");
   $("wait").hidden = false;
   $("waitname").textContent = say(entry(num).operation);
   $("review").hidden = true;
   $("brief").hidden = true;
   await new Promise((r) => setTimeout(r, 60));
   try {
-    await scCase(num);
+    await load(num);
     op = opsList().find((o) => o.num === num)!;
     theatre = new Theatre(caseOf(op));
     const cv = $<HTMLCanvasElement>("view");
@@ -207,7 +214,8 @@ async function open(num: number): Promise<void> {
   $("go").focus();
 }
 function shut(): void {
-  document.body.className = "";
+  playing = false;
+  mountRoot.classList.remove("playing");
   theatre = null;
   sound.run(null);
   stage?.close();
@@ -403,7 +411,7 @@ function frame(ts: number): void {
   const real = Math.min(0.2, (ts - last) / 1000 || 0.016);
   last = ts;
   const t = theatre, s = stage;
-  if (!t || !s || document.body.className !== "playing" || !$("wait").hidden) return;
+  if (!t || !s || !playing || !$("wait").hidden) return;
   const dt = Math.min(real, 0.045);
   if (!paused) {
     if (real > 0.034) (slow += real), (quick = 0);
@@ -537,7 +545,7 @@ function wire(): void {
     g.pitch = Math.max(-m * 0.8, Math.min(m * 0.8, g.pitch - y * 2.2));
   };
   addEventListener("keydown", (e) => {
-    if (document.body.className !== "playing" || (e.target as HTMLElement).tagName === "INPUT") return;
+    if (!playing || (e.target as HTMLElement).tagName === "INPUT") return;
     if (e.key === "Escape") pause(!paused);
     else if (/^[1-9]$/.test(e.key)) ($("tray").children[+e.key - 1] as HTMLElement | undefined)?.click();
   });
@@ -601,7 +609,62 @@ function route(): void {
   } else shut();
 }
 
+/** A mounted operation, for the host to look after. */
+export interface Mounted {
+  /** Take the operation down and give its memory back. */
+  dispose: () => void;
+  /** The picture follows its element; call after the host resizes the window. */
+  resize: () => void;
+  /** Hold the operation, or let it run on. */
+  pause: (on: boolean) => void;
+}
+/**
+ * Mount one operation inside a host app's element (see ../host.ts). The theatre's own markup goes into `root`,
+ * so the host needs no HTML of its own; its page keeps everything else.
+ */
+export async function mountIn(root: HTMLElement, num: number, data: Record<string, Entry>, o: { onStep: (id: string) => void; onEnd?: () => void; lang?: "en" | "zh"; load?: (num: number) => Promise<void> }): Promise<Mounted> {
+  mountRoot = root;
+  root.classList.add("operate-host");
+  if (o.lang) lang = o.lang;
+  if (o.load) load = o.load;
+  root.innerHTML = THEATRE_HTML;
+  for (const b of root.querySelectorAll("[data-page-only]")) b.remove();
+  monitor = new Monitor($<HTMLCanvasElement>("traces"));
+  book = data;
+  setBook(data);
+  wire();
+  await open(num);
+  if (theatre) {
+    theatre.onStep = (id) => o.onStep(id);
+    const over = theatre;
+    const watch = (): void => {
+      if (!playing) return;
+      if (over.over) o.onEnd?.();
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  }
+  requestAnimationFrame(frame);
+  return {
+    dispose: () => unmount(),
+    resize: () => size(),
+    pause: (on: boolean) => {
+      paused = on;
+      $("paused").hidden = !on;
+    },
+  };
+}
+/** Take a mounted operation down. */
+export function unmount(): void {
+  shut();
+  stage = null;
+  mountRoot.replaceChildren();
+  mountRoot.classList.remove("operate-host");
+  mountRoot = document.body;
+}
+
 export async function start(): Promise<void> {
+  if (!document.getElementById("theatre")) document.body.insertAdjacentHTML("beforeend", THEATRE_HTML);
   wire();
   monitor = new Monitor($<HTMLCanvasElement>("traces"));
   try {

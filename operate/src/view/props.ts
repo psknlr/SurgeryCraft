@@ -28,6 +28,10 @@ export interface PropModel {
 const more = new Map<string, (size: number, a: Args, phase: number) => PropModel>();
 export const addProp = (model: string, make: (size: number, a: Args, phase: number) => PropModel): void => void more.set(model, make);
 export const resetProps = (): void => more.clear();
+/** What the open case's files added, for a host that keeps the tables of each case (../core/registry.ts). */
+export type Make = (size: number, a: Args, phase: number) => PropModel;
+export const propsMade = (): Map<string, Make> => new Map(more);
+export const propsPut = (m: Map<string, Make>): void => void (more.clear(), m.forEach((v, k) => more.set(k, v)));
 export function prop(model: string, size: number, a: Args = {}, phase = 1): PropModel {
   const S = size, own = more.get(model);
   if (own) return own(size, a, phase);
