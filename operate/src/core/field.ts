@@ -726,9 +726,28 @@ export class Field {
     if (ooze > 0.0005) {
       const w = this.now(o.at, id), near = this.blood.sources.find((s) => s.kind === "ooze" && s.open > 0.1 && dist(s.at, w) < 4 * this.unit);
       if (near) near.size = Math.min(near.size + ooze, 9 * this.unit ** 2);
-      else this.blood.open(`ooze-${this.blood.sources.length}`, w, "ooze", ooze);
+      else this.blood.open(`ooze-${this.blood.sources.length}`, this.reachable(w), "ooze", ooze);
     }
     return got.total;
+  }
+  /** True when a great vessel or nerve stands between the eye and this place, so that nothing there can be touched without touching it. */
+  blockedByCritical(w: V3, gap = 1.2 * this.unit): boolean {
+    const crit = [...this.tubes.values()].filter((q) => q.spec.critical && !q.hidden);
+    if (!crit.length) return false;
+    const h = this.pick(this.spec.camera.at, norm(sub(w, this.spec.camera.at)), { pieces: false });
+    return !!h && h.tube !== null && crit.some((q) => q.spec.id === h.tube) && dist(h.world, w) > gap;
+  }
+  /** A bleeding point with a great vessel in front of it cannot be sealed without burning that vessel: move it along the surface until it can be reached. */
+  private reachable(w: V3): V3 {
+    const eye = this.spec.camera.at;
+    const blocked = (p: V3): boolean => this.blockedByCritical(p);
+    if (!blocked(w)) return w;
+    const dir = norm(sub(w, eye)), across = norm(cross(dir, Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), up = cross(across, dir);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4, r = (2.5 + 1.5 * (i % 3)) * this.unit, p = mad(mad(w, across, Math.cos(a) * r), up, Math.sin(a) * r);
+      if (!blocked(p)) return p;
+    }
+    return w;
   }
   /** A vessel or duct opened at a place. */
   breach(id: string, u: number, share: number, how: "cut" | "torn" | "pierced" | "burn" = "cut"): void {

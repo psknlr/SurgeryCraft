@@ -1290,6 +1290,8 @@ export class Theatre {
         return false;
       }
       case "seal": {
+        // a point a great vessel now stands in front of cannot be reached: it is packed rather than sealed, so that nobody has to burn the vessel to finish
+        if (G.n0 === undefined) for (const s of f.blood.sources) if (s.open > 0.12 && s.kind === "ooze" && f.blockedByCritical(s.at, -1)) s.open = 0;
         const open = f.blood.sources.filter((s) => s.open > 0.12 && (s.kind === "ooze" || s.kind === "artery" || s.kind === "vein"));
         if (G.n0 === undefined) {
           // a dry field has little to find: the raw surface still shows its three worst points
@@ -1299,8 +1301,13 @@ export class Theatre {
             const near = (w: V3): boolean => [...f.tubes.values()].some((q) => q.spec.critical && !q.hidden && dist(f.tubeNow(q, q.curve.nearest(w).u), w) < q.r(0.5) + 4 * U); // never on a nerve or a great vessel
             const jit: V3 = [(this.rnd() - 0.5) * 16 * U, (this.rnd() - 0.5) * 16 * U, 0], hit = f.pick(eye, norm(sub(add(at, jit), eye)), { tubes: false, pieces: false });
             void v;
-            if (hit && near(hit.world) && (G.tries = (G.tries ?? 0) + 1) < 40) continue;
-            open.push(f.blood.open(`point-${open.length}-${this.stepAt}`, hit ? hit.world : at, "ooze", 1.6 * U ** 2));
+            const w = hit ? hit.world : at;
+            // never on a nerve or a great vessel, nor where pressing would land on one; a field with no safe spot left is simply dry
+            if (near(w) || f.blockedByCritical(w, -1)) {
+              if ((G.tries = (G.tries ?? 0) + 1) < 40) continue;
+              break;
+            }
+            open.push(f.blood.open(`point-${open.length}-${this.stepAt}`, w, "ooze", 1.6 * U ** 2));
           }
           // the small ones stop by themselves under a warm pack; the worst six are for the hand
           open.sort((a, b) => b.open * b.size - a.open * a.size);
