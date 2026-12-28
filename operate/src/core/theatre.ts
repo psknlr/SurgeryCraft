@@ -741,8 +741,9 @@ export class Theatre {
       this.g.pull = (this.g.pull ?? 0) + dt;
       const drag: V3 = this.last && this.last.vol === h.vol ? sub(h.rest, this.last.rest) : [0, 0, 0];
       this.pullFrom ??= h.rest;
-      const far = Math.min(len(drag), 0.5 * U) / Math.max(len(drag), 1e-6);  // a stretch, not a shove
-      f.soft.holds.set("tug", { at: h.rest, to: mad(mul(drag, far), h.n, -0.45 * U), r: Math.max(2.4 * lob, 5 * U), grip: 0.3 * clamp(this.g.pull / give, 0, 1) });
+      const grown = clamp(this.g.pull / give, 0, 1);                          // the longer it is held, the further it stretches before it parts
+      const far = Math.min(len(drag), (0.45 + 0.85 * grown) * U) / Math.max(len(drag), 1e-6);  // a stretch, not a shove
+      f.soft.holds.set("tug", { at: h.rest, to: mad(mul(drag, far), h.n, -0.45 * U + 0.7 * U * grown), r: Math.max(2.4 * lob, 5 * U), grip: (0.3 + 0.25 * grown) * grown });
       if (this.g.pull < give) depth *= 1 - hold; // while it is still stretching, only its skin comes away
       else {
         f.soft.holds.delete("tug");
@@ -778,7 +779,7 @@ export class Theatre {
       }
       const was = (x: number, y: number, z: number): number => vol.vol.at(x, y, z);
       const lump: Sdf = (x, y, z) => Math.max(held(x, y, z), was(x, y, z));
-      const piece = f.crumb(lump, lo, hi, Math.max(vol.vol.h, lob / 4), layer.kind, h.rest);
+      const piece = f.crumb((x, y, z) => lump(x, y, z) - 0.45 * U, lo, hi, Math.max(vol.vol.h, lob / 4), layer.kind, h.rest);
       piece.axis = norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]);
       this.carrying = { piece, until: this.t + 0.8 + 0.3 * Math.random() };
     }

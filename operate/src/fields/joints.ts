@@ -162,13 +162,21 @@ export function hipSkin(s: 1 | -1, o: { fat?: number; deep?: number } = {}): { v
   };
 }
 /** The wall of the opened wound for the deep views: `w` × `h` mm inside, its cut face showing skin, fat, fascia and muscle. */
-export function hipRim(w: number, h: number, o: { fat?: number; mus?: number; lo?: number } = {}): VolSpec {
+export function hipRim(w: number, h: number, o: { fat?: number; mus?: number; lo?: number; deep?: { kind: string; t: number }[] } = {}): VolSpec {
   const fat = o.fat ?? 16, mus = o.mus ?? 14, deep = fat + 3 + mus, W = w / 2 + 44, H = h / 2 + 40;
   const hole = (x: number, y: number): number => { const e = Math.pow(Math.abs(x / (w / 2)) ** 2.3 + Math.abs(y / (h / 2)) ** 2.3, 1 / 2.3); return (e - 1) * Math.min(w, h) * 0.5 + 1.6 * Math.sin(x * 0.11 + 2) * Math.cos(y * 0.13); };
   const top = (x: number, y: number): number => 5 * Math.exp(-Math.max(0, hole(x, y)) / 16) - 0.0034 * y * y - 0.0006 * x * x;
   const solid: Sdf = rough((x, y, z) => Math.max(z - top(x, y), top(x, y) - z - deep, -hole(x, y) - (0.30 + 0.16 * Math.sin(Math.atan2(y / h, x / w) * 2 + 0.6) + 0.07 * Math.sin(Math.atan2(y / h, x / w) * 5)) * Math.max(0, top(x, y) - z - 1.5) - 1.2 * Math.sin((top(x, y) - z) * 0.5)) * 0.82, 0.9, 8, 6);
   const t = (k: number): Sdf => (x, y, z) => top(x, y) - z - k;
-  return { id: "wall", name: n("the wound edge", "切口边缘"), solid, lo: [-W, -H, -deep - 30], hi: [W, H, 8], h: 1.8, moves: 0.3, still: true, fibre: [0.8, 0.5, 0], layers: [{ kind: "skin", in: t(2.3) }, { kind: "fat", in: t(fat) }, { kind: "fascia", in: t(fat + 1.9) }, { kind: "muscle" }] };
+  /* the sheets deeper than the first muscle: a clavipectoral fascia and the tendon under it, where the approach has them */
+  const sheets = (): VolSpec["layers"] => {
+    if (!o.deep?.length) return [];
+    let d = fat + 1.9 + mus;
+    const out: VolSpec["layers"] = [{ kind: "muscle", in: t(d) }];
+    for (const sh of o.deep) { d += sh.t; out.push({ kind: sh.kind, in: t(d) }); }
+    return out;
+  };
+  return { id: "wall", name: n("the wound edge", "切口边缘"), solid, lo: [-W, -H, -deep - 30], hi: [W, H, 8], h: 1.8, moves: 0.3, still: true, fibre: [0.8, 0.5, 0], layers: [{ kind: "skin", in: t(2.3) }, { kind: "fat", in: t(fat) }, { kind: "fascia", in: t(fat + 1.9) }, ...sheets(), { kind: "muscle" }] };
 }
 const view = (size: number, tilt = 0.24, target: V3 = [0, 0, -30], side = 0): Pick<FieldSpec, "view" | "size" | "camera" | "down"> => ({ view: "open", size, camera: { at: [target[0] + size * 3.1 * side, target[1] - size * 3.1 * tilt, target[2] + size * 3.1], target, up: [0, 1, 0], fov: 20 }, down: [0, -0.25, -1] });
 export const lookIn = view;
@@ -523,7 +531,8 @@ export function kneeOpen(o: KneeOpen): FieldSpec {
   const gap = (x: number, y: number, z: number): number => { const v = x * up[0] + (y + 13 + low * 0.7) * up[1] + (z - 2) * up[2] + 3, e = Math.pow(Math.abs((x + 0.5) / 38) ** 2.2 + Math.abs(v / (74 + low * 0.7)) ** 2.2, 1 / 2.2); return (e - 1) * 38 + 1.3 * Math.sin(v * 0.13) + 0.8 * Math.sin(v * 0.31 + x * 0.1); };
   const held = blend(20, outer, capsule([54, 6, -36], [47, -84, -30], 25, 23), capsule([-54, 6, -36], [-47, -84, -30], 25, 23));
   const opened: Sdf = rough((x, y, z) => { const k = held(x, y, z), dep = Math.max(0, -k); return Math.max(k, -Math.min(gap(x, y, z) + 0.55 * Math.max(0, dep - 1.5) - 3, 60) - (z < -44 ? 200 : 0), -Math.max(room(x, y, z), k + 12)); }, 0.6, 7, 4);
-  const layers = (q: Sdf): VolSpec["layers"] => [{ kind: "skin", in: rind(q, 2) }, { kind: "fat", in: rind(q, 8 + fat * 0.4) }, { kind: "muscle", in: both(rind(q, 16), (_x, y, z) => 30 - y + 0.45 * (z + 20)) }, { kind: "fascia", in: rind(q, 11.5) }, { kind: "synovium" }];
+  /* skin, then fat, then the deep fascia over the whole knee; muscle only above the patella, and over the patella itself the tendon and its retinaculum */
+  const layers = (q: Sdf): VolSpec["layers"] => [{ kind: "skin", in: rind(q, 2) }, { kind: "fat", in: rind(q, 8 + fat * 0.4) }, { kind: "fascia", in: rind(q, 10.2 + fat * 0.4) }, { kind: "muscle", in: both(rind(q, 17.5), (_x, y, z) => 30 - y + 0.45 * (z + 20)) }, { kind: "tendon", in: rind(q, 14 + fat * 0.4) }, { kind: "synovium" }];
   const joint: Sdf = (x, y, z) => Math.max(-z - 34 + 0.2 * y, Math.abs(x) - 34.5 + 0.03 * Math.abs(y));
   const plateau: Sdf = (x, y, z) => Math.max(-37.5 - y, Math.hypot((Math.abs(x) - 19) / 16, (z + 17) / 22) * 16 - 16);
   const rim = (s: number): Sdf => tube(Array.from({ length: 9 }, (_, i): V3 => { const a = -0.5 * Math.PI + (i / 8 - 0.5) * 4.6; return [s * (18.5 - Math.sin(a) * 14.5), -32.6, -17 + Math.cos(a) * 19]; }), (u) => 2.6 + 1.2 * Math.sin(Math.PI * u));
@@ -741,7 +750,7 @@ export function shoulder(): Shoulder {
   const lt = rough(cut(blend(4, ellipsoid([5, -8, -6], [10, 14, 8]), ellipsoid([-2, -2, -5], [8, 9, 7])), blend(3, sphere(HC, 24), capsule(at(-18), at(14), 8.5)), 1.5), 0.7, 5, 9);
   const blade = blend(8, ellipsoid([-46, 10, -30], [17, 24, 13]), tube([[-44, 2, -38], [-70, -34, -48], [-88, -90, -54]], 9), tube([[-46, 24, -28], [-46, 38, -14], [-34, 42, 3], [-26, 34, 9]], (u) => 9 - 2 * u), tube([[-60, 30, -52], [-20, 52, -56], [22, 50, -44]], (u) => 9 + 2 * u));
   const scap = rough(cut(blend(4, blade, ellipsoid(GL, [8, 19, 14])), ellipsoid(add(GL, [31, 0, 1]), [27, 27, 26]), 2), 0.4, 6, 4);
-  const rim0 = hipRim(98, 146, { fat: 11, mus: 15 }), Z: V3 = [0, 0, 1], tilt = 0.2, T = (f: Sdf): Sdf => turn(f, [0, 0, 0], Z, tilt);
+  const rim0 = hipRim(98, 146, { fat: 11, mus: 15, deep: [{ kind: "fascia", t: 1.3 }, { kind: "tendon", t: 3.2 }] }), Z: V3 = [0, 0, 1], tilt = 0.2, T = (f: Sdf): Sdf => turn(f, [0, 0, 0], Z, tilt);
   const wall: VolSpec = { ...rim0, solid: T(rim0.solid), lo: [-104, -122, -56], hi: [104, 122, 8], h: 1.95, layers: rim0.layers.map((l) => ({ ...l, in: l.in ? T(l.in) : undefined })) };
   const bones = blend(3, grow(shaft0, 1.6), grow(headAll, 1.4), grow(scap, 1), sphere(HC, 26), grow(gt, 1), grow(lt, 1));
   const inside: Sdf = T((x, y) => (Math.hypot(x / 47, y / 71) - 1) * 47), tuck = (f: Sdf): Sdf => (x, y, z) => Math.max(f(x, y, z), Math.min(inside(x, y, z), z + 31));

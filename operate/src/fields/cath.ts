@@ -778,7 +778,7 @@ export function wrist(o: { props?: (g: { enter: V3; way: V3 }) => PropSpec[] } =
   const y0 = 2, enter: V3 = [-11, y0, top(-11, y0)], way = norm([0, -0.8, 0.62]), art = [-34, -14, 6, 20, 34].map((y): V3 => [-11.2 + 0.02 * y, y, top(-11, y) - 4]);
   return {
     view: "open", size: 66, camera: { at: [0, -52, 208], target: [-3, 0, -1], up: [0, 1, 0], fov: 20 },
-    volumes: [{ id: "skin", name: n("the skin of the wrist", "腕部皮肤"), solid: rough((x, y, z) => Math.max((z - top(x, y)) * 0.8, (-22 - z) * 0.9, Math.abs(y) - 39), 0.12, 4, 6), lo: [-37, -41, -26], hi: [37, 41, 5], h: 0.62, layers: [{ kind: "skin", in: (x, y, z) => top(x, y) - z - 1.4 }, { kind: "fat", in: (x, y, z) => top(x, y) - z - 3.8 }, { kind: "muscle" }] }],
+    volumes: [{ id: "skin", name: n("the skin of the wrist", "腕部皮肤"), solid: rough((x, y, z) => Math.max((z - top(x, y)) * 0.8, (-22 - z) * 0.9, Math.abs(y) - 39), 0.12, 4, 6), lo: [-37, -41, -26], hi: [37, 41, 5], h: 0.62, layers: [{ kind: "skin", in: (x, y, z) => top(x, y) - z - 1.4 }, { kind: "fat", in: (x, y, z) => top(x, y) - z - 3.8 }, { kind: "fascia", in: (x, y, z) => top(x, y) - z - 4.6 }, { kind: "tendon" }] }],  /* the wrist has no muscle belly: fascia, then the tendons */
     tubes: [{ id: "radial", name: n("the radial artery", "桡动脉"), kind: "artery", pts: art, r: 1.35, flow: "artery" }], slits: [],
     props: (o.props ?? (() => []))({ enter, way }), spots: { enter, in1: [-13, 0, top(-13, 0)], into: [-11, 9, top(-11, 9) - 4] }, lo: [-36, -40, -26], hi: [36, 40, 10], drape: { shape: "slot", w: 58, h: 48, z: 0 },
   };
@@ -792,7 +792,7 @@ export function sternum(): FieldSpec {
   for (const k of [0, 1, 2] as const) Object.defineProperty(at, k, { get: () => base[k] - (k === 2 ? 26 * push() : 0), enumerable: true });
   return {
     view: "open", size: 210, camera: { at: [0, -190, 640], target: [0, 0, -4], up: [0, 1, 0], fov: 20 },
-    volumes: [{ id: "skin", name: n("the chest", "胸壁"), solid: rough((x, y, z) => Math.max((z - top(x, y)) * 0.9, -58 - z, Math.abs(y) - 88, Math.abs(x) - 108), 0.3, 11, 4), lo: [-110, -90, -60], hi: [110, 90, 12], h: 2.1, layers: [{ kind: "areola", in: (x, y, z) => Math.max(top(x, y) - z - 5, Math.hypot(Math.abs(x) - 62, y - 14) - 11 - 1.2 * Math.sin(x)) }, { kind: "skin", in: (x, y, z) => top(x, y) - z - 5 }, { kind: "fat", in: (x, y, z) => top(x, y) - z - 14 }, { kind: "muscle" }] }],
+    volumes: [{ id: "skin", name: n("the chest", "胸壁"), solid: rough((x, y, z) => Math.max((z - top(x, y)) * 0.9, -58 - z, Math.abs(y) - 88, Math.abs(x) - 108), 0.3, 11, 4), lo: [-110, -90, -60], hi: [110, 90, 12], h: 2.1, layers: [{ kind: "areola", in: (x, y, z) => Math.max(top(x, y) - z - 5, Math.hypot(Math.abs(x) - 62, y - 14) - 11 - 1.2 * Math.sin(x)) }, { kind: "skin", in: (x, y, z) => top(x, y) - z - 5 }, { kind: "fat", in: (x, y, z) => top(x, y) - z - 14 }, { kind: "fascia", in: (x, y, z) => top(x, y) - z - 15.4 }, { kind: "muscle" }] }],  /* the pocket is made on the pectoral fascia */
     props: [{ id: "hands", name: n("the breastbone", "胸骨下半段"), model: "cath:hands", at, up: [0, 1, 0] }], spots: { press: base }, lo: [-104, -86, -58], hi: [104, 86, 16], drape: { shape: "slot", w: 186, h: 146, z: 0 },
   };
 }

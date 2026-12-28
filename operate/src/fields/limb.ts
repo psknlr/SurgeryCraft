@@ -62,6 +62,7 @@ addTissue("limb-ligament", "tendon", { a: [0.50, 0.36, 0.28], b: [0.66, 0.52, 0.
 addTissue("limb-padding", "gel", { a: [0.50, 0.485, 0.44], b: [0.64, 0.625, 0.58], c: [0.42, 0.41, 0.38], vessels: 0, under: [0.7, 0.68, 0.62], thin: 0.4, pattern: 2, size: 5, relief: [0.10, 0.08, 0.10], rough: 1, wet: 0, ooze: 0, mu: 0.001 });
 addTissue("limb-plaster", "cement", { a: [0.52, 0.515, 0.49], b: [0.66, 0.65, 0.615], c: [0.44, 0.435, 0.41], vessels: 0, under: [0.6, 0.58, 0.5], thin: 0.12, pattern: 2, size: 4.5, relief: [0.06, 0.07, 0.03], rough: 0.92, wet: 0.05, mu: 0.02 });
 addTissue("limb-bone", "bone", { a: [0.54, 0.41, 0.28], b: [0.68, 0.56, 0.41], c: [0.48, 0.13, 0.08], vessels: 0.3, sheet: 20, relief: [0.04, 0.06, 0.06] });
+addTissue("limb-retinaculum", "fascia", { a: [0.62, 0.50, 0.44], b: [0.86, 0.77, 0.70], c: [0.44, 0.06, 0.06], size: 1.6, vessels: 0.3, sheet: 26, relief: [0.03, 0.08, 0.04], rough: 0.30, wet: 1, thin: 0.3, kPa: 600 });
 addTissue("limb-film", "areolar", { a: [0.46, 0.17, 0.115], b: [0.66, 0.36, 0.25], vessels: 0.8, sheet: 18, thin: 0.8, ooze: 0.35 });
 addTool("limb-wire", "drill", "Wire driver", "克氏针导针器", { takes: ["bone", "soft", "tough"] });
 addTool("limb-gigli", "saw", "Gigli wire saw", "线锯", { r: 3.6, speed: 11 });
@@ -168,6 +169,10 @@ export interface Limb {
   name?: [string, string]; slit?: [string, string]; thread?: SlitSpec["thread"];
   /** Extra tissues seen in the floor, before muscle. */
   bed?: VolSpec["layers"];
+  /** Sheets that lie under the fascia everywhere, each a shell of its own thickness (mm): a retinaculum, the tendons under it, the periosteum where the bone is subcutaneous. */
+  deep?: { kind: string; t: number; near?: number }[];
+  /** What fills below them. Muscle, unless the site has no muscle belly. */
+  under?: string;
   /** How much of the length the cut line has. */
   cutLong?: number; max?: number; depth?: number;
   /** The line of the cut where it is not through the middle of the wound; what lies in the skin before the usual layers (a flap, a scar). */
@@ -181,7 +186,16 @@ export const mouth = (l: Limb): ((x: number, y: number) => number) => {
 export function skinOf(l: Limb): { shut: VolSpec; held: VolSpec; slit: SlitSpec; top: (x: number, y: number) => number } {
   const t = l.skin ?? 1.9, g = mouth(l), outer = rough(l.solid, 0.22, 9, 3);
   const top = (x: number, y: number): number => onto(l.solid, [x, y, l.hi[2] + 4], [0, 0, -1], l.hi[2] - l.lo[2] + 6)[2];
-  const layers = (more: VolSpec["layers"] = []): VolSpec["layers"] => [...(l.front ?? []), { kind: "skin", in: rind(outer, t) }, { kind: "fat", in: rind(rough(outer, 0.5, 6, 8), t + l.fat) }, { kind: "fascia", in: rind(outer, t + l.fat + 1.5) }, ...more, { kind: "muscle" }];
+  const layers = (more: VolSpec["layers"] = []): VolSpec["layers"] => {
+    const out: VolSpec["layers"] = [...(l.front ?? []), { kind: "skin", in: rind(outer, t) }, { kind: "fat", in: rind(rough(outer, 0.5, 6, 8), t + l.fat) }, { kind: "fascia", in: rind(outer, t + l.fat + 1.5) }];
+    let d = t + l.fat + 1.5;
+    for (const sh of l.deep ?? []) {
+      d += sh.t;
+      const shell = rind(outer, d), near = sh.near;                      /* a sheet that only lies round the wound, where the approach meets it */
+      out.push({ kind: sh.kind, in: near === undefined ? shell : (x, y, z) => Math.max(shell(x, y, z), g(x, y) - near) });
+    }
+    return [...out, ...more, { kind: l.under ?? "muscle" }];
+  };
   const held: Sdf = rough((x, y, z) => { const s = l.solid(x, y, z), dep = Math.max(0, -s), hole = Math.max(g(x, y) + (0.20 + 0.10 * Math.sin(x * 0.13)) * Math.min(dep, 30) - 0.6 * Math.exp(-dep), Math.min(l.floor(x, y) - z, l.room ? l.room(x, y, z) : 1e3)); return Math.max(s - 1.6 * Math.exp(-Math.max(0, g(x, y)) / (l.wide * 0.16)) * smooth(-2, 2, g(x, y)), -hole); }, 0.45, 5, 4);
   const c = Math.cos(l.turn ?? 0), s = Math.sin(l.turn ?? 0), L = (l.cutLong ?? 0.94) * l.long, path = [-0.5, -0.33, -0.16, 0, 0.16, 0.33, 0.5].map((k): V3 => { const x = l.c[0] + k * L * c, y = l.line ? l.line(x) : l.c[1] + k * L * s; return [x, y, top(x, y)]; });
   const box0 = { lo: l.lo, hi: l.hi, h: l.h, fibre: l.fibre ?? [1, 0, 0] as V3 }, name = n(...(l.name ?? ["the skin and soft tissue", "皮肤与软组织"] as [string, string]));
@@ -455,7 +469,7 @@ export const ankleInside = (o: { tibia: Sdf; talus: Sdf; gap?: number; worn?: Sd
 export const PF: Frame = (() => { const c = Math.cos(0.62), s = Math.sin(0.62); return { o: [0, 6, -34], e: [[-1, 0, 0], [0, c, s], [0, -s, c]] } as Frame; })();
 export function anklePortals(cuts: { id: string; name: [string, string]; at: [number, number] }[], o: { scopeIn: number } = { scopeIn: 0 }): { spec: FieldSpec; sewn: (id: string) => (t: Theatre) => void } {
   const s0 = lay(PF, footSkin(0)), cords = lay(PF, blend(3, limbTube([[-7, 90, 24], [-9, 20, 27], [-13, -14, 32], [-19, -34, 52]], 4.4), limbTube([[5, 90, 22], [6, 18, 25], [7, -14, 31], [12, -34, 60]], 5))), solid = blend(5, s0, cords), out = norm(way(PF, [0, 0.1, 1]));
-  const limb: Limb = { solid: baked(solid, [-62, -100, -100], [62, 96, 60], 2), lo: [-60, -92, -96], hi: [60, 92, 50], h: 1.7, fat: 4, c: [0, 0], long: 10, wide: 8, floor: () => -40 };
+  const limb: Limb = { solid: baked(solid, [-62, -100, -100], [62, 96, 60], 2), lo: [-60, -92, -96], hi: [60, 92, 50], h: 1.7, fat: 4, deep: [{ kind: "limb-retinaculum", t: 1.1 }, { kind: "tendon", t: 1.6 }], c: [0, 0], long: 10, wide: 8, floor: () => -40 };
   const S = skinOf(limb), skin: Sdf = limb.solid, on = (l: number, u: number): V3 => onto(solid, at(PF, [l, u, 90]), way(PF, [0, 0, -1]), 90);
   const lean = (p: V3, k: number): V3 => norm(add(out, [k * 0.42, 0.12, 0]));
   return {

@@ -236,6 +236,22 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
     col = mix(col, c3.rgb, 0.42 * line * smoothstep(-0.3, 0.4, lo.a) + 0.16 * line2);
     col = mix(col, c3.rgb * 0.8, 0.5 * smoothstep(0.5, 0.75, hi.a) * smoothstep(0.0, 0.5, lo.a));
     g += sign(b1.a) * b1.xyz * 0.05 * (1.0 - smoothstep(0.0, 0.2, abs(b1.a)));
+  } else if (pat == 7) {
+    /* a thin fascia lying on fat: the lobules under it show through and raise it, and its own fibres cross the surface */
+    vec4 warp = N(p * 0.5 / s + 7.7);
+    vec3 q = p / s + warp.xyz * 0.22;
+    vec4 lb = lobule(q), big = lobule(q * 0.45 + 2.3);
+    vec3 hh = hash3(floor(q + lb.xyz) + 3.7);
+    float deep = smoothstep(0.0, 0.07 + 0.04 * hh.y, lb.w), wide = smoothstep(0.0, 0.07, big.w);
+    col = mix(a.rgb, b.rgb, 0.18 + 0.54 * deep * (0.55 + 0.45 * wide) + 0.3 * (hh.x - 0.5));  /* the fat shows through where it stands proud */
+    vec3 f1 = normalize(uFibre), f2 = normalize(cross(n, f1) + vec3(1e-4));
+    vec4 s1 = N((p - f1 * dot(p, f1) * 0.92) * 0.9 / s + 2.2), s2 = N((p - f2 * dot(p, f2) * 0.92) * 1.3 / s + 8.4);
+    float strand = smoothstep(0.22, 0.78, max(abs(s1.a), abs(s2.a)));                        /* the areolar strands that hold it */
+    col = mix(col, mix(b.rgb, vec3(0.78, 0.68, 0.58) * (0.5 + dot(b.rgb, vec3(0.4, 0.4, 0.2))), 0.5), 0.55 * strand * (1.0 - 0.5 * raw));
+    g = lb.xyz * re.x * 5.0 + normalize(lb.xyz + 1e-4) * re.x * 0.5 * (1.0 - smoothstep(0.0, 0.4, lb.w)) + (s1.xyz + s2.xyz) * re.y * 1.1 * strand + fine.xyz * 0.03;
+    film = lb.xyz * re.x * 2.6 + (s1.xyz + s2.xyz) * re.y * 0.5 + hi.xyz * 0.05;
+    t.rough = mix(t.rough, 0.26 + 0.16 * strand, 0.8);
+    t.wet = max(t.wet * 0.9, 0.74 - 0.3 * raw);
   }
   if (c3.w > 0.0) {
     float v = vessel(p, n, 1.0 / re.w), v2 = vessel(p.yzx, n.yzx, 2.9 / re.w);

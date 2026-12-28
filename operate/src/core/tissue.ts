@@ -2,7 +2,7 @@
  * What each tissue is: how it looks (read by the shader), how it yields, bleeds and stops X-rays. Colours are linear.
  * Stiffness (kPa) and vascularity follow the ranges in docs/PHYSIOLOGY.md; the looks extend Case 126's tissue shader.
  */
-export type Pattern = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+export type Pattern = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type RGB = readonly [number, number, number];
 /** Which tools take it: soft tissue, tough (tendon, cartilage, scar), bone, tooth, metal/plastic (none). */
 export type Hard = "soft" | "tough" | "bone" | "tooth" | "none";

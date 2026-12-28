@@ -54,7 +54,7 @@ addTool("powder-gun", "probe", "Powder applicator", "止血粉喷洒器", { mode
 addTool("glue-gun", "probe", "Glue applicator", "医用胶涂布器", { model: "syringe", r: 2 });
 addTool("scope-tip", "dissector", "Tip of the laparoscope, pushed", "腹腔镜镜头（镜推法）", { model: "suction", takes: ["soft"], speed: 14, dry: 0.3, r: 2.4 });
 // a yellowish film over the fat round the kidney
-addTissue("gerota", "areolar", { a: [0.55, 0.36, 0.17], b: [0.66, 0.485, 0.27], c: [0.46, 0.05, 0.045], under: [0.8, 0.5, 0.25], thin: 0.5, pattern: 0, size: 12, vessels: 0.9, sheet: 38, relief: [0.09, 0.05, 0.015], rough: 0.34, wet: 1, kPa: 8, ooze: 0.6 });
+addTissue("gerota", "areolar", { a: [0.55, 0.36, 0.17], b: [0.72, 0.545, 0.30], c: [0.46, 0.05, 0.045], under: [0.8, 0.5, 0.25], thin: 0.5, pattern: 7, size: 5.5, vessels: 0.9, sheet: 38, relief: [0.09, 0.05, 0.015], rough: 0.34, wet: 1, kPa: 8, ooze: 0.6 });
 addTissue("renalMass", "tumour", { a: [0.50, 0.27, 0.10], b: [0.62, 0.40, 0.18], c: [0.42, 0.04, 0.03], under: [0.7, 0.3, 0.12], pattern: 0, size: 6, vessels: 1, sheet: 17, relief: [0.1, 0.07, 0.03], rough: 0.34, wet: 1, kPa: 9, ooze: 3 });
 addTissue("cortex", "kidney", { a: [0.30, 0.062, 0.038], b: [0.40, 0.11, 0.062], under: [0.6, 0.1, 0.06], pattern: 2, size: 1.4, vessels: 0.3, sheet: 12, relief: [0.05, 0.05, 0.03], rough: 0.4, wet: 0.95 });
 addTissue("pheo", "tumour", { a: [0.36, 0.115, 0.075], b: [0.50, 0.225, 0.14], c: [0.46, 0.03, 0.03], under: [0.6, 0.2, 0.12], pattern: 0, size: 7, vessels: 1, sheet: 13, relief: [0.07, 0.05, 0.02], rough: 0.32, wet: 1, kPa: 8, ooze: 4 });
