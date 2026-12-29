@@ -26,7 +26,7 @@ function field(): FieldSpec {
   const canal = capsule([0, 4, -12], [0, 7, -92], 4.6), spurs = both(union(ellipsoid([37, -8, -20], [7, 34, 12]), ellipsoid([-37, -2, -18], [5, 26, 9])), (x, y, z) => -femurShape(0)(x, y, z) - 0.6);
   const bed: V3 = [0, -44, -17];
   return {
-    view: "open", size: 112, camera: { at: [6, 172, 330], target: [0, -12, -10], up: [0, 1, 0], fov: 23 }, down: [0, -0.6, -0.8], limb: true,
+    view: "open", size: 112, camera: { at: [90, 110, 325], target: [0, -12, -10], up: [0, 1, 0], fov: 23 }, down: [0, -0.6, -0.8], limb: true,
     volumes: [
       { id: "skin", name: n("the skin and capsule", "皮肤与关节囊"), solid: cut(outer, both(room, grow(outer, -13)), 3), lo: [-78, -112, -92], hi: [78, 82, 34], h: 1.5, layers: [{ kind: "skin", in: rind(outer, 2) }, { kind: "fat", in: rind(outer, 8.5) }, { kind: "fascia", in: rind(outer, 10.4) }, { kind: "muscle", in: both(rind(outer, 16.5), (_x, y, z) => 34 - y + 0.4 * (z + 20)) }, { kind: "tendon", in: rind(outer, 14) }, { kind: "synovium" }] },
       { id: "femur", name: n("the distal femur", "股骨远端"), solid: femur, lo: [-44, -40, -92], hi: [46, 38, 8], h: 0.95, moves: 0, layers: [{ kind: "sclerotic", in: both(rind(femur, 2), bare) }, { kind: "wornCartilage", in: both(rind(femur, 1.6), both(rubbed, joint)) }, { kind: "cartilage", in: both(rind(femur, 2.0), joint) }, { kind: "periosteum", to: 0.8 }, { kind: "bone", to: 2.4 }, { kind: "cancellous" }, { kind: "cement" }] },
