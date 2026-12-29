@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | general-surgery, urology, oncology / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
 | Source | Dataset item 033 (`dataset/033_1658537_达芬奇机器人辅助切除胃恶性肿瘤合并肾上腺嗜铬细胞瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -75,8 +75,8 @@ These are authoring objectives, not validated competency measures.
 | 14 | The operation | Mobilise the hepatic flexure and free the tumour's capsule | WHO Time Out before incision (valid) and Place the ports, explore the abdomen and dock the robot (valid) | checklist procedure |
 | 15 | The operation | Ligate and divide the vessels to the tumour | WHO Time Out before incision (valid) and Mobilise the hepatic flexure and free the tumour's capsule (valid) | checklist procedure |
 | 16 | The operation | Shell out the adrenal tumour whole and bag it | WHO Time Out before incision (valid) and Ligate and divide the vessels to the tumour (valid) | checklist procedure |
-| 17 | The operation | Undock, lay him supine and re-dock | WHO Time Out before incision (valid) and Shell out the adrenal tumour whole and bag it (valid) and decision `hypotension` answered | checklist procedure |
-| 18 | The operation | Hitch the liver and inject ICG beneath the serosa at six points | WHO Time Out before incision (valid) and Undock, lay him supine and re-dock (valid) | checklist procedure |
+| 17 | The operation | Undock, lay him supine with the head up and re-dock | WHO Time Out before incision (valid) and Shell out the adrenal tumour whole and bag it (valid) and decision `hypotension` answered | checklist procedure |
+| 18 | The operation | Hitch the liver and inject ICG beneath the serosa at six points | WHO Time Out before incision (valid) and Undock, lay him supine with the head up and re-dock (valid) | checklist procedure |
 | 19 | The operation | Divide the gastrocolic ligament, take the left gastroepiploic artery, clear station 4sb | WHO Time Out before incision (valid) and Hitch the liver and inject ICG beneath the serosa at six points (valid) | checklist procedure |
 | 20 | The operation | Skeletonise the pylorus, clip the right gastric artery, clear station 6, divide the duodenum | WHO Time Out before incision (valid) and Divide the gastrocolic ligament, take the left gastroepiploic artery, clear station 4sb (valid) | checklist procedure |
 | 21 | The operation | Clear station 7 and divide the stomach | WHO Time Out before incision (valid) and Skeletonise the pylorus, clip the right gastric artery, clear station 6, divide the duodenum (valid) | checklist procedure |
@@ -131,9 +131,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 033 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The anaesthetic and monitoring, the pre-induction arterial line, the vasoactive drugs, the docking direction, bagging, the closure details, cefazolin, the VTE assessment and post-operative glucose monitoring are teaching design on the guidance; the operative steps follow the text and Figs 3 and 4 in order. The baseline vital signs are those after preparation (125/80 mmHg, 70/min); the admission pressure of 143/97 mmHg is an examination finding. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The gastric-stage position is printed 'supine, head-down feet-up 30°', the reverse of the head-up tilt usual for distal gastrectomy and possibly a slip; the simulation keeps it as printed.
+- Adapted from SurgeryCraft dataset item 033 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The anaesthetic and monitoring, the pre-induction arterial line, the vasoactive drugs, the docking direction, bagging, the closure details, cefazolin, the VTE assessment and post-operative glucose monitoring are teaching design on the guidance; so is the head-up tilt (15–30°) of the gastric stage; the operative steps follow the text and Figs 3 and 4 in order. The baseline vital signs are those after preparation (125/80 mmHg, 70/min); the admission pressure of 143/97 mmHg is an examination finding. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The article runs to pages 153–158 of volume 16, issue 2; the supplementary pages are the article's own pages 153–158.
+- Source inconsistency: The gastric-stage position is printed 'then supine, head-down feet-up 30°', the reverse of the head-up tilt usual for distal gastrectomy and possibly a slip. The operation record keeps it as printed; the teaching workflow uses a head-up tilt, typically 15–30° (two published robotic gastrectomy techniques use 15° and 20°), and no angle is scored. The adrenal stage ('left lateral, jack-knifed head-down and feet-down, tilted back 15°') is unaffected.
 - Source inconsistency: The hormone results say 'only adrenaline raised' and list a raised normetanephrine and urinary noradrenaline, yet conclude 'no clear hormone excess'; the simulation gives them as written, and the diagnosis decision does not rest on that conclusion.
 - Source inconsistency: The discussion calls 'fast in, slow out' typical of malignancy, then uses it to 'exclude metastasis'; the histology shows a phaeochromocytoma with an intact capsule and Ki67 about 1 %, which the authors nonetheless describe as having 'some malignant tendency'.
 - Source inconsistency: The tumour measured about 4.5 × 3.0 cm at exploration and 3.8 × 3.0 × 1.5 cm on histology; the node total in the text is 42 (39 + 3).

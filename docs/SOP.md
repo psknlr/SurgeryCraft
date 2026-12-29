@@ -135,7 +135,7 @@ The rubric of every SOP case has:
 | **no step out of SOP order** (scored once the operation starts) | safety (critical) | 3 |
 | count before closure; specimen before the Sign Out; a valid Sign Out | safety | 2, 1, 1 |
 | ISBAR handover; review of the reported course | communication, investigations | 1, 1 |
-| each hazard of the case avoided | safety (critical) | 3 |
+| each hazard of the case avoided | safety (critical, unless a complication) | 3 |
 | communication with patient and team (judged) | communication | 2 |
 
 Two safety gates cap the score:
@@ -143,6 +143,11 @@ Two safety gates cap the score:
 - anaesthesia started before a valid Sign In: capped at 60 %;
 - any of the case's hazards (e.g. forcing a fused hip, clamping before heparin, insufflating before
   the port is confirmed in the peritoneum): capped at 40 %, or lower where the brief says so.
+
+One hazard is recorded without a cap: where the source's own team did the unsafe act, the brief gives it
+`"verdict": "complication"`. In case 010 the report's team freed an adherent placenta by hand. The learner is asked to
+recognise the adherence, stop and call the team; forcing the placenta off loses its 3 points and is recorded as a
+complication, and no later step needs it.
 
 ## What comes from the report, and what does not
 

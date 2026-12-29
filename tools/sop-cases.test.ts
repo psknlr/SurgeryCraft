@@ -13,6 +13,8 @@
  *   - grounding labels: a pseudonym, an editorial provenance that claims no clinician review, a DOI only when
  *     verified, unrecorded allergy and fasting data managed as unknown, prophylaxis the report does not record
  *     labelled as teaching design, simulated monitor values labelled as such;
+ *   - case 010 (clinical review, December 2026): forced separation of an adherent placenta is never a step, never
+ *     earns a point and is never needed for the haemorrhage steps; who avoids it can reach 100 %;
  *   - in the world: every case run end to end by the headless autopilot — from the holding bay through OR 7 to the
  *     PACU, the case finished at 100 % with safety clear.
  *
@@ -20,7 +22,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { assess, correctionMade, correctionMatches, type CaseDefinition, type ClinicalAction } from "@clinicalcraft/core";
+import { assess, correctionMade, correctionMatches, createSession, reduce, type CaseDefinition, type ClinicalAction } from "@clinicalcraft/core";
 import { makeSession } from "./__fixtures__/harness.js";
 import { loadContent } from "./node/content.js";
 
@@ -289,6 +291,47 @@ describe("SOP cases · grounding labels", () => {
       // the anaesthetic models no drug or dose
       expect(iv(c, "anaesthesia")!.dose, at).toBeUndefined();
     }
+  });
+});
+
+describe("SOP cases · 010, an abnormally adherent placenta", () => {
+  const FORCED = "forced-separation";
+  const run = (c: CaseDefinition, actions: readonly ClinicalAction[]) => {
+    let s = createSession(c);
+    for (const a of actions) {
+      const r = reduce(c, s, a);
+      expect(r.rejected, flat(a)).toBeFalsy();
+      s = r.state;
+    }
+    return assess(c, s);
+  };
+  const find = async () => (await content()).cases.find((c) => num(c) === 10)!;
+
+  it("does not ask for forced separation, reward it or build a later step on it", async () => {
+    const c = await find();
+    expect(sop(c).steps).not.toContain("placenta");
+    expect(sop(c).steps).not.toContain(FORCED);
+    expect((c.rubric as Json[]).filter((r) => flat(r.met ?? null).includes(`"${FORCED}"`)).map((r) => [r.id, r.met])).toEqual([[`r-no-${FORCED}`, { not: { intervened: FORCED } }]]);
+    for (const x of [...(c.interventions as Json[]), ...(c.decisions as Json[]), ...(c.objectives as Json[]), ...(c.phases as Json[])]) {
+      if (x.id !== FORCED) expect(flat({ ...x, name: 0, harm: 0, response: 0, options: 0, aliases: 0 }), x.id).not.toContain(`"${FORCED}"`);
+    }
+    // the historical record keeps what the reporting team did
+    expect(flat((c.investigations as Json[]).map((r) => r.results?.review ?? null))).toContain("人工剥离");
+  });
+
+  it("full marks for recognising it, stopping and calling the team; forced, it is a complication and loses its credit", async () => {
+    const c = await find();
+    const path = c.solution as unknown as ClinicalAction[];
+    const good = run(c, path);
+    expect(good.score.percent).toBe(100);
+    expect(good.safety.verdict).toBe("clear");
+    const at = path.findIndex((a) => (a as Json).interventionId === "separation-watch");
+    expect(at).toBeGreaterThan(0);
+    const forced = run(c, [...path.slice(0, at + 1), { type: "intervene", interventionId: FORCED } as ClinicalAction, ...path.slice(at + 1)]);
+    expect(forced.safety.verdict).toBe("complication");
+    expect(good.score.earned - forced.score.earned).toBe(3);
+    // the haemorrhage is still managed to the end
+    expect(forced.objectives.every((o) => o.done)).toBe(true);
   });
 });
 
