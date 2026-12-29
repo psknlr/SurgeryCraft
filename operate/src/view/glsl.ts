@@ -119,6 +119,12 @@ vec3 lit(Surf s, vec3 p, vec3 gn) {
     if (fl > 0.0 && s.wet > 0.0) sum += e * k * fl * s.wet * fres(vec3(0.04), vh) * ggx(max(dot(s.film, h), 0.0), 0.13) * vis(fl, fv, 0.13);
   }
   float open = s.ao;
+  /* the lamps are aimed into the wound, and the surgeon wears a headlight: what is looked into is lit, so a wall is not a dark slot */
+  if (uScope < 0.5) {
+    float nlv = max(dot(s.n, v), 0.0), deep = 1.0 - 0.5 * open;
+    sum += base * uKeyCol * 0.5 * nlv * deep;
+    sum += uKeyCol * 0.25 * nlv * deep * fres(f0, nv) * ggx(max(dot(s.n, v), 0.0), max(s.rough, 0.06)) * vis(nlv, nv, s.rough);
+  }
   vec3 amb = mix(uGround, uSky, dot(s.n, uUp) * 0.5 + 0.5) * open;
   /* light left in a hollow has come through tissue */
   sum += base * amb * mix(vec3(1.0), vec3(1.25, 0.72, 0.62), (1.0 - open) * (1.0 - s.metal));
