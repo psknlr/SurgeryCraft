@@ -26,7 +26,7 @@ function field(): FieldSpec {
   const canal = capsule([0, 4, -12], [0, 7, -92], 4.6), spurs = both(union(ellipsoid([37, -8, -20], [7, 34, 12]), ellipsoid([-37, -2, -18], [5, 26, 9])), (x, y, z) => -femurShape(0)(x, y, z) - 0.6);
   const bed: V3 = [0, -44, -17];
   return {
-    view: "open", size: 112, camera: { at: [6, 172, 330], target: [0, -12, -10], up: [0, 1, 0], fov: 23 }, down: [0, -0.6, -0.8], limb: true,
+    view: "open", size: 112, camera: { at: [90, 110, 325], target: [0, -12, -10], up: [0, 1, 0], fov: 23 }, down: [0, -0.6, -0.8], limb: true,
     volumes: [
       { id: "skin", name: n("the skin and capsule", "皮肤与关节囊"), solid: cut(outer, both(room, grow(outer, -13)), 3), lo: [-78, -112, -92], hi: [78, 82, 34], h: 1.5, layers: [{ kind: "skin", in: rind(outer, 2) }, { kind: "fat", in: rind(outer, 8.5) }, { kind: "fascia", in: rind(outer, 10.4) }, { kind: "muscle", in: both(rind(outer, 16.5), (_x, y, z) => 34 - y + 0.4 * (z + 20)) }, { kind: "tendon", in: rind(outer, 14) }, { kind: "synovium" }] },
       { id: "femur", name: n("the distal femur", "股骨远端"), solid: femur, lo: [-44, -40, -92], hi: [46, 38, 8], h: 0.95, moves: 0, layers: [{ kind: "sclerotic", in: both(rind(femur, 2), bare) }, { kind: "wornCartilage", in: both(rind(femur, 1.6), both(rubbed, joint)) }, { kind: "cartilage", in: both(rind(femur, 2.0), joint) }, { kind: "periosteum", to: 0.8 }, { kind: "bone", to: 2.4 }, { kind: "cancellous" }, { kind: "cement" }] },
@@ -41,7 +41,7 @@ function field(): FieldSpec {
       { id: "patellar-tendon", name: n("the patellar tendon", "髌腱"), kind: "tendon", pts: [[P[0] + 1, P[1] - 14, P[2] - 1], [P[0] + 6, P[1] - 26, P[2]], [-34, -36, 21], [-14, -58, 21], [-2, -70, 15], [-1, -78, 6]], r: (u) => 5.6 - 1.2 * Math.sin(Math.PI * u), moves: 0, critical: true, hidden: true },
       { id: "popliteal", name: n("the popliteal artery", "腘动脉"), kind: "artery", pts: [[4, -20, -60], [3, -50, -58], [2, -90, -44]], r: 3, flow: "artery", critical: true },
     ],
-    slits: [{ id: "wound", name: n("the midline incision", "膝前正中切口"), path: [[0, 60, -30], [1, 53, -10], [2, 34, 11], [3, 8, 18], [2, -30, 20], [1, -62, 20], [0, -88, 18]], out: [[0, 0.95, 0.3], [0, 0.55, 0.83], [0, 0.05, 1], [0, 0, 1], [0, -0.05, 1]], depth: 26, max: 78, in: ["skin"], thread: "nylon" }],
+    slits: [{ id: "wound", name: n("the midline incision", "膝前正中切口"), path: [[0, 60, -30], [1, 53, -10], [2, 34, 11], [3, 8, 18], [2, -30, 20], [1, -62, 20], [0, -88, 18]], out: [[0, 0.95, 0.3], [0, 0.55, 0.83], [0, 0.05, 1], [0, 0, 1], [0, -0.05, 1]], depth: 26, max: 78, in: ["skin"], spring: 0.22, thread: "nylon" }],  /* a knee wound sits open once its capsule is divided */
     regions: {
       release: { in: "loose", region: box([0, -41, -10], [45, 20, 40]), lo: [-40, -56, -40], hi: [40, -26, 24], name: n("the plateau, clear of menisci and fat pad", "清除半月板与脂肪垫后的胫骨平台") },
       spurs: { in: "femur", region: spurs, lo: [-44, -40, -36], hi: [46, 32, -4], name: n("the osteophytes on both borders", "两侧缘骨赘") },
