@@ -181,10 +181,11 @@ def render(b, case, sop):
     w("")
     hz = b.get("hazards", [])
     if hz:
-        w("### Hazards (tempting unsafe acts; each is a safety-critical gate)")
+        soft = [h for h in hz if h.get("verdict") == "complication"]
+        w("### Hazards (tempting unsafe acts; each is a safety-critical gate" + (" unless marked as a complication" if soft else "") + ")")
         w("")
         for h in hz:
-            w(f"- `{h['id']}` {en(h['name'])} — {en(h['harm'])}")
+            w(f"- `{h['id']}`{' (recorded as a complication, unrewarded, no cap)' if h in soft else ''} {en(h['name'])} — {en(h['harm'])}")
         w("")
     w("## Decisions and their keys")
     w("")

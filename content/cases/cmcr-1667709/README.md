@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | anesthesiology / zh-CN + en |
 | SOP module | `neuromodulation` — Neuromodulation and intrathecal drug delivery implants (神经调控与鞘内给药系统植入); anaesthesia: sedation |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
 | Source | Dataset item 005 (`dataset/005_1667709_脊髓电刺激植入术治疗痛性糖尿病周围神经病变合并糖尿病胃轻瘫1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -137,9 +137,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 005 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the neuromodulation and intrathecal drug delivery implants module). The prone position, the needle technique, lead anchoring, impedance testing, the timing of the first antibiotic dose and VTE prophylaxis are teaching design on the guidance; sedation with local anaesthesia, lead positions, test parameters, generator site, the perioperative antibiotic regimen and the follow-up are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The DOI is copied as printed, '10.3760/cma.cmcr20251119-05360' (without the usual 'j.'), for the maintainer to check; volume and issue come from the page header (2026, 8) and the file metadata (issue 01 of 2026).
-- To verify: The expert consensus is cited from the source's reference [6] as printed; NICE TA159 (2008) is general guidance added by the editor.
+- To verify: The expert consensus is cited from the source's reference [6] as printed; NICE TA159 (2008) and the 2023 evidence-based consensus on spinal cord stimulation are guidance added by the editor. The 2023 consensus was checked against its text and gives no lead level for chest wall pain.
 - To verify: Whether mecobalamin and lipoic acid were still being taken before admission is unclear from the report.
-- To verify: The pain lies roughly in the 6th to 8th intercostal territories while the lead tips sit at T1–T2; the report says the test covered the pain well and does not explain the level chosen — copied as reported, for a clinical reviewer to confirm.
+- To verify: The pain lay mainly in the T6–T8 intercostal territories; the left lead tip was at the lower border of the T1 vertebral body and the right at the upper border of T2, and intra-operative tonic stimulation covered the painful area well. The report does not explain why these levels were chosen. The positions are kept as reported, for this case only, and are not a standard target.
 - Source inconsistency: The source repeats words in two places ('改为改为', '糖尿病史尿病史'), typesetting slips that do not change the content.
 - DOI: the source prints `10.3760/cma.cmcr20251119-05360`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
@@ -147,15 +147,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 章沿锋, 盖祺, 柯达强, 李云泽, 黄文广, 冯智英. 脊髓电刺激植入术治疗痛性糖尿病周围神经病变合并糖尿病胃轻瘫1例. 中国临床案例成果数据库. 2026;8(1).
 2. 中国医师协会疼痛科医师分会, 中国医师协会神经调控专业委员会. 经皮穿刺脊髓电刺激治疗痛性糖尿病神经病变专家共识（2024版）. 中华医学杂志. 2025;105(11):805-813.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Deer TR, Pope JE, Hayek SM, Bux A, Buchser E, Eldabe S, et al. The Polyanalgesic Consensus Conference (PACC): recommendations on intrathecal drug infusion systems best practices and guidelines. Neuromodulation. 2017;20(2):96-132.
+3. Shanthanna H, Eldabe S, Provenzano DA, et al. Evidence-based consensus guidelines on patient selection and trial stimulation for spinal cord stimulation therapy for chronic non-cancer pain. Reg Anesth Pain Med. 2023;48(6):273-287.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Deer TR, Pope JE, Hayek SM, Bux A, Buchser E, Eldabe S, et al. The Polyanalgesic Consensus Conference (PACC): recommendations on intrathecal drug infusion systems best practices and guidelines. Neuromodulation. 2017;20(2):96-132.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Polyanalgesic Consensus Conference (PACC) recommendations on intrathecal drug delivery (2017); Neuromodulation Appropriateness Consensus Committee recommendations on infection prevention (2017); 经皮穿刺脊髓电刺激治疗痛性糖尿病神经病变专家共识（2024版）(Chinese expert consensus on percutaneous spinal cord stimulation for painful diabetic neuropathy, 2024 edition); NICE TA159 Spinal cord stimulation for chronic pain of neuropathic or ischaemic origin (2008).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Polyanalgesic Consensus Conference (PACC) recommendations on intrathecal drug delivery (2017); Neuromodulation Appropriateness Consensus Committee recommendations on infection prevention (2017); 经皮穿刺脊髓电刺激治疗痛性糖尿病神经病变专家共识（2024版）(Chinese expert consensus on percutaneous spinal cord stimulation for painful diabetic neuropathy, 2024 edition); NICE TA159 Spinal cord stimulation for chronic pain of neuropathic or ischaemic origin (2008); Evidence-based consensus guidelines on patient selection and trial stimulation for spinal cord stimulation therapy for chronic non-cancer pain (2023).
 
 ## Run it
 

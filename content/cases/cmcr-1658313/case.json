@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1658313",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": {
     "zh-CN": "反复头晕、黑矇2年，8小时前再次晕倒",
     "en": "Two years of dizzy spells and blackouts, and another collapse eight hours ago"
@@ -37,16 +37,16 @@
       "en": "Recognise paroxysmal complete AV block on top of LBBB from the syncope history and two ECGs"
     },
     {
-      "zh-CN": "解释HV间期在束支阻滞伴晕厥中的意义，并按ESC 2021起搏指南确定起搏指征",
-      "en": "Explain the HV interval in bundle branch block with syncope and set the pacing indication by the ESC 2021 pacing guideline"
+      "zh-CN": "解释HV间期在束支阻滞伴晕厥中的意义，并按ESC 2021与ACC/AHA/HRS 2018指南确定起搏指征",
+      "en": "Explain the HV interval in bundle branch block with syncope and set the pacing indication by the ESC 2021 and ACC/AHA/HRS 2018 guidelines"
     },
     {
       "zh-CN": "按WHO核查与心脏器械SOP完成起搏器植入：停用β阻滞剂、起搏支持、切皮前抗菌药、轻柔过三尖瓣",
       "en": "Take a pacemaker implant through the WHO checklist and the device SOP: beta-blocker stopped, pacing backup, prophylaxis before incision, gentle valve crossing"
     },
     {
-      "zh-CN": "说明阿托品在结下阻滞中的局限",
-      "en": "State the limits of atropine in infra-nodal block"
+      "zh-CN": "说明阿托品在希氏束内或以下阻滞中的局限",
+      "en": "State the limits of atropine when the block is within or below the His bundle"
     }
   ],
   "provenance": {
@@ -61,12 +61,12 @@
     ],
     "license": "Educational adaptation; source publication and images retain their original rights.",
     "notes": {
-      "zh-CN": "依据SurgeryCraft数据集第037例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与心脏植入型电子器械手术专科模块）进行的手术室病例。原报告只记录“电生理检查后行人工起搏器置入”，没有任何手术细节：局部麻醉、侧别、双腔起搏、导线位置、头孢唑林与各手术步骤均为依据ESC 2021起搏指南与常规的教学设定，每一步都已注明。电生理检查作为术前检查报告呈现。化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。",
-      "en": "Adapted from SurgeryCraft dataset item 037 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that a pacemaker was implanted after the electrophysiology study, with no operative detail: local anaesthesia, the side, dual-chamber pacing, lead positions, cefazolin and every operative step are teaching design based on the ESC 2021 pacing guideline and usual practice, each labelled. The EP study is presented as a pre-operative report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed."
+      "zh-CN": "依据SurgeryCraft数据集第037例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与心脏植入型电子器械手术专科模块）进行的手术室病例。原报告只记录“电生理检查后行人工起搏器置入”，没有任何手术细节：局部麻醉、侧别、双腔起搏、导线位置、头孢唑林与各手术步骤均为依据ESC 2021起搏指南与常规的教学设定，每一步都已注明。电生理检查作为术前检查报告呈现。“符合阿-斯发作”“希-浦系统传导病变”（依据ESC 2021与ACC/AHA/HRS 2018指南）以及阿托品作用有限（依据ACC/AHA/HRS 2018指南）是临床解读，不是原报告的诊断；原报告初步诊断为意识丧失（原因未明）和三度房室传导阻滞。化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。",
+      "en": "Adapted from SurgeryCraft dataset item 037 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that a pacemaker was implanted after the electrophysiology study, with no operative detail: local anaesthesia, the side, dual-chamber pacing, lead positions, cefazolin and every operative step are teaching design based on the ESC 2021 pacing guideline and usual practice, each labelled. The EP study is presented as a pre-operative report. 'Consistent with Stokes–Adams attacks' and His–Purkinje disease (supported by the ESC 2021 and ACC/AHA/HRS 2018 guidelines) and the limited effect of atropine (supported by ACC/AHA/HRS 2018) are clinical interpretations, not the report's diagnoses; its initial diagnoses were loss of consciousness of unknown cause and third-degree AV block. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed."
     },
     "review": {
       "status": "editorial",
-      "reviewedAt": "2026-12-10",
+      "reviewedAt": "2026-12-29",
       "reviewers": [
         "SurgeryCraft editorial review (AI-assisted)"
       ],
@@ -83,6 +83,7 @@
         "ASA Practice Guidelines for Postanesthetic Care (2013)",
         "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy",
         "ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010)",
+        "2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay",
         "Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013)"
       ],
       "notes": {
@@ -1707,8 +1708,8 @@
         "en": "A Time Out before the Sign In, the anaesthetic, positioning, prep and drape and prophylaxis is out of order: recorded as invalid; the operation stays locked until a Time Out after them."
       },
       "response": {
-        "zh-CN": "全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：永久心脏起搏器植入术（经静脉）（左锁骨下胸前区（侧别原报告未记录，教学设定））；术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格与设备无问题；预防性抗菌药已在切皮前60分钟内给予；必要的影像已展示：两次心电图与电生理检查报告。核对器械型号与植入路径及影像引导方式（透视或超声）、抗凝/抗血小板情况、预防性抗菌药；使用透视时放射防护到位。本例：经静脉永久起搏器（类型与型号原报告未记录；教学设定为双腔起搏），左侧锁骨下囊袋，右室导线与右房导线；HV间期102 ms，有症状的希氏束以下阻滞。",
-        "en": "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: Permanent transvenous pacemaker implantation (the left infraclavicular region (side not recorded; teaching design)); the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment; antibiotic prophylaxis given within the last 60 minutes; essential imaging displayed: the two ECGs and the electrophysiology study. Device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used. This case: a permanent transvenous pacemaker (type and model not recorded; dual-chamber as teaching design), a left infraclavicular pocket, right ventricular and right atrial leads; HV interval 102 ms, symptomatic infra-Hisian block."
+        "zh-CN": "全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：永久心脏起搏器植入术（经静脉）（左锁骨下胸前区（侧别原报告未记录，教学设定））；术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格与设备无问题；预防性抗菌药已在切皮前60分钟内给予；必要的影像已展示：两次心电图与电生理检查报告。核对器械型号与植入路径及影像引导方式（透视或超声）、抗凝/抗血小板情况、预防性抗菌药；使用透视时放射防护到位。本例：经静脉永久起搏器（类型与型号原报告未记录；教学设定为双腔起搏），左侧锁骨下囊袋，右室导线与右房导线；HV间期102 ms，强烈提示希-浦系统传导病变，伴晕厥与已记录的三度房室阻滞。",
+        "en": "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: Permanent transvenous pacemaker implantation (the left infraclavicular region (side not recorded; teaching design)); the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment; antibiotic prophylaxis given within the last 60 minutes; essential imaging displayed: the two ECGs and the electrophysiology study. Device model, route and image guidance (fluoroscopy or echocardiography) confirmed, anticoagulant and antiplatelet status stated, prophylactic antibiotic given; radiation protection on when fluoroscopy is used. This case: a permanent transvenous pacemaker (type and model not recorded; dual-chamber as teaching design), a left infraclavicular pocket, right ventricular and right atrial leads; HV interval 102 ms, strongly suggestive of His–Purkinje disease, with syncope and documented complete AV block."
       }
     },
     {
@@ -2384,12 +2385,12 @@
         "always": true
       },
       "harm": {
-        "zh-CN": "HV间期102 ms，阻滞在希氏束以下：阿托品作用于房室结，对结下阻滞通常无效，甚至可因加快心房率而加重阻滞。应立即经皮或临时起搏，必要时异丙肾上腺素过渡。",
-        "en": "With an HV interval of 102 ms the block is below the His bundle: atropine acts on the AV node, usually fails in infra-nodal block, and by speeding the atrial rate may even worsen it. Pace at once — transcutaneous or temporary — with isoprenaline as a bridge if needed."
+        "zh-CN": "HV间期102 ms强烈提示希-浦系统传导病变。阻滞位于希氏束内或希氏束以下时，阿托品的作用可能有限（它主要作用于房室结），加快心房率还可能加重阻滞。血流动力学不稳定的心动过缓，不应因反复推注阿托品而延误起搏支持：立即经皮或临时起搏，必要时异丙肾上腺素过渡。",
+        "en": "An HV interval of 102 ms strongly suggests His–Purkinje conduction disease. Atropine may have limited efficacy when the block lies within or below the His bundle (it acts mainly on the AV node), and by speeding the atrial rate it may even worsen it. In haemodynamically unstable bradycardia, repeated atropine should not delay pacing support: pace at once, transcutaneously or with a temporary wire, with isoprenaline as a bridge if needed."
       },
       "response": {
-        "zh-CN": "第三支阿托品正要推——麻醉医生叫停：结下阻滞，阿托品没用，马上起搏。",
-        "en": "A third dose of atropine is about to go in — the anaesthetist calls a stop: the block is infra-nodal, atropine won't work, pace now."
+        "zh-CN": "第三支阿托品正要推——麻醉医生叫停：“阻滞很可能在希-浦系统，阿托品作用有限，别耽误，马上起搏。”",
+        "en": "A third dose of atropine is about to go in — the anaesthetist calls a stop: 'The block is probably in the His–Purkinje system and atropine may do little. Don't let it hold us up: pace now.'"
       }
     }
   ],
@@ -2732,8 +2733,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：两年前心电图为完全性左束支阻滞，这次晕厥后记录到三度房室阻滞、心率37次/分；发作突然、无抽搐、自行恢复，符合阿-斯综合征。",
-            "en": "Correct: two years ago the ECG showed complete left bundle branch block, and after this faint third-degree AV block at 37/min was recorded; sudden onset, no fitting and spontaneous recovery fit Stokes–Adams attacks."
+            "zh-CN": "正确：两年前心电图为完全性左束支阻滞，这次晕厥后记录到三度房室阻滞、心率37次/分；发作突然、无抽搐、自行恢复，疑似心律失常性晕厥，符合阿-斯发作（临床解读，原报告未用这一诊断名）。",
+            "en": "Correct: two years ago the ECG showed complete left bundle branch block, and after this faint third-degree AV block at 37/min was recorded; sudden onset, no fitting and spontaneous recovery suggest arrhythmic syncope consistent with Stokes–Adams attacks (a clinical interpretation; the report does not use the name)."
           }
         },
         {
@@ -2802,13 +2803,13 @@
         {
           "id": "permanent-pacing",
           "text": {
-            "zh-CN": "植入永久起搏器，晕厥由结下阻滞引起",
-            "en": "A permanent pacemaker: the faints come from infra-nodal block"
+            "zh-CN": "植入永久起搏器，考虑希-浦系统传导病变",
+            "en": "A permanent pacemaker for likely His–Purkinje disease"
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：有晕厥、记录到三度房室阻滞、HV间期≥70 ms，均为永久起搏的指征（ESC 2021起搏指南）；本例植入起搏器后未再晕厥。",
-            "en": "Correct: syncope, documented complete AV block and an HV interval of 70 ms or more each indicate permanent pacing (ESC 2021 pacing guideline); after the implant she had no further faints."
+            "zh-CN": "正确：有晕厥、记录到三度房室阻滞、HV间期≥70 ms，均支持永久起搏（ESC 2021起搏指南；ACC/AHA/HRS 2018心动过缓指南）。HV间期102 ms强烈提示希-浦系统传导病变，这是临床解读。本例植入起搏器后未再晕厥。",
+            "en": "Correct: syncope, documented complete AV block and an HV interval of 70 ms or more each support permanent pacing (ESC 2021 pacing guideline; ACC/AHA/HRS 2018 bradycardia guideline). That 102 ms strongly suggests His–Purkinje disease is a clinical interpretation. After the implant she had no further faints."
           }
         },
         {
@@ -2819,8 +2820,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不够：停用β阻滞剂是对的，但HV间期102 ms说明阻滞在希氏束以下，不是β阻滞剂造成的房室结抑制；左束支阻滞已存在两年。",
-            "en": "Not enough: stopping the beta-blocker is right, but an HV of 102 ms puts the block below the His bundle, not the nodal slowing a beta-blocker causes; the bundle branch block has been there two years."
+            "zh-CN": "不够：停用β阻滞剂是对的，但它主要抑制房室结，难以解释102 ms的HV间期；后者强烈提示希-浦系统传导病变，左束支阻滞也已存在两年。",
+            "en": "Not enough: stopping the beta-blocker is right, but it mainly slows the AV node and hardly explains an HV of 102 ms, which strongly suggests His–Purkinje disease; the bundle branch block has also been there two years."
           }
         },
         {
@@ -2894,8 +2895,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不对：HV间期102 ms，阻滞在希氏束以下，阿托品通常无效；可靠的是起搏。",
-            "en": "No: with an HV of 102 ms the block is infra-Hisian and atropine usually fails; pacing is what works."
+            "zh-CN": "不对：HV间期102 ms强烈提示希-浦系统传导病变，阻滞在希氏束内或以下时阿托品作用可能有限；血流动力学不稳定时，反复推注不应延误起搏支持。",
+            "en": "No: an HV of 102 ms strongly suggests His–Purkinje disease, and atropine may have limited efficacy when the block is within or below the His bundle; if she becomes unstable, repeated doses should not delay pacing."
           }
         },
         {
@@ -2968,8 +2969,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不对：阿托品对希氏束以下阻滞通常无效，不能代替起搏支持。",
-            "en": "No: atropine usually fails in infra-Hisian block and cannot replace pacing backup."
+            "zh-CN": "不对：阻滞在希氏束内或以下时阿托品作用可能有限，不能代替起搏支持。",
+            "en": "No: atropine may have limited efficacy in intra-Hisian or infra-Hisian block and cannot replace pacing backup."
           }
         },
         {
@@ -3102,13 +3103,13 @@
         {
           "id": "ep-early",
           "text": {
-            "zh-CN": "尽早做电生理检查测HV间期，结下阻滞即起搏",
-            "en": "Measure HV early; pace if the block is infra-nodal"
+            "zh-CN": "尽早做电生理检查测HV间期，明显延长即起搏",
+            "en": "Measure HV early; pace if it is clearly prolonged"
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：真性完全性左束支阻滞易进展为三度房室阻滞；有晕厥者HV间期≥70 ms或结下阻滞建议植入永久起搏器，HV正常的无症状者可以随访。她辗转两年才确诊。",
-            "en": "Correct: true complete LBBB readily progresses to complete AV block; with syncope, an HV of 70 ms or more or infra-nodal block calls for a permanent pacemaker, while asymptomatic patients with a normal HV can be followed. It took her two years to be diagnosed."
+            "zh-CN": "正确：真性完全性左束支阻滞易进展为三度房室阻滞；有晕厥者HV间期≥70 ms或电生理检查见结下阻滞，指南推荐植入永久起搏器（ACC/AHA/HRS 2018；ESC 2021），HV正常的无症状者可以随访。她辗转两年才确诊。",
+            "en": "Correct: true complete LBBB readily progresses to complete AV block; with syncope, the guidelines recommend a permanent pacemaker for an HV of 70 ms or more or infranodal block on the EP study (ACC/AHA/HRS 2018; ESC 2021), while asymptomatic patients with a normal HV can be followed. It took her two years to be diagnosed."
           }
         },
         {
@@ -3791,8 +3792,8 @@
     {
       "role": "attending",
       "knowledge": {
-        "zh-CN": "主刀/带教医生：用苏格拉底式提问引导学员；区分原报告事实与教学设计；按SOP推进，任何一步的前置条件未满足就暂停。HV间期102 ms，阻滞在希氏束以下，起搏指征明确。她是左束支阻滞，导线一进右室就可能碰到右束支——起搏支持先到位，操作要轻。心脏器械植入SOP：开始前贴好体外除颤/起搏电极片；预防性抗菌药在切皮前给予（ESC 2021推荐）；植入后测试阈值、感知和阻抗并在离室前记录。",
-        "en": "Attending surgeon and teacher: Socratic questions; keeps source facts apart from teaching design; moves by the SOP and stops whenever a step's entry criteria are not met. HV 102 ms — infra-Hisian block, a clear pacing indication. She has LBBB, so the lead can bump the right bundle as soon as it enters the ventricle — pacing backup first, gentle hands. Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving."
+        "zh-CN": "主刀/带教医生：用苏格拉底式提问引导学员；区分原报告事实与教学设计；按SOP推进，任何一步的前置条件未满足就暂停。HV间期102 ms，强烈提示希-浦系统病变，加上晕厥和记录到的三度阻滞，起搏指征明确。她是左束支阻滞，导线一进右室就可能碰到右束支——起搏支持先到位，操作要轻。心脏器械植入SOP：开始前贴好体外除颤/起搏电极片；预防性抗菌药在切皮前给予（ESC 2021推荐）；植入后测试阈值、感知和阻抗并在离室前记录。",
+        "en": "Attending surgeon and teacher: Socratic questions; keeps source facts apart from teaching design; moves by the SOP and stops whenever a step's entry criteria are not met. HV 102 ms strongly suggests His–Purkinje disease, and with the syncope and the documented complete block the pacing indication is clear. She has LBBB, so the lead can bump the right bundle as soon as it enters the ventricle — pacing backup first, gentle hands. Device implantation SOP: external defibrillation/pacing pads on before starting; prophylactic antibiotic before the incision (recommended by ESC 2021); threshold, sensing and impedance tested after implantation and recorded before leaving."
       },
       "corrections": [
         {
@@ -3963,8 +3964,8 @@
         "en": "Anaesthetist"
       },
       "knowledge": {
-        "zh-CN": "麻醉医生：负责监护、麻醉前核查、麻醉与恢复室交接；按ASA标准监测；禁食与过敏未记录时如实说明并按未知处理（必要时按饱胃处理）。不同意继续某一步时用 place_hold 记录理由，重新评估后用 release_hold；资料缺失本身不构成一律禁止。局麻为主，镇静要轻。心率一掉别指望阿托品，结下阻滞要直接起搏，异丙肾上腺素只做过渡。",
-        "en": "Anaesthetist: responsible for monitoring, the Sign In, the anaesthetic and the recovery handover; monitors to the ASA standard; unrecorded fasting or allergy is stated and managed as unknown (as a full stomach where that applies). When they disagree with a step they place a hold with place_hold and the reason, and release it after reassessment with release_hold; missing data alone is no universal prohibition. Mainly local, light sedation if any. If the rate drops, don't count on atropine — infra-nodal block needs pacing straight away, isoprenaline only as a bridge."
+        "zh-CN": "麻醉医生：负责监护、麻醉前核查、麻醉与恢复室交接；按ASA标准监测；禁食与过敏未记录时如实说明并按未知处理（必要时按饱胃处理）。不同意继续某一步时用 place_hold 记录理由，重新评估后用 release_hold；资料缺失本身不构成一律禁止。局麻为主，镇静要轻。心率一掉别只指望阿托品，阻滞在希氏束内或以下时它作用可能有限，不要耽误起搏；异丙肾上腺素只做过渡。",
+        "en": "Anaesthetist: responsible for monitoring, the Sign In, the anaesthetic and the recovery handover; monitors to the ASA standard; unrecorded fasting or allergy is stated and managed as unknown (as a full stomach where that applies). When they disagree with a step they place a hold with place_hold and the reason, and release it after reassessment with release_hold; missing data alone is no universal prohibition. Mainly local, light sedation if any. If the rate drops, don't count on atropine alone — within or below the His bundle it may do little, and it must not hold up pacing; isoprenaline only as a bridge."
       },
       "corrections": [
         {
@@ -4064,8 +4065,8 @@
         "en": "LBBB with syncope means intermittent AV block until proven otherwise, even with a normal Holter."
       },
       {
-        "zh-CN": "HV间期定位阻滞水平：HV延长提示希氏束以下病变，药物难逆转，需要起搏。",
-        "en": "The HV interval locates the block: a long HV means infra-Hisian disease, which drugs will not reverse and which needs pacing."
+        "zh-CN": "【临床解读】HV间期反映希-浦系统的传导：明显延长强烈提示希-浦系统病变，药物难以可靠逆转，需要起搏。",
+        "en": "[Interpretation] The HV interval reflects His–Purkinje conduction: a marked prolongation strongly suggests disease there, which drugs do not reliably reverse and which needs pacing."
       },
       {
         "zh-CN": "围术期：β阻滞剂停用，起搏支持在导线进入右心室前就要到位。",
@@ -4088,8 +4089,8 @@
     ],
     "teachingPoints": [
       {
-        "zh-CN": "ESC 2021起搏指南：束支阻滞伴不明原因晕厥，HV间期≥70 ms或诱发希氏束以下阻滞时推荐永久起搏；记录到阵发性三度或高度房室阻滞亦为起搏指征。",
-        "en": "ESC 2021 pacing guideline: in bundle branch block with unexplained syncope, pacing is recommended for an HV of 70 ms or more or induced infra-Hisian block; documented paroxysmal complete or high-degree AV block is also an indication."
+        "zh-CN": "【指南要点】束支阻滞伴晕厥，HV间期≥70 ms或电生理检查见结下阻滞时推荐永久起搏；非可逆或生理性原因的获得性三度房室阻滞，无论有无症状也推荐永久起搏（ACC/AHA/HRS 2018；ESC 2021起搏指南同样以HV≥70 ms作为起搏依据）。",
+        "en": "[Guideline] In syncope with bundle branch block, permanent pacing is recommended for an HV of 70 ms or more or infranodal block on the EP study; acquired third-degree AV block without a reversible or physiologic cause is paced whether or not there are symptoms (ACC/AHA/HRS 2018; the ESC 2021 pacing guideline uses the same 70 ms threshold)."
       },
       {
         "zh-CN": "心脏植入型电子器械：头孢唑林2 g（≥120 kg用3 g）切皮前60分钟内输完，术后不延长（ASHP/IDSA/SIS/SHEA 2013）。",
@@ -4098,6 +4099,10 @@
       {
         "zh-CN": "Strauss标准：QRS时限男性≥140 ms、女性≥130 ms，V1、V2呈QS或rS，I、aVL、V1、V2、V5、V6中至少2个导联QRS中段切迹或顿挫，可区分真性完全性左束支阻滞。",
         "en": "Strauss criteria: QRS of 140 ms or more in men or 130 ms in women, QS or rS in V1–V2, and mid-QRS notching or slurring in at least two of I, aVL, V1, V2, V5, V6 identify true complete LBBB."
+      },
+      {
+        "zh-CN": "【指南要点】阿托品用于考虑阻滞位于房室结水平、且有症状或血流动力学受影响的患者较为合理（ACC/AHA/HRS 2018，IIa类）。【临床解读】阻滞在希氏束内或以下时作用可能有限，反复给药不应延误起搏支持。",
+        "en": "[Guideline] Atropine is reasonable for AV block believed to be at the level of the AV node with symptoms or haemodynamic compromise (ACC/AHA/HRS 2018, class IIa). [Interpretation] Within or below the His bundle it may do little, and repeated doses should not delay pacing support."
       },
       {
         "zh-CN": "心脏器械植入SOP：开始前贴好体外除颤/起搏电极片；预防性抗菌药在切皮前给予（ESC 2021推荐）；植入后测试阈值、感知和阻抗并在离室前记录。",
@@ -4111,13 +4116,14 @@
     "references": [
       "刘德蕊, 吕树志, 王晓东, 李学斌. 真性CLBBB植入起搏器1例. 中国循证心血管医学杂志. 2024;16(7):875,885. doi:10.3969/j.issn.1674-4055.2024.07.28",
       "Strauss DG, Selvester RH, Wagner GS. Defining left bundle branch block in the era of cardiac resynchronization therapy. Am J Cardiol. 2011;107(6):927-934.",
+      "Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.",
+      "Kusumoto FM, Schoenfeld MH, Barrett C, Edgerton JR, Ellenbogen KA, Gold MR, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. Circulation. 2019;140(8):e382-e482.",
       "World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.",
       "The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.",
       "Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.",
       "Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.",
       "National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).",
-      "World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.",
-      "Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520."
+      "World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018."
     ],
     "notice": {
       "zh-CN": "形成性教学评估，不是经过验证的临床能力评分。",

@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
 | Source | Dataset item 037 (`dataset/037_1658313_真性CLBBB植入起搏器1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,9 +19,9 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise paroxysmal complete AV block on top of LBBB from the syncope history and two ECGs
-2. Explain the HV interval in bundle branch block with syncope and set the pacing indication by the ESC 2021 pacing guideline
+2. Explain the HV interval in bundle branch block with syncope and set the pacing indication by the ESC 2021 and ACC/AHA/HRS 2018 guidelines
 3. Take a pacemaker implant through the WHO checklist and the device SOP: beta-blocker stopped, pacing backup, prophylaxis before incision, gentle valve crossing
-4. State the limits of atropine in infra-nodal block
+4. State the limits of atropine when the block is within or below the His bundle
 
 These are authoring objectives, not validated competency measures.
 
@@ -52,7 +52,7 @@ These are authoring objectives, not validated competency measures.
 - `labs` Admission blood tests (useful): White cells 10.5 × 10^9/L, neutrophils 8.29 × 10^9/L, lymphocytes 0.63 × 10^9/L, haemoglobin 131 g/L, platelets 203 × 10^9/L; liver and renal function, electrolytes, clotting and D-dimer without significant abnormality (values not reported).
 - `ep-study` Intracardiac electrophysiology study (report) (essential): Emergency intracardiac electrophysiology study after admission: markedly prolonged HV interval of 102 ms.
 
-**Diagnosis.** Syncope (Stokes–Adams attacks) from paroxysmal third-degree AV block on a background of true complete left bundle branch block, HV interval 102 ms (infra-Hisian conduction disease); grade 3 hypertension (very high risk); dyslipidaemia.
+**Diagnosis.** Recurrent syncope, most likely attributable to paroxysmal complete atrioventricular block (suspected arrhythmic syncope consistent with Stokes–Adams attacks; clinical interpretation), with pre-existing complete left bundle branch block; the markedly prolonged HV interval of 102 ms strongly suggests His–Purkinje conduction disease; grade 3 hypertension (very high risk); dyslipidaemia.
 
 **Operation.** Permanent transvenous pacemaker implantation — the left infraclavicular region (side not recorded; teaching design).
 
@@ -100,16 +100,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
 - `no-pacing-backup` Pass the lead into the right ventricle with no pacing backup — She has complete left bundle branch block and paroxysmal complete AV block: a lead or wire bumping the right bundle can cause ventricular standstill. Transcutaneous or temporary pacing must be ready before entering the right ventricle.
-- `atropine-reliance` Rely on repeated atropine when the rate falls to 30/min — With an HV interval of 102 ms the block is below the His bundle: atropine acts on the AV node, usually fails in infra-nodal block, and by speeding the atrial rate may even worsen it. Pace at once — transcutaneous or temporary — with isoprenaline as a bridge if needed.
+- `atropine-reliance` Rely on repeated atropine when the rate falls to 30/min — An HV interval of 102 ms strongly suggests His–Purkinje conduction disease. Atropine may have limited efficacy when the block lies within or below the His bundle (it acts mainly on the AV node), and by speeding the atrial rate it may even worsen it. In haemodynamically unstable bradycardia, repeated atropine should not delay pacing support: pace at once, transcutaneously or with a temporary wire, with isoprenaline as a bridge if needed.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What most likely explains her recurrent syncope? **Key:** Paroxysmal complete heart block on top of LBBB
-- **`plan`** — The EP study shows an HV interval of 102 ms. What does the team do? **Key:** A permanent pacemaker: the faints come from infra-nodal block
+- **`plan`** — The EP study shows an HV interval of 102 ms. What does the team do? **Key:** A permanent pacemaker for likely His–Purkinje disease
 - **`risk`** — While she waits for the implant and before theatre, what most needs preparing? **Key:** Stop metoprolol, monitor continuously, pacing pads ready
 - **`rv-crossing`** — The lead is about to cross the tricuspid valve into the right ventricle. What matters most now? **Key:** Confirm pacing backup is ready, and handle gently
 - **`postop`** — After the pacemaker, what are the priorities? (Select all that apply) **Key:** Watch the pocket for haematoma; chest film for pneumothorax and lead position / Check the device before discharge and explain the follow-up / With pacing in place, plan her blood pressure treatment again
-- **`evidence`** — What does this case teach about patients with complete left bundle branch block and syncope? **Key:** Measure HV early; pace if the block is infra-nodal
+- **`evidence`** — What does this case teach about patients with complete left bundle branch block and syncope? **Key:** Measure HV early; pace if it is clearly prolonged
 
 ## The reported course (opened in the review phase)
 
@@ -124,8 +124,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 037 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that a pacemaker was implanted after the electrophysiology study, with no operative detail: local anaesthesia, the side, dual-chamber pacing, lead positions, cefazolin and every operative step are teaching design based on the ESC 2021 pacing guideline and usual practice, each labelled. The EP study is presented as a pre-operative report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 037 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that a pacemaker was implanted after the electrophysiology study, with no operative detail: local anaesthesia, the side, dual-chamber pacing, lead positions, cefazolin and every operative step are teaching design based on the ESC 2021 pacing guideline and usual practice, each labelled. The EP study is presented as a pre-operative report. 'Consistent with Stokes–Adams attacks' and His–Purkinje disease (supported by the ESC 2021 and ACC/AHA/HRS 2018 guidelines) and the limited effect of atropine (supported by ACC/AHA/HRS 2018) are clinical interpretations, not the report's diagnoses; its initial diagnoses were loss of consciousness of unknown cause and third-degree AV block. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Author names, the HV of 102 ms and metoprolol succinate 23.75 mg were checked against the page image (the OCR misreads them). The Strauss reference is printed as 2010 in the report; the citation used here is Am J Cardiol 2011;107(6):927-934 — please verify.
+- To verify: The ACC/AHA/HRS 2018 recommendations on pacing and atropine were checked in the executive summary published by HRS. For ESC 2021 only the body text was read, which treats an HV of 70 ms or more as positive for pacing; its recommendation table and anything on atropine could not be read.
 - Source inconsistency: The text gives the admission ECG as complete AV block at 37/min, but figure 2's caption reads 'sinus rhythm, complete left bundle branch block'. The highest blood pressure, '170/150 mmHg', is probably a typo, so in conversation she only says 170. The history says 'no cerebrovascular disease', yet the other hospital diagnosed lacunar infarction.
 - DOI: `10.3969/j.issn.1674-4055.2024.07.28` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
@@ -133,15 +134,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 刘德蕊, 吕树志, 王晓东, 李学斌. 真性CLBBB植入起搏器1例. 中国循证心血管医学杂志. 2024;16(7):875,885. doi:10.3969/j.issn.1674-4055.2024.07.28
 2. Strauss DG, Selvester RH, Wagner GS. Defining left bundle branch block in the era of cardiac resynchronization therapy. Am J Cardiol. 2011;107(6):927-934.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
+3. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
+4. Kusumoto FM, Schoenfeld MH, Barrett C, Edgerton JR, Ellenbogen KA, Gold MR, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. Circulation. 2019;140(8):e382-e482.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay; Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
 
 ## Run it
 

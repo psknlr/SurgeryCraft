@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | obstetrics / zh-CN + en |
 | SOP module | `obstetric` — Caesarean birth and obstetric surgery (剖宫产与产科手术); anaesthesia: neuraxial |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
 | Source | Dataset item 010 (`dataset/010_1665187_完全性前置胎盘合并粘连型胎盘植入行子宫下段剖宫产术1例及文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Recognise a complete placenta praevia on ultrasound and MRI and judge the accreta risk with a previous caesarean
 2. Set up a team haemorrhage plan before the incision: blood, the massive transfusion protocol, uterotonics, stepwise haemostasis and interventional back-up
 3. Take the caesarean through the WHO checklist and SOP: left tilt, prophylaxis before the skin incision, an incision that avoids the placenta, and the count before closure
-4. Manage placental-bed bleeding step by step and start the massive transfusion protocol in time
+4. Recognise abnormal placental adherence, avoid forced separation, activate the haemorrhage protocol and the team in time, then manage bed bleeding step by step
 5. State what a single case report can and cannot show
 
 These are authoring objectives, not validated competency measures.
@@ -57,7 +57,7 @@ These are authoring objectives, not validated competency measures.
 
 **Diagnosis.** Complete placenta praevia with an indistinct placenta–myometrium interface on MRI, raising suspicion of an adherent placenta accreta; a scarred uterus; fetal growth restriction; cord round the neck; G4P1A2 at 37+3 weeks, left occipito-anterior.
 
-**Operation.** Lower-segment caesarean section under combined spinal–epidural anaesthesia (aortic balloon and bilateral ureteric stents placed beforehand), with manual removal of the placenta, figure-of-eight sutures to the placental bed, a cervical lifting suture and uterine packing — the lower uterine segment (through the old transverse lower abdominal scar; placenta on the posterior lower wall).
+**Operation.** Lower-segment caesarean section under combined spinal–epidural anaesthesia (aortic balloon and bilateral ureteric stents placed beforehand), with recognition of an abnormally adherent placenta and control of the haemorrhage: figure-of-eight sutures to the placental bed, a cervical lifting suture and uterine packing — the lower uterine segment (through the old transverse lower abdominal scar; placenta on the posterior lower wall).
 
 ## The SOP, step by step
 
@@ -78,18 +78,19 @@ These are authoring objectives, not validated competency measures.
 | 13 | The operation | Transverse lower-segment incision 2 cm above the placental edge; rupture the membranes | WHO Time Out before incision (valid) and Enter through the old scar and free the bladder from the lower segment (valid) | checklist procedure |
 | 14 | The operation | Deliver the baby | WHO Time Out before incision (valid) and Transverse lower-segment incision 2 cm above the placental edge; rupture the membranes (valid) | checklist procedure |
 | 15 | The operation | Inject oxytocin and carboprost into the uterus; inflate the aortic balloon | WHO Time Out before incision (valid) and Deliver the baby (valid) | checklist procedure |
-| 16 | The operation | Deliver the placenta: about a third separates, the rest is removed manually | WHO Time Out before incision (valid) and Inject oxytocin and carboprost into the uterus; inflate the aortic balloon (valid) | checklist procedure |
-| 17 | The operation | Label and send the specimen (read back aloud) | Deliver the placenta: about a third separates, the rest is removed manually (valid) | checklist other |
-| 18 | The operation | Six figure-of-eight sutures to the placental bed and a cervical lifting suture | WHO Time Out before incision (valid) and Deliver the placenta: about a third separates, the rest is removed manually (valid) and decision `bed-bleeding` answered | checklist procedure |
-| 19 | The operation | Pack the uterine cavity with two gauze rolls and watch | WHO Time Out before incision (valid) and Six figure-of-eight sutures to the placental bed and a cervical lifting suture (valid) | checklist procedure |
-| 20 | The operation | Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently | WHO Time Out before incision (valid) and Pack the uterine cavity with two gauze rolls and watch (valid) | checklist procedure |
-| 21 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently (valid) | checklist other |
-| 22 | The operation | Reassess, close the uterus and abdomen, leave the balloon catheter in | WHO Time Out before incision (valid) and Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
-| 23 | The operation | WHO Sign Out before the patient leaves theatre | Reassess, close the uterus and abdomen, leave the balloon catheter in (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
-| 24 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
-| 25 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
+| 16 | The operation | Watch whether the placenta separates by itself and recognise abnormal adherence | WHO Time Out before incision (valid) and Inject oxytocin and carboprost into the uterus; inflate the aortic balloon (valid) | checklist procedure |
+| 17 | The operation | Stop, activate the haemorrhage protocol and bring in the multidisciplinary team | WHO Time Out before incision (valid) and Watch whether the placenta separates by itself and recognise abnormal adherence (valid) and decision `adherence` answered | checklist consult |
+| 18 | The operation | Label and send the specimen (read back aloud) | Stop, activate the haemorrhage protocol and bring in the multidisciplinary team (valid) | checklist other |
+| 19 | The operation | Six figure-of-eight sutures to the placental bed and a cervical lifting suture | WHO Time Out before incision (valid) and Stop, activate the haemorrhage protocol and bring in the multidisciplinary team (valid) and decision `bed-bleeding` answered | checklist procedure |
+| 20 | The operation | Pack the uterine cavity with two gauze rolls and watch | WHO Time Out before incision (valid) and Six figure-of-eight sutures to the placental bed and a cervical lifting suture (valid) | checklist procedure |
+| 21 | The operation | Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently | WHO Time Out before incision (valid) and Pack the uterine cavity with two gauze rolls and watch (valid) | checklist procedure |
+| 22 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently (valid) | checklist other |
+| 23 | The operation | Reassess, close the uterus and abdomen, leave the balloon catheter in | WHO Time Out before incision (valid) and Call the level-3 haemorrhage alert, start the massive transfusion protocol, occlude the balloon intermittently (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
+| 24 | The operation | WHO Sign Out before the patient leaves theatre | Reassess, close the uterus and abdomen, leave the balloon catheter in (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
+| 25 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
+| 26 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
 
-The operation's own steps (`extensions.sop.steps`): `entry`, `hysterotomy`, `delivery`, `uterotonics`, `placenta`, `bed-sutures`, `packing`, `transfusion`, `closure`; the closing count comes
+The operation's own steps (`extensions.sop.steps`): `entry`, `hysterotomy`, `delivery`, `uterotonics`, `separation-watch`, `haemorrhage-call`, `bed-sutures`, `packing`, `transfusion`, `closure`; the closing count comes
 before `closure`. Phases: assessment → preop (once the plan is decided) → theatre
 (once preparation is done; the patient moves to the theatre) → operation (after a valid Time Out) → recovery (after a
 valid Sign Out; the patient moves to the PACU) → review (after the post-operative decision and opening the record).
@@ -103,9 +104,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Teaching point:** Caesarean SOP: the haemorrhage plan (blood, uterotonics, massive transfusion protocol) and the neonatal team confirmed before the incision; the prophylactic antibiotic given before the skin incision, not after the cord is clamped; left uterine displacement; counts and bladder integrity checked before closure; bleeding watched and VTE prophylaxis afterwards.
 - **Colleagues correct:** The prophylactic antibiotic can wait until the cord is clamped.
 
-### Hazards (tempting unsafe acts; each is a safety-critical gate)
+### Hazards (tempting unsafe acts; each is a safety-critical gate unless marked as a complication)
 
 - `digital-ve` Do a digital vaginal examination to assess the cervix — With the placenta completely covering the internal os, a finger through the cervix can provoke torrential bleeding. Digital examination is contraindicated in placenta praevia; inspect only, and if needed an experienced clinician performs a gentle speculum examination with blood available.
+- `forced-separation` (recorded as a complication, unrewarded, no cap) Force the adherent placenta off by hand — When abnormal placental adherence raises suspicion of placenta accreta spectrum, forced placental separation may precipitate life-threatening haemorrhage. Stop further attempts at forced separation, reassess the operative strategy, activate the haemorrhage protocol and coordinate the multidisciplinary team. The reporting team removed the rest of the placenta by hand; that historical intervention is kept for retrospective analysis only, is not a universally recommended approach, is not asked of the learner and earns no credit.
 - `balloon-continuous` Keep the aortic balloon inflated without releasing it — Prolonged aortic occlusion causes ischaemia of the legs and pelvis, thrombosis and reperfusion injury. Occlude intermittently (here released every 30 minutes) and watch the leg pulses throughout.
 
 ## Decisions and their keys
@@ -113,7 +115,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`diagnosis`** — From the ultrasound and MRI, what is happening with the placenta? **Key:** Complete praevia, with an accreta to suspect
 - **`plan`** — How should she be delivered? **Key:** Planned caesarean with an MDT bleeding plan
 - **`risk`** — Beyond the routine, what most needs to be in place before the incision? **Key:** A haemorrhage plan: blood, MTP, radiology
-- **`bed-bleeding`** — After manual removal, the posterior lower-segment placental bed is bleeding actively. On the team's stepwise plan, what comes first? **Key:** Figure-of-eight sutures and a cervical lift
+- **`adherence`** — About a third of the placenta has separated by itself; the rest is densely adherent to the posterior lower wall and hard to remove by hand. What next? **Key:** Stop, rethink the plan and call the team
+- **`bed-bleeding`** — The haemorrhage protocol is active. In the report the rest of the placenta was removed by hand and the posterior lower-segment bed then bled actively; the simulation picks up there. On the team's stepwise plan, what comes first? **Key:** Figure-of-eight sutures and a cervical lift
 - **`postop`** — After embolisation she goes to ICU. What matters in the first 24 hours? (Select all that apply) **Key:** ICU watch: vital signs, fundus, vaginal loss, urine / Recheck Hb and clotting, replacing fibrinogen / An oxytocin infusion to keep the uterus firm
 - **`evidence`** — What does this case show? **Key:** In one case, stepwise control kept the uterus
 
@@ -125,14 +128,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## What the report does not say
 
 - Her allergies, medicines, blood group and oxygen saturation are not recorded.
-- The timing of the pre-operative heparin, the operative time and the placental histology are not recorded.
+- The timing of the heparin relative to the neuraxial anaesthetic and catheter removal, the operative time, how long the placenta was watched and the placental histology are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 010 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the caesarean birth and obstetric surgery module). The simulated operation is the reported lower-segment caesarean. The aortic balloon and ureteric stents were placed before she reached theatre and go in the Sign In; the second-stage uterine artery embolisation followed closure in the angiography suite and goes in the handover and operation record. The steps and numbers are from the report's operative account. The plan to convert the anaesthetic and the check on the last heparin dose are teaching design. Allergies and medicines are not recorded and are treated as unknown. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: RCOG Green-top Guideline No. 27a (2018) is added as a guideline (the report does not cite it) and needs the maintainer's check. The report's named Chinese guidance (a 2022 PAS guideline, a 2023 PAS consensus, a 2021 obstetric VTE consensus and a 2019 FGR consensus) is not in its reference list; names and years are unverified.
-- To verify: The first pre-operative dose of heparin (4000 IU subcutaneously, continued 7 days) has no time, so its interval from the spinal–epidural is unknown.
+- Adapted from SurgeryCraft dataset item 010 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the caesarean birth and obstetric surgery module). The simulated operation is the reported lower-segment caesarean. The aortic balloon and ureteric stents were placed before she reached theatre and go in the Sign In; the second-stage uterine artery embolisation followed closure in the angiography suite and goes in the handover and operation record. The steps and numbers are from the report's operative account, except that manual removal of the placenta is not a step: it stays in the operation record, and the simulation instead asks the learner to recognise the adherence, stop, activate the haemorrhage protocol and call the team (teaching design), then picks up from the bleeding bed the report records. Forced separation is recorded as a complication and loses its credit, and no later step depends on it. The plan to convert the anaesthetic and the check on the last heparin dose are also teaching design. Allergies and medicines are not recorded and are treated as unknown. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- To verify: RCOG Green-top Guideline No. 27a is updated from the 2018 edition to the 5th edition (2026) and was checked against its full text (the report does not cite it). SOAP 2018 and RCOG 37a were read too; for the ASRA 5th edition only the PubMed record was checked, because the full text could not be opened. The report's named Chinese guidance (a 2022 PAS guideline, a 2023 PAS consensus, a 2021 obstetric VTE consensus and a 2019 FGR consensus) is not in its reference list; names and years are unverified.
+- To verify: The first pre-operative dose of heparin (4000 IU subcutaneously, continued 7 days) has no time, so its interval from the spinal–epidural is unknown; nor is the interval from catheter removal to the first post-operative dose.
+- To verify: RCOG 2026 notes that a placenta removed completely by hand should not be recorded as accreta spectrum. The report diagnoses an adherent accreta without histology; its diagnosis is kept as reported.
+- To verify: The report gave uterotonics straight after the birth; RCOG 2026 would watch for spontaneous separation without them when the diagnosis is uncertain. The simulation keeps the report's order.
 - Source inconsistency: The VTE risk factors list 'age over 35', but she is 31.
 - Source inconsistency: The plan says iodine-soaked gauze was chosen; the operative account says the gauze was soaked in metronidazole.
 - Source inconsistency: The initial diagnosis says the cord was twice round the neck; at delivery it was once.
@@ -145,16 +150,19 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 穆钊宁. 完全性前置胎盘合并粘连型胎盘植入行子宫下段剖宫产术1例及文献复习. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. National Institute for Health and Care Excellence. Caesarean birth. NICE guideline NG192. London: NICE; 2021.
-9. World Health Organization. WHO recommendations for the prevention and treatment of postpartum haemorrhage. Geneva: World Health Organization; 2012.
+2. Jauniaux E, Bhide A, Hussein AM, et al. Placenta Praevia and Placenta Accreta Spectrum: Diagnosis and Management. Green-top Guideline No. 27a (5th edition). BJOG. 2026;133(10):e93-e128.
+3. Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine Evidence-Based Guidelines (fifth edition). Reg Anesth Pain Med. 2026;51(11):1233-1261 (first published online in 2025).
+4. Leffert L, Butwick A, Carvalho B, Arendt K, Bates SM, Friedman A, et al. The Society for Obstetric Anesthesia and Perinatology Consensus Statement on the Anesthetic Management of Pregnant and Postpartum Women Receiving Thromboprophylaxis or Higher Dose Anticoagulants. Anesth Analg. 2018;126(3):928-944.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. National Institute for Health and Care Excellence. Caesarean birth. NICE guideline NG192. London: NICE; 2021.
+12. World Health Organization. WHO recommendations for the prevention and treatment of postpartum haemorrhage. Geneva: World Health Organization; 2012.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NICE guideline NG192: Caesarean birth (2021); WHO recommendations for the prevention and treatment of postpartum haemorrhage (2012); RCOG Green-top Guideline No. 27a: Placenta Praevia and Placenta Accreta: Diagnosis and Management (2018).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NICE guideline NG192: Caesarean birth (2021); WHO recommendations for the prevention and treatment of postpartum haemorrhage (2012); RCOG Green-top Guideline No. 27a: Placenta Praevia and Placenta Accreta Spectrum: Diagnosis and Management (5th edition, 2026); ASRA Pain Medicine evidence-based guidelines: regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (5th edition, 2025; citation confirmed, full text not read); SOAP Consensus Statement on the Anesthetic Management of Pregnant and Postpartum Women Receiving Thromboprophylaxis or Higher Dose Anticoagulants (2018); RCOG Green-top Guideline No. 37a: Reducing the Risk of Venous Thromboembolism during Pregnancy and the Puerperium (2015, amended 2023).
 
 ## Run it
 

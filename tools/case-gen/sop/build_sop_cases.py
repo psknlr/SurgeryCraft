@@ -84,6 +84,11 @@ def join(*parts):
     return {"zh-CN": "".join(p["zh-CN"] for p in parts), "en": tidy_en(" ".join(p["en"] for p in parts))}
 
 
+def hazard_critical(h: dict) -> bool:
+    """A hazard is a safety-critical gate unless the brief says `"critical": false` or `"verdict": "complication"`."""
+    return bool(h.get("critical", True)) and h.get("verdict", "safety-critical") == "safety-critical"
+
+
 def leaf(spec):
     """Condition shorthand: "asked:pmh", "examined:x", "read:ct", "decided:dx", "intervened:step" (a valid one),
     "attempted:dx", "phase:x", "objective:x", "flag:x", "not:<leaf>"; a dict passes through."""
@@ -565,7 +570,7 @@ def build(b):
         when = {"always": True} if h.get("when", "always") == "always" else all_of(h["when"])
         I.append(dict(
             id=h["id"], name=T(h["name"]), kind=h.get("kind", "procedure"), aliases=TL(h.get("aliases")), requires=h.get("requires", []),
-            risk=h.get("risk", "high"), **({"maxDoses": 1}), contraindicatedWhen=when, critical=bool(h.get("critical", True)),
+            risk=h.get("risk", "high"), **({"maxDoses": 1}), contraindicatedWhen=when, critical=hazard_critical(h),
             harm=T(h["harm"]), response=T(h["response"])))
     for p in b.get("extraInterventions", []):
         x = {k: v for k, v in p.items() if k not in ("name", "aliases", "dose", "response", "harm", "indicatedWhen", "contraindicatedWhen")}
@@ -694,7 +699,7 @@ def build(b):
     for h in hazards:
         rub(f"r-no-{h['id']}", "safety", join(L("避免：", "Avoids: "), T(h["name"])), h.get("weight", 3), {"not": {"intervened": h["id"]}},
             scoredWhen=any_of([valid("time-out") if h.get("scope", "operation") == "operation" else {"objective": "plan"}, {"intervened": h["id"]}]),
-            **({"critical": True} if h.get("critical", True) else {}))
+            **({"critical": True} if hazard_critical(h) else {}))
     for x in b.get("rubric", []):
         item = dict(id=x["id"], domain=x["domain"], text=T(x["text"]), weight=x.get("weight", 1))
         if "met" in x:
@@ -713,8 +718,10 @@ def build(b):
     # ---------------------------------------------------------------- safety gates
     G = [dict(id="g-anaesthesia-before-sign-in", label=L("麻醉前核查完成之前开始麻醉", "Anaesthesia started before the Sign In"), when=invalid("anaesthesia"), verdict="safety-critical", capPercent=60)]
     for h in hazards:
-        if h.get("critical", True):
+        if hazard_critical(h):
             G.append(dict(id=f"g-{h['id']}", label=T(h["name"]), when={"intervened": h["id"]}, verdict="safety-critical", capPercent=h.get("cap", 40)))
+        elif h.get("verdict") == "complication":  # recorded and unrewarded, without capping the total
+            G.append(dict(id=f"g-{h['id']}", label=T(h["name"]), when={"intervened": h["id"]}, verdict="complication"))
 
     # ---------------------------------------------------------------- physiology (the monitor in theatre; simulated where unrecorded)
     rec = b["vitals"].get("recorded", {})

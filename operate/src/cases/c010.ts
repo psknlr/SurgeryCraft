@@ -1,4 +1,4 @@
-/** 010 · Caesarean for a placenta covering the neck of the womb and grown into its back wall: placenta freed by hand, its bed sewn, the womb packed, the aortic balloon worked in turns. */
+/** 010 · Caesarean for a placenta covering the neck of the womb and grown into its back wall: the part that will not come is left alone and the team called, then the bed sewn, the womb packed, the aortic balloon worked in turns. */
 import type { FieldSpec, SlitSpec, VolSpec } from "../core/field.ts";
 import type { Theatre } from "../core/theatre.ts";
 import { blend, both, cut, ellipsoid, grow, rough, torus, tube, union, type Sdf } from "../core/sdf.ts";
@@ -96,7 +96,7 @@ function cavity(): FieldSpec {
     props: [
       ...f.gear, ...([[-40, 33, 24], [0, 39, 90], [40, 33, 156], [-34, -36, -40], [34, -36, 220]] as V3[]).map(([x, y, a], i) => ({ id: `ga${i}`, name: n("a Green-Armytage clamp on the edge of the womb", "子宫切缘的Green-Armytage钳"), model: "edge-clamp", at: [x, y, -13 - Math.abs(x) * 0.09] as V3, dir: [Math.cos((a * Math.PI) / 180) * -0.7, Math.sin((a * Math.PI) / 180) * 0.7, 0.7] as V3, up: [Math.sin((a * Math.PI) / 180), Math.cos((a * Math.PI) / 180), 0] as V3, size: 9, shown: true })),
     ],
-    spots: { third: [38, -8, -92], bed: [0, -12, back(0, -12) + 1], oozeA: [-24, -26, back(-24, -26) + 1], oozeB: [18, -4, back(18, -4) + 1], os: [0, -26, -92], pack: [0, 0, -78], front: [0, -38, -26], bleed: [-10, -14, back(-10, -14)] },
+    spots: { third: [38, -8, -92], stuckEdge: [-6, -6, back(-6, -6) + 24], bed: [0, -12, back(0, -12) + 1], oozeA: [-24, -26, back(-24, -26) + 1], oozeB: [18, -4, back(18, -4) + 1], os: [0, -26, -92], pack: [0, 0, -78], front: [0, -38, -26], bleed: [-10, -14, back(-10, -14)] },
     lo: [-98, -72, -130], hi: [98, 72, 2], breathes: [0, -0.2, 0.8], fluid: { ml: 0, color: [0.2, 0.03, 0.03] }, basin: (x, y, z) => EGG(x, y, z) < 0 && z < -60,
   };
 }
@@ -142,10 +142,20 @@ op({
       { do: "inject", spots: ["fundus"], ml: 1, swell: 0.7, tool: "oxytocin", say: n("Oxytocin 10 U into the muscle of the womb", "子宫肌层注射缩宫素10 U") }, { do: "inject", spots: ["fundus2"], ml: 1, swell: 0.7, tool: "carboprost", say: n("Carboprost 250 μg into the muscle", "子宫肌层注射卡前列素氨丁三醇250 μg"), then: (t) => { t.field.wheals.length = 0; t.body.add({ id: "oxytocin", svr: 0.9, hr: 1.08, on: 12, last: 60, off: 90 }); } },
       { do: "inflate", in: "screen", prop: "balloon", label: n("Saline in the aortic balloon", "腹主动脉球囊注水量"), unit: "mL", ok: [7, 9], max: 14, s: 2.6, first: (t) => { const q = t.field.props.get("balloon")!; q.phase = q.goalPhase = 0; t.field.tubes.get("aortaX")!.dye = 0.35; }, say: n("Hold to fill the aortic balloon, and stop in the green", "按住充盈腹主动脉球囊，到绿色区即停"), then: (t) => { t.body.add({ id: "balloon", svr: 1.22, on: 4, last: Infinity, off: 8 }); } },
     ],
-    placenta: [
-      { do: "sep", in: "cavity", margin: "loose", tool: "fingers", share: 0.55, say: n("About a third has come away by itself: ease it off along its edge", "约三分之一胎盘已自行剥离：沿边缘轻柔分开") }, { do: "take", margin: "loose", tool: "hand" },
-      { do: "sep", margin: "tight", tool: "fingers", share: 0.7, say: n("The rest is stuck fast to the back wall: work the fingers through the plane, a little at a time", "其余胎盘与子宫后壁下段致密粘连：手指沿间隙逐步徒手剥离"), then: (t) => t.body.lose(200) },
-      { do: "take", margin: "tight", tool: "hand", say: n("Remove the rest of the placenta. Its bed is rough and pours blood", "取出剩余胎盘，剥离面粗糙，活动性出血"), then: (t) => { for (const id of ["stump", ...[0, 1, 2, 3, 4, 5, 6].map((i) => `chor${i}`)]) t.field.show(id, false); weep(t, 1); t.body.lose(250); } }, { do: "dry" },
+    // The report's team freed the rest of the placenta by hand. That act stays in its record: here it is neither asked for nor scored.
+    "separation-watch": [
+      { do: "hold", in: "cavity", at: "third", tool: "hand", s: 3, of: n("the womb: a still hand, no pull on the cord, and see what comes away by itself", "子宫：手放稳，不牵拉脐带，观察胎盘能否自行剥离"), reads: { label: n("Minutes watched", "观察时间"), from: 0, to: 5, unit: "min", digits: 0 } },
+      { do: "look", spots: ["third", "stuckEdge"], s: 0.9, say: n("About a third has come away by itself. The rest is stuck fast to the lower back wall: leave it alone", "约三分之一胎盘已自行剥离；其余与子宫后下壁致密粘连：不要去剥") },
+    ],
+    "haemorrhage-call": [
+      { do: "hold", at: "third", tool: "hand", s: 1.4, of: n("the womb: hand still, nothing peeled or pulled", "子宫：停手，不剥离、不牵拉") },
+      { do: "press", label: n("Say stop, activate the haemorrhage protocol and call the whole team", "宣布停止剥离，启动产科大出血流程，呼叫多学科团队"), cue: "alarm", then: (t) => {
+        // the simulation picks up where the record does: placenta out, a rough bed that bleeds
+        for (const id of ["loose", "tight"]) { t.pieceOf(id); t.toss(id); }
+        for (const id of ["stump", ...[0, 1, 2, 3, 4, 5, 6].map((i) => `chor${i}`)]) t.field.show(id, false);
+        weep(t, 1); t.body.lose(450);
+      } },
+      { do: "dry", say: n("In the report the team then removed the rest by hand; that is kept for looking back, not asked of you and not scored. We pick up at the bed it left, which pours blood: suck it dry", "原报告的团队随后徒手剥离了其余胎盘；这一做法仅供回顾，不要求你去做，也不计分。模拟从剥离面活动性出血处继续：吸净积血") },
     ],
     "bed-sutures": [
       { do: "stitch", slit: "bedA", n: 3, first: (t) => dab(t, 0.4), say: n("Figure-of-eight stitches of 1-0 absorbable across the bed: the first three", "1-0可吸收线“8”字缝合胎盘剥离面：前三针"), then: (t) => { dab(t, 0.5); } }, { do: "stitch", slit: "bedB", n: 3, say: n("Three more, six in all", "再缝三针，共六针"), then: (t) => { dab(t, 0.4); } },
@@ -169,6 +179,7 @@ op({
   hazards: { "balloon-continuous": { notes: ["setting"] } },
   synthetic: [
     "the womb, its veins, the bladder scar and the placenta as modelled: only that the bladder was densely stuck, the vessels engorged and the placenta over the neck of the womb is recorded",
+    "the placenta watched for five minutes, and the stop with the call to the team: the record gives no time, and its team went on to free the rest by hand; that is told, not done here or scored",
     "one vein between bladder and womb, tied and cut, to stand for the bleeding points",
     "the opening widened with the fingers, and the clamps on its edges",
     "how the cord is slipped over the head, clamped and cut",

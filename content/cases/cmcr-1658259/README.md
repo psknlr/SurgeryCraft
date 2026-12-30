@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
 | Source | Dataset item 038 (`dataset/038_1658259_植入心脏收缩调节器联合埋藏式心脏转复除颤器治疗慢性心力衰竭合并心室颤动一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -51,11 +51,11 @@ These are authoring objectives, not validated competency measures.
 **Records (available from the start).**
 - `ecg` Admission 12-lead ECG (report) (essential): Sinus tachycardia with narrow QRS complexes; T-wave changes in some leads.
 - `holter` 24-hour ambulatory ECG (report) (essential): 11,089 ventricular ectopics and 22 runs of non-sustained ventricular tachycardia, the longest lasting 10 s.
-- `echo` Transthoracic echocardiogram (report) (essential): Left atrium 39 mm, left ventricle 80 mm, right atrium 35 mm, right ventricle 28 mm; ejection fraction 0.25 (given as 0.24 in the abstract and a later paragraph).
+- `echo` Transthoracic echocardiogram (report) (essential): Left atrium 39 mm, left ventricle 80 mm, right atrium 35 mm, right ventricle 28 mm; ejection fraction 0.25.
 - `labs` Admission blood tests (essential): B-type natriuretic peptide (BNP) 408 pg/mL (reference 0–100 pg/mL); troponin, blood count, electrolytes, liver and renal function, glucose and lipids without significant abnormality (values not reported).
 - `cxr` Pre-operative chest X-ray (report) (useful): The cardiac silhouette is enlarged.
 
-**Diagnosis.** Dilated cardiomyopathy with chronic heart failure with reduced ejection fraction (NYHA III, EF 0.24–0.25, narrow QRS), still relapsing on optimised medical therapy; survived ventricular fibrillation after one shock; frequent ventricular ectopics and non-sustained VT.
+**Diagnosis.** Dilated cardiomyopathy with chronic heart failure with reduced ejection fraction (NYHA III, EF 0.25, narrow QRS), still relapsing on optimised medical therapy; survived ventricular fibrillation after one shock; frequent ventricular ectopics and non-sustained VT.
 
 **Operation.** Left-sided implantable cardioverter-defibrillator (ICD) for secondary prevention and right-sided cardiac contractility modulation (CCM) device implantation — both infraclavicular regions: the ICD on the left, the CCM device on the right.
 
@@ -129,7 +129,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Adapted from SurgeryCraft dataset item 038 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report records the lead models, sites and test values but not the anaesthetic, prophylaxis, pocket handling or closure: local anaesthesia, cefazolin, the pocket and closure steps are teaching design based on the guidance; the lead spacing, the 7.5 V CCM output and the combined test come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Numbers checked against the page images (the OCR garbles drug names and 'heart failure'): leads 6935 (65 cm) and 5076 (58 cm); 1,120/720/710 Ω, 0.9/0.9/0.7 V at 0.42 ms; BNP 408 pg/mL; 11,089 ectopics, 22 runs of VT, the longest 10 s.
-- Source inconsistency: Ejection fraction: 0.24 in the abstract and the decision paragraph, 0.25 in the echo report; figure 2's M-mode (Teichholz) values are 30.6, 37.0, 41.6 and 47.4 %, not the text's 0.25, 0.31, 0.42 and 0.44; the text gives the left ventricle as 80 mm, figure 2 an end-diastolic diameter of 7.81 cm. The examination records an irregular rhythm while the ECG shows sinus tachycardia.
+- Source inconsistency: Pre-operative LVEF was about 25%, according to the echocardiographic findings in the main text. The abstract and the treatment-decision paragraph give 24%, and the M-mode Teichholz measurement shown in figure 2A is 30.6%; the discrepancies are kept in the source annotations. Figure 2's later M-mode values are 37.0, 41.6 and 47.4%, which also differ from the text's 0.31, 0.42 and 0.44; the text gives the left ventricle as 80 mm, figure 2 an end-diastolic diameter of 7.81 cm. The simulation uses 0.25 throughout, and the difference between 0.24 and 0.25 does not affect scoring. The examination records an irregular rhythm while the ECG shows sinus tachycardia.
 - DOI: the source prints `10.13333/j.cnki.cjcpe.2024.04.011`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References

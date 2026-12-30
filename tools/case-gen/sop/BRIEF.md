@@ -138,6 +138,8 @@ pacing test, ligating a vessel before identifying it…): `id`, `name`, `aliases
 `kind` (as for steps), `risk` ("high"), `scope` ("operation" or "preop"), optional `when` (default `"always"`: always unsafe; otherwise a
 list of condition shorthands, as for events — any other single string is refused), `harm` (why it is
 dangerous, the safe alternative), `response` (what happens: the team calls a stop). Each becomes a safety-critical gate.
+Where the source's own team did the act (forcing an adherent placenta off, case 010), set `"verdict": "complication"`: it
+earns no credit and is recorded as a complication, without capping the score. It is then never also a step.
 
 **decisions** — 5 to 7, each with 4 options (one key, or `"kind": "multiple"` with several), feedback for every option
 (each different), option ids naming the content (`tka-alone`, never `correct`/`a`/`option-1`):
