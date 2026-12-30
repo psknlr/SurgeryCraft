@@ -149,13 +149,15 @@ op({
     ],
     "haemorrhage-call": [
       { do: "hold", at: "third", tool: "hand", s: 1.4, of: n("the womb: hand still, nothing peeled or pulled", "子宫：停手，不剥离、不牵拉") },
-      { do: "press", label: n("Say stop, activate the haemorrhage protocol and call the whole team", "宣布停止剥离，启动产科大出血流程，呼叫多学科团队"), cue: "alarm", then: (t) => {
+      { do: "press", label: n("Say stop, activate the haemorrhage protocol and call the whole team", "宣布停止剥离，启动产科大出血流程，呼叫多学科团队"), cue: "alarm", say: n("Stop here. The stuck part stays where it is while the team comes", "就此停手。在团队到位前，粘连部分原位保留") },
+      // the stuck placenta is still in the field; nothing moves until this break is read and acknowledged
+      { do: "note", label: n("I have read this: go on", "我已阅读：继续"), say: n("What you see now is where your part ends: the stuck placenta is left alone, and freeing it by hand is not asked of you and earns nothing. In the report the team went on to remove the rest by hand. That is kept for looking back, not recommended and not scored. From here the scene jumps to what the report records next: the placenta is out, and the bed it leaves pours blood.", "你眼前的画面就是你该停下的位置：粘连胎盘原位保留，徒手剥离不作要求，也不计分。原报告中，团队随后徒手剥离了其余胎盘；该做法仅供回顾，不作推荐，也不计分。此处场景跳转至原报告的后续记录：胎盘已取出，剥离面活动性出血。"), then: (t) => {
         // the simulation picks up where the record does: placenta out, a rough bed that bleeds
         for (const id of ["loose", "tight"]) { t.pieceOf(id); t.toss(id); }
         for (const id of ["stump", ...[0, 1, 2, 3, 4, 5, 6].map((i) => `chor${i}`)]) t.field.show(id, false);
         weep(t, 1); t.body.lose(450);
       } },
-      { do: "dry", say: n("In the report the team then removed the rest by hand; that is kept for looking back, not asked of you and not scored. We pick up at the bed it left, which pours blood: suck it dry", "原报告的团队随后徒手剥离了其余胎盘；这一做法仅供回顾，不要求你去做，也不计分。模拟从剥离面活动性出血处继续：吸净积血") },
+      { do: "dry", say: n("The bed the placenta left pours blood: suck it dry", "胎盘剥离面活动性出血：吸净积血") },
     ],
     "bed-sutures": [
       { do: "stitch", slit: "bedA", n: 3, first: (t) => dab(t, 0.4), say: n("Figure-of-eight stitches of 1-0 absorbable across the bed: the first three", "1-0可吸收线“8”字缝合胎盘剥离面：前三针"), then: (t) => { dab(t, 0.5); } }, { do: "stitch", slit: "bedB", n: 3, say: n("Three more, six in all", "再缝三针，共六针"), then: (t) => { dab(t, 0.4); } },

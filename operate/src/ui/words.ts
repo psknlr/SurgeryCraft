@@ -28,6 +28,7 @@ export const UI = {
   ratingsnote: N("Case 126 counts as 10 on each. Judged by the maker, not yet by a clinician.", "以126号病例各项为10分，由制作者自评，尚未经临床医生审核。"),
   care: N("A game for learning, not medical advice or surgical training. Measurements the reports leave out were supplied for play and are listed at the end of each operation.", "学习用游戏，不构成医疗建议或手术培训。病例报告未记载的数值由制作者补充，并在每台手术结束时列出。"),
   preparing: N("Preparing the theatre", "正在准备手术室"),
+  break: N("The scene moves on", "场景转换"),
   begin: N("Begin the operation", "开始手术"),
   patient: N("Patient", "患者"),
   position: N("Position", "体位"),

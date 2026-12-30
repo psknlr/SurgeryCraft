@@ -279,9 +279,10 @@ function show(): void {
   steps();
   $("stepname").textContent = `${t.stepAt + 1} / ${t.c.steps.length}  ${say(t.step!.name)}`;
   $("todo").textContent = say(t.words());
-  const d = $("dial"), p = $("press");
+  const d = $("dial"), p = $("press"), nt = $("note");
   d.hidden = g?.do !== "dial";
   p.hidden = g?.do !== "press";
+  nt.hidden = g?.do !== "note";
   if (g?.do === "dial") {
     const r = $<HTMLInputElement>("dialin");
     r.min = String(g.min);
@@ -292,6 +293,10 @@ function show(): void {
     $("dialout").textContent = `${t.dialled} ${g.unit}`;
   }
   if (g?.do === "press") p.textContent = say(g.label);
+  if (g?.do === "note") {
+    $("notetext").textContent = say(t.words());
+    $("noteok").textContent = say(g.label);
+  }
 }
 function told(): void {
   const t = theatre!, box = $("log");
@@ -593,6 +598,7 @@ function wire(): void {
   });
   $("dialset").onclick = () => theatre?.dial(+$<HTMLInputElement>("dialin").value, true);
   $("press").onclick = () => theatre?.press();
+  $("noteok").onclick = () => theatre?.press();
   addEventListener("hashchange", route);
   document.addEventListener("visibilitychange", () => document.hidden && theatre && !theatre.over && $("brief").hidden && pause(true));
 }

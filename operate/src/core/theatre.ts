@@ -290,7 +290,7 @@ export class Theatre {
       case "inflate": { const p = f.props.get(g.prop)!; p.goalPhase = 1; g.on?.(this, (g.ok[0] + g.ok[1]) / 2); break; }
       case "deploy": { const p = f.props.get(g.prop)!; p.at = p.spec.at; p.goalPhase = 1; break; }
       case "pack": this.fillRegion(g.region, g.layer, 1); break;
-      case "press": if (g.cue) this.cue(g.cue); break;
+      case "press": case "note": if (g.cue) this.cue(g.cue); break;
     }
     this.done();
   }
@@ -1472,7 +1472,7 @@ export class Theatre {
         }
         return T.work === "look";
       }
-      case "dial": case "press": return true; // the page's own controls
+      case "dial": case "press": case "note": return true; // the page's own controls
       case "bend": {
         const lo = Math.min(g.from, g.to), hi = Math.max(g.from, g.to), rad = Math.PI / 180;
         if (i.down) {
@@ -1686,7 +1686,7 @@ export class Theatre {
   }
   press(): void {
     const g = this.goal;
-    if (g?.do !== "press") return;
+    if (g?.do !== "press" && g?.do !== "note") return;
     if (g.cue) this.cue(g.cue);
     this.done();
   }

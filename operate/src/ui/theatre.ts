@@ -34,6 +34,7 @@ export const THEATRE_HTML = `
       </div>
     </div>
   </div>
+  <div class="over" id="note" hidden role="alertdialog" aria-labelledby="notetext"><div><h2 data-t="break"></h2><p id="notetext"></p><button type="button" id="noteok"></button></div></div>
   <div class="over" id="wait" hidden><div><p data-t="preparing"></p><h2 id="waitname"></h2><button type="button" id="leave3" class="quiet" data-t="back" data-page-only></button></div></div>
   <div class="over" id="brief" hidden><div>
     <h2 id="b-title"></h2>
