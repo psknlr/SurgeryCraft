@@ -31,7 +31,6 @@ These are authoring objectives, not validated competency measures.
 
 **History (as the patient gives it).**
 - `hpi` — Several teeth in a row at the back on the upper right have been gone for five years. I'd like implants — the fixed kind.
-- `consent` — Yes, it's been explained, and I've signed the consent form.
 - `pmh` — I'm in good health — no general illnesses.
 - `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
 - `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*

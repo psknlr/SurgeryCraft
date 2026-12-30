@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Bosworth fracture-dislocation: the fibula locked behind the tibia
 - **`plan`** — What is the definitive plan? **Key:** Open reduction through a posterolateral approach
-- **`risk`** — Before he goes to theatre, what must be confirmed first? (Select all that apply) **Key:** The last anticoagulant dose is far enough back for a spinal–epidural / The tension blisters have settled and the skin over the incision is fit for surgery / Record the dorsalis pedis pulse and toe sensation and movement again as a baseline
+- **`risk`** — Before he goes to theatre, what must be confirmed first? (Select all that apply) **Key:** The last anticoagulant dose is far enough back for a spinal–epidural / The tension blisters have settled and the skin over the incision is fit for surgery
 - **`unlock-method`** — At operation the proximal fibular fragment is locked behind the posterolateral tibia. What next? **Key:** Free the fibula under direct vision, reduce and pin the syndesmosis
 - **`syndesmosis`** — All three malleoli are fixed and look reduced on the C-arm. The Cotton test (pulling the fibula outwards) opens the tibiofibular space. What do you do? **Key:** A syndesmotic screw above the plafond, angled anteromedially
 - **`postop`** — What matters most in the first days after the operation? (Select all that apply) **Key:** Regular checks of the left foot's circulation, sensation and movement, alert to compartment syndrome and a tight plaster / Restart and continue drug thromboprophylaxis on time / Elevate the leg, give analgesia and start early non-weight-bearing exercise in the plaster

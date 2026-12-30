@@ -135,7 +135,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 张晓倩, 王现强, 陈伊, 陈晨, 邹亮. 化疗后终末期心力衰竭接受左心室辅助装置植入术1例. 中国肿瘤临床与康复. 2024;31(1):59-63. doi:10.13455/j.cnki.cjcor.113494-20231110-0168
-2. Saeed D, Feldman D, Banayosy AE, Birks E, Blume E, Cowger J, et al. The 2023 International Society for Heart and Lung Transplantation Guidelines for Mechanical Circulatory Support: a 10-year update. J Heart Lung Transplant. 2023;42(7):e1-e222. doi:10.1016/j.healun.2022.12.004
+2. Saeed D, Feldman D, Banayosy AE, Birks E, Blume E, Cowger J, et al. The 2023 International Society for Heart and Lung Transplantation Guidelines for Mechanical Circulatory Support: a 10-year update. J Heart Lung Transplant. 2023;42(7):e1-e222.
 3. 中国心室辅助装置专家共识委员会. 中国左心室辅助装置候选者术前评估与管理专家共识（2023年）. 中国循环杂志. 2023;38(8):799-814.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
 5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
