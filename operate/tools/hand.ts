@@ -139,7 +139,7 @@ for (const num of nums) {
           case "look": for (const s of g.spots) { if (!same()) break; move(now(t.placeOf(s)), false, 300 * U); wait((g.s ?? 0.55) + 0.2); } break;
           case "dial": wait(0.3); t.dial((g.ok[0] + g.ok[1]) / 2 === g.ok[0] ? g.ok[0] : Math.round((g.ok[0] + g.ok[1]) / 2 / g.step) * g.step, true); break;
           case "bend": move(cam.target, false, 300 * U); for (let i = 0; i < 50; i++) tick(add(p, mul(up, -span * 0.02)), true); for (let i = 0; i < 100; i++) tick(add(p, mul(up, span * 0.02)), true); tick(p, false); wait(0.1); break;
-          case "press": wait(0.3); t.press(); break;
+          case "press": case "note": wait(0.3); t.press(); break;
           case "thread": {
             const q = f.props.get(g.prop)!, route = q.spec.args?.along as V3[] | undefined;
             const c = route?.[0] ?? q.spec.at; move(c, false, 300 * U);

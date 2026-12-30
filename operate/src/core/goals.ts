@@ -52,6 +52,8 @@ export type Goal = {
   | { do: "look"; spots: (string | V3)[]; s?: number }
   | { do: "dial"; label: Name; unit: string; min: number; max: number; step: number; start: number; ok: [number, number]; on?: (t: Theatre, v: number) => void }
   | { do: "press"; label: Name; cue?: string }
+  /** The scene stops: what `say` holds is put up over the field, and play goes on only when the reader presses `label`. */
+  | { do: "note"; label: Name; cue?: string }
   | { do: "bend"; from: number; to: number; zero?: number }
   | { do: "thread"; prop: string; route: string | string[]; from?: number; to: number; tol?: number }
   | { do: "inflate"; prop: string; label?: Name; unit?: string; ok: [number, number]; max: number; s?: number; on?: (t: Theatre, v: number) => void }
@@ -61,7 +63,7 @@ export type Goal = {
 export type Do = Goal["do"];
 
 export const USUAL: Record<Do, string> = {
-  cut: "scalpel", open: "retractor", clear: "dissector", eat: "burr", sep: "bovie", saw: "saw", take: "forceps", reduce: "clamp-forceps", flap: "forceps", drill: "drill", place: "hand", strike: "mallet", stitch: "needle", clip: "clip", divide: "scissors", staple: "stapler", unclamp: "vessel-clamp", inject: "syringe", wash: "irrigator", dry: "suction", seal: "bipolar", hold: "probe", look: "eye", dial: "hand", press: "hand", bend: "hand", thread: "wire", inflate: "inflator", deploy: "catheter", pack: "packer",
+  cut: "scalpel", open: "retractor", clear: "dissector", eat: "burr", sep: "bovie", saw: "saw", take: "forceps", reduce: "clamp-forceps", flap: "forceps", drill: "drill", place: "hand", strike: "mallet", stitch: "needle", clip: "clip", divide: "scissors", staple: "stapler", unclamp: "vessel-clamp", inject: "syringe", wash: "irrigator", dry: "suction", seal: "bipolar", hold: "probe", look: "eye", dial: "hand", press: "hand", note: "hand", bend: "hand", thread: "wire", inflate: "inflator", deploy: "catheter", pack: "packer",
 };
 
 const N = (en: string, zh: string): Name => ({ en, zh });
@@ -94,6 +96,7 @@ export const WORDS: Record<Do | "holdPlain", Name> = {
   look: N("Look at each marked place: {x}", "逐一观察标记处：{x}"),
   dial: N("Set {x}", "设定{x}"),
   press: N("{x}", "{x}"),
+  note: N("{x}", "{x}"),
   bend: N("Hold the limb and move the joint through its arc, both ways", "扶住肢体，把关节在两个方向上活动到位"),
   thread: N("Hold to advance. Ease off when it resists: {x}", "按住推进，遇阻力即松：{x}"),
   inflate: N("Hold to raise the pressure, and stop in the green: {x}", "按住加压，到绿色区即停：{x}"),
