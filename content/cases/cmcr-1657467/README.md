@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | plastic-surgery, oncology / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: neuraxial |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 057 (`dataset/057_1657467_臀下动脉穿支螺旋桨皮瓣修复臀部皮肤鳞癌切除后巨大创面1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | combined spinal-epidural anaesthesia | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Prone | combined spinal-epidural anaesthesia | checklist positioning |
@@ -99,8 +99,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `flap-before-frozen` Turn the flap before the frozen-section margins are back — Once the flap is in, any residual tumour is buried under it and re-excision costs the flap; cutaneous SCC recurs locally more readily than basal cell carcinoma. Let frozen section clear the upper, lower, medial, lateral and deep margins first, then turn the flap.
-- `full-outline-first` Cut around the whole flap before the perforator is confirmed — The pivot marked by Doppler and the perforator actually chosen at operation may not coincide (as the authors warn); incise one side, find and confirm the perforator, then adjust the flap to it. Cut all round first, and if the perforator is off the mark the flap can no longer be redesigned and its supply is unreliable.
+- `flap-before-frozen` Turn the flap before the frozen-section margins are back — [Guideline] European interdisciplinary guideline (2023): until an R0 resection is confirmed by histology, closing the wound with a local flap should be avoided. [Report] After the excision the upper, lower, medial, lateral and deep margins went for frozen section, and the flap was turned afterwards. [Interpretation] Once the flap is in, residual tumour is buried beneath it, the orientation is lost and re-excision costs the flap. Frozen section can miss tumour, so the paraffin histology is still awaited.
+- `full-outline-first` Cut around the whole flap before the perforator is confirmed — [Report] The authors warn that the planned pivot and the perforator actually chosen may not coincide, so that the flap is adjusted at operation; one side was incised first and the perforator found and confirmed. [Interpretation] Cut all round first, and if the perforator is off the mark the flap can hardly be redesigned and its supply is unreliable.
 
 ## Decisions and their keys
 
@@ -108,7 +108,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — A 5 × 7 cm SCC of the left buttock with no enlarged groin nodes. Which operation? **Key:** Wide excision with frozen margins and an IGAP propeller flap
 - **`risk`** — Designing the propeller flap on the Doppler mark, which is right? **Key:** Large blade just past the defect's far edge, no more than about 20 cm
 - **`pedicle-release`** — The inferior gluteal perforator is confirmed and kept. Before turning the flap 180°, how do you prepare the pedicle? **Key:** Free it about 3 cm into the muscle; divide the fascia around it
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Keep him prone with the flap exposed and the pedicle off-loaded / Check flap colour, warmth and capillary refill often; keep it warm / Watch the drain output and remove it once it falls
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Keep him prone with the flap exposed and the pedicle off-loaded / Check flap colour, warmth and capillary refill often; keep it warm / Watch the drain output and remove it once it falls / Time the anticoagulant round the catheter; check leg movement
 - **`evidence`** — What does this one case show? **Key:** In this one man: flap survived, no graft, no recurrence at 21 months
 
 ## The reported course (opened in the review phase)
@@ -125,11 +125,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 057 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The position, anaesthetic, margins, frozen sections, flap design and raising, drain and aftercare follow the text; the padding, specimen orientation, change of instruments, the pedicle check after turning, cefazolin and the VTE assessment are teaching design on the guidance. The sentence giving the frozen-section result is incomplete; the simulation treats the margins as clear (the flap repair followed, and there was no recurrence at 21 months). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 057 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). The position, anaesthetic, margins, frozen sections, flap design and raising, drain and aftercare follow the text; the padding, specimen orientation, change of instruments, the pedicle check after turning, cefazolin and the VTE assessment are teaching design on the guidance. The sentence giving the frozen-section result is incomplete; the simulation treats the margins as clear (the flap repair followed, and there was no recurrence at 21 months). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The biopsy diagnosis is printed with a misprinted character and is read as verrucous carcinoma.
 - To verify: The frozen-section result is printed as 'confirm tumour cell involvement of the upper, lower, medial, lateral and deep margins', probably missing a 'no'; the page image reads the same.
 - To verify: The word for the large blade is misprinted in several places; the post-operative 'anti-inflammatory, anticoagulant and antispasmodic' drugs and doses are not named, and whether 'anti-inflammatory' means antibiotics is unclear.
 - To verify: The SOP evidence record (evidence.json) agrees with the text; no disagreement found.
+- Source inconsistency: Margin: the operative steps say 5 cm beyond the tumour, the discussion 'more than 2 cm'. The simulation follows the 5 cm of the operative steps and says that it is not a guideline standard.
 - DOI: `10.11659/jjssx.03E023012` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
@@ -138,14 +139,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 2. Pignatti M, Ogawa R, Hallock GG, Mateev M, Georgescu AV, Balakrishnan G, et al. The "Tokyo" consensus on propeller flaps. Plast Reconstr Surg. 2011;127(2):716-722.
 3. Hunt WTN, Earp E, Brown AC, Veitch D, Wernham AGH. A review of Mohs micrographic surgery for skin cancer. Part 3: squamous cell carcinoma. Clin Exp Dermatol. 2022;47(10):1765-1773.
 4. Kim JT, Kim YH, Naidu S. Perfecting the design of the gluteus maximus perforator-based island flap for coverage of buttock defects. Plast Reconstr Surg. 2010;125(6):1744-1751.
-5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-6. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+5. Stratigos AJ, et al. European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma: Part 2. Treatment - update 2023. Eur J Cancer. 2023;193:113252.
+6. Stratigos AJ, Dessinioti C, Garbe C, Lebbe C, Amaral T, Bataille V, et al. European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma: Part 2. Treatment - update 2026. Eur J Cancer. 2026;243:116764.
+7. Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine Evidence-Based Guidelines (fifth edition). Reg Anesth Pain Med. 2026;51(11):1233-1261 (first published online in 2025).
+8. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+9. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+10. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+11. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+12. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+13. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma, Part 2: treatment (2023; updated 2026, abstract only read); ASRA Pain Medicine evidence-based guidelines: regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (5th edition, 2025; citation confirmed, full text not read).
 
 ## Run it
 

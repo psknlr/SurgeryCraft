@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | otolaryngology, oncology / zh-CN + en |
 | SOP module | `head-neck` — Thyroid, parathyroid and laryngotracheal surgery (甲状腺、甲状旁腺与喉气管手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 127 (`dataset/127_1654552_1例活动性肺结核伴发喉癌的手术治疗.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -65,9 +65,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, shoulder roll, neck extended on a head ring | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,8 +104,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `no-airborne-precautions` Call the TB cured on one negative sputum and run the theatre without airborne precautions — A cavitating right lower lobe nodule with one negative sputum shows only that one test found nothing — active TB is not excluded, and opening the trachea, suctioning and ventilation make aerosols. The team wears N95/FFP2 respirators, the circuit is filtered with closed suction, a negative-pressure theatre or the last slot is used, and the second sputum is followed up.
-- `diathermy-trachea` Open the trachea with diathermy under high oxygen — Diathermy sparking into an airway full of oxygen can set it alight and cause severe burns. The oxygen is turned down and diathermy put away; the trachea is opened with a cold knife.
+- `no-airborne-precautions` Call the TB cured on one negative sputum and run the theatre without airborne precautions — [Interpretation] A cavitating right lower lobe nodule with one negative sputum shows only that one test found nothing; active TB is not excluded, and opening the trachea, suctioning and ventilation make aerosols. [Guideline] CDC 2005: non-urgent surgery on a patient with suspected or confirmed TB is postponed where possible until he is known not to be infectious; when it must go ahead, it is the last case with few people in the room, those near the field wear N95 respirators without a valve, the circuit has a bacterial filter, and he recovers in an airborne isolation room. [Report] On the day of the operation the second sputum was still out; it came back positive on day 1.
+- `diathermy-trachea` Open the trachea with diathermy under high oxygen — [Interpretation] Diathermy sparking into an airway full of oxygen can set it alight and cause severe burns. The oxygen is turned down and diathermy put away; the trachea is opened with a cold knife.
 
 ## Decisions and their keys
 
@@ -130,7 +130,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 127 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thyroid, parathyroid and laryngotracheal surgery module). The timing of the tracheostomy, how each step is done, the position, the airway technique, antibiotic prophylaxis and the theatre TB precautions are teaching design on the guidance; the report lists only the operations and the findings. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 127 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the thyroid, parathyroid and laryngotracheal surgery module). The timing of the tracheostomy, how each step is done, the position, the airway technique, antibiotic prophylaxis and the theatre TB precautions are teaching design on the guidance; the report lists only the operations and the findings. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The PDF has a text layer; the numbers (tumour 4.5 × 2.0 × 1.6 cm, node 1.4 cm, 0/8 and 0/5, the anti-TB doses) were checked against it. Piperacillin–tazobactam '2.5 g twice daily' is copied as printed — an unusual dose; check the PDF page.
 - Source inconsistency: The laryngeal CT describes nodal metastases on both sides of the upper jugular chain, yet the clinical stage is given as cT2N1M0 (bilateral nodes would usually be N2c); the simulation copies the stage as printed.
 - Source inconsistency: The report gives discharge on 20 June 2022 as 'day 10', but the operation was on 9 June (day 11); the simulation gives only the date.
@@ -141,15 +141,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 雷宇, 冯亚. 1例活动性肺结核伴发喉癌的手术治疗. 大连医科大学学报. 2024;46(1):90-93. doi:10.11724/jdmu.2024.01.16
 2. Jensen PA, Lambert LA, Iademarco MF, Ridzon R; CDC. Guidelines for preventing the transmission of Mycobacterium tuberculosis in health-care settings, 2005. MMWR Recomm Rep. 2005;54(RR-17):1-141.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Randolph GW, Dralle H; International Intraoperative Monitoring Study Group. Electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery: international standards guideline statement. Laryngoscope. 2011;121 Suppl 1:S1-16.
-10. Haugen BR, Alexander EK, Bible KC, Doherty GM, Mandel SJ, Nikiforov YE, et al. 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer. Thyroid. 2016;26(1):1-133.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Intraoperative Monitoring Study Group: electrophysiologic recurrent laryngeal nerve monitoring during thyroid and parathyroid surgery, international standards guideline statement (2011); 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer; ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); CDC Guidelines for Preventing the Transmission of Mycobacterium tuberculosis in Health-Care Settings (2005).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); CDC Guidelines for Preventing the Transmission of Mycobacterium tuberculosis in Health-Care Settings (2005).
 
 ## Run it
 

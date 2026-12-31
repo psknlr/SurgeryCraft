@@ -137,7 +137,7 @@ op({
   },
   hazards: { "deep-harvest": { hurts: ["gpa"], notes: ["too-deep"] } },
   synthetic: [
-    "volumes of articaine (1.7 mL and 0.8 mL)", "exact outline of the flap and of the split-thickness cut", "the strip cut about 1.5 mm deep before its surface is shaved off", "place of the greater palatine artery", "scaling and the 2 minutes of EDTA shortened for play (the read-out shows 120 s)", "how many stitches of each kind", "the injections are shown on the cheek side below and the palate side above only",
+    "volumes of articaine (1.7 mL and 0.8 mL)", "100 mL of saline to rinse off the gel", "exact outline of the flap and of the split-thickness cut", "the strip cut about 1.5 mm deep before its surface is shaved off", "place of the greater palatine artery", "scaling and the 2 minutes of EDTA shortened for play (the read-out shows 120 s)", "how many stitches of each kind", "the injections are shown on the cheek side below and the palate side above only",
   ],
 });
 void rough;

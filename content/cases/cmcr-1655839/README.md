@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | general-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 088 (`dataset/088_1655839_腹腔镜应用于嵌顿性闭孔疝修补一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Think of an obturator hernia in an elderly woman with obstruction and few signs, and confirm it with CT
 2. Explain why an incarcerated obturator hernia needs emergency surgery and when laparoscopy suits it
 3. Plan aspiration prevention for emergency obstruction surgery: gastric decompression and rapid-sequence induction
-4. Decide on a mesh from bowel viability and contamination, and repair with more than 3 cm of overlap
+4. Decide on a mesh from bowel viability and contamination, and work out its overlap on each side from the size of the defect
 5. State what a single case report can and cannot show
 
 These are authoring objectives, not validated competency measures.
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, arms tucked | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -93,20 +93,20 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `forced-pull` Haul the trapped loop out of the obturator canal with a grasper — A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and if the neck must be released, cut away from the obturator vessels and nerve.
-- `tack-canal` Fire tacks into the obturator canal to fix the mesh — The obturator nerve and vessels run through the canal: tacks there cause neuralgia, adductor weakness or bleeding that is hard to control. The mesh lies flat with overlap beyond the defect and is held by the closed peritoneum (closed here with a barbed suture).
+- `forced-pull` Haul the trapped loop out of the obturator canal with a grasper — [Interpretation] A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and if the neck must be released, cut away from the obturator vessels and nerve.
+- `tack-canal` Fire tacks into the obturator canal to fix the mesh — [Interpretation] The obturator nerve and vessels run through the canal: tacks there can cause neuralgia, adductor weakness or bleeding that is hard to control. The mesh lies flat over the foramen and is held by the closed peritoneum; any fixation keeps clear of the canal and the vessels. [Report] The peritoneum was closed with a 3-0 barbed suture; no tacks are mentioned.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** An incarcerated left obturator hernia with small-bowel obstruction
 - **`plan`** — How do you manage her? **Key:** Emergency laparoscopy: reduce the bowel and repair with preperitoneal mesh
 - **`risk`** — Beyond the routine, what in this emergency operation most needs its own plan? **Key:** Aspiration with obstruction: nasogastric decompression and rapid-sequence induction
-- **`repair`** — The bowel is reduced and viable, and the neck is about 1.3 cm. How do you repair it? **Key:** Preperitoneal mesh over the foramen, more than 3 cm beyond the defect
+- **`repair`** — The bowel is reduced and viable, and the neck is about 1.3 cm. How do you repair it? **Key:** Flat preperitoneal mesh, overlapping the defect all round
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch for return of bowel function and for late necrosis or perforation / Her age: prevent delirium, get her up early, VTE prophylaxis as planned / Restart oral intake as soon as bowel function returns
 - **`evidence`** — What does this one case show? **Key:** With viable bowel, laparoscopic mesh repair of the trapped hernia worked
 
@@ -123,22 +123,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 088 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The entry technique, nasogastric decompression and rapid-sequence induction, the table tilt, antibiotic prophylaxis and closure are teaching design based on the guidance; the supine position, general anaesthesia, ports, findings, repair steps and sizes are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 088 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The entry technique, nasogastric decompression and rapid-sequence induction, the table tilt, antibiotic prophylaxis and closure are teaching design based on the guidance; the supine position, general anaesthesia, ports, findings, repair steps and sizes are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked against the page images (BP 152/123 mmHg, amylase 104 U/L, lipase 27 U/L, calcium 2.70 mmol/L, glucose 6.59 mmol/L, WBC 6.85 × 10⁹/L, neck 1.3 cm, mesh 6 × 6 cm). A diastolic of 123 mmHg with a pulse pressure of only 29 is as printed. '育有5子' is rendered as having had five children.
+- Source inconsistency: The report opens the preperitoneal space more than 3 cm around the neck but trims the mesh to about 6 × 6 cm: over a 1.3 cm neck that leaves about 2.3 cm on each side when centred, under the 3 to 5 cm its discussion cites. The simulation keeps the size and says so.
 - DOI: `10.3969/j.issn.1005-6483.2024.10.022` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 岑发杰, 徐胜, 袁恩泉, 林丽, 王卫星, 黄顺荣, 等. 腹腔镜应用于嵌顿性闭孔疝修补一例. 临床外科杂志. 2024;32(10):1086-1087. doi:10.3969/j.issn.1005-6483.2024.10.022
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. Birindelli A, Sartelli M, Di Saverio S, Coccolini F, Ansaloni L, van Ramshorst GH, et al. 2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias. World J Emerg Surg. 2017;12:37.
+3. Bademkıran E. Obturator hernia in adults: a systematic review of CT diagnosis and surgical management. Hernia. 2026;30(1).
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); WSES guidelines for emergency repair of complicated abdominal wall hernias (2017 update).
 
 ## Run it
 

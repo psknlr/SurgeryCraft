@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | hepatobiliary-surgery, general-surgery, oncology / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 119 (`dataset/119_1654672_全胰切除术治疗主胰管型胰腺导管内乳头状黏液性肿瘤合并多灶性癌变一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,7 +100,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `gda-without-test-clamp` Tie the gastroduodenal artery without a test clamp first — If the coeliac axis is narrowed or compressed, the liver's arterial supply may depend on retrograde flow through the gastroduodenal artery; tying it untested can leave the liver and the hepaticojejunostomy ischaemic. Test-clamp it with an atraumatic clamp, confirm the proper hepatic artery still pulses, then divide it.
+- `gda-without-test-clamp` Tie the gastroduodenal artery without a test clamp first — [Interpretation] If the coeliac axis is narrowed or compressed, the liver's arterial supply may depend on retrograde flow through the gastroduodenal artery; tying it untested can leave the liver and the hepaticojejunostomy ischaemic, even to liver failure. Test-clamp it with an atraumatic clamp, confirm the proper hepatic artery still pulses (with Doppler if in doubt), then divide it. [Report] Neither the state of the coeliac axis nor a test clamp is recorded.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Glucose control and enzyme replacement after the pancreas is gone
 - **`gda-check`** — Before the gastroduodenal artery is divided, what comes first? **Key:** Test-clamp it and feel for the hepatic artery pulse
 - **`glucose-plan`** — The whole pancreas is out. What must the anaesthetic team do now? **Key:** Frequent glucose checks with an insulin and glucose infusion
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Intensive care monitoring with the multidisciplinary team / Insulin by pump, with deliberately relaxed glucose targets / Enteral and parenteral nutrition, with enzymes taken with meals
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** ICU: watch for bleeding, low glucose and poor liver perfusion / Insulin by pump, with deliberately relaxed glucose targets / Nutrition support, with a full dose of enzymes at each meal
 - **`evidence`** — What does this one case show? **Key:** He came through safely, but it is not shown to cure the cancer
 
 ## The reported course (opened in the review phase)
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 119 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The report does not state the approach; its discussion says surgeons mostly choose conventional (open) total pancreatectomy, so the simulation is an open operation under the open abdominal module. The order of the steps, the gastroduodenal test clamp, intra-operative glucose care, the anaesthetic details, the position and antibiotic prophylaxis are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 119 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The report does not state the approach; its discussion says surgeons mostly choose conventional (open) total pancreatectomy, so the simulation is an open operation under the open abdominal module. The order of the steps, the gastroduodenal test clamp, intra-operative glucose care, the anaesthetic details, the position and antibiotic prophylaxis are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The author line does not render in the PDF (missing font); it was extracted with pdfminer (黄英姿, 邓刚, 吴小颖, 汤地) — check it against the journal's web page.
 - Source inconsistency: The insulin pump's 'basal rate 0.2 U/h' does not match its 'total basal 8.4 U/day' (0.2 U/h × 24 h = 4.8 U); the simulation quotes both as printed and draws nothing from them.
 - DOI: `10.11952/j.issn.1007-1954.2024.12.009` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -135,16 +135,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 黄英姿, 邓刚, 吴小颖, 汤地. 全胰切除术治疗主胰管型胰腺导管内乳头状黏液性肿瘤合并多灶性癌变一例. 肝胆胰外科杂志. 2024;36(12):749-751. doi:10.11952/j.issn.1007-1954.2024.12.009
 2. Tanaka M, Fernández-Del Castillo C, Kamisawa T, Jang JY, Levy P, Ohtsuka T, et al. Revisions of international consensus Fukuoka guidelines for the management of IPMN of the pancreas. Pancreatology. 2017;17(5):738-753.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-10. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+3. Ohtsuka T, Fernandez-Del Castillo C, Furukawa T, Hijioka S, Jang JY, Lennon AM, et al. International evidence-based Kyoto guidelines for the management of intraductal papillary mucinous neoplasm of the pancreas. Pancreatology. 2024;24(2):255-270.
+4. Whitcomb DC, Buchner AM, Forsmark CE. AGA clinical practice update on the epidemiology, evaluation, and management of exocrine pancreatic insufficiency: expert review. Gastroenterology. 2023;165(5):1292-1301.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022); International consensus Fukuoka guidelines for the management of IPMN of the pancreas (2017 revision).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); International evidence-based Kyoto guidelines for the management of IPMN of the pancreas (2024); AGA Clinical Practice Update on exocrine pancreatic insufficiency (2023).
 
 ## Run it
 

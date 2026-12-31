@@ -97,7 +97,7 @@ op({
     ],
     closure: [
       { do: "seal" },
-      { do: "wash", ml: 100, at: "groove", of: n("tranexamic acid 1.5 g in the wash", "含氨甲环酸1.5 g的冲洗液") },
+      { do: "wash", ml: 100, at: "groove", of: n("tranexamic acid 1.5 g in the wash: read the label aloud first", "含氨甲环酸1.5 g的冲洗液（先读出标签核对）") },
       { do: "thread", prop: "drain", route: "drain", to: 1 },
       { do: "stitch", slit: "med", n: 7, first: kneeHood, say: n("Turn the patella back into its groove and sew the capsule and inner thigh muscle", "将髌骨翻回滑车，缝合关节囊与股内侧肌") },
       { do: "stitch", slit: "wound", n: 9, first: kneeShut },
@@ -105,5 +105,5 @@ op({
     ],
   },
   hazards: { "tilted-burr": { notes: ["outside"] }, "thin-patella": {} },
-  synthetic: ["thickness left on the patella set at 14 mm, inside the recorded 12 to 16", "thickness of the front cut (5 to 7 mm accepted)", "sizes of the implants", "shape and wear of the bones", "wash volumes", "no tourniquet is recorded, so none is used", "about 120 mL blood loss", "range shown at trial (48 to 114° of flexion, for the view)", "the patella turned over for exposure", "elastic bandage laid by hand"],
+  synthetic: ["thickness left on the patella set at 14 mm, inside the recorded 12 to 16", "thickness of the front cut (5 to 7 mm accepted)", "sizes of the implants", "shape and wear of the bones", "wash volumes", "the tranexamic acid wash is labelled on the table, and the 100 mL is chosen for play", "no tourniquet is recorded, so none is used", "about 120 mL blood loss", "range shown at trial (48 to 114° of flexion, for the view)", "the patella turned over for exposure", "elastic bandage laid by hand"],
 });

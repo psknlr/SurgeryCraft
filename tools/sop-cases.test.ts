@@ -15,6 +15,8 @@
  *     labelled as teaching design, simulated monitor values labelled as such;
  *   - case 010 (clinical review, December 2026): forced separation of an adherent placenta is never a step, never
  *     earns a point and is never needed for the haemorrhage steps; who avoids it can reach 100 %;
+ *   - an act of the report's own team that guidance now advises against (010, 024, 081, 111) is told, never scored;
+ *   - the origin of a statement (report, guideline, interpretation, simulation) is labelled, the same in both languages;
  *   - in the world: every case run end to end by the headless autopilot — from the holding bay through OR 7 to the
  *     PACU, the case finished at 100 % with safety clear.
  *
@@ -332,6 +334,44 @@ describe("SOP cases · 010, an abnormally adherent placenta", () => {
     expect(good.score.earned - forced.score.earned).toBe(3);
     // the haemorrhage is still managed to the end
     expect(forced.objectives.every((o) => o.done)).toBe(true);
+  });
+});
+
+describe("SOP cases · an act of the report's own team that current guidance advises against", () => {
+  // the brief gives such a hazard `"verdict": "complication"` (docs/SOP.md): told in the record, never a scored step
+  const acts = async () => (await content()).cases.flatMap((c) => (briefOf(c).hazards as Json[]).filter((h) => h.verdict === "complication").map((h) => ({ c, h })));
+  const briefOf = (c: CaseDefinition): Json => JSON.parse(readFileSync(`${BRIEFS}/${item(c)}.json`, "utf8"));
+
+  it("is known in cases 010, 024, 081 and 111, is never a step, and earns nothing", async () => {
+    const found = await acts();
+    expect([...new Set(found.map(({ c }) => item(c)))].sort()).toEqual(["010", "024", "081", "111"]);
+    for (const { c, h } of found) {
+      const at = `${item(c)} ${h.id}`;
+      expect(sop(c).steps, at).not.toContain(h.id);
+      expect(flat(c.solution), at).not.toContain(`"${h.id}"`);
+      expect((c.rubric as Json[]).filter((r) => flat(r.met ?? null).includes(`"${h.id}"`)).map((r) => r.met), at).toEqual([{ not: { intervened: h.id } }]);
+    }
+  });
+});
+
+describe("SOP cases · where a statement comes from", () => {
+  const LABELS: Record<string, string> = { "【原报告】": "[Report]", "【指南要点】": "[Guideline]", "【临床解读】": "[Interpretation]", "【模拟设定】": "[Simulation]" };
+  const zhLabels = (t: string) => (t.match(/【(?:原报告|指南要点|临床解读|模拟设定)】/g) ?? []).map((l) => LABELS[l]);
+  const enLabels = (t: string) => t.match(/\[(?:Report|Guideline|Interpretation|Simulation)\]/g) ?? [];
+
+  it("is said, the same in both languages, for clot prevention, every hazard and the right answers on risk and recovery", async () => {
+    for (const c of (await content()).cases) {
+      const b: Json = JSON.parse(readFileSync(`${BRIEFS}/${item(c)}.json`, "utf8"));
+      const texts: [string, Json][] = [["vte", b.vte], ...(b.hazards as Json[]).map((h): [string, Json] => [`hazard ${h.id}`, h.harm])];
+      for (const d of b.decisions as Json[]) {
+        if (!["risk", "postop"].includes(d.id) && d.phase !== "operation") continue;
+        for (const o of d.options as Json[]) if (o.correct) texts.push([`${d.id}/${o.id}`, o.feedback]);
+      }
+      for (const [where, t] of texts) {
+        expect(zhLabels(t.zh).length, `${item(c)} ${where}`).toBeGreaterThan(0);
+        expect(enLabels(t.en), `${item(c)} ${where}`).toEqual(zhLabels(t.zh));
+      }
+    }
   });
 });
 

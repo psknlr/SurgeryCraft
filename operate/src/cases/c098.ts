@@ -88,7 +88,7 @@ function field(): FieldSpec {
       dressing("wrap", ["gauze round the rods", "加力杆纱布保护"], top, [6, -31], 78, 30, { lift: 15 }),
     ],
     spots: { nerve: [-10, -2, top(-10, -2) - T], ped: [-20, 2, -13], ...Object.fromEntries(bigS.map((s) => [s.id, s.at])), ...Object.fromEntries([...M1.s, ...M2.s].map((s) => [s.id, s.at])), plate: on(0, -4.4, 2), track0: [DX[0], 12, -10], track1: [DX[1], 12, -18], bed: [0, -12, -18], bleed: [-24, 6, -12], rods: [4, -26, 12] },
-    lo: [-80, -58, -60], hi: [84, 58, 20], drape: { shape: "slot", w: 152, h: 116, z: -22 }, breathes: [0, 0, 0.2],
+    lo: [-80, -58, -60], hi: [84, 58, 20], drape: { shape: "slot", w: 150, h: 85, z: -22 }, breathes: [0, 0, 0.2],
   };
 }
 const lift = (t: Theatre, i: number, mm: number): void => { for (const v of i ? ["ant", "cuffA"] : ["post", "cuffP"]) t.field.vols.get(v)!.poseGoal = [0, mm, 0]; };
@@ -105,7 +105,7 @@ const run = (i: number): Goal[] => [
 op({
   num: 98, field,
   steps: {
-    incision: [{ do: "cut", slit: "wound", to: 4, say: n("Cut along the crease below the jaw", "沿下颌下作切口") }, { do: "seal" }, { do: "cut", slit: "wound", tool: "bovie", say: n("Through platysma, staying low: the nerve to the lower lip runs just above", "切开颈阔肌，切口保持偏低：面神经下颌缘支位于其上方") }, { do: "open", slit: "wound" }, { do: "clear", region: "veil", tool: "scissors", share: 0.72, say: n("Clear the scar off the plates and the fibula", "逐层分离瘢痕组织，显露腓骨瓣及固定钛板") }, { do: "dry" }],
+    incision: [{ do: "cut", slit: "wound", to: 4, say: n("Cut along the crease below the jaw", "沿下颌下作切口") }, { do: "seal" }, { do: "cut", slit: "wound", tool: "bovie", say: n("Through platysma, staying low: the nerve to the lower lip runs just above", "切开颈阔肌，切口保持偏低：面神经下颌缘支位于其上方") }, { do: "open", slit: "wound" }, { do: "clear", region: "veil", tool: "scissors", share: 0.72, say: n("Clear the scar off the plates and the fibula. Stay on the bone: the vessels that feed the flap lie in this scar", "逐层分离瘢痕组织，显露腓骨瓣及固定钛板。贴骨面分离：供养骨瓣的血管蒂就在瘢痕内") }, { do: "dry" }],
     "remove-plates": [
       ...bigS.map((s, i) => outScrew(s.id, s.at, i ? undefined : n("Turn out the screws of the reconstruction plate, one after another", "逐一旋出重建钛板螺钉"))), lifted("plate", [0, 0, 0], n("Lift the plate off", "取下重建钛板")),
       ...M1.s.map((s, i) => outScrew(s.id, s.at, i ? undefined : n("Then the mini plates", "再取小型钛板"))), lifted("ma", [0, 0, 0], n("Lift the mini plate off", "取下小型钛板")), ...M2.s.map((s) => outScrew(s.id, s.at)), lifted("mb", [0, 0, 0], n("Lift the second mini plate off", "取下第二块小型钛板")),
@@ -114,7 +114,7 @@ op({
     cuff: [
       { do: "clear", region: "stripP", tool: "elevator", share: 0.7, say: n("Lift the muscle only along the lines to be cut. The rest feeds the bone: leave it on", "仅沿截骨线剥离颊侧肌袖，其余保留以维持骨块血供") }, { do: "clear", region: "stripA", tool: "elevator", share: 0.7 }, { do: "look", spots: ["ped"], s: 0.8, say: n("The muscle still sits on both blocks", "两段骨块表面肌袖仍保留附着") },
     ],
-    "horizontal-cut": [{ do: "saw", margin: "split", share: 0.8, tool: "nk-fine-saw", then: (t) => t.toss("split"), say: n("Split the fibula along its length. Below the cut 7 mm stays whole", "按计划水平劈开腓骨，保留下半部约7 mm连续完整") }],
+    "horizontal-cut": [{ do: "saw", margin: "split", share: 0.8, tool: "nk-fine-saw", then: (t) => t.toss("split"), say: n("Split the fibula along its length. Below the cut 7 mm stays whole. Do not go through the lining of the mouth on the inner side", "按计划水平劈开腓骨，保留下半部约7 mm连续完整，勿穿破舌侧口腔黏膜") }],
     "vertical-cuts": [
       { do: "saw", margin: "v0", tool: "nk-fine-saw", share: 0.8, then: (t) => t.toss("v0"), say: n("Three cuts, upper half only: stop at the split", "上半部作三处垂直截骨，止于水平截骨线") }, { do: "saw", margin: "v1", tool: "nk-fine-saw", share: 0.72, then: (t) => t.toss("v1") }, { do: "saw", margin: "v2", tool: "nk-fine-saw", share: 0.68, then: free }, { do: "look", spots: ["track0", "track1"], s: 0.6, say: n("Two blocks, each loose on its own muscle", "形成前、后两个牵引盘，均带肌袖蒂") },
     ],

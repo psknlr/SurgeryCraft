@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | vascular-surgery, neurosurgery / zh-CN + en |
 | SOP module | `vascular` — Open and hybrid vascular surgery (血管外科开放/杂交手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 087 (`dataset/087_1655852_颈内动脉起始段重度狭窄合并动脉环隐藏动脉瘤内膜切除术一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine with a shoulder roll, neck extended and head turned to the right | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `clamp-without-shunt` Clamp the left carotid and do the endarterectomy without a shunt — The right internal carotid is occluded and the left hemisphere already has watershed infarcts and severe hypoperfusion: clamping the left carotid without a shunt can cut off its main supply and cause a new ischaemic stroke. Heparinise, then shunt as planned after confirming back-bleeding.
-- `open-shunt-unchecked` Open the common carotid limb of the shunt without checking back-bleeding through the T-port — Air or debris in the shunt is driven straight into the brain by forward flow — a cerebral embolism. Open the T-port first, see free back-bleeding from the intracranial internal carotid and clear the air, then open the common carotid limb.
+- `clamp-without-shunt` Clamp the left carotid and do the endarterectomy without a shunt — [Report] The right internal carotid is occluded and the left hemisphere has watershed infarcts and severe hypoperfusion; the team planned and used a shunt. [Interpretation] A long clamp on the left carotid without one can cut off the hemisphere's main supply and cause a new ischaemic stroke. Heparinise, clamp, put the shunt in quickly and let it run once back-bleeding is confirmed.
+- `open-shunt-unchecked` Open the common carotid limb of the shunt without checking back-bleeding through the T-port — [Report] The T-port was opened first to confirm free back-bleeding from the intracranial internal carotid, and only then the common carotid limb. [Interpretation] The other way round, air or debris in the shunt is driven straight into the brain by forward flow, a cerebral embolism; open the T-port, see free back-bleeding and clear the air, then open the common carotid limb.
 
 ## Decisions and their keys
 
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 087 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open and hybrid vascular surgery module). The report records no examination, vital signs or laboratory tests, so the simulation has no examination items. The anaesthetic, intra-operative cerebral monitoring, position, prophylaxis, exposure, heparin, shunt removal and the order of release, and closure are teaching design based on the guidance. The source's '动脉祥' is a misprint for '动脉袢' (arterial loop) and is written as 袢 here. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 087 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open and hybrid vascular surgery module). The report records no examination, vital signs or laboratory tests, so the simulation has no examination items. The anaesthetic, intra-operative cerebral monitoring, position, prophylaxis, exposure, heparin, shunt removal and the order of release, and closure are teaching design based on the guidance. The source's '动脉祥' is a misprint for '动脉袢' (arterial loop) and is written as 袢 here. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The page images are clear; the numbers (age 66, headache for 1 hour, weakness for 8 days, aneurysm under 5 mm, 3 cm plaque, 185 cm/s, 6-month follow-up) were checked against them.
 - Source inconsistency: The text says the 48-hour CTA showed the loop gone and the 72-hour duplex a residual moderate stenosis; the Figure 2D legend says the 48-hour CTA showed the residual moderate stenosis. The simulation follows the text.
 - DOI: `10.3969/j.issn.1005-6483.20240149` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -135,15 +135,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 张玉海, 胡庆雷, 柏明涛, 刘凯, 孟祥富, 庄须伟. 颈内动脉起始段重度狭窄合并动脉环隐藏动脉瘤内膜切除术一例. 临床外科杂志. 2024;32(12):1308-1309. doi:10.3969/j.issn.1005-6483.20240149
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Naylor R, Rantner B, Ancetti S, de Borst GJ, De Carlo M, Halliday A, et al. European Society for Vascular Surgery (ESVS) 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease. Eur J Vasc Endovasc Surg. 2023;65(1):7-111.
 9. Isselbacher EM, Preventza O, Hamilton Black J 3rd, Augoustides JG, Beck AW, Bolen MA, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease; 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease; 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease.
 
 ## Run it
 

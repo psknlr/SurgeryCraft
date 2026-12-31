@@ -163,7 +163,8 @@ op({
     ],
     closure: [
       { do: "place", prop: "drain", tool: "grasper", tol: 6, say: n("Lead the chest drain up behind S1+2", "将胸腔引流管置于S1+2后方") },
-      ...portsOut({ ports: PORTS }).map((g, i): Goal => (i ? g : { ...g, first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } })),
+      { do: "hold", in: "skin", at: "port0", tool: "needle", s: 1.8, of: n("the drain, out through the camera port: tie it in and connect the water seal", "引流管（经观察孔引出）：缝扎固定并接水封瓶"), first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } },
+      ...portsOut({ ports: PORTS }),
     ],
   },
   hazards: { "staple-intersegmental-vein": { hurts: ["v12a", "v12d"] }, "close-collapsed": {} },

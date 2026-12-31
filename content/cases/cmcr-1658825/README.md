@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 35 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 028 (`dataset/028_1658825_经皮椎体成形术治疗双棘突畸形伴脊髓纵裂畸形的骨质疏松椎体压缩性骨折一例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Prone, bolsters under the chest and pelvis, abdomen free | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -101,15 +101,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `fast-cement` Push all the cement in quickly without check images — Fast, unwatched injection is the commonest cause of cement leakage — into the canal onto the neural elements, or through the paravertebral veins to the lungs; her deformed spine and unclear pedicles make it likelier. Inject slowly, screen every 0.5 mL and stop or draw back at the first leak.
-- `medial-breach` Keep advancing after the AP tip crosses the medial pedicle wall before the lateral shows it at the vertebral body — If the tip crosses the medial pedicle wall on the AP view before the lateral view shows it at the back of the body, it is in the canal — and with a split cord the contents of the canal are abnormal. Withdraw and redirect under AP and lateral screening.
+- `fast-cement` Push all the cement in quickly without check images — [Interpretation] Fast, unwatched injection invites cement leakage: into the canal onto the neural elements, or through the paravertebral veins to the lungs; her deformed spine and unclear pedicles make it likelier. Runny cement leaks most. Wait until it has thickened, inject slowly and stop first at any leak. [Report] The team took a check image every 0.5 mL.
+- `medial-breach` Keep advancing after the AP tip crosses the medial pedicle wall before the lateral shows it at the vertebral body — [Interpretation] If the tip crosses the medial pedicle wall on the AP view before the lateral view shows it at the back of the body, it is probably in the canal or about to enter it, and with a split cord the contents of the canal are abnormal. Withdraw and redirect under AP and lateral screening.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely cause of her back pain? **Key:** A fresh osteoporotic compression fracture of L3
-- **`plan`** — A fresh L3 fracture with an intact posterior wall and pain at VAS 8. How should it be treated? **Key:** L3 vertebroplasty under local anaesthesia
+- **`plan`** — A fresh L3 fracture with an intact posterior wall. For teaching, assume good pain relief and help to get up have been tried and she is still at VAS 8 and cannot move about. What next? **Key:** L3 vertebroplasty under local anaesthesia
 - **`risk`** — Her spine is rotated, L3–L5 are fused, the L4 pedicles are unclear and the cord is split. How is the puncture made safe? **Key:** AP and lateral screening, angled to L3's own pedicles
-- **`cement-leak`** — The cement is about to go in. If screening shows it running into L4, what do you do? **Key:** Draw the plunger back 0.5–1 cm, then go slowly
+- **`cement-leak`** — The cement is about to go in. If screening shows it running into L4, what do you do? **Key:** Stop, check both views, draw back, then go slowly
 - **`postop`** — From the end of the procedure to discharge, what matters? (Select all that apply) **Key:** Check leg sensation, power and sphincters / Get up early once the pain eases / Treat the osteoporosis and prevent falls
 - **`evidence`** — What does this one case show? **Key:** PVP in one deformed spine worked well at 3 months
 
@@ -122,30 +122,35 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Vital signs, a neurological examination, medicines, allergies, fasting time, family history and smoking or alcohol are not recorded in the report.
 - The position, antibiotic prophylaxis, the cement type and VTE prophylaxis are not recorded.
+- What pain relief she had before the procedure, and how well it worked, is not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 028 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the spine surgery module). The prone position, antibiotic prophylaxis, VTE prophylaxis and post-operative osteoporosis treatment are teaching design on the guidance; the local anaesthetic, the puncture and cement technique, the handling of the leak and the follow-up are as reported. The report's history and examination are minimal, and no neurological examination is recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 028 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the spine surgery module). The prone position, antibiotic prophylaxis, VTE prophylaxis and post-operative osteoporosis treatment are teaching design on the guidance; the local anaesthetic, the puncture and cement technique, the handling of the leak and the follow-up are as reported. The report's history and examination are minimal, and no neurological examination is recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Pre-operative spinous percussion tenderness is inferred from the follow-up note that it had 'markedly lessened'; the report records no separate pre-operative examination.
 - To verify: The 0.75 % lidocaine concentration was checked against the page image; the DOI is the page header's '10. 3969 ／ j.issn.1674⁃2591. 2024. 04. 012' with spacing removed.
-- To verify: The expert consensus is cited from the source's reference [8] as printed and has not been checked separately.
+- To verify: The 2021 expert consensus is listed from the source's reference [8]; its text could not be read and it no longer supports a teaching point.
+- To verify: That severe pain persisted despite good pain relief is a teaching premise: the report treated her on day 5 and does not describe earlier conservative care.
 - DOI: the source prints `10.3969/j.issn.1674-2591.2024.04.012`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 刘焱. 经皮椎体成形术治疗双棘突畸形伴脊髓纵裂畸形的骨质疏松椎体压缩性骨折一例报告. 中华骨质疏松和骨矿盐疾病杂志. 2024;17(4):382-385.
 2. 中国康复医学会骨质疏松预防与康复专业委员会. 骨质疏松性椎体压缩骨折诊治专家共识（2021版）. 中华医学杂志. 2021;101:3371-3379.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
-10. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
+3. National Institute for Health and Care Excellence. Percutaneous vertebroplasty and percutaneous balloon kyphoplasty for treating osteoporotic vertebral compression fractures (TA279). London: NICE; 2013.
+4. Buchbinder R, Johnston RV, Rischin KJ, et al. Percutaneous vertebroplasty for osteoporotic vertebral compression fracture. Cochrane Database Syst Rev. 2018;11(11):CD006349.
+5. Moschovaki-Zeiger O, Zini C, Marcia S, et al. ESR Essentials: vertebral augmentation for osteoporotic fractures: practice recommendations by the Cardiovascular and Interventional Radiological Society of Europe. Eur Radiol. 2026;36(4):3184-3191.
+6. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+7. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+8. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+9. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+10. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+11. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+12. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+13. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019); 骨质疏松性椎体压缩骨折诊治专家共识（2021版）(Chinese expert consensus on the diagnosis and treatment of osteoporotic vertebral compression fractures, 2021).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019); NICE TA279: percutaneous vertebroplasty and balloon kyphoplasty for osteoporotic vertebral compression fractures (2013); CIRSE / ESR Essentials: vertebral augmentation for osteoporotic fractures (published online 2025).
 
 ## Run it
 

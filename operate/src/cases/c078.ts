@@ -149,16 +149,16 @@ function cast(): FieldSpec {
 }
 const up = (inn: string, at0: string): Goal[] => [
   { do: "hold", in: inn, at: at0, tool: "swab", s: 1.2, of: n("the arm: drive the blood out again with the rubber bandage", "上肢：再次缠绕驱血") },
-  { do: "dial", label: n("upper-arm tourniquet up to", "上臂止血带再次充气至"), unit: "mmHg", min: 0, max: 350, step: 10, start: 100, ok: [220, 270], on: (t, v) => void (t.body.tourniquet = v) },
+  { do: "dial", label: n("upper-arm tourniquet up to", "上臂止血带再次充气至"), unit: "mmHg", min: 0, max: 350, step: 10, start: 100, ok: [180, 230], on: (t, v) => void (t.body.tourniquet = v) },
 ];
-const down = (ml: number): Goal => ({ do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 260, step: 10, start: 250, ok: [0, 0], on: (t: Theatre, v: number) => { t.body.tourniquet = v; bled(t, ml, "bleed"); } });
+const down = (ml: number): Goal => ({ do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 260, step: 10, start: 210, ok: [0, 0], on: (t: Theatre, v: number) => { t.body.tourniquet = v; bled(t, ml, "bleed"); } });
 
 op({
   num: 78, field: arm, also: { "scope-elbow": elbowScope, palm: hand, "scope-wrist": wristScope, thumb: thumbField, cast },
   steps: {
     tourniquet: [
       { do: "hold", at: "upper", tool: "swab", s: 1.6, of: n("the arm: wrap the rubber bandage from the hand up", "上肢：自手部向近端缠绕驱血带") },
-      { do: "dial", label: n("upper-arm tourniquet pressure", "上臂止血带压力"), unit: "mmHg", min: 100, max: 350, step: 10, start: 150, ok: [220, 270], on: (t, v) => void (t.body.tourniquet = v) },
+      { do: "dial", label: n("upper-arm tourniquet pressure", "上臂止血带压力"), unit: "mmHg", min: 100, max: 350, step: 10, start: 150, ok: [180, 230], on: (t, v) => void (t.body.tourniquet = v), say: n("Set it from his systolic pressure: add 50 to 100 mmHg", "按收缩压设定：加50~100 mmHg") },
       { do: "press", label: n("Say the time aloud: tourniquet up", "大声报时：止血带已充气"), cue: "click" },
     ],
     "elbow-exposure": [
@@ -213,6 +213,6 @@ op({
     ],
   },
   hazards: { "blind-thumb-cut": { hurts: ["radialN", "ulnarN"], notes: ["too-deep", "stray"] }, "radial-side-release": { hurts: ["motor", "median"], notes: ["stray", "outside"] } },
-  synthetic: ["tourniquet pressures (220 to 270 mmHg accepted)", "length and exact line of the three cuts", "size and place of the fascial flap", "how much of the outer wrapping is trimmed", "course of the small nerves and vessels beside each cut", "size of the piece of thumb sheath removed", "wash volumes and blood loss (about 16 mL)", "the plaster runs from the palm to below the elbow", "where the drain strip lies at the elbow"],
+  synthetic: ["tourniquet pressures (180 to 230 mmHg accepted: systolic pressure, about 128 mmHg, plus 50 to 100 after BOAST 2021)", "length and exact line of the three cuts", "size and place of the fascial flap", "how much of the outer wrapping is trimmed", "course of the small nerves and vessels beside each cut", "size of the piece of thumb sheath removed", "wash volumes and blood loss (about 16 mL)", "the plaster runs from the palm to below the elbow", "where the drain strip lies at the elbow"],
 });
 void grow; void move; void rind; void way;

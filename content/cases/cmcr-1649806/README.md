@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 60 minutes |
 | Specialty / languages | general-surgery, vascular-surgery / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 141 (`dataset/141_1649806_腹膜后副神经节瘤联合下腔静脉切除免重建1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -58,9 +58,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -97,16 +97,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `dissect-through-surge` Keep squeezing and pulling on the tumour with the pressure at 220/120 mmHg — Handling a tumour that may be releasing catecholamines drives the pressure higher still and can cause a brain haemorrhage, acute heart failure, myocardial ischaemia or arrhythmia. Stop handling it, let the anaesthetist bring it down with a short-acting α-blocker such as phentolamine, and go on once it is stable.
-- `blind-caval-peel` Tear the tumour off the cava and iliac vessels by blunt force without control above and below — The tumour is fused to the right common iliac artery and vein and the IVC; forcing it off without control can tear them and cause bleeding that is hard to stop, and thrombus or tumour thrombus in the cava can break away as a pulmonary embolus. Expose and control the vessels above and below first — the cardiac side of the IVC before the cava is handled — and handle gently.
+- `dissect-through-surge` Keep squeezing and pulling on the tumour with the pressure at 220/120 mmHg — [Report] The pressure rose to 220/120 mmHg while the tumour was being freed; phentolamine was given, and the tumour was resected only once it was stable. [Interpretation] Going on squeezing a tumour that may be releasing catecholamines drives the pressure higher still and can cause a brain haemorrhage, acute heart failure, myocardial ischaemia or arrhythmia. Stop at once and let the anaesthetist control it with a short-acting α-blocker; never give a β-blocker alone before the α-blocker. If it will not settle, consider stopping the operation and coming back prepared.
+- `blind-caval-peel` Tear the tumour off the cava and iliac vessels by blunt force without control above and below — [Report] The tumour was fused to the right common iliac artery and vein and the IVC; all three were torn when it came away, with about 4000 mL of blood loss. The authors' advice is gentle handling, with the cardiac side of the IVC clamped before the cava is handled, so that no clot breaks off to the lungs. [Interpretation] Forced off without control above and below, such tears are very hard to stop. Expose and control the great vessels first, then dissect close on the tumour.
 
 ## Decisions and their keys
 
-- **`diagnosis`** — The biopsy suggests a poorly differentiated carcinoma, favouring a urothelial origin. How do you read this mass? **Key:** Paraganglioma until shown otherwise
+- **`diagnosis`** — The biopsy suggests a poorly differentiated carcinoma, favouring a urothelial origin. How do you read this mass? **Key:** Paraganglioma, not excluded by the biopsy
 - **`plan`** — Which operation do you plan? **Key:** Open resection, ready to control, repair or ligate vessels
 - **`risk`** — Beyond the routine, what most needs dealing with before this operation? **Key:** Metanephrines, and α-blockade first if raised
 - **`venous-tear`** — The right common iliac artery is repaired. The tears in the IVC and right common iliac vein are extensive and hard to repair, and he has bled a lot. What next? **Key:** Ligate the infrarenal IVC and right common iliac vein
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** ICU care: treat the shock, watch urine output and creatinine / Prophylactic anticoagulation at about 24 h, once bleeding is excluded / Watch both legs for swelling and DVT
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** ICU care: watch for rebleeding, low pressure, urine output and glucose / Prophylactic anticoagulation at about 24 h, once bleeding is excluded / Check both legs for swelling, pain and circulation: DVT
 - **`evidence`** — What does this one case show? **Key:** With collaterals in place, infrarenal ligation was tolerated here
 
 ## The reported course (opened in the review phase)
@@ -123,9 +123,11 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 141 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The report is brief and does not record the approach, anaesthetic, position or antibiotic prophylaxis: a midline laparotomy, general anaesthesia with an arterial line, the supine position and cefazolin (redosed past 1500 mL of blood loss) are teaching design on usual practice and the guidance. The key to the pre-operative risk decision (metanephrines, and α-blockade first for a functioning tumour) follows the Endocrine Society 2014 guideline and is the evaluation and preparation the authors concede was missing; the simulated operation follows the reported course (the pressure reaching 220/120 mmHg during mobilisation). Prophylactic anticoagulation at about 24 hours is the authors' stated practice. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 141 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The report is brief and does not record the approach, anaesthetic, position or antibiotic prophylaxis: a midline laparotomy, general anaesthesia with an arterial line, the supine position and cefazolin (redosed past 1500 mL of blood loss) are teaching design on usual practice and the guidance. The key to the pre-operative risk decision (metanephrines, and α-blockade first for a functioning tumour) follows the Endocrine Society 2014 guideline and is the evaluation and preparation the authors concede was missing; the simulated operation follows the reported course (the pressure reaching 220/120 mmHg during mobilisation). Prophylactic anticoagulation at about 24 hours is the authors' stated practice. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The DOI is printed as '10.3760/cma.j.cn 113855-20250926-00484' with a space; it is entered without the space, following the CMA DOI pattern, pending registration check.
 - To verify: The source is a text PDF; its numbers (9 × 6 cm; 220/120 mmHg; about 4000 mL; Ki-67 > 5 % in places; 22 months' follow-up; about 24 hours after surgery; 2 cm below the renal veins) are entered as printed.
+- Source inconsistency: The title speaks of caval resection, but the text records only ligation of the infrarenal IVC and right common iliac vein, with no segment removed; the simulation follows the text.
+- Source inconsistency: The case section says the tears were found after the tumour was resected, while the discussion says the major bleeding came while it was being dissected; it asks for 'standard anticoagulation' but records no drug, dose or duration.
 - DOI: `10.3760/cma.j.cn113855-20250926-00484` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
@@ -133,16 +135,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 吴毅, 王超, 李晓刚, 肖萌萌, 罗成华. 腹膜后副神经节瘤联合下腔静脉切除免重建1例. 中华普通外科杂志. 2025;40(12):987. doi:10.3760/cma.j.cn113855-20250926-00484
 2. 唐茂盛, 陈小兵, 罗成华, 等. 累及下腔静脉腹膜后肿瘤患者行下腔静脉部分整段切除免重建术式的安全性评估. 第二军医大学学报. 2021;42(6):693-697.
 3. Palacios AR, Schmeusser BN, Midenberg E, Patil D, Xie L, Nabavizadeh R, et al. Resection of retroperitoneal tumors with inferior vena cava involvement without caval reconstruction. J Surg Oncol. 2022;126(7):1306-1315.
-4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-10. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-11. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+4. Tanabe A, Katabami T, Hashimoto S, et al. Japan Endocrine Society clinical practice guideline for the diagnosis and management of pheochromocytoma and paraganglioma 2025. Endocr J. 2026;73(1):115-157.
+5. So JS, Epstein JI. GATA3 expression in paragangliomas: a pitfall potentially leading to misdiagnosis of urothelial carcinoma. Mod Pathol. 2013;26:1365-1370.
+6. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+7. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+8. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+9. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+10. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+11. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022); Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2014).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2014); Japan Endocrine Society: Clinical Practice Guideline for the Diagnosis and Management of Pheochromocytoma and Paraganglioma (2025).
 
 ## Run it
 

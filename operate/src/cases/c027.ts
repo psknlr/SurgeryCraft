@@ -115,7 +115,8 @@ op({
     "curettage-25": [{ do: "eat", region: "l25", tool: "micro-curette", share: 0.82 }, { do: "wash", at: "floor25", ml: 30, of: n("the cavity at 25, with saline", "25骨腔（生理盐水）") }, { do: "dry" }],
     "robot-24": [
       { do: "place", prop: "new", tool: "holder", say: n("The arm moves over to 24: change the bur", "机械臂移至24：更换钻针"), then: (t) => t.field.show("new", false) },
-      { do: "eat", region: "front24", tool: "micro-curette", share: 0.8, say: n("By hand: curette the granulation tissue off the cheek side first", "先手工刮除24颊侧肉芽组织") },
+      { do: "hold", in: "main", at: "m2", tool: "probe", s: 1.6, of: n("a marker on the guide: she has moved, so read the error again, and register again before you drill", "导板标记点：患者头部移动过，重新读取误差，重新配准后再钻"), reads: { label: n("Error", "配准误差"), from: 1.4, to: 0.3, unit: "mm", digits: 1 } },
+      { do: "eat", in: "micro", region: "front24", tool: "micro-curette", share: 0.8, say: n("By hand: curette the granulation tissue off the cheek side first", "先手工刮除24颊侧肉芽组织") },
       { do: "drill", at: "w24", to: "e24", r: 2.2, vol: "bone", prop: "cut24", tool: "robot-drill", ok: 1.05, say: n("Foot on the pedal: the arm opens the window over 24", "踩下踏板，机械臂于24根尖区开窗") },
       { do: "drill", at: "e24", to: "s24", r: 1.9, vol: "r24", tool: "robot-drill", ok: 1.05, first: (t) => t.field.show("cut24"), then: off(24), say: n("Let it take 2 mm off the root end, and stop at the alarm", "切除24根尖2 mm，报警后立即停止") },
     ],
@@ -139,6 +140,6 @@ op({
   },
   hazards: { "override-stop": { notes: ["plunge"] } },
   synthetic: [
-    "local anaesthetic: volume (1.8 mL) and places of injection", "shape and place of the positioning guide (over 21 to 23) and the 0.3 mm registration error", "size of the two cavities (about 7 mm across and deep)", "24 shown with one root", "root ends prepared along the axis, 3 mm deep (not recorded)", "the edges of each window trimmed so that the cavity can be cleaned", "how the seven stitches are shared out: three papillae, two in each slanting cut",
+    "local anaesthetic: volume (1.8 mL) and places of injection", "shape and place of the positioning guide (over 21 to 23) and the 0.3 mm registration error", "the check of the error before 24, after she turns her head (she is not recorded as moving)", "30 mL of saline for each cavity", "size of the two cavities (about 7 mm across and deep)", "24 shown with one root", "root ends prepared along the axis, 3 mm deep (not recorded)", "the edges of each window trimmed so that the cavity can be cleaned", "how the seven stitches are shared out: three papillae, two in each slanting cut",
   ],
 });

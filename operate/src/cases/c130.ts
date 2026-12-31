@@ -107,7 +107,8 @@ op({
       { do: "thread", in: "chest", prop: "run", tool: "soft-catheter", route: "intrathecal", to: 1, say: n("Feed the silicone catheter up 20 cm, until its tip lies at the lower border of T6, above the marker. Never pull it back through the needle", "将硅胶导管向头侧送入20 cm，至头端位于T6椎体下缘、标记物上方。切勿经针回拉") },
       { do: "look", spots: ["tip", "marker"], say: n("The tip is at the lower border of T6, the electrode just below it", "头端位于T6下缘，电极片标记位于其下方") },
       { do: "look", in: "chestLat", spots: ["tip", "back"], first: (t) => seen(t, ["run"]), say: n("From the side: the catheter lies at the back of the canal", "侧位：导管走行于椎管后部") },
-      { do: "hold", in: "entry", at: "grip", tool: "stylet", s: 1.5, first: (t) => { gone(t, "needle", "csf"); seen(t, ["needleO", "line"]); }, of: n("the needle: draw it out over the catheter, the catheter held still", "穿刺针：固定导管，沿导管退出"), then: (t) => { gone(t, "needleO", "line"); seen(t, ["cath"]); } },
+      { do: "cut", in: "entry", slit: "wound", first: (t) => { gone(t, "needle", "csf"); seen(t, ["needleO", "line"]); }, say: n("A nick along the needle for the tunnelling rod, the needle still in to guard the catheter", "沿穿刺针作小切口，供隧道器穿出；保留穿刺针以保护导管") },
+      { do: "hold", at: "grip", tool: "stylet", s: 1.5, of: n("the needle: draw it out over the catheter, the catheter held still", "穿刺针：固定导管，沿导管退出"), then: (t) => { gone(t, "needleO", "line"); seen(t, ["cath"]); } },
     ],
     pocket: [
       { do: "inject", in: "front", spots: ["ribA", "ribB", "ribC"], ml: 10, swell: 0.36, of: n("the marked cut on the right costal margin, with the same lidocaine", "右肋缘切口标记处，利多卡因局部浸润") },
@@ -116,7 +117,6 @@ op({
     ],
     tunnel: [
       { do: "inject", in: "front", spots: ["wayA", "wayB"], ml: 8, swell: 0.3, of: n("the way of the tunnel round the flank", "侧腹隧道路径"), first: (t) => { seen(t, ["cutB"]); gone(t, "inkb"); } },
-      { do: "cut", in: "entry", slit: "wound", first: (t) => { gone(t, "needle", "needleO", "line", "csf"); seen(t, ["cath"]); }, say: n("A nick beside the catheter, to let the rod out", "导管旁作小切口，供隧道器穿出") },
       { do: "thread", in: "front", prop: "rod", tool: "tunneller", route: "fat", to: 0.5, first: (t) => gone(t, "ink23", "inkmid"), say: n("Push the tunnelling rod just under the skin from the costal wound round the flank. Watch the ridge it raises", "将隧道器自肋缘切口于皮下绕侧腹推进，注意皮肤隆起") },
       { do: "thread", in: "main", prop: "rod", tool: "tunneller", route: "fat", from: 0.5, to: 1, first: (t) => { seen(t, ["cutB", "cutE"]); seen(t, ["rod"], 0.5); gone(t, "ink23", "inkmid", "inkb"); }, say: n("Go on until its point comes out beside the catheter in the back", "继续推进，至头端自腰部导管旁穿出") },
       { do: "thread", in: "front", prop: "tail", tool: "catheter-end", route: "fat", to: 1, first: (t) => gone(t, "rod"), say: n("Draw the catheter through to the costal wound", "将导管经隧道引至肋缘切口") },
@@ -145,5 +145,5 @@ op({
     ],
   },
   hazards: { "withdraw-through-needle": { notes: ["forced"] } },
-  synthetic: ["volumes of lidocaine (6, 10 and 8 mL), and the numbing of the tunnel's way", "side of the needle's entry (right) and its lean", "values shown for the air test", "a nick of about 1 cm beside the catheter to let the tunnelling rod out, and its two stitches", "size of the port (25 mm), its three eyes and the loop of catheter", "numbers of stitches, and the dressings", "that the port is held between the fingers while the needle goes in", "how the pump looks and the order in which it is set", "the side view, with the catheter lying at the back of the canal"],
+  synthetic: ["volumes of lidocaine (6, 10 and 8 mL), and the numbing of the tunnel's way", "side of the needle's entry (right) and its lean", "values shown for the air test", "a nick of about 1 cm along the needle, made while the needle still guards the catheter, to let the tunnelling rod out, and its two stitches", "size of the port (25 mm), its three eyes and the loop of catheter", "numbers of stitches, and the dressings", "that the port is held between the fingers while the needle goes in", "how the pump looks and the order in which it is set", "the side view, with the catheter lying at the back of the canal"],
 });

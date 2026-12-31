@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 038 (`dataset/038_1658259_植入心脏收缩调节器联合埋藏式心脏转复除颤器治疗慢性心力衰竭合并心室颤动一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, arms at the sides, both sides of the chest exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -102,8 +102,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `leads-bunched` Fix the CCM leads right next to the ICD lead to save time — With the CCM electrodes too close to the ICD's sensing electrode, CCM pulses can be oversensed or double counted by the ICD — inappropriate shocks, or VF detection disturbed; here the CCM leads were kept more than 2 cm apart and more than 3 cm from the ICD lead, with a combined test after connection.
-- `induce-vf-awake` Induce VF to test the ICD without anaesthetic sedation or an external defibrillator ready — Inducing VF can kill, and a heart with an EF of 0.25 tolerates it badly; defibrillation testing is no longer routine for a left-sided transvenous ICD, and if done it needs the anaesthetist's sedation and an external defibrillator connected and charged.
+- `leads-bunched` Fix the CCM leads right next to the ICD lead to save time — [Interpretation] With the CCM electrodes too close to the ICD's sensing electrode, CCM pulses can be oversensed or double counted by the ICD, causing inappropriate shocks or disturbing VF detection. [Report] Here the CCM leads were kept more than 2 cm apart and more than 3 cm from the ICD lead, with a combined test after connection.
+- `induce-vf-awake` Induce VF to test the ICD without anaesthetic sedation or an external defibrillator ready — [Interpretation] Inducing VF can kill, and a heart with an EF of 0.25 tolerates it badly; defibrillation testing is no longer routine for a left-sided transvenous ICD, and if done it needs the anaesthetist's sedation and an external defibrillator connected and charged.
 
 ## Decisions and their keys
 
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Still relapsing on optimised drugs and with VF behind him — what does the team choose? **Key:** An ICD for secondary prevention, with CCM for the heart failure
 - **`risk`** — Beyond the routine, what in this procedure most needs its own plan? **Key:** Defibrillation pads on throughout; cautious sedation and fluids
 - **`interaction-check`** — The CCM leads are in. Once connected, what must be confirmed before closing? **Key:** With CCM on, the ICD shows no oversensing or double counting
-- **`postop`** — In the first days after the implant, what are the priorities? (Select all that apply) **Key:** Watch both pockets; chest film for pneumothorax on either side and lead position / Interrogate the devices and set the CCM output to what he tolerates / Continue his heart failure drugs and teach him the weekly CCM charge
+- **`postop`** — In the first days after the implant, what are the priorities? (Select all that apply) **Key:** Chest film for both lungs and the leads; scan the heart if the pressure falls / Interrogate the devices and set the CCM output to what he tolerates / Continue his heart failure drugs and teach him the weekly CCM charge
 - **`evidence`** — Six months on his EF is 0.44 and he has had no shocks — what does that show? **Key:** A real improvement, but one case cannot credit it to CCM
 
 ## The reported course (opened in the review phase)
@@ -127,8 +127,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 038 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report records the lead models, sites and test values but not the anaesthetic, prophylaxis, pocket handling or closure: local anaesthesia, cefazolin, the pocket and closure steps are teaching design based on the guidance; the lead spacing, the 7.5 V CCM output and the combined test come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 038 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac implantable electronic device procedures module). The report records the lead models, sites and test values but not the anaesthetic, prophylaxis, pocket handling or closure: local anaesthesia, cefazolin, the pocket and closure steps are teaching design based on the guidance; the lead spacing, the 7.5 V CCM output and the combined test come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Numbers checked against the page images (the OCR garbles drug names and 'heart failure'): leads 6935 (65 cm) and 5076 (58 cm); 1,120/720/710 Ω, 0.9/0.9/0.7 V at 0.42 ms; BNP 408 pg/mL; 11,089 ectopics, 22 runs of VT, the longest 10 s.
+- To verify: The ESC 2021 heart failure guideline's position on CCM (a device under evaluation; NYHA III to IV, ejection fraction 25 to 45%, QRS under 130 ms) is taken from an open-access review that reports it, because the guideline text could not be opened; for the 2026 edition only the PubMed record was checked.
 - Source inconsistency: Pre-operative LVEF was about 25%, according to the echocardiographic findings in the main text. The abstract and the treatment-decision paragraph give 24%, and the M-mode Teichholz measurement shown in figure 2A is 30.6%; the discrepancies are kept in the source annotations. Figure 2's later M-mode values are 37.0, 41.6 and 47.4%, which also differ from the text's 0.31, 0.42 and 0.44; the text gives the left ventricle as 80 mm, figure 2 an end-diastolic diameter of 7.81 cm. The simulation uses 0.25 throughout, and the difference between 0.24 and 0.25 does not affect scoring. The examination records an irregular rhythm while the ECG shows sinus tachycardia.
 - DOI: the source prints `10.13333/j.cnki.cjcpe.2024.04.011`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
@@ -136,15 +137,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 刘井春, 王志富, 王福军. 植入心脏收缩调节器联合埋藏式心脏转复除颤器治疗慢性心力衰竭合并心室颤动一例. 中国心脏起搏与心电生理杂志. 2024;38(4):287-289.
 2. McDonagh TA, Metra M, Adamo M, Gardner RS, Baumbach A, Böhm M, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J. 2021;42(36):3599-3726.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
+3. Køber L, Adamo M, Ruwald AC, Tomasoni D, Anderson LJ, Andersson C, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;47(38):5346-5457.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure; 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure; 2026 ESC Guidelines for the management of heart failure (record confirmed, full text not read); 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death.
 
 ## Run it
 

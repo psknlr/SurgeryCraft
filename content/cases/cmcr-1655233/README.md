@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 101 (`dataset/101_1655233_布-加综合征合并病态窦房结综合征行无导线起搏器植入1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -65,9 +65,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 8 | Theatre: checks and anaesthesia | Supine with the right groin and right neck exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -103,8 +103,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `force-sheath` Force the large sheath or delivery system through the occluded inferior vena cava when the wire will not pass — The occlusion lies just below the right atrium amid many collaterals; pushing blindly can tear the cava or the atrium into the retroperitoneum or pericardium — and with platelets of 38 × 10⁹/L and cirrhosis he can barely clot. Image first to find the cause, site and length of the block.
-- `cut-tether-early` Cut the tether before the tug test and the repeat measurements — Once the tether is cut the device cannot simply be pulled back; if fixation is poor it can dislodge and embolise to the pulmonary artery, needing a snare or even surgery. Confirm at least two tines engaged with the tug test and stable parameters first, then cut.
+- `force-sheath` Force the large sheath or delivery system through the occluded inferior vena cava when the wire will not pass — [Interpretation] The occlusion lies just below the right atrium amid many collaterals; pushing blindly can tear the cava or the atrium into the retroperitoneum or pericardium — and with platelets of 38 × 10⁹/L and cirrhosis he clots poorly. Image first to find the cause, site and length of the block.
+- `cut-tether-early` Cut the tether before the tug test and the repeat measurements — [Interpretation] Once the tether is cut the device cannot simply be pulled back; if fixation is poor it can dislodge and embolise to the pulmonary artery, needing a snare or even surgery. Confirm at least two tines engaged with the tug test and stable parameters first, then cut.
 
 ## Decisions and their keys
 
@@ -129,7 +129,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 101 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The caval occlusion was an unexpected finding during the procedure; the simulation presents it as an intra-operative decision (re-consent, then balloon dilatation). The anaesthetic (local), position, prophylaxis, neck haemostasis and femoral suture technique are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 101 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac implantable electronic device procedures module). The caval occlusion was an unexpected finding during the procedure; the simulation presents it as an intra-operative decision (re-consent, then balloon dilatation). The anaesthetic (local), position, prophylaxis, neck haemostasis and femoral suture technique are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The scanned numbers (blood count, liver tests, glucose and enzymes, the 5.9 s pause, each balloon and dilator size, threshold 0.5 V / sensing 7.8 mV / impedance 650 Ω, follow-up platelets 66 × 10⁹/L and albumin 31.9 g/L) were checked against the page images; the follow-up albumin unit is garbled in the typesetting and entered as g/L. A fasting glucose of 13.7 mmol/L alongside an HbA1c of 6.2 % is quoted as printed. The Holter reads 'paroxysmal atrial fibrillation' (garbled by the OCR), checked against the page image.
 - Source inconsistency: The report diagnoses 'pancytopenia' while listing a haemoglobin of 130 g/L (red cells 3.86 × 10¹²/L); the simulation quotes both as recorded.
 - DOI: `10.13764/j.cnki.ncdm.2024.02.018` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -137,15 +137,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 刘元庆, 柴育亮, 刘强. 布-加综合征合并病态窦房结综合征行无导线起搏器植入1例报告. 南昌大学学报（医学版）. 2024;64(2):105-106. doi:10.13764/j.cnki.ncdm.2024.02.018
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
+2. European Association for the Study of the Liver. EASL Clinical Practice Guidelines on vascular diseases of the liver. J Hepatol. 2026;84(2):399-456.
+3. Patel IJ, Rahim S, Davidson JC, Hanks SE, Tam AL, Walker TG, et al. Society of Interventional Radiology Consensus Guidelines for the Periprocedural Management of Thrombotic and Bleeding Risk in Patients Undergoing Percutaneous Image-Guided Interventions-Part II: Recommendations. J Vasc Interv Radiol. 2019;30(8):1168-1184.e1.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); EASL Clinical Practice Guidelines on vascular diseases of the liver (2016 edition read in the published report; 2025 update, abstract only); SIR consensus guidelines for periprocedural management of thrombotic and bleeding risk (2019; thresholds checked in published summaries).
 
 ## Run it
 

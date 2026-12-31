@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | colorectal-surgery / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 128 (`dataset/128_1654535_1例分期手术治疗复发性直肠脱垂病例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -69,9 +69,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, arms tucked, secured against slipping before head-down tilt | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -108,8 +108,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `posterior-mobilisation` Mobilise the rectum fully behind and at the sides, dividing the lateral ligaments, to be 'thorough' — Posterior and lateral mobilisation injures the pelvic autonomic nerves (hypogastric nerves, pelvic plexuses), worsening evacuation and risking bladder and sexual dysfunction; after her perineal rectosigmoidectomy it also threatens the blood supply of what rectum remains. LVMR needs only the anterior dissection, with the lateral ligaments and pelvic plexuses left intact.
-- `blind-sacral-stitch` Stitch the mesh blindly below the promontory without identifying the right ureter and presacral veins — Presacral venous bleeding can be torrential and hard to control, and the right ureter, iliac vessels and hypogastric nerve lie close by; the mesh is fixed under vision to the avascular area of the promontory once they have been identified.
+- `posterior-mobilisation` Mobilise the rectum fully behind and at the sides, dividing the lateral ligaments, to be 'thorough' — [Report] The authors believe fixation behind the rectum has more complications than ventral fixation, perhaps because the nerves there are injured; LVMR needs only the anterior dissection and leaves the lateral ligaments and pelvic plexuses intact. [Interpretation] Injury to the hypogastric nerves and pelvic plexuses worsens evacuation and can upset bladder and sexual function; after her perineal rectosigmoidectomy, wide mobilisation may also threaten the blood supply of the rectum that remains.
+- `blind-sacral-stitch` Stitch the mesh blindly below the promontory without identifying the right ureter and presacral veins — [Interpretation] Presacral venous bleeding can be torrential and hard to control, and the right ureter, iliac vessels and hypogastric nerve lie close by; a stitch that goes too deep can enter the lumbosacral disc and infect it. Identify these structures first, then fix the mesh under vision with shallow bites in the ligament over the promontory where no vein runs.
 
 ## Decisions and their keys
 
@@ -117,8 +117,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which operative plan do you choose for her, after several failed operations? **Key:** Staged: LVMR and pelvic floor repair first, sphincter plasty later
 - **`risk`** — She is allergic to penicillin and cannot recall the reaction. How do you choose the prophylaxis? **Key:** Treat it as a possible immediate allergy and use a non-β-lactam regimen
 - **`fixation-tension`** — Before fixing the mesh to the promontory, where and how tight? **Key:** The avascular area of the promontory, rectum lifted without excess tension
-- **`postop`** — Early after the first-stage operation, what are the priorities? (Select all that apply) **Key:** Watch the vital signs and her bowel and bladder function / Avoid straining, lifting and other rises in abdominal pressure / Liquids once she passes wind, then build up to a normal diet
-- **`evidence`** — What does this one case show? **Key:** Correcting each defect in stages worked well for her over 12 months
+- **`postop`** — Early after the first-stage operation, what are the priorities? (Select all that apply) **Key:** Watch the vital signs and her bowel and bladder function / Avoid straining, lifting and other rises in abdominal pressure / Sips on the day of surgery, then food as soon as she tolerates it
+- **`evidence`** — What does this one case show? **Key:** Correcting each defect in stages: no prolapse in her at 12 months
 
 ## The reported course (opened in the review phase)
 
@@ -133,23 +133,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 128 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the colorectal and pelvic floor surgery module). The report describes staged surgery; the simulation follows the first admission and the stage-one operation (LVMR with posterior pelvic floor repair), with the second-stage sphincter plasty and follow-up in the review. She lies supine as reported (LVMR is also often done in modified lithotomy); the head-down tilt and securing, and antibiotic prophylaxis, are teaching design on the guidance, the regimen chosen for a penicillin allergy of unknown type. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 128 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the colorectal and pelvic floor surgery module). The report describes staged surgery; the simulation follows the first admission and the stage-one operation (LVMR with posterior pelvic floor repair), with the second-stage sphincter plasty and follow-up in the review. She lies supine as reported (LVMR is also often done in modified lithotomy); the head-down tilt and securing, and antibiotic prophylaxis, are teaching design on the guidance, the regimen chosen for a penicillin allergy of unknown type. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked against the page images (about 7 cm; 10–15 and 15–20 times a day; Wexner 18, 7 and 5; levator hiatus 20 cm² and 39 cm²; meshes about 2 × 5 cm and 5 × 20 cm; 10 mm incision; 3-0 barbed, 2-0 Prolene, No. 7 silk, 3-0 Vicryl); re-check against the PDF.
+- Source inconsistency: The source stresses that LVMR frees nothing behind or beside the rectum, yet says the small mesh was 'wrapped round the rectum' without saying how it passed behind; the operation is called posterior pelvic floor reconstruction, yet it does not say whether the levators were plicated in front of or behind the rectum. The route and the place of the stitches in the simulation are teaching design.
+- Source inconsistency: The source calls the result good at 12 months after stage two; but from one month after stage one a lump came down again on straining, walnut-sized by 3 months, so there was a partial recurrence before stage two. The simulation records both as printed.
 - DOI: `10.19668/j.cnki.issn1674-0491.2024.05.009` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 柯可, 梁小霞, 龚嘉慰, 苏丹, 任东林. 1例分期手术治疗复发性直肠脱垂病例报告. 结直肠肛门外科. 2024;30(5):562-569. doi:10.19668/j.cnki.issn1674-0491.2024.05.009
-2. Bordeianou L, Paquette I, Johnson E, Holubar SD, Gaertner W, Feingold DL, et al. Clinical Practice Guidelines for the Treatment of Rectal Prolapse. Dis Colon Rectum. 2017;60(11):1121-1131.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
+2. Burgess PL, Hedrick TL, Simianu VV, Mantilla N, Cologne KG, Paquette IM, et al. The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse. Dis Colon Rectum. 2027;70(1):17-33.
+3. Gustafsson UO, Rockall TA, Wexner S, How KY, Emile S, Marchuk A, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2025. Surgery. 2025;184:109397.
+4. Vujovic Z, Cuarana E, Campbell KL, Valentine N, Koch S, Ziyaie D. Lumbosacral discitis following laparoscopic ventral mesh rectopexy: a rare but potentially serious complication. Tech Coloproctol. 2015;19(4):263-265.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ASCRS Clinical Practice Guidelines for the Treatment of Rectal Prolapse (2017); Chinese expert consensus on the surgical diagnosis and treatment of rectal prolapse (2022 edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2025); ASCRS Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse (published online 2026); Chinese expert consensus on the surgical diagnosis and treatment of rectal prolapse (2022 edition); SHEA/IDSA/APIC strategies to prevent surgical site infections (2022 update); AAAAI/ACAAI drug allergy practice parameter (2022 update).
 
 ## Run it
 

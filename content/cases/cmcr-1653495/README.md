@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `hand-nerve` — Hand and peripheral nerve surgery (手外科与周围神经手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 134 (`dataset/134_1653495_手术切除与神经修复治疗巨大坐骨神经鞘瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -103,16 +103,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-enucleation` Shell the mass out with a finger or monopolar diathermy before identifying the sciatic branches — The tumour lies on the sciatic nerve and has split it into three: blind enucleation or monopolar diathermy can divide or burn the healthy lateral and medial branches and leave a foot drop and sensory loss. Identify and protect every branch under magnification first.
-- `tension-repair` Pull the nerve ends together and suture them under tension — A repair under tension becomes ischaemic and pulls apart, and regenerating axons cannot cross it; a repair must be tension-free and accurately aligned — here continuity was restored by cross-branch coaptation at appropriate tension.
+- `blind-enucleation` Shell the mass out with a finger or monopolar diathermy before identifying the sciatic branches — [Report] The tumour arises from the sciatic nerve and has split it into three. [Interpretation] Blind enucleation or monopolar diathermy can divide or burn the healthy lateral and medial branches and leave a foot drop and sensory loss. Identify and protect every branch under magnification first.
+- `tension-repair` Pull the nerve ends together and suture them under tension — [Interpretation] A repair under tension becomes ischaemic and pulls apart, and regenerating axons cannot cross it. A repair must be tension-free and accurately aligned; if the ends do not meet, use a nerve graft. [Report] Alignment and tension were checked and found satisfactory before closing.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** A schwannoma arising from the left sciatic nerve
 - **`plan`** — What is the plan? **Key:** Microsurgical excision, protecting and if needed repairing the nerve
-- **`risk`** — There is no intra-operative nerve monitoring and no pre-operative electrophysiology. Beyond the routine, what most needs its own plan? **Key:** Record the baseline deficit; consent covers nerve repair and deficit
+- **`risk`** — There is no intra-operative nerve monitoring and no pre-operative electrophysiology, and the MRI and the ultrasound disagree. Beyond the routine, what most needs its own plan? (Select all that apply) **Key:** Record the baseline deficit; consent covers nerve repair and deficit / Specialist review of the two scans, and a needle biopsy to exclude cancer
 - **`branch-strategy`** — The tumour has split the proximal sciatic nerve into three branches and sits mainly on the middle one. What is your principle for the microdissection? **Key:** Protect the lateral and medial branches; judge if the middle one is salvageable
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Check foot and ankle power, sensation and pain against the baseline / Watch the drain and wound for a collection / Protect the repair, rehabilitate gradually and follow up regularly
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Check foot and ankle power, sensation and pain against the baseline / Watch the drain and wound for a collection / Protect the repair, get him up early on crutches against clots, and follow up
 - **`evidence`** — What does this one case show? **Key:** One cross-branch repair gave normal function at seven months
 
 ## The reported course (opened in the review phase)
@@ -129,26 +129,30 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 134 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the hand and peripheral nerve surgery module). The anaesthetic technique is teaching design based on the guidance; no prophylaxis is given for a clean operation without implant (none is recorded); the prone position and the operative steps are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 134 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the hand and peripheral nerve surgery module). The anaesthetic technique is teaching design based on the guidance; the specialist review, the core needle biopsy and the handheld nerve stimulator are teaching design (not in the report); no prophylaxis is given for a clean operation without implant (none is recorded); the prone position and the operative steps are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The DOI printed in the PDF is '10.3760/cma.cmcr20250921-04509' (without the 'j.' this repository's DOIs usually carry); copied as printed, registration to be checked.
 - To verify: Volume and issue come from the PDF header (2026, 8) and its metadata (issue 01 of 2026); the repository entry has no page numbers.
 - To verify: The report has the proximal and distal middle-branch sheaths sutured to the distal lateral and proximal medial branch sheaths, but does not say whether those branches were divided or the repairs were end-to-side onto their sheaths; the simulation keeps the report's words and, following its aim of preserving overall sciatic function, describes the lateral and medial branches as protected.
 - Source inconsistency: The mass is sized differently throughout: about 50 × 50 mm on examination, 41 × 32 × 52 mm on MRI, 49 × 32 × 37 mm on ultrasound, 40 × 35 × 53 mm at operation and '44 × 35 × 53 mm' in the abstract. Each is given as the source states it.
 - Source inconsistency: The abstract says the MRI signal 'fits a schwannoma', whereas the MRI report in the text favours a haemangioma; the abstract calls the mass firm, the operation note soft. The MRI follows the report in the text; the text's examination gives no consistency, so the examination uses the abstract's 'firm' and the operative finding the text's 'soft'.
 - Source inconsistency: The operation note describes layered closure and a drain, then 'after removal of the mass a flap was designed and sutured', without the type of flap or a clear order; the simulation combines them in the closing step.
+- Source inconsistency: The operation note describes a single 'horizontal' incision of about 15 cm, but the ultrasound at 10 days describes fluid deep to 'transverse and longitudinal' incisions; whether there was also a lengthwise cut is unclear. The simulation follows the operation note.
 - DOI: the source prints `10.3760/cma.cmcr20250921-04509`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 刘鹏, 欧昌良, 费冀, 张开伟, 岑书凝. 手术切除与神经修复治疗巨大坐骨神经鞘瘤1例. 中国临床案例成果数据库. 2026;8(1).
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Hayes AJ, Nixon IF, Strauss DC, Seddon BM, Desai A, Benson C, et al. UK guidelines for the management of soft tissue sarcomas. Br J Cancer. 2025;132(1):11-31.
+3. Hirai T, Kobayashi H, Akiyama T, Okuma T, Oka H, Shinoda Y, et al. Predictive factors for complications after surgical treatment for schwannomas of the extremities. BMC Musculoskelet Disord. 2019;20(1):166.
+4. Turkman A, Thanaraaj V, Soleimani-Nouri P, Harb E, Thakkar M. Outcomes of sciatic nerve injury repairs: a systematic review. Eplasty. 2023;23:e42.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); UK guidelines for the management of soft tissue sarcomas (British Sarcoma Group, 2024).
 
 ## Run it
 

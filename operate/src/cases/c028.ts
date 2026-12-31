@@ -88,7 +88,8 @@ op({
       { do: "inflate", prop: "cemR1", tool: "cement-pusher", label: n("Cement, right side", "右侧骨水泥"), unit: "mL", ok: [1, 1.3], max: 3, s: 5, first: (t) => t.field.show("cemR1"), say: n("Press in the first 1 mL on the right, slowly, with a check picture every 0.5 mL. Let go in the green", "右侧缓慢推注第1 mL，每0.5 mL透视一次，到绿色区松手"), then: (t) => t.body.cement() },
       { do: "inflate", prop: "cemL1", tool: "cement-pusher", label: n("Cement, left side", "左侧骨水泥"), unit: "mL", ok: [1, 1.3], max: 3, s: 5, first: (t) => t.field.show("cemL1"), say: n("The same on the left. Watch the back wall and L4", "左侧同法，注意观察椎体后缘和L4"), then: (t) => seen(t, ["leak"]) },
       { do: "look", spots: ["canal", "L4"], say: n("Check picture. The canal is clear, but cement is running into L4", "复查图像：椎管内无渗漏，但骨水泥正渗入L4") },
-      { do: "hold", at: "gripR", tool: "grasper", s: 2, of: n("the plunger: draw it back 0.5 to 1 cm", "推杆：回撤0.5～1 cm"), reads: { label: n("Drawn back", "回撤距离"), from: 0, to: 0.8, unit: "cm", digits: 1 } },
+      { do: "hold", at: "gripR", tool: "grasper", s: 2, of: n("the plunger: stop injecting and draw it back 0.5 to 1 cm", "推杆：停止推注，回撤0.5～1 cm"), reads: { label: n("Drawn back", "回撤距离"), from: 0, to: 0.8, unit: "cm", digits: 1 } },
+      { do: "look", spots: ["L4", "canal"], say: n("Wait for the cement to thicken, then a new picture. The leak is no bigger and the canal is still clear: now you may go on", "等骨水泥变稠后再次透视：渗漏没有扩大，椎管内仍无骨水泥，方可继续") },
       { do: "inflate", prop: "cemR2", tool: "cement-pusher", label: n("Cement, right side", "右侧骨水泥"), unit: "mL", ok: [1.4, 1.7], max: 4, s: 6, first: (t) => t.field.show("cemR2"), say: n("Go on slowly on the right, another 1.5 mL, drawing back as it fills", "右侧继续缓慢推注1.5 mL，边注边退") },
       { do: "inflate", prop: "cemL2", tool: "cement-pusher", label: n("Cement, left side", "左侧骨水泥"), unit: "mL", ok: [1.4, 1.7], max: 4, s: 6, first: (t) => t.field.show("cemL2"), say: n("And 1.5 mL on the left: 2.5 mL a side, 5 mL in all", "左侧再注1.5 mL：每侧2.5 mL，共5 mL") },
     ],
@@ -102,5 +103,5 @@ op({
     ],
   },
   hazards: { "fast-cement": { notes: ["overpressure"] }, "medial-breach": { notes: ["plunge"] } },
-  synthetic: ["volume of lidocaine (16 mL)", "how far each needle leans inward (15°) and the turn of the spine on the screen (7°)", "sizes of the vertebrae and shape of the crushed endplate", "size of the needles, cannulas and the reamed cavity", "split of each 2.5 mL into 1 mL, a pause for the leak, and 1.5 mL", "the two sides filled in turn: the record fills both at once", "one check picture shown for the recorded one every 0.5 mL"],
+  synthetic: ["volume of lidocaine (16 mL)", "how far each needle leans inward (15°) and the turn of the spine on the screen (7°)", "sizes of the vertebrae and shape of the crushed endplate", "size of the needles, cannulas and the reamed cavity", "split of each 2.5 mL into 1 mL, a pause for the leak, and 1.5 mL", "the two sides filled in turn: the record fills both at once", "one check picture shown for the recorded one every 0.5 mL", "a wait and a second check picture before the injection goes on"],
 });

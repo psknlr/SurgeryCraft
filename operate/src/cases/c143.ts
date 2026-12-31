@@ -15,7 +15,7 @@ const air = (at: string, en: string, zh: string, say: ReturnType<typeof n>, ml: 
 const open = (id: string, inn: keyof typeof SIDE, first = false): Goal => ({ do: "eat", region: id, tool: "sc-biopsy", share: 0.62, in: inn, first: first ? (t) => standAt(t, "scope", 1) : undefined, say: n(`${inn === "leftLow" ? "Left" : "Right"} lower lobe, ${NAME[id][0]}: pass the closed forceps, open them in the scar and draw it out piece by piece`, `活检钳送至${SIDE[inn][1]}${NAME[id][1]}，在瘢痕内张开钳口，逐步钳除`), then: (t) => t.body.lose(1) });
 const blow = (id: string, inn: keyof typeof SIDE): Goal[] => [
   { do: "place", prop: `bal-${id}`, tool: "holder", tol: 4, in: inn, say: n(`Slide the empty balloon across the opened scar in the ${SIDE[inn][0]}, ${NAME[id][0]}`, `将未充盈的球囊送过${SIDE[inn][1]}${NAME[id][1]}已打通处`), then: (t) => { const q = t.field.props.get(`bal-${id}`)!; q.phase = q.goalPhase = 0.02; } },
-  { do: "inflate", prop: `bal-${id}`, label: n("balloon pressure", "球囊压力"), unit: "atm", ok: [3, 5], max: 9, s: 3.4, say: n("Raise the pressure little by little, watching the saturation, and stop in the green", "缓慢逐级加压，注视血氧饱和度，到绿色区即停"), first: (t) => t.body.add({ id: "blocked", spo2: -2.5, hr: 1.03, on: 4, last: 5, off: 8 }), then: (t) => widened(t, id) },
+  { do: "inflate", prop: `bal-${id}`, label: n("balloon pressure", "球囊压力"), unit: "atm", ok: [3, 5], max: 9, s: 3.4, say: n("Fill it with saline little by little, watching the saturation. Stop in the green, then let it down at once", "用生理盐水缓慢逐级加压，注视血氧饱和度，到绿色区即停，随即放瘪球囊"), first: (t) => t.body.add({ id: "blocked", spo2: -2.5, hr: 1.03, on: 4, last: 5, off: 8 }), then: (t) => widened(t, id) },
 ];
 op({
   num: 143, field: () => throat({ k: 0.55, len: 56, sore: true, froth: 0.7 }), also: { rightLow, leftLow },
@@ -53,7 +53,7 @@ op({
   hazards: { "oversize-balloon": { notes: ["overpressure"], hurts: ["wall"] } },
   synthetic: [
     "the seven closed bronchi are drawn as webs in one trunk each side, nearer than generation 7 to 9 where they truly lie",
-    "balloon size, and pressures of 3 to 5 atmospheres",
+    "balloon size, saline as the filling, and pressures of 3 to 5 atmospheres",
     "7 mL into the left and 8 mL into the right lower lobe, of the 15 mL recorded",
     "1 mg of budesonide to each side, of the 2 mg recorded",
     "the volume and pressure of air in the air test",

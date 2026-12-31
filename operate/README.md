@@ -7,7 +7,9 @@ ClinicalCraft's Case 126 (tissue shader, camera chain, noise). Units: millimetre
 - `src/core` — no DOM, no WebGL: signed-distance shapes, sculptable tissue volumes, soft tissue, blood, the body, tubes.
 - `src/view` — WebGL2 written here, no npm dependency: tissue, instruments, fluids, X-ray, camera chain.
 - `src/fields` — the anatomy of each kind of operation. Made from shapes in code; no patient image or scan is used.
-- `src/cases` — for each case, which anatomy it uses and what the hands do at each recorded step.
+- `src/cases` — for each case, which anatomy it uses and what the hands do at each recorded step. `lean.ts` leans the eye
+  over an open wound, so that the layers it was cut through show in its far wall; a view the simulated hand cannot work in
+  when it is leaned that far is leaned less, or not at all, in the table there.
 - `src/ui` — the page.
 
 All 149 perioperative cases are playable, 1 to 150 but 126, which keeps its own operative field in ClinicalCraft.

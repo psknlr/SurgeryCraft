@@ -42,11 +42,7 @@
      "q": {"zh": "牙齿缺了多久了？这次想怎么处理？", "en": "How long have the teeth been missing, and what would you like done?"},
      "a": {"zh": "右上后面连着好几颗牙都没了，五年了。我想做种植牙，固定的那种。", "en": "Several teeth in a row at the back on the upper right have been gone for five years. I'd like implants — the fixed kind."},
      "kw": {"zh": ["缺了多久", "缺牙", "掉牙", "多久了", "种植", "想怎么", "哪里不舒服", "这次来", "什么时候没", "什么时候掉", "牙没了"], "en": ["missing", "howlong", "lost", "implants", "what would you like", "whatbringsyou", "gap", "teeth"]},
-     "ex": {"zh": ["过敏", "签"], "en": ["allerg", "consent"]}},
-    {"id": "consent", "topic": "ice", "required": false,
-     "q": {"zh": "医生跟您讲过上颌窦提升和风险吗？", "en": "Has the sinus lift and its risks been explained to you?"},
-     "a": {"zh": "讲过了，知情同意书我签了。", "en": "Yes, it's been explained, and I've signed the consent form."},
-     "kw": {"zh": ["知情同意", "同意书", "讲过", "解释过", "签字"], "en": ["consent", "explained", "signed", "informed"]}}
+     "ex": {"zh": ["过敏", "签"], "en": ["allerg", "consent"]}}
   ],
   "std": {
     "pmh": {"a": {"zh": "我身体挺好的，没有什么全身性的病。", "en": "I'm in good health — no general illnesses."}}
@@ -88,7 +84,7 @@
     "count": {"zh": "缝针、锐器、纱布、器械、超声骨刀工作尖、窦膜剥离器、胶原膜（膜袋与双层覆盖膜，逐张计数）", "en": "needles, sharps, swabs, instruments, piezo tips, sinus-membrane elevators, and the collagen membranes (the pouch and the double cover, each piece counted)"},
     "requires": ["surgery"]
   },
-  "vte": {"zh": "已按NICE NG89评估：42岁、无全身疾病，局部麻醉下的口腔手术，术后可立即活动，VTE风险低；早期活动，不需药物预防（教学设定）。", "en": "Assessed per NICE NG89: a 42-year-old with no systemic disease having oral surgery under local anaesthesia, walking straight afterwards, has a low VTE risk; early mobilisation and no drug prophylaxis (teaching design)."},
+  "vte": {"zh": "【指南要点】NICE NG89（2018）：局部浸润麻醉下手术、活动不受限者，不常规给予药物或机械性血栓预防。【原报告】无全身系统性疾病；未记录血栓预防措施。【临床解读】她术后即可行走，血栓风险低：早期活动，不需药物预防（教学设定）。", "en": "[Guideline] NICE NG89 (2018): people having surgery under local infiltration with no limitation of mobility are not routinely given drug or mechanical prophylaxis. [Report] No systemic disease; no VTE prophylaxis is recorded. [Interpretation] She walks straight afterwards and her risk is low: early mobilisation and no drug prophylaxis (teaching design)."},
   "steps": [
     {"id": "local-anaesthesia", "name": {"zh": "右上后牙区局部浸润麻醉", "en": "Local infiltration over the upper right posterior region"},
      "aliases": {"zh": ["局部麻醉", "局麻", "打麻药", "浸润麻醉"], "en": ["local anaesthetic", "infiltration", "numb the area", "local injection"]},
@@ -121,12 +117,12 @@
     {"id": "graft-through-hole", "name": {"zh": "不做修补，直接把骨粉从大穿孔处填进窦腔", "en": "Pack graft straight into the sinus through the large perforation without repairing it"},
      "aliases": {"zh": ["直接填骨粉", "不修补就植骨", "从穿孔处植骨"], "en": ["graft through the hole", "skip the repair", "pack it anyway"]},
      "kind": "procedure", "risk": "high", "scope": "operation",
-     "harm": {"zh": "直径>20 mm的穿孔没有约束，骨粉会散入窦腔，可堵塞上颌窦开口、引起上颌窦炎或移植物感染，骨增量失败。必须先修补形成容纳空间（本例为胶原膜“膜袋”），或中止植骨。", "en": "With a perforation over 20 mm nothing holds the graft: granules scatter into the sinus, can block its ostium and cause sinusitis or graft infection, and the augmentation fails. Repair first to make a contained space (here a collagen pouch), or abandon the graft."},
+     "harm": {"zh": "【原报告】穿孔直径>20 mm；作者指出大穿孔时移植材料缺少约束，可进入窦腔，引起上颌窦开口堵塞或窦腔感染。【临床解读】必须先修补形成容纳空间（本例为胶原膜“膜袋”），或中止植骨。", "en": "[Report] The perforation was over 20 mm; the authors point out that with a large one nothing holds the graft, which can enter the sinus and lead to a blocked ostium or infection. [Interpretation] Repair first to make a contained space (here a collagen pouch), or abandon the graft."},
      "response": {"zh": "骨粉正要从穿孔处推入窦腔——助手提醒穿孔已超过20 mm，术者停下先修补。", "en": "Graft is about to be pushed in through the perforation — the assistant points out the hole is over 20 mm, and the surgeon stops to repair it first."}},
     {"id": "tension-closure", "name": {"zh": "不松解瓣，带张力强行拉拢缝合", "en": "Pull the flap closed under tension without releasing it"},
      "aliases": {"zh": ["强行缝合", "带张力缝合", "不松解"], "en": ["close under tension", "pull it shut", "skip the release"]},
      "kind": "procedure", "risk": "high", "scope": "operation",
-     "harm": {"zh": "骨窗上覆盖了多层胶原膜和植骨，瓣带张力缝合易裂开，膜与骨粉暴露、感染，植骨失败。应松解瓣后无张力初期关闭。", "en": "With layered membranes and graft under it, a flap closed under tension tends to break down, exposing membrane and graft to infection and losing the augmentation. Release the flap and close primarily without tension."},
+     "harm": {"zh": "【原报告】骨窗上覆盖多层胶原膜，创口无张力初期关闭。【临床解读】瓣带张力缝合易裂开，膜与骨粉暴露、感染，植骨可能失败。应松解瓣后无张力关闭。", "en": "[Report] Several layers of membrane covered the window and the wound was closed primarily without tension. [Interpretation] A flap closed under tension tends to break down, exposing membrane and graft to infection and risking the augmentation. Release the flap and close without tension."},
      "response": {"zh": "缝线正要拉拢瓣缘，组织明显发白——上级医生叫停：先松解瓣。", "en": "The suture is being pulled up and the flap edge blanches — the senior surgeon stops it: release the flap first."}}
   ],
   "decisions": [
@@ -150,7 +146,7 @@
      "need": {"zh": "先作出诊断，并问清她的诉求。", "en": "Make the diagnosis and find out what she wants first."},
      "options": [
        {"id": "lsfe-delayed", "correct": true, "text": {"zh": "侧壁开窗提升植骨，延期种植", "en": "Lateral window lift and graft; implants once healed"},
-        "feedback": {"zh": "符合本例：剩余骨高度仅1 mm，种植体无法获得初期稳定，先行侧壁开窗提升植骨，骨愈合后再种植。侧壁开窗提升是可预测的上颌后牙区骨增量方法。", "en": "As in this case: with 1 mm of bone an implant cannot be stabilised, so the sinus is lifted and grafted through a lateral window first and implants placed once the bone has formed. The lateral window lift is a predictable way to build bone in the posterior maxilla."}},
+        "feedback": {"zh": "符合本例：剩余骨高度仅1 mm，种植体难以获得初期稳定，先行侧壁开窗提升植骨，骨愈合后再种植。侧壁开窗提升是常用的上颌后牙区骨增量方法，作者引用的文献中10年以上种植体存留率超过90%。", "en": "As in this case: with 1 mm of bone an implant can hardly be stabilised, so the sinus is lifted and grafted through a lateral window first and implants placed once the bone has formed. The lateral window lift is a well-used way to build bone in the posterior maxilla; the literature the authors cite gives implant survival above 90% beyond 10 years."}},
        {"id": "crestal-simultaneous", "correct": false, "text": {"zh": "经牙槽嵴顶内提升，同期植入种植体", "en": "Crestal (osteotome) sinus lift with implants at once"},
         "feedback": {"zh": "不对：经嵴顶内提升需要一定的剩余骨高度来稳定种植体并控制提升量；1 mm远远不够。", "en": "No: a crestal lift needs enough residual bone to stabilise the implant and control the lift; 1 mm is far too little."}},
        {"id": "short-implants", "correct": false, "text": {"zh": "不植骨，直接植入短种植体", "en": "Short implants with no grafting"},
@@ -164,7 +160,7 @@
      "need": {"zh": "先阅读CBCT。", "en": "Read the CBCT first."},
      "options": [
        {"id": "membrane-tear", "correct": true, "text": {"zh": "窦膜穿孔：备好修补方案与材料", "en": "A torn sinus membrane: repair plan and materials ready"},
-        "feedback": {"zh": "正确：窦膜穿孔是侧壁开窗提升最常见的并发症，报道发生率3.6%~41.8%，经验丰富的医生也可达25%；术前应备好胶原膜、缝线，并决定穿孔过大时是修补还是中止植骨。", "en": "Correct: a perforated membrane is the commonest complication of the lateral window lift, reported in 3.6–41.8 % and up to 25 % even for experienced surgeons; have collagen membrane and sutures ready, and decide beforehand when you would repair and when you would stop grafting."}},
+        "feedback": {"zh": "正确。【原报告】窦膜穿孔是侧壁开窗提升最常见的并发症，发生率3.6%~41.8%，经验丰富的医生使用传统器械也可达25%。【临床解读】术前应备好胶原膜、缝线，并决定穿孔过大时是修补还是中止植骨；这种可能也要在术前告知患者。", "en": "Correct. [Report] A perforated membrane is the commonest complication of the lateral window lift, at 3.6–41.8% and up to 25% even for experienced surgeons with conventional instruments. [Interpretation] Have collagen membrane and sutures ready, decide beforehand when you would repair and when you would stop grafting, and tell her this may happen."}},
        {"id": "ian", "correct": false, "text": {"zh": "下牙槽神经损伤导致下唇麻木", "en": "Inferior alveolar nerve injury and a numb lower lip"},
         "feedback": {"zh": "不对：手术在上颌，不涉及下牙槽神经。", "en": "No: the operation is in the maxilla, nowhere near the inferior alveolar nerve."}},
        {"id": "orbit", "correct": false, "text": {"zh": "眶底骨折，需要眼科医生在旁待命", "en": "Orbital floor fracture, with an ophthalmologist on standby"},
@@ -178,7 +174,7 @@
      "need": {"zh": "先剥离窦膜。", "en": "Elevate the membrane first."},
      "options": [
        {"id": "pouch-sutured", "correct": true, "text": {"zh": "缝合固定胶原膜“膜袋”，袋内植骨", "en": "Fold collagen into a sutured pouch and graft inside it"},
-        "feedback": {"zh": "正确：大穿孔（>10 mm）的难点是移植材料没有约束。“膜袋”为骨粉提供封闭的容纳空间，用缝线代替膜钉固定，避免敲击膜钉时菲薄骨壁折裂和术后膜钉暴露。", "en": "Correct: the problem with a large tear (over 10 mm) is that nothing holds the graft. The pouch gives it a closed space, and sutures instead of tacks avoid cracking the thin wall when tacks are driven and tacks exposed later."}},
+        "feedback": {"zh": "正确。【原报告】大穿孔（>10 mm）的难点是移植材料没有约束；“膜袋”提供容纳空间，用缝线代替膜钉，是为了避免敲击膜钉时菲薄骨壁折裂和术后膜钉暴露。【临床解读】前提是周围窦膜能剥离、能承受缝线；做不到，就停止植骨、关闭创口。", "en": "Correct. [Report] The problem with a large tear (over 10 mm) is that nothing holds the graft; the pouch gives it a space, and sutures replaced tacks to avoid cracking the thin wall and exposed tacks later. [Interpretation] This depends on membrane that can be freed and will hold sutures; without that, stop grafting and close."}},
        {"id": "rely-on-clot", "correct": false, "text": {"zh": "继续植骨，靠窦膜折叠和血凝块自行封闭", "en": "Carry on grafting and let folding and clot seal it"},
         "feedback": {"zh": "不对：只有非常小的穿孔才能靠窦膜折叠和血凝块自行修复；>20 mm的穿孔会让骨粉散入窦腔。", "en": "No: only very small tears seal by folding and clot; through a tear over 20 mm the graft would scatter into the sinus."}},
        {"id": "single-patch", "correct": false, "text": {"zh": "只在穿孔处贴一张胶原膜，然后照常植骨", "en": "Lay one collagen patch over the hole, then graft as usual"},
@@ -191,12 +187,12 @@
      "need": {"zh": "先完成离室前核查与交接。", "en": "Finish the Sign Out and the handover first."},
      "options": [
        {"id": "immediate-cbct", "correct": true, "text": {"zh": "术后即刻CBCT，看植骨是否被包住、窦底是否抬起", "en": "An immediate CBCT: is the graft contained and the floor raised?"},
-        "feedback": {"zh": "正确：本例术后即刻CBCT示窦底呈帐篷样隆起，窦腔内液平面。", "en": "Correct: here the immediate CBCT showed a tent-shaped floor and a fluid level in the sinus."}},
+        "feedback": {"zh": "正确。【原报告】术后即刻CBCT示窦底呈帐篷样隆起，窦腔内可见液平面。【临床解读】大穿孔修补后，用一次CBCT确认骨粉没有进入窦腔；液平面多为术中积血，原报告未说明其性质。", "en": "Correct. [Report] The immediate CBCT showed a tent-shaped floor and a fluid level in the sinus. [Interpretation] After repair of a large tear, one CBCT checks that no graft has escaped into the sinus; the fluid is most likely blood from the operation, though the report does not say."}},
        {"id": "sinus-precautions", "correct": true, "text": {"zh": "鼻窦注意事项：不擤鼻、张口打喷嚏，避免用力吸吮", "en": "Sinus precautions: no nose-blowing, sneeze open-mouthed, no sucking hard"},
-        "feedback": {"zh": "正确：窦膜修补后避免窦内压力骤变，以免膜袋与植骨移位（具体医嘱为教学设定）。", "en": "Correct: after a repair, sudden pressure changes in the sinus can shift the pouch and graft (the specific advice is teaching design)."}},
+        "feedback": {"zh": "正确。【临床解读】窦膜修补后避免窦内压力骤变，以免膜袋与植骨移位（具体医嘱为教学设定；原报告未记录）。", "en": "Correct. [Interpretation] After a repair, sudden pressure changes in the sinus can shift the pouch and graft (the specific advice is teaching design; the report records none)."}},
        {"id": "watch-infection", "correct": true, "text": {"zh": "观察有无上颌窦炎与植骨感染：鼻塞、脓涕、肿痛", "en": "Watch for sinusitis or graft infection: blockage, pus, swelling"},
-        "feedback": {"zh": "正确：窦膜穿孔是细菌进入的通道，可致上颌窦炎或移植物感染；本例术后常规抗感染治疗，随访无明显炎症和不适。", "en": "Correct: a tear lets bacteria through and can lead to sinusitis or graft infection; here she had routine anti-infective treatment and follow-up showed no inflammation."}},
-       {"id": "implants-2w", "correct": false, "text": {"zh": "两周拆线时就在新植骨区植入种植体", "en": "Place the implants into the new graft at the two-week review"},
+        "feedback": {"zh": "正确。【原报告】窦膜穿孔可成为细菌进入的通道；术后常规抗感染治疗（药物与疗程未记录），随访无明显炎症和不适。【临床解读】出现单侧脓涕、发热或面部肿痛应尽早复诊，不能靠延长抗菌药代替检查。", "en": "Correct. [Report] A tear can let bacteria through; she had routine anti-infective treatment (drug and duration not recorded) and follow-up showed no inflammation. [Interpretation] Pus from one nostril, fever or facial swelling needs an early visit; a longer course of antibiotics is no substitute for looking."}},
+       {"id": "implants-2w", "correct": false, "text": {"zh": "两周拆线时就在新植骨区植入种植体，以缩短整个种植疗程", "en": "Place the implants into the new graft at the two-week review"},
         "feedback": {"zh": "不对：植骨需要数月形成新骨；本例在提升术后23个月才植入种植体。", "en": "No: the graft needs months to turn into bone; here the implants went in 23 months after the lift."}}
      ]},
     {"id": "evidence", "phase": "review",
@@ -209,7 +205,7 @@
        {"id": "better-than-tacks", "correct": false, "text": {"zh": "证明缝线固定比膜钉固定效果更好", "en": "It proves sutures work better than tacks for the pouch"},
         "feedback": {"zh": "不对：改用缝线的理由是避免骨壁折裂和膜钉暴露，单个病例没有与膜钉比较。", "en": "No: sutures were chosen to avoid wall fracture and exposed tacks; one case was not compared with tacks."}},
        {"id": "tears-harmless", "correct": false, "text": {"zh": "说明大的窦膜穿孔对结果没有影响", "en": "It shows a large membrane tear makes no difference"},
-        "feedback": {"zh": "不对：本例结果好是因为穿孔被修补；穿孔可致上颌窦炎、移植物移位甚至早期失败。", "en": "No: the result was good because the tear was repaired; tears can cause sinusitis, graft displacement and early failure."}},
+        "feedback": {"zh": "不对：这里的大穿孔经过修补，一例不能说明不修补会怎样。一项荟萃分析发现，穿孔修补后的种植体存留率与未穿孔者相近（97.68%对98.88%），说的也是修补过的穿孔（Díaz-Olivares 2021）。", "en": "No: this tear was repaired, and one case cannot show what happens without repair. A meta-analysis found implant survival after repaired tears close to that with intact membranes (97.68% against 98.88%), and it too speaks of repaired tears (Díaz-Olivares 2021)."}},
        {"id": "bone-75-all", "correct": false, "text": {"zh": "说明这种植骨总能形成75%的新骨", "en": "It shows this graft always yields 75 % new bone"},
         "feedback": {"zh": "不对：75.31%是一个骨芯的结果，不能推广。", "en": "No: 75.31 % comes from a single bone core and cannot be generalised."}}
      ]}
@@ -244,13 +240,15 @@
       {"zh": "提升术后至种植的23个月间隔原因原报告未说明。", "en": "Why 23 months passed between the lift and the implants is not explained."}
     ],
     "references": [
-      "Proussaefs P, Lozada J. The \"Loma Linda pouch\": a technique for repairing the perforated sinus membrane. Int J Periodontics Restorative Dent. 2003;23(6):593-597."
+      "Proussaefs P, Lozada J. The \"Loma Linda pouch\": a technique for repairing the perforated sinus membrane. Int J Periodontics Restorative Dent. 2003;23(6):593-597.",
+      "Díaz-Olivares LA, Cortés-Bretón Brinkmann J, Martínez-Rodríguez N, Martínez-González JM, López-Quiles J, Leco-Berrocal I, et al. Management of Schneiderian membrane perforations during maxillary sinus floor augmentation with lateral approach in relation to subsequent implant survival rates: a systematic review and meta-analysis. Int J Implant Dent. 2021;7(1):91."
     ],
     "guidelines": []
   },
   "unknowns": [
     {"zh": "过敏史、用药史、禁食时间、烟酒史、体重与生命体征原报告均未记录。", "en": "Allergies, medicines, fasting time, smoking and alcohol, weight and vital signs are not recorded in the report."},
-    {"zh": "局麻药名与剂量、切口设计、缝线、手术时间与出血量原报告未记录。", "en": "The local anaesthetic and dose, the incision, the suture, operating time and blood loss are not recorded."}
+    {"zh": "局麻药名与剂量、切口设计、缝线、手术时间与出血量原报告未记录。", "en": "The local anaesthetic and dose, the incision, the suture, operating time and blood loss are not recorded."},
+    {"zh": "手术知情同意原报告未记录：原文“本病例报告患者已签署知情同意书”与伦理审查写在同一句，指的是病例报告。", "en": "Consent to the operation is not recorded: the report's 'the patient of this case report has signed informed consent' stands in the same sentence as the ethics approval and refers to the case report."}
   ],
   "npc": {
     "nurse": {"zh": "右侧上颌窦，13至17区上方——切开前对照CBCT核对侧别；胶原膜（膜袋一张、覆盖双层）逐张计数，超声骨刀工作尖、窦膜剥离器和缝针严格清点；骨窗取下的骨片留在台上，不要丢。", "en": "Right sinus, above 13 to 17 — the side checked against the CBCT before the incision; the collagen membranes (one for the pouch, a double layer for the cover) counted piece by piece, and piezo tips, sinus elevators and needles counted strictly; keep the bone from the window on the table — don't discard it."},
@@ -276,6 +274,17 @@
       {"zh": "种植体扭矩原文印作“35 N/cm”，单位应为N·cm；种植体厂商印作“瑞士Ti SLA®公司”，实为Straumann产品的表面名称。", "en": "The insertion torque is printed '35 N/cm'; the unit should be N·cm. The implant maker is printed as 'Ti SLA® company, Switzerland', which is the surface name of the Straumann product."},
       {"zh": "Loma Linda pouch参考文献的作者、题名、刊名、年卷期页取自原报告参考文献[9]，未另行核对DOI。", "en": "The Loma Linda pouch reference's authors, title, journal, year, volume and pages are taken from the report's reference [9]; no DOI was checked."}
     ],
-    "contradictions": []
-  }
+    "contradictions": [
+      {
+        "zh": "原文知情同意一句针对病例报告与伦理审查，没有记录提升手术及其风险的告知与签字；原来由患者说“已签手术同意书”的问答已删除，手术知情同意由学员在术前完成（教学设定）。",
+        "en": "The report's sentence on consent concerns the case report and the ethics review; it does not record that the sinus lift and its risks were explained or signed for. The answer in which she said she had signed has been removed, and the learner takes consent before the operation (teaching design)."
+      },
+      {
+        "zh": "摘要写“侧壁开窗上颌窦底提升术后将改良膜袋技术应用于……修复”，正文写穿孔在提升术中发生并当时修补；模拟按正文。",
+        "en": "The abstract reads as if the pouch was used after the sinus lift, while the text says the tear happened during it and was repaired then; the simulation follows the text."
+      }
+    ]
+  },
+  "version": "1.1.0",
+  "reviewedAt": "2026-12-31"
 }

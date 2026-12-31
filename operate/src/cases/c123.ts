@@ -144,7 +144,7 @@ op({
       { do: "eat", in: "main", region: "bands", tool: "harmonic", share: 0.62 },
       { do: "eat", region: "coat", tool: "harmonic", share: 0.42, say: n("Free the edge of the hole all round, so that the stitches hold in muscle", "游离缺损边缘一周，使缝线能缝合于肌层") },
     ],
-    suture: [{ do: "stitch", slit: "hole", n: 12, say: n("Close the hole with a running barbed 3-0 suture, from one end to the other", "以3-0倒刺线自一端向另一端连续缝合关闭缺损"), then: runOn("hole", "seam") }],
+    suture: [{ do: "stitch", slit: "hole", n: 12, say: n("Close the hole with a running non-absorbable barbed suture, from one end to the other", "以不可吸收倒刺线自一端向另一端连续缝合关闭缺损"), then: runOn("hole", "seam") }],
     mesh: [
       { do: "place", prop: "mesh", tool: "grasper", tol: 6, say: n("Lay the mesh over the seam, 3 cm past it on every side", "将补片平铺于缝合处，各方向超出缺损边缘约3 cm") },
       ...[0, 1, 2, 3].map((i): Goal => ({ do: "hold", at: `g${i}`, tool: "glue-gun", s: 1, of: n(`the edge of the mesh: glue it down (${i + 1} of 4)`, `补片边缘：涂胶固定（${i + 1}/4）`), then: (t) => lay(t, `glue${i}`) })),
@@ -157,5 +157,5 @@ op({
     closure: [...closeUp(PORTS.slice(0, 2)), { do: "stitch", slit: "port3", n: 1, first: (t) => t.field.show("trocar3", false) }],
   },
   hazards: { "forced-reduction": { hurts: ["spleen", "small", "big"], notes: ["forced"] }, "high-pressure": { notes: ["overpressure"] } },
-  synthetic: ["open first port, four ports in all, gas pressure 8 to 10 mmHg", "order in which the organs come down: small bowel, colon, then spleen with the tail of the pancreas", "how the mesentery is twisted, and that it is turned back in one movement", "chest drain laid along the back of the chest and tied to the skin", "adhesions and the thin sac on the edge of the hole divided with ultrasonic shears", "running barbed suture of twelve bites", "four beads of glue at the edge of the mesh", "drain out at the left upper port, fascia closed at the two 10 mm ports"],
+  synthetic: ["open first port, four ports in all, gas pressure 8 to 10 mmHg", "order in which the organs come down: small bowel, colon, then spleen with the tail of the pancreas", "how the mesentery is twisted, and that it is turned back in one movement", "chest drain laid along the back of the chest and tied to the skin", "adhesions and the thin sac on the edge of the hole divided with ultrasonic shears", "running barbed suture of twelve bites, non-absorbable: the record names Vicryl 3-0", "four beads of glue at the edge of the mesh", "drain out at the left upper port, fascia closed at the two 10 mm ports"],
 });

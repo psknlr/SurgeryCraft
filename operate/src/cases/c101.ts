@@ -39,7 +39,7 @@ const blow = (d: number, L: number): Parameters<typeof op>[0]["steps"][string][n
 });
 op({
   num: 101, field: () => bigVein({ sizes: [8, 23], dilators: [10, 14, 18] }), also: { screen, neck, rao: view(-30), lao: view(40) },
-  start: (t) => { watch(t); t.body.rhythm = "af"; },
+  start: (t) => { watch(t); t.body.rhythm = "sinus"; },
   steps: {
     "femoral-access": [
       { do: "inject", spots: ["in1", "in2", "in3"], ml: 12, of: n("the skin and the tissue round the vein", "穿刺点皮肤及静脉周围组织") },
@@ -49,7 +49,7 @@ op({
     "ivc-angio": [
       { do: "thread", prop: "pig", tool: "catheter", route: "ivc", to: 1, first: (t) => gone(t, "blocked"), say: n("Change the wire for a pigtail just below the stop", "更换为猪尾导管，置于受阻处下方") },
       contrast("low", 25, n("the lower cava: it ends in a blunt stop, and the blood goes round by the side veins", "下腔静脉：盲端截断，血流经侧支静脉绕行")),
-      { do: "look", spots: ["stop", "side", "other"], s: 0.8, of: n("the stop, and the veins that carry the blood round it", "闭塞端及其周围侧支静脉") },
+      { do: "look", spots: ["stop", "side", "other"], s: 0.8, of: n("the stop, the veins that carry the blood round it, and no fresh clot below it", "闭塞端及其周围侧支静脉；闭塞下方无新鲜血栓") },
     ],
     "jugular-angio": [
       { do: "inject", in: "neck", spots: ["in1", "in2"], ml: 6, of: n("the skin of the right side of the neck", "右侧颈部皮肤") },
@@ -87,10 +87,10 @@ op({
       { do: "divide", in: "main", tube: "tether", at: 0.6, first: (t) => t.field.show("tether"), then: (t) => gone(t, "tether"), say: n("Hooks and figures are good. Cut one side of the tether and draw it out", "固定与参数均满意。剪断系绳一侧并抽出") },
     ],
     closure: [
-      ...closeVein({ in: "main", last: 23, s: 5, back: "rao" }),
+      ...closeVein({ in: "main", last: 23, s: 5, back: "rao" }).map((g) => (g.do === "stitch" ? { ...g, say: n("Lay a figure-of-eight stitch under the skin round the sheath, ready to be tied", "围绕鞘管预置皮下“8”字缝合，备打结") } : g)),
       { do: "thread", in: "neck", prop: "out6", tool: "hand", route: "svc", to: 1, first: (t) => gone(t, "s6"), then: (t) => gone(t, "out6"), say: n("Draw the sheath out of the neck", "拔出颈部鞘管") }, { do: "hold", at: "enter", tool: "swab", s: 3, of: n("the neck: press until it is dry", "颈部穿刺点：压迫至不出血") },
     ],
   },
   hazards: { "force-sheath": { notes: ["forced"] } },
-  synthetic: ["local anaesthetic at the groin and neck and its volume", "8F first sheath, 23F delivery sheath", "ultrasound at the neck", "contrast volumes", "balloon pressures of 6 to 8 atm", "course of the collateral veins", "atrial fibrillation as the resting rhythm, pacing at 60", "figure-of-eight stitch at the groin, pressure at the neck and their times"],
+  synthetic: ["local anaesthetic at the groin and neck and its volume", "8F first sheath, 23F delivery sheath", "ultrasound at the neck", "contrast volumes", "balloon pressures of 6 to 8 atm", "course of the collateral veins", "slow sinus rhythm throughout before the pacemaker works, pacing at 60", "no fresh clot below the block: the record does not say", "figure-of-eight stitch at the groin, pressure at the neck and their times"],
 });

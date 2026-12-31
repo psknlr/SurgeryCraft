@@ -224,7 +224,7 @@ op({
       { do: "look", spots: ["junction", "vein"], s: 0.8, say: n("Follow the vein in to the internal jugular and out to the axilla", "向内追踪锁骨下静脉至颈内静脉汇合处，向外至腋静脉") },
       cutMuscle("minor", 0.3, "Divide the fascia below the clavicle and the insertion of pectoralis minor on the coracoid", "切断喙锁筋膜及胸小肌喙突止点"),
       { do: "place", prop: "slingV", tool: "clamp-forceps", tol: 5, say: n("Pass a loop round the vein", "静脉套弹力带") },
-      cutMuscle("anterior", 0.76, "Divide the anterior scalene at the first rib, in front of the artery", "于第一肋附着处切断前斜角肌"),
+      cutMuscle("anterior", 0.76, "Keep the phrenic nerve on its surface safe, then divide the anterior scalene at the first rib, in front of the artery", "先保护前斜角肌表面的膈神经，再于第一肋附着处切断前斜角肌"),
       { do: "place", prop: "slingA", tool: "clamp-forceps", tol: 5, say: n("Free the artery and pass a loop round it", "游离锁骨下动脉并套弹力带") },
       { do: "place", prop: "slingN", tool: "clamp-forceps", tol: 5, say: n("Pass a loop round the plexus", "臂丛套弹力带") },
     ],
@@ -256,7 +256,8 @@ op({
       { do: "stitch", slit: "wound", n: 9, first: (t) => lay(t, "drain-out"), say: n("Close muscle, fat and skin over a drain", "放置引流后逐层缝合肌层、皮下和皮肤") },
     ],
     "posterior-screws": [
-      { do: "cut", in: "prone", slit: "wound", to: 8, say: n("Now prone. Cut skin and fat in the midline from C7 to T5", "改俯卧位。C7～T5后正中切开皮肤和皮下脂肪") },
+      { do: "press", in: "prone", label: n("On the C-arm, count the levels and mark T1 to T4", "C臂透视计数，标记T1～T4节段") },
+      { do: "cut", slit: "wound", to: 8, say: n("Now prone. Cut skin and fat in the midline from C7 to T5", "改俯卧位。C7～T5后正中切开皮肤和皮下脂肪") },
       { do: "cut", slit: "wound", tool: "bovie", say: n("Go on through the fascia to the tips of the spinous processes", "切开深筋膜至棘突尖"), then: (t) => t.body.lose(40) },
       { do: "open", slit: "wound", then: (t) => t.field.show("spread") },
       { do: "clear", region: "left", tool: "elevator", share: 0.66, say: n("Strip the left side close to the bone", "紧贴骨面剥离左侧") }, { do: "clear", region: "right", tool: "elevator", share: 0.66, say: n("Strip the right side in the same way", "同法剥离右侧"), then: (t) => t.body.lose(70) },
@@ -296,7 +297,7 @@ op({
   },
   hazards: { "tumour-before-vessels": { hurts: ["artery", "vein", "cord0", "cord1", "cord2"] }, "pull-through-foramen": { hurts: ["dura"] } },
   synthetic: [
-    "a fall of 4 points of saturation on one lung", "where along each vessel and muscle the ties and cuts are set", "a plate with four screws for the clavicle (the record does not name the device)",
+    "a fall of 4 points of saturation on one lung", "care of the phrenic nerve, and counting the levels on the C-arm before the cut (the record mentions neither)", "where along each vessel and muscle the ties and cuts are set", "a plate with four screws for the clavicle (the record does not name the device)",
     "nine stitches for the patch, and drains in both wounds", "length and lean of the pedicle screws (30 mm at T1, 34 mm at T4) and of the T2 needles", "half of the 2.5 mL of cement through each side",
     "that the three laminae come off in one piece after burred grooves", "that the first rod goes on the right so that the tumour can be reached (the report calls it the left rod both times)",
     "how the blood loss of about 900 mL is shared over the steps, and 1 L of fluid given", "shape and size of all structures, and that the front and back parts of the tumour are drawn as one piece only from behind",

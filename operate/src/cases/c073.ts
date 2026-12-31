@@ -90,7 +90,7 @@ op({
     "bronchus-test": [
       { do: "clip", tube: "bronchus", at: [0.5], kind: "clamp", tool: "thorax-jaws", say: n("Green cartridge: close the jaws across the middle lobe bronchus and do not fire", "绿色钉仓：夹闭右肺中叶支气管，暂不击发") },
       { do: "dial", label: n("airway pressure asked for the test", "试验性膨肺气道压"), unit: "cmH₂O", min: 0, max: 45, step: 1, start: 5, ok: [15, 25], then: (t) => air(t, true) },
-      { do: "look", spots: ["upAired", "downAired"], s: 1, say: n("Upper and lower lobe fill, the middle lobe stays down: the clamp is on the right bronchus", "上叶与下叶复张良好，中叶不张：夹闭位置正确") },
+      { do: "look", spots: ["upAired", "downAired"], s: 1, say: n("Upper and lower lobe fill, the middle lobe stays down: the clamp is on the correct bronchus", "上叶与下叶复张良好，中叶不张：夹闭位置正确") },
     ],
     bronchus: [
       { do: "staple", tube: "bronchus", at: 0.5, first: (t) => { air(t, false); t.field.tubes.get("bronchus")!.closures.length = 0; t.field.epoch++; }, say: n("Lung down again. Hold the jaws closed, then fire across the bronchus", "再次萎陷肺叶，保持夹闭后击发离断支气管") },
@@ -102,7 +102,8 @@ op({
       { do: "seal", in: "main", tool: "bipolar", say: n("Check the stumps and seal the oozing points", "检查各残端，处理渗血点") },
       ...underWater({ at: "stump", spots: ["stump", "upAired"], look: n("The bronchial stump under water: no bubbles", "水下观察支气管残端：无气泡"), before: (t) => air(t, true) }),
       { do: "place", prop: "drain", tool: "grasper", tol: 6, say: n("Lead the chest drain up to the apex", "将胸腔引流管引至胸顶") },
-      ...portsOut({ ports: PORTS }).map((g, i): Goal => (i ? g : { ...g, first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } })),
+      { do: "hold", in: "skin", at: "port0", tool: "needle", s: 1.8, of: n("the drain, out through the camera port: tie it in and connect the water seal", "引流管（经观察孔引出）：缝扎固定并接水封瓶"), first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } },
+      ...portsOut({ ports: PORTS }),
     ],
   },
   hazards: { "grasp-sac": { hurts: ["sac"] }, "untested-bronchus": {} },

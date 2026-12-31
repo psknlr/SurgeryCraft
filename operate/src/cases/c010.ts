@@ -149,7 +149,7 @@ op({
     ],
     "haemorrhage-call": [
       { do: "hold", at: "third", tool: "hand", s: 1.4, of: n("the womb: hand still, nothing peeled or pulled", "子宫：停手，不剥离、不牵拉") },
-      { do: "press", label: n("Say stop, activate the haemorrhage protocol and call the whole team", "宣布停止剥离，启动产科大出血流程，呼叫多学科团队"), cue: "alarm", say: n("Stop here. The stuck part stays where it is while the team comes", "就此停手。在团队到位前，粘连部分原位保留") },
+      { do: "press", label: n("Say stop, activate the haemorrhage protocol with tranexamic acid, and call the whole team", "宣布停止剥离，启动产科大出血流程并给氨甲环酸，呼叫多学科团队"), cue: "alarm", say: n("Stop here. The stuck part stays where it is while the team comes", "就此停手。在团队到位前，粘连部分原位保留") },
       // the stuck placenta is still in the field; nothing moves until this break is read and acknowledged
       { do: "note", label: n("I have read this: go on", "我已阅读：继续"), say: n("What you see now is where your part ends: the stuck placenta is left alone, and freeing it by hand is not asked of you and earns nothing. In the report the team went on to remove the rest by hand. That is kept for looking back, not recommended and not scored. From here the scene jumps to what the report records next: the placenta is out, and the bed it leaves pours blood.", "你眼前的画面就是你该停下的位置：粘连胎盘原位保留，徒手剥离不作要求，也不计分。原报告中，团队随后徒手剥离了其余胎盘；该做法仅供回顾，不作推荐，也不计分。此处场景跳转至原报告的后续记录：胎盘已取出，剥离面活动性出血。"), then: (t) => {
         // the simulation picks up where the record does: placenta out, a rough bed that bleeds
@@ -175,7 +175,7 @@ op({
     ],
     closure: [
       { do: "look", in: "cavity", spots: ["front", "pack"], s: 0.9, say: n("Look again: the front wall is thin and soft, about 0.3 cm, and the bed oozes all over. More stitches could tear it: embolisation will follow", "再评估：前壁下段菲薄约0.3 cm、质软，后壁剥离面弥漫渗血；继续局部缝合有坏死穿孔风险，决定二期栓塞") },
-      { do: "stitch", in: "main", slit: "low-cut", n: 9, say: n("Close the womb", "缝合子宫切口") }, { do: "stitch", slit: "second", n: 6 }, { do: "dry" }, ...goOut(9),
+      { do: "stitch", in: "main", slit: "low-cut", n: 9, say: n("Close the womb", "缝合子宫切口") }, { do: "stitch", slit: "second", n: 6 }, { do: "dry" }, { do: "press", label: n("Swabs, needles and instruments: count correct. Two gauze rolls stay in the womb, written down and told to the next team", "纱布、缝针、器械清点无误；宫腔内留置纱卷2根，已记录并交班"), cue: "tick" }, ...goOut(9).slice(1),
     ],
   },
   hazards: { "balloon-continuous": { notes: ["setting"] } },
@@ -192,5 +192,7 @@ op({
     "the old scar drawn as running across, two fingers above the pubis: the record gives only that it is on the lower abdomen",
     "two layers of stitches in the womb, and closure of the belly in small bites",
     "the ureteric stents put in beforehand are not shown",
+    "tranexamic acid named with the haemorrhage call: the record does not say whether it was given",
+    "the final count, with the two gauze rolls left in the womb written down",
   ],
 });

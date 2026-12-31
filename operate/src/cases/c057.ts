@@ -83,7 +83,7 @@ op({
   num: 57, field: main, also: { deep, after: after(true), tail: after(false) },
   steps: {
     excision: [
-      { do: "thread", prop: "ring", tool: "soft-marker", route: "skin", to: 1, say: n("Measure 5 cm out from the edge of the tumour all the way round and draw the line", "距肿瘤边缘5 cm测量并环形画线") },
+      { do: "thread", prop: "ring", tool: "soft-marker", route: "skin", to: 1, say: n("As reported: measure 5 cm out from the edge of the tumour all the way round and draw the line", "按原报告距肿瘤边缘5 cm测量并环形画线") },
       { do: "sep", margin: "tumour", tool: "bovie", share: 0.72, then: (t) => { bleed(60)(t); tame(t); }, say: n("Cut along the line, through skin and fat, down to the surface of the muscle, and lift the thin outer layer of its fascia with the tumour", "沿线切开皮肤、皮下脂肪直达肌肉表面，连同深筋膜浅层整块切除") },
       { do: "take", margin: "tumour", tool: "soft-holder", first: wipe("ring"), say: n("Lift it out whole. A long stitch marks the head end, a short one the midline", "整块取出，长线标上方、短线标内侧") }, { do: "seal", tool: "bipolar" },
     ],

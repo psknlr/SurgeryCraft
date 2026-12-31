@@ -65,6 +65,7 @@ op({
       { do: "eat", region: "veil", tool: "bovie", share: 0.6, say: n("Open the peritoneum over the tumour", "切开肿瘤表面后腹膜") },
       { do: "look", spots: ["tumour", "aorta", "ureter"], say: n("See how it lies: in front of the lower aorta and its fork, chalky at its rim; the right ureter runs beside it", "观察：肿瘤位于腹主动脉下段及分叉前方，边缘钙化；右输尿管走行其旁") },
       { do: "hold", at: "fixed", tool: "hand", s: 2, of: n("the right side of the tumour: it does not slide on the iliac artery and vein or the cava", "肿瘤右缘：与右髂总动脉、髂总静脉及下腔静脉固定，不能推动") },
+      { do: "press", label: n("Slings round the aorta, both iliac arteries and the veins above and below (not shown)", "腹主动脉、双侧髂总动脉及肿瘤上下方静脉已绕吊带备阻断（画面未显示）"), cue: "click" },
     ],
     mobilisation: [
       { do: "eat", region: "flank", tool: "harmonic", share: 0.6, first: surge, then: lose(250) },
@@ -78,9 +79,10 @@ op({
       { do: "take", margin: "mass", tool: "hand", then: torn, say: n("Lift the tumour out", "取出肿瘤") },
     ],
     clamping: [
-      { do: "clip", tube: "aorta", at: [0.6], kind: "clamp", tool: "vessel-clamp", say: n("The artery and both veins are torn. Clamp the aorta below the kidneys", "动脉与静脉均有破裂出血：于肾下钳夹腹主动脉"), then: (t) => t.body.add({ id: "xclamp", svr: 1.22, on: 4, last: Infinity, off: 6 }) },
+      { do: "place", prop: "press", tol: 5, then: (t) => { for (const s of t.field.blood.sources) if (s.kind === "vein") s.open *= 0.25; t.body.lose(400); }, say: n("The artery and both veins are torn. Press a pack on the veins first, and ask for blood", "动脉与静脉均有破裂出血：先以纱垫压住静脉破口，并请麻醉医生输血") },
+      { do: "clip", tube: "aorta", at: [0.6], kind: "clamp", tool: "vessel-clamp", say: n("Clamp the aorta below the kidneys", "于肾下钳夹腹主动脉"), then: (t) => t.body.add({ id: "xclamp", svr: 1.22, on: 4, last: Infinity, off: 6 }) },
       { do: "clip", tube: "rightA", at: [0.62], kind: "clamp", tool: "vessel-clamp" }, { do: "clip", tube: "leftA", at: [0.4], kind: "clamp", tool: "vessel-clamp", then: lose(700) },
-      { do: "place", prop: "press", tol: 5, then: (t) => { for (const s of t.field.blood.sources) if (s.kind === "vein") s.open *= 0.25; t.body.lose(400); }, say: n("Press a pack on the torn cava and iliac vein", "以纱垫压迫下腔静脉及髂总静脉破口") }, { do: "dry" },
+      { do: "dry" },
     ],
     "artery-repair": [{ do: "stitch", slit: "tear", n: 6, say: n("Close the tear in the artery with fine stitches, edges turned out", "以细线外翻缝合右髂总动脉裂口"), then: lose(500) }],
     "caval-ligation": [
@@ -97,6 +99,8 @@ op({
   },
   hazards: { "blind-caval-peel": { hurts: ["cava", "rightV", "rightA", "arteries"] }, "dissect-through-surge": { notes: ["setting"] } },
   synthetic: [
+    "slings round the great vessels before the tumour is freed: said in words only",
+    "the pack pressed on the veins before the clamps go on",
     "the incision: midline, from above the navel to the pubis",
     "the small bowel packed away, and the peritoneum opened over the tumour",
     "three feeding vessels tied",

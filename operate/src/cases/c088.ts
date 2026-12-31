@@ -97,8 +97,8 @@ op({
     ],
     mesh: [{ do: "place", prop: "mesh", tool: "grasper", tol: 4, say: n("Bring the mesh, cut to 6 × 6 cm and rolled, in through the umbilical port. Centre it on the canal and let it open flat", "将裁剪为6 cm×6 cm的补片卷起，经脐孔送入，以闭孔为中心展平") }],
     peritoneum: [{ do: "stitch", slit: "flap", n: 9, then: runOn("flap", "seam"), say: n("Close the peritoneum with a running 3-0 barbed suture. No mesh may show", "3-0倒刺线连续缝合腹膜，补片不得外露于腹腔") }],
-    closure: closeUp(PORTS),
+    closure: [{ do: "look", in: "main", spots: ["loopTop"], s: 1.2, say: n("Before the gas goes, look once more at the loop that was trapped: still pink and moving", "放气前再看一次曾嵌顿的肠段：色泽红润，仍有蠕动") }, ...closeUp(PORTS)],
   },
   hazards: { "forced-pull": { notes: ["forced"] }, "tack-canal": { hurts: ["nerve", "vessels"] } },
-  synthetic: ["open first port, gas kept at 10 to 12 mmHg because the bowel is dilated", "two 5 mm working ports in the right abdomen and where they lie", "a gentle draw with side to side easing and pressure from outside to bring the loop out", "mesh of large-pore light polypropylene without tacks, as the record gives neither material nor fixation", "calibre of the wide and the flat bowel, and the lie of vessels and nerve under the peritoneum", "skin closed with single stitches"],
+  synthetic: ["open first port, gas kept at 10 to 12 mmHg because the bowel is dilated", "two 5 mm working ports in the right abdomen and where they lie", "a gentle draw with side to side easing and pressure from outside to bring the loop out", "mesh of large-pore light polypropylene without tacks, as the record gives neither material nor fixation", "calibre of the wide and the flat bowel, and the lie of vessels and nerve under the peritoneum", "a last look at the loop before the gas is let out", "skin closed with single stitches"],
 });

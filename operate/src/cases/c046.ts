@@ -97,7 +97,7 @@ op({
     graft: [
       { do: "hold", in: "micro", at: "low", tool: "probe", s: 1.6, of: n("the gap between the stumps", "两断端间距"), reads: { label: n("Gap to bridge", "缺损长度"), from: 0, to: Math.round((U2 - U1) * L + 1.4), unit: "mm", digits: 0 } },
       { do: "press", label: n("Trim the graft square at both ends, 1 to 2 mm longer than the gap", "修齐移植神经两端，较缺损长1–2 mm") },
-      { do: "place", prop: "graft", tool: "forceps", tol: 3, say: n("Lay the graft in the old bony canal, end to end with both stumps, without tension", "将移植神经置于原面神经骨槽内，两端与断端端端对合，无张力") }, { do: "look", spots: ["up", "low"], s: 1, say: n("Both joins lie flush. The canal holds them: no stitch is needed", "两处对合良好，骨槽可固定，无需缝合") },
+      { do: "place", prop: "graft", tool: "forceps", tol: 3, say: n("Lay the graft in the old bony canal, end to end with both stumps, without tension", "将移植神经置于原面神经骨槽内，两端与断端端端对合，无张力") }, { do: "look", spots: ["up", "low"], s: 1, say: n("Both joins lie flush, held by the canal. The report's discussion says no stitch was used; if a join slips, fix it with glue or a fine stitch", "两处对合良好，由骨槽固定。原报告讨论称未缝合；如对合处移位，用纤维蛋白胶或细线固定") },
     ],
     closure: [
       { do: "place", prop: "foam1", tool: "forceps" }, { do: "place", prop: "foam2", tool: "forceps" },
@@ -116,6 +116,7 @@ op({
     "the length of the gap in the model, 14 to 15 mm",
     "that both joins are laid end to end with no stitch, held by the canal alone",
     "sewing the neck and the wound",
+    "the advice to fix a join that slips with glue or a fine stitch",
     "about 40 mL of blood lost: not recorded",
   ],
 });

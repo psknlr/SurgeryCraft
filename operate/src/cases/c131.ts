@@ -49,7 +49,7 @@ function belly(): FieldSpec {
     props: [
       ...f.gear, packAt("bowel", [-30, -74, -52], 150, 40, { dir: [0, 0.35, 0.93], bow: 18, seed: 5 }), packAt("high", [6, 78, -52], 110, 34, { dir: [0, -0.4, 0.92], up: [0, -1, -0.3], bow: 12, seed: 2 }),
       heapProp("scoopA", [96, -6, -50]), heapProp("scoopB", [62, -62, -54]), heapProp("scoopC", [50, 54, -52]),
-      { id: "dogA", name: n("the clamp on the renal artery", "肾动脉阻断钳"), model: "bulldog", at: add(ART[2], [0, 0, 3.4]), dir: [0, -0.2, 1], up: [1, 0.05, 0], size: 26 }, { id: "clampV", name: n("the clamp on the renal vein, on the cava's side of the thrombus", "肾静脉阻断钳（瘤栓近腔静脉侧）"), model: "bulldog", at: add(new Curve(VEIN, 8).at(0.17), [0, 0, 6.6]), dir: [-0.2, -0.1, 1], up: [1, 0.2, 0.2], size: 36 },
+      { id: "dogA", name: n("the clamp on the renal artery", "肾动脉阻断钳"), model: "bulldog", at: add(ART[2], [0, 0, 3.4]), dir: [0, -0.2, 1], up: [1, 0.05, 0], size: 26 }, { id: "dogG", name: n("the clamp on the gonadal vein", "性腺静脉阻断钳"), model: "bulldog", at: add(new Curve(GON, 8).at(0.2), [0, 0, 2]), dir: [0.1, -0.2, 1], up: [1, 0.05, 0], size: 18 }, { id: "dogR", name: n("the clamp on the adrenal vein", "肾上腺静脉阻断钳"), model: "bulldog", at: add(new Curve(ADR, 8).at(0.35), [0, 0, 2]), dir: [0.1, 0.2, 1], up: [1, 0.05, 0], size: 18 }, { id: "clampV", name: n("the clamp on the renal vein, on the cava's side of the thrombus", "肾静脉阻断钳（瘤栓近腔静脉侧）"), model: "bulldog", at: add(new Curve(VEIN, 8).at(0.17), [0, 0, 6.6]), dir: [-0.2, -0.1, 1], up: [1, 0.2, 0.2], size: 36 },
       laid("sewn", ["the barbed suture", "倒刺缝线"], "running", 9, LAID, { out: [0, 0, 1], n: 9, gauge: 0.6 }), laid("vsewn", ["the 5-0 suture line in the vein", "肾静脉5-0缝合线"], "running", 1.7, [0.42, 0.5, 0.58, 0.66, 0.74].map((u) => add(new Curve(VEIN, 8).at(u), [0, 0.5, 7.4])), { out: [0, 0, 1], n: 11, gauge: 0.26 }),
       laid("drain", ["the drain behind the peritoneum", "腹膜后引流管"], "line", 4.4, [[70, 44, -70], [94, 26, -62], [100, -10, -58], [92, -48, -56], [104, -78, -30], [124, -96, 4]], { mat: "white" }),
     ],
@@ -143,7 +143,8 @@ op({
       { do: "look", spots: ["mouth", "tip"], s: 0.9, say: n("The opening into the cava is clear. There is room for a clamp", "腔静脉开口处已无瘤栓，可放置阻断钳") },
     ],
     clamp: [
-      { do: "clip", in: "main", tube: "artery", at: [0.45], kind: "clamp", tool: "vessel-clamp", say: n("Clamp the renal artery first", "先阻断左肾动脉"), then: (t) => lay(t, "dogA") }, { do: "clip", tube: "vein", at: [0.17], kind: "clamp", tool: "vessel-clamp", say: n("Then the vein, on the cava's side of the thrombus", "再于瘤栓近腔静脉侧阻断左肾静脉"), then: (t) => lay(t, "clampV") },
+      { do: "clip", in: "main", tube: "gonadal", at: [0.2], kind: "clamp", tool: "vessel-clamp", say: n("Two small veins empty into the renal vein. Clamp the gonadal vein first", "两支小静脉汇入左肾静脉：先阻断性腺静脉"), then: (t) => lay(t, "dogG") }, { do: "clip", tube: "adrenal", at: [0.35], kind: "clamp", tool: "vessel-clamp", say: n("Then the adrenal vein", "再阻断肾上腺静脉"), then: (t) => lay(t, "dogR") },
+      { do: "clip", in: "main", tube: "artery", at: [0.45], kind: "clamp", tool: "vessel-clamp", say: n("Now the renal artery", "随后阻断左肾动脉"), then: (t) => lay(t, "dogA") }, { do: "clip", tube: "vein", at: [0.17], kind: "clamp", tool: "vessel-clamp", say: n("Then the vein, on the cava's side of the thrombus", "再于瘤栓近腔静脉侧阻断左肾静脉"), then: (t) => lay(t, "clampV") },
       { do: "press", label: n("Start the clock", "开始记录阻断时间"), cue: "click" },
     ],
     enucleation: [
@@ -169,7 +170,7 @@ op({
     renorrhaphy: [
       { do: "seal", in: "bed", tool: "bipolar", share: 0.6, say: n("Small vessels in the bed", "处理瘤床小血管") }, { do: "stitch", slit: "floor", n: 5, say: n("One run of 2-0 barbed suture along the base, over the branch vein", "2-0倒刺线连续缝合基底，关闭属支静脉断口") },
       { do: "hold", at: "thread", tool: "needle", s: 1.4, of: n("the end of the suture: draw it up until the edges meet", "缝线尾端：逐步收紧使创缘对合"), then: (t) => { drawTight(t); t.field.show("mouth", false); } }, { do: "stitch", slit: "groove", n: 7, say: n("Then from edge to edge", "再连续缝合创缘"), then: runOn("groove", "runner") }, { do: "place", prop: "lock0", tool: "clip", tol: 4 }, { do: "place", prop: "lock1", tool: "clip", tol: 4 },
-      { do: "unclamp", in: "main", tube: "vein", first: (t) => { for (const id of ["iceA", "iceB", "iceC", "kidney"]) t.field.show(id, false); t.field.show("mended"); lay(t, "sewn", "vsewn"); mop(t); }, then: (t) => t.field.show("clampV", false), say: n("Ice out. Release the vein", "清除冰屑，松开肾静脉阻断钳") }, { do: "unclamp", tube: "artery", then: (t) => { t.field.show("dogA", false); lost(20)(t); }, say: n("Then the artery: 41 minutes in all", "再松开肾动脉，总阻断时间41 min") },
+      { do: "unclamp", in: "main", tube: "vein", first: (t) => { for (const id of ["iceA", "iceB", "iceC", "kidney"]) t.field.show(id, false); t.field.show("mended"); lay(t, "sewn", "vsewn"); mop(t); }, then: (t) => t.field.show("clampV", false), say: n("Ice out. Release the vein", "清除冰屑，松开肾静脉阻断钳") }, { do: "unclamp", tube: "adrenal", then: (t) => t.field.show("dogR", false) }, { do: "unclamp", tube: "gonadal", then: (t) => t.field.show("dogG", false) }, { do: "unclamp", tube: "artery", then: (t) => { t.field.show("dogA", false); lost(20)(t); }, say: n("Then the artery: 41 minutes in all", "再松开肾动脉，总阻断时间41 min") },
       { do: "look", spots: ["veinAt", "pole"], say: n("No bleeding from the vein or from the kidney", "肾静脉及肾表面无活动性出血") },
     ],
     closure: [{ do: "place", prop: "drain", tool: "forceps", tol: 6, say: n("Leave a drain behind the peritoneum, beside the kidney", "于腹膜后肾周留置引流管") }, ...goOut(10)],
@@ -178,6 +179,7 @@ op({
   synthetic: [
     "a midline cut, since the way in is not recorded",
     "8 to 15 minutes on ice before clamping",
+    "clamps on the gonadal and adrenal veins before the renal vessels, and their release",
     "the order in which the ice goes round the kidney",
     "a run of suture along the base of the bed and two locking clips",
     "40 to 80 mL for each wash of the vein; vein released before artery",

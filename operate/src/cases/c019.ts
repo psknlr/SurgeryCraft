@@ -101,6 +101,7 @@ op({
       { do: "place", prop: "dry", tol: 4, say: n("Lay a dry white swab on the repair", "以干净白纱布覆盖缝合处") }, { do: "hold", at: "rent", tool: "forceps", s: 2, of: n("the swab, then lift it: dry, no leak", "纱布，随后揭开观察：干燥，无渗漏"), then: (t) => { t.field.show("dry", false); t.field.vols.get("bladder")!.poseGoal = [0, 0, 0]; } },
     ],
     colostomy: [
+      { do: "look", in: "main", spots: ["colon"], say: n("Before any stoma, go over the colon again: wide with gas, no hole seen", "决定造口前再次检查结肠：广泛胀气，未见破口") },
       { do: "sep", in: "stoma", margin: "disc", tool: "scalpel", share: 0.75, say: n("Cut a circle 3 cm across in the left lower belly, well away from the midline wound", "于左下腹另作直径约3 cm圆形切口，远离正中切口") }, { do: "take", margin: "disc" },
       { do: "clear", region: "muscle", tool: "dissector", share: 0.55, say: n("Split the fascia and rectus until two fingers pass", "分开筋膜及腹直肌，至可通过两指") },
       { do: "hold", at: "hole", tool: "grasper", s: 2.2, of: n("the descending colon: draw a loop up through the hole without twist or pull", "降结肠：经切口无张力、无扭转提出肠袢"), first: (t) => { const v = t.field.vols.get("loop")!; v.pose = [0, 0, -42]; v.poseGoal = [0, 0, -42]; t.field.show("loop"); }, then: (t) => { t.field.vols.get("loop")!.poseGoal = [0, 0, 0]; } },
@@ -112,6 +113,7 @@ op({
     closure: goOut(12).map((g) => (g.do === "stitch" ? { ...g, tool: "skin-stapler", say: n("Staple the skin", "用皮肤缝合器钉合皮肤") } : g)),
   },
   synthetic: [
+    "a second look at the colon before the stoma",
     "the shape of the bladder, its hole and the bruise round it",
     "seven bites in the bladder repair",
     "saline for the leak test (200 to 300 mL) and the white swab laid on the repair",

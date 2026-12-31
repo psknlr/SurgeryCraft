@@ -91,7 +91,7 @@ op({
       { do: "dry", say: n("Suck out the fluid", "吸净胸腔积液"), then: (t) => { t.field.show("puddle", false); swept(t); } },
     ],
     fluorescence: [
-      { do: "dial", in: "nir", label: n("pressure of the padded support on the abdomen", "腹部衬垫加压"), unit: "mmHg", min: 0, max: 40, step: 1, start: 4, ok: [12, 20] },
+      { do: "dial", in: "nir", label: n("pressure of the padded support on the abdomen", "腹部衬垫加压"), unit: "mmHg", min: 0, max: 40, step: 1, start: 4, ok: [10, 15] },
       { do: "look", spots: ["s4", "s1", "s5", "one"], s: 0.8, say: n("Near-infrared light: search again until something shines green", "近红外荧光：再次逐区搜索，寻找绿色荧光"), then: (t) => { t.field.show("seep"); t.field.props.get("seep")!.goalPhase = 1; } },
       { do: "hold", at: "one", tool: "thorax-hold", s: 1.6, of: n("the bleb at one o'clock on the tendon: dye runs out of it", "中心腱1点处小泡样缺损：可见染料外渗"), reads: { label: n("Across", "直径"), from: 0, to: 3, unit: "mm" } },
     ],
@@ -119,15 +119,15 @@ op({
     ],
     closure: [
       { do: "place", prop: "drain", tool: "grasper", tol: 6 },
+      { do: "hold", in: "skin", at: "drain", tool: "needle", s: 1.8, of: n("the drain, brought out through the cut: tie it in and connect the water seal before the lung comes up", "引流管经切口引出：缝扎固定，先接水封瓶，再膨肺"), first: (t) => lay(t, "drain-out") },
       { do: "dial", label: n("airway pressure held to bring the lung up", "膨肺时维持的气道压"), unit: "cmH₂O", min: 0, max: 45, step: 1, start: 5, ok: [15, 25], then: twoLungs },
-      { do: "hold", in: "skin", at: "drain", tool: "needle", s: 1.8, of: n("the drain, brought out through the cut: tie it in and connect the water seal", "引流管经切口引出：缝扎固定并接水封瓶"), first: (t) => lay(t, "drain-out") },
       ...goOut({ inn: "skin", ribs: 3, skin: 4 }),
       { do: "press", label: n("Open the clamp of the dialysis catheter and let all the dialysate run out", "打开腹膜透析导管夹，放尽腹腔透析液"), cue: "ratchet" },
     ],
   },
   hazards: { "deep-bites": { hurts: ["midriff", "tendon"] }, "nsaid-analgesia": {} },
   synthetic: [
-    "pressure of the abdominal support, 12 to 20 mmHg", "a fall of 3 points of saturation on one lung",
+    "pressure of the abdominal support, 10 to 15 mmHg (kept low for her kidneys)", "a fall of 3 points of saturation on one lung",
     "five bites of the barbed stitch, and the size of the bites", "path and size of the drain, brought out through the same cut", "500 mL of saline for the wash", "airway pressure of 15 to 25 cmH2O to bring up the lung, number of closing stitches",
     "how bright the dye shows at each place, and the look of the grey picture", "shape of the diaphragm, its tendon and vessels, the pericardium and the chest wall",
   ],

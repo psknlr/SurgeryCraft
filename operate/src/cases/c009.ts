@@ -51,7 +51,7 @@ op({
     "mp-incision": [
       go("scope", n("Closer still", "进一步靠近"), { from: 0.5 }),
       { do: "eat", region: "coat", tool: "sc-dual", share: 0.62, say: n("Open the muscle over the tumour fibre by fibre", "逐层切开肿瘤表面固有肌层"), then: (t) => t.body.lose(6) }, { do: "seal", tool: "sc-coag" },
-      { do: "hold", at: "tumour", tool: "sc-sheath", s: 1.6, of: n("the tumour: firm, and it does not slide. It lies hard on the serosa", "肿瘤：质韧，不能滑动，紧贴浆膜层") },
+      { do: "hold", at: "tumour", tool: "sc-sheath", s: 1.6, of: n("the tumour: firm to the sheath. It lies hard on the serosa", "肿瘤：触之质韧，紧贴浆膜层") },
     ],
     "subserosal-injection": [
       { do: "press", label: n("Needle drawn back into its sheath", "确认针头已收回外鞘内"), cue: "click" },
@@ -75,6 +75,7 @@ op({
     "the thread is tightened by turning the flap up with the forceps",
     "a touch with coagulating forceps on small vessels in each layer",
     "blood loss of about 15 mL",
+    "the tumour feels firm",
     "seven clips",
     "the feel of the belly and the airway pressure checked before closure",
   ],

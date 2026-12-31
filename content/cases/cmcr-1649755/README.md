@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | orthopedics, plastic-surgery / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 142 (`dataset/142_1649755_小腿Gustilo ⅢC型损伤显微修复重建1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, both legs prepped and draped | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,16 +100,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `keep-doubtful-muscle` Keep the doubtful crushed muscle — more tissue to cover with later — Thorough debridement underpins every reconstruction: contaminated or dead tissue left behind leads to infection, failure of the flap and anastomosis, even amputation. Excise everything dead or badly contaminated and let the flap provide cover.
-- `blind-clamp` Clamp blindly in the depths of the wound for the bleeding posterior tibial artery — Blind clamping crushes the vessel ends and the nerve beside them and shortens what is left to join, making reconstruction harder. Control the bleeding with direct pressure, a tourniquet if needed with the time recorded, and clip the ends under vision in theatre.
+- `keep-doubtful-muscle` Keep the doubtful crushed muscle — more tissue to cover with later — [Interpretation] Thorough debridement underpins the reconstruction: contaminated or dead tissue left behind can lead to infection, failure of the flap and anastomosis, even amputation. Dead and badly contaminated tissue is excised and cover left to the flap. [Report] All dead and heavily contaminated muscle and soft tissue was excised.
+- `blind-clamp` Clamp blindly in the depths of the wound for the bleeding posterior tibial artery — [Guideline] British Orthopaedic Association standard on arterial injuries (BOASt, 2026): bleeding is controlled at once by direct pressure, packing or a tourniquet, and blind clamping is avoided. [Interpretation] A blind clamp crushes the vessel ends and the tibial nerve beside them and shortens what is left to join. If a tourniquet is used its time is recorded, because it also cuts off what flow the foot still has.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — How do you classify the right leg injury? **Key:** Open tibia–fibula fracture, Gustilo type ⅢC
-- **`plan`** — What do you do next? **Key:** Emergency debridement, frame and microsurgical repair
-- **`risk`** — Before he goes to theatre, what must be done now? **Key:** Antibiotics and tetanus cover, pressure on the bleed, blood ready
+- **`plan`** — What do you do next? **Key:** Theatre now: debride, shunt, frame, then microsurgery
+- **`risk`** — Before he goes to theatre, what must be done now? **Key:** Pressure on the bleed, blood ready, antibiotics and tetanus cover
 - **`reconstruction`** — The posterior tibial artery has a 4 cm gap, and a 16 × 10 cm posteromedial skin defect leaves the tibia exposed. How do you restore flow and cover the wound? **Key:** A free perforator flap whose T-shaped pedicle bridges the artery
-- **`postop`** — Which belong in his early post-operative care? (Select all that apply) **Key:** Regular flap checks: colour, warmth, capillary refill and Doppler / Keep him warm, well filled and comfortable; avoid vasoconstrictors / Check the right foot's circulation and watch for compartment syndrome
+- **`postop`** — Which belong in his early post-operative care? (Select all that apply) **Key:** Regular flap checks: colour, warmth, capillary refill and Doppler / Warm, well filled, free of pain; a small vasopressor dose only if filling is not enough / Check the foot and leg compartments, potassium, creatinine and urine colour
 - **`evidence`** — What does this one case show? **Key:** His flap survived; at 1 year the leg was saved and he could walk
 
 ## The reported course (opened in the review phase)
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 142 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The simulation covers the first-stage emergency operation; the second-stage nailing appears in the reported course. The general anaesthetic and operative steps follow the report; full-stomach management, the position, antibiotics and tetanus cover and the donor-site closure are teaching design on the guidance. The donor site is the left thigh, as the report's 'uninjured-side thigh'. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 142 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). The simulation covers the first-stage emergency operation; the second-stage nailing appears in the reported course. The general anaesthetic and operative steps follow the report; full-stomach management, the position, antibiotics and tetanus cover and the donor-site closure are teaching design on the guidance. The donor site is the left thigh, as the report's 'uninjured-side thigh'. The report fixed the bones before restoring the flow; the simulation adds a temporary shunt after the vessels are explored, on the British Orthopaedic Association standard on arterial injuries (2026), as teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The examination reads 'dorsalis pedis not palpable palpable', self-contradictory; it is taken as not palpable, as in the abstract ('absent dorsalis pedis pulse') and with the pale, cold foot.
 - To verify: The repository entry gives no issue or pages; it is cited as volume 7.
 - Source inconsistency: The skin defect is 16 × 10 cm in the text and 18 × 10 cm in the English abstract; the time since injury is 3 h in the text and 2 h in the English abstract; the English abstract misprints the diagnosis as type 'ⅡC'.
@@ -137,14 +137,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 陈伟平, 黄火林, 齐贺青. 小腿Gustilo ⅢC型损伤显微修复重建1例. 中国临床案例成果数据库. 2025;7.
 2. Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma. 2011;70(3):751-754.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); BOAST: Open fractures (British Orthopaedic Association and BAPRAS, 2017); EAST Practice Management Guidelines: prophylactic antibiotic use in open fractures (2011 update).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma (British Orthopaedic Association, 2026); BOAST: Open fractures (British Orthopaedic Association and BAPRAS, 2017); EAST Practice Management Guidelines: prophylactic antibiotic use in open fractures (2011 update); ERAS Society guidelines for perioperative care in breast reconstruction (2017); NICE NG89: venous thromboembolism in over 16s (2018, last updated September 2025).
 
 ## Run it
 

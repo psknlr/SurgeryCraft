@@ -111,7 +111,7 @@ op({
       { do: "pack", region: "gluea", layer: 0, tool: "fibrin", say: n("Fix it with fibrin glue", "用纤维蛋白胶固定") },
     ],
     pack: [
-      { do: "pack", region: "block", layer: 1, say: n("Fill the cavity with a block of muscle, 1.5 × 1.5 × 2 cm", "用1.5 × 1.5 × 2 cm肌肉块填充囊腔") }, { do: "pack", region: "fat", layer: 2 }, { do: "pack", region: "gaps", layer: 3 }, { do: "pack", region: "glueb", layer: 0, tool: "fibrin" },
+      { do: "pack", region: "block", layer: 1, say: n("Lay a block of muscle, 1.5 × 1.5 × 2 cm, softly into the cavity. Do not press it on the root", "将1.5 × 1.5 × 2 cm肌肉块松软填入囊腔，不可压迫神经根") }, { do: "pack", region: "fat", layer: 2 }, { do: "pack", region: "gaps", layer: 3 }, { do: "pack", region: "glueb", layer: 0, tool: "fibrin" },
     ],
     recheck: [
       { do: "dial", label: n("a second lung inflation, held at", "再次鼓肺，维持气道压"), unit: "cmH₂O", min: 10, max: 50, step: 5, start: 15, ok: [30, 40], on: (t, v) => { if (v >= 30) breathe(t, true); } },

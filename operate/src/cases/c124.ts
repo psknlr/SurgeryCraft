@@ -121,7 +121,7 @@ op({
   also: { skin, ducts, leftDucts, rightDucts, limb, join: () => bileJoin({ shaped: true, props: [
     laid("drainA", ["the drain below the liver", "肝下引流管"], "line", 2.6, [[-112, 2, 2], [-84, 14, -16], [-54, 24, -36], [-26, 20, -46], [0, 24, -48]], { mat: "white", stripe: "blue", holes: 12 }),
     laid("drainB", ["the drain beside the join", "吻合口旁引流管"], "line", 2.6, [[-112, -44, 4], [-80, -40, -8], [-50, -10, -4], [-32, 2, -8], [-20, 8, -14]], { mat: "white", stripe: "blue", holes: 12 }),
-  ], r: 7.2, wide: 13.5, thread: "silk", ducts: [[[-30, 54, -44], [-20, 40, -30], [-10, 24, -16], [-6.8, 10, -9]], [[32, 52, -44], [21, 40, -30], [10, 24, -16], [6.8, 10, -9]]] }) },
+  ], r: 7.2, wide: 13.5, thread: "vicryl", ducts: [[[-30, 54, -44], [-20, 40, -30], [-10, 24, -16], [-6.8, 10, -9]], [[32, 52, -44], [21, 40, -30], [10, 24, -16], [6.8, 10, -9]]] }) },
   steps: {
     adhesiolysis: [
       ...goIn(n("Go in through the old scar below the right ribs", "沿右肋缘下原瘢痕切口入腹")), { do: "eat", in: "main", region: "bands", tool: "bovie", share: 0.6, say: n("Divide the dense adhesions sharply with diathermy, keeping to the liver side", "电刀锐性分离致密粘连，贴近肝面进行"), then: (t) => t.body.lose(120) },
@@ -132,7 +132,7 @@ op({
     "hilar-plate": [{ do: "clear", region: "plate", share: 0.6, say: n("Push the hilar plate down off the liver to show the front of the ducts. The portal vein lies behind", "降低肝门板，显露肝门部胆管前壁，注意后方门静脉"), then: (t) => { t.field.vols.get("liver")!.poseGoal = [0, 9, 4]; t.body.lose(60); } }],
     "open-anastomosis": [
       { do: "cut", slit: "length", tool: "bovie" }, { do: "open", slit: "length", then: (t) => { t.field.show("bileRun"); const q = t.field.props.get("bileRun")!; q.phase = 0; q.goalPhase = 1; } },
-      { do: "take", margin: "giant", tool: "forceps", say: n("Ease the giant stone out whole", "将巨大结石完整取出") }, { do: "dry", say: n("Suck away the golden bile", "吸净金黄色胆汁"), then: (t) => t.field.show("bileRun", false) },
+      { do: "take", margin: "giant", tool: "forceps", say: n("Ease the giant stone out whole", "将巨大结石完整取出") }, { do: "dry", say: n("Suck away the golden bile", "吸净金黄色胆汁"), then: (t) => t.field.show("bileRun", false) }, { do: "press", label: n("Bile sent for culture", "胆汁送细菌培养"), cue: "click" },
     ],
     "divide-cbd": [
       { do: "clip", tube: "cbd", at: [0.26, 0.62], kind: "clamp", tool: "vessel-clamp", say: n("Clamp the bile duct below the old join, in two places", "于旧吻合口下方两处钳夹胆总管") }, { do: "divide", tube: "cbd", at: 0.44 },
@@ -144,11 +144,11 @@ op({
     ],
     choledochoscopy: [
       { do: "thread", in: "leftDucts", prop: "scope", route: "hepatic", to: 1, tool: "scope", say: n("Pass the choledochoscope into the left hepatic duct", "将胆道镜送入左肝管") }, { do: "look", spots: ["hepatic", "four", "three", "two"], say: n("Left hepatic duct without a tight place; then the ducts of segments IV, III and II: no stones left", "左肝管无明显狭窄；依次观察IV、III、II段胆管：无残余结石") },
-      { do: "thread", in: "rightDucts", prop: "scope", route: "six", to: 1, tool: "scope", say: n("Then into the right side", "再进入右侧胆管") }, { do: "look", spots: ["six"], s: 0.9, say: n("The duct of segment VI: no stones left", "VI段胆管：无残余结石") },
+      { do: "thread", in: "rightDucts", prop: "scope", route: "six", to: 1, tool: "scope", say: n("Then into the right side", "再进入右侧胆管") }, { do: "look", spots: ["six"], s: 0.9, say: n("The duct of segment VI: no stones left", "VI段胆管：无残余结石") }, { do: "press", label: n("The ducts of segments I, V, VII and VIII looked at too (not in the report, not shown)", "I、V、VII、VIII段胆管也已逐一查看（原报告未记录，画面未显示）"), cue: "tick" },
     ],
     "pelvis-anastomosis": [
-      { do: "seal", in: "join" }, { do: "sep", margin: "trim", tool: "scissors", share: 0.75, say: n("Trim the scarred rim of the ducts back to healthy wall", "修剪胆管断缘瘢痕至正常管壁") }, { do: "take", margin: "trim" }, { do: "stitch", slit: "septum", n: 3, say: n("Sew the right anterior and left medial ducts side by side into one wide mouth", "将右前支与左内支胆管相邻壁缝合，整形为一个宽大开口（肝胆管盆）") },
-      ...bileJoinGoals("join", { back: 7, front: 8 }).slice(0, 3).map((g, i): Goal => (i === 1 ? { ...g, say: n("Sew the back row with single silk stitches, mucosa to mucosa", "丝线间断缝合后壁，黏膜对黏膜") } : i === 2 ? { ...g, say: n("Then the front row, single silk stitches, evenly spaced", "再以丝线间断缝合前壁，针距边距均匀") } : g)), { do: "stitch", slit: "again", n: 5, say: n("Reinforce the join with a few outer stitches", "吻合口外层加强缝合数针") }, { do: "look", spots: ["join"], s: 0.9, say: n("Look: pink, no tension, no bile leaking", "检查：血运良好，无张力，无胆漏"), then: (t) => t.body.lose(150) },
+      { do: "seal", in: "join" }, { do: "sep", margin: "trim", tool: "scissors", share: 0.7, say: n("Trim the scarred rim of the ducts back to healthy wall", "修剪胆管断缘瘢痕至正常管壁") }, { do: "take", margin: "trim" }, { do: "press", label: n("Trimmed rim of duct sent to pathology", "胆管断缘组织送病理"), cue: "click" }, { do: "stitch", slit: "septum", n: 3, say: n("Sew the right anterior and left medial ducts side by side into one wide mouth", "将右前支与左内支胆管相邻壁缝合，整形为一个宽大开口（肝胆管盆）") },
+      ...bileJoinGoals("join", { back: 7, front: 8 }).slice(0, 3).map((g, i): Goal => (i === 1 ? { ...g, say: n("Sew the back row with fine absorbable stitches, mucosa to mucosa. The report used silk, which can seed new stones", "以细的可吸收线间断缝合后壁，黏膜对黏膜。原报告用丝线，丝线头可成为结石核心") } : i === 2 ? { ...g, say: n("Then the front row, evenly spaced, with the same absorbable suture", "再以同样的可吸收线间断缝合前壁，针距边距均匀") } : g)), { do: "stitch", slit: "again", n: 5, say: n("Reinforce the join with a few outer stitches", "吻合口外层加强缝合数针") }, { do: "look", spots: ["join"], s: 0.9, say: n("Look: pink, no tension, no bile leaking", "检查：血运良好，无张力，无胆漏"), then: (t) => t.body.lose(150) },
     ],
     jejunostomy: [
       { do: "cut", in: "limb", slit: "nick", tool: "bovie", say: n("Open the bowel a little, 10 cm beyond the join", "距吻合口约10 cm处于空肠作小切口") }, { do: "place", prop: "tee", tool: "holder", tol: 4 }, { do: "stitch", slit: "round", n: 4, say: n("Sew the bowel snugly round the tube", "缝合固定导管周围肠壁") },
@@ -158,6 +158,9 @@ op({
   },
   hazards: { "deep-diathermy": { hurts: ["portal", "artery"] } },
   synthetic: [
+    "fine absorbable suture for the join: the report used interrupted silk",
+    "the bile culture and the pathology of the trimmed rim: not recorded",
+    "the look into the ducts of segments I, V, VII and VIII: not recorded, said in words only",
     "the incision: through an old scar below the right ribs",
     "the course of the adhesions, and the shape of the wide old join",
     "the clamps on the bile duct and five stitches in its lower end",

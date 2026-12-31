@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroplasty` — Joint arthroplasty (关节置换术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 059 (`dataset/059_1657456_全膝关节置换术治疗双侧膝骨关节炎合并先天髌骨脱位1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Recognise congenital patellar dislocation from childhood onset, a patella without an articular surface, an undeveloped trochlea and bony torsion
 2. Choose the right degree of implant constraint from absent cruciates, lax collaterals and a non-union
 3. Explain why a fixed dislocated patella is reduced by lateral release together with medial transfer of the tibial tubercle
-4. Take a simultaneous bilateral operation through the arthroplasty SOP — both sides marked, the 4-hour antibiotic redose, a count before each side is closed, the lateral defect covered
+4. Take a simultaneous bilateral operation through the arthroplasty SOP — both sides marked, the 4-hour antibiotic redose, a reassessment before the second knee, a count before each side is closed, the lateral defect covered
 5. State what a single case report can and cannot show
 
 These are authoring objectives, not validated competency measures.
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,16 +104,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `keep-impacting` Keep hammering the tibial component in after the proximal tibia starts to split — The split will run on into a proximal tibial fracture, losing support for the implant and possibly needing a revision component. Stop at the first sign, wire the proximal tibia, and only then carry on.
-- `skin-over-implant` Close the skin straight over the exposed implant without covering the lateral capsular defect — A lateral defect of about 20 × 6 cm leaves only subcutaneous fat and skin over the implant; any wound breakdown or skin-edge necrosis exposes it and invites periprosthetic infection. Cover the defect with the reserved fascial flap, imbricate medially, then close in layers.
+- `keep-impacting` Keep hammering the tibial component in after the proximal tibia starts to split — [Report] As the left tibial component went in, the proximal tibia began to split and was held with a wire. [Interpretation] Further hammering runs the split on into a proximal tibial fracture and the implant loses its support; the tubercle has just been cut here, so the bone is weaker still. Stop at the first crack, wire it, then seat the component with light blows.
+- `skin-over-implant` Close the skin straight over the exposed implant without covering the lateral capsular defect — [Report] A lateral defect of about 20 × 6 cm left the implant exposed and was covered with the reserved fascial flap. [Interpretation] With skin alone there is only subcutaneous fat over the metal, and any wound breakdown or skin-edge necrosis exposes it and leads to periprosthetic infection. Cover the defect, imbricate medially, then close in layers.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What most likely lies behind her knee problems? **Key:** Congenital patellar dislocation with knee osteoarthritis
 - **`plan`** — Which operation do you choose? **Key:** Constrained knee replacements with patellar reduction
-- **`risk`** — What needs specific preparation before a simultaneous bilateral operation? (Select all that apply) **Key:** Constrained and hinged implants, plus screws and wire for osteotomy and fracture / Cross-matched blood, tranexamic acid and a planned 4-hour antibiotic redose / The left condylar fracture has not united: plan to clean and fix it
+- **`risk`** — What needs specific preparation before a simultaneous bilateral operation? (Select all that apply) **Key:** Constrained and hinged implants, plus screws and wire for osteotomy and fracture / Cross-matched blood, tranexamic acid and a planned 4-hour antibiotic redose / The left condylar fracture has not united: plan to clean and fix it / Four months in bed: scan the leg veins, and judge whether she can take both knees at once
 - **`realign`** — The right implants are in and the patella is still dislocated laterally; the tibial tubercle sits about 2 cm in front of the fibular head. How do you reduce the patella? **Key:** Lateral release and a tibial tubercle osteotomy moved medially
-- **`postop`** — What matters most in early post-operative care? (Select all that apply) **Key:** Quadriceps from day 2, bending from day 4, walking with a frame at 1 week / Start thromboprophylaxis on time and recheck haemoglobin / Watch the wound over the lateral fascial flaps
+- **`postop`** — What matters most in early post-operative care? (Select all that apply) **Key:** Early mobilising with the tubercles protected: static quadriceps work, assisted bending / Start thromboprophylaxis on time and recheck haemoglobin / Watch the wound over the lateral fascial flaps / 40–50° of valgus corrected at once: test both feet for dorsiflexion and sensation
 - **`evidence`** — What does this one case show? **Key:** Gait near normal at 1 year, active extension still hard
 
 ## The reported course (opened in the review phase)
@@ -125,31 +125,36 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Past medical and surgical history, allergies, social and family history, fasting time, height, weight, vital signs and blood tests are not recorded in the report.
 - The anaesthetic, antibiotic prophylaxis, thromboprophylaxis, tourniquet, cement, operating time, blood loss and transfusion are not recorded.
+- Any vein scan or cardiopulmonary assessment before surgery, any nerve examination and any brace are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 059 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The simultaneous bilateral operation is simulated in the report's order: six steps for the right knee and six for the left, ending with the left closure; the format inserts one closing count before the final closure, so the count before the right closure is written into that step's text (teaching design). The report does not record the anaesthetic, so general anaesthesia is used (teaching design); antibiotic prophylaxis with its 4-hour redose, tranexamic acid, cross-matching, position and thromboprophylaxis are teaching design; tourniquet and cement are not recorded and are not set. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 059 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the joint arthroplasty module). The simultaneous bilateral operation is simulated in the report's order: six steps for the right knee and six for the left, ending with the left closure; the format inserts one closing count before the final closure, so the count before the right closure is written into that step's text (teaching design). The report does not record the anaesthetic, so general anaesthesia is used (teaching design); antibiotic prophylaxis with its 4-hour redose, tranexamic acid, cross-matching, position and thromboprophylaxis are teaching design; tourniquet and cement are not recorded and are not set. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a scan and the OCR has errors; checked against the page images: age 64, fall in January 2021, seen in May 2021, left knee passive 0–50° with 50° valgus, right 0–100° with 40° valgus, quadriceps grade 5, tubercle about 2 cm in front of the fibular head, a 5 × 2 cm tubercle block, a lateral defect of about 20 × 6 cm, extension 0° and flexion 110°, and the 1-year scores.
 - To verify: The chief complaint's 'unable to walk for 4 months' is worked out from the fall in January 2021 and the visit in May; the report does not state a chief complaint as such.
 - Source inconsistency: Tibial rotation: the radiographs and the operative findings say the tibia is severely externally rotated; the CT description says internally rotated.
 - Source inconsistency: Patellar height: the Chinese text and legend describe high-riding patellae after surgery; the English legend says 'normalized patellar height'.
 - Source inconsistency: The discussion puts the difficulty straightening down to weak quadriceps, yet quadriceps power was recorded as grade 5 before surgery.
+- Source inconsistency: The examination describes 'severe flexion–valgus deformity' of both knees, yet both passive ranges start at 0°; copied as printed.
+- Source inconsistency: Why the patellae ride high: the authors think the tubercle blocks are unlikely to have pulled off and suspect a stretched patellar tendon; this is a guess, and no measurement of the blocks is given.
 - DOI: `10.12200/j.issn.1003-0034.20230040` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 谢鸿斌, 谢聪钦, 刘宇博, 余方圆. 全膝关节置换术治疗双侧膝骨关节炎合并先天髌骨脱位1例. 中国骨伤. 2024;37(10):1025-1029. doi:10.12200/j.issn.1003-0034.20230040
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Griffiths R, White SM, Moppett IK, Parker MJ, Chesser TJS, Costa ML, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623-626.
-9. Fillingham YA, Ramkumar DB, Jevsevar DS, Yates AJ, Bini SA, Clarke HD, et al. Tranexamic acid use in total joint arthroplasty: the clinical practice guidelines endorsed by the American Association of Hip and Knee Surgeons, American Society of Regional Anesthesia and Pain Medicine, American Academy of Orthopaedic Surgeons, Hip Society, and Knee Society. J Arthroplasty. 2018;33(10):3065-3069.
+2. Makaram NS, Roberts SB, Macpherson GJ. Simultaneous bilateral total knee arthroplasty is associated with shorter length of stay but increased mortality compared with staged bilateral total knee arthroplasty: a systematic review and meta-analysis. J Arthroplasty. 2021;36(6):2227-2238.
+3. Cance N, Batailler C, Shatrov J, Canetti R, Servien E, Lustig S. Tibial tubercle osteotomy in revision total knee arthroplasty for periprosthetic infection: indications and outcomes. J Bone Joint Surg Am. 2023;105(22):1768-1776.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Griffiths R, White SM, Moppett IK, Parker MJ, Chesser TJS, Costa ML, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623-626.
+11. Fillingham YA, Ramkumar DB, Jevsevar DS, Yates AJ, Bini SA, Clarke HD, et al. Tranexamic acid use in total joint arthroplasty: the clinical practice guidelines endorsed by the American Association of Hip and Knee Surgeons, American Society of Regional Anesthesia and Pain Medicine, American Academy of Orthopaedic Surgeons, Hip Society, and Knee Society. J Arthroplasty. 2018;33(10):3065-3069.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015; since archived by the Association, cited for the warning before cement).
 
 ## Run it
 

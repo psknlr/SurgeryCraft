@@ -112,7 +112,7 @@ op({
     haemostasis: [
       { do: "press", label: n("Tape released: blood flows back into the liver", "松开阻断带：恢复入肝血流") },
       { do: "seal", tool: "bipolar" },
-      { do: "dial", label: n("gas pressure while you look for bleeding", "检查出血时的气腹压力"), unit: "mmHg", min: 8, max: 26, step: 1, start: 13, ok: [12, 14], on: (t, v) => { t.body.gas(v); if (v > 20) t.field.say({ type: "note", code: "overpressure" }); } },
+      { do: "dial", label: n("gas lowered while you look for bleeding: pressure", "降低气腹压力后检查出血：压力"), unit: "mmHg", min: 4, max: 26, step: 1, start: 13, ok: [7, 9], on: (t, v) => { t.body.gas(v); if (v > 20) t.field.say({ type: "note", code: "overpressure" }); } },
       { do: "place", prop: "swab", tool: "grasper", tol: 5, say: n("Press a white swab on the raw liver", "以白纱布压迫肝创面") },
       { do: "hold", at: "bed", tool: "grasper", s: 2, of: n("the swab, then lift it: no bile, no fresh blood", "纱布，再提起观察：无胆汁、无活动性出血"), then: (t) => t.field.show("swab", false) },
     ],
@@ -124,5 +124,5 @@ op({
     closure: closeUp(PORTS),
   },
   hazards: { "pressure-tamponade": { notes: ["overpressure"] }, "grasp-tumour": { hurts: ["tumour"] } },
-  synthetic: ["open first port; three working ports (subxiphoid, right subcostal, right flank) for a tumour of the right lobe", "gas pressure 12 to 14 mmHg", "ultrasound with a small probe held in a grasper, 12 mm to the nearest vein branch, and a line 1 cm from the tumour", "falciform, round, right triangular and coronary ligaments divided with ultrasonic shears", "tape round the hepatoduodenal ligament, 15 minutes on and 5 off, central venous pressure 2 to 5 cmH2O", "ultrasonic aspirator for the liver, one vein branch and one Glissonean pedicle clipped", "how much of the tumour shows at the surface, and that it lies at the front of the lobe once it is rolled", "white swab test for bile", "bag drawn out through the subcostal port"],
+  synthetic: ["open first port; three working ports (subxiphoid, right subcostal, right flank) for a tumour of the right lobe", "gas pressure 12 to 14 mmHg", "ultrasound with a small probe held in a grasper, 12 mm to the nearest vein branch, and a line 1 cm from the tumour", "falciform, round, right triangular and coronary ligaments divided with ultrasonic shears", "tape round the hepatoduodenal ligament, 15 minutes on and 5 off, central venous pressure 2 to 5 cmH2O", "ultrasonic aspirator for the liver, one vein branch and one Glissonean pedicle clipped", "how much of the tumour shows at the surface, and that it lies at the front of the lobe once it is rolled", "gas lowered to about 8 mmHg to look for bleeding", "white swab test for bile", "bag drawn out through the subcostal port"],
 });

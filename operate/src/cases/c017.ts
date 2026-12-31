@@ -49,7 +49,7 @@ op({
       { do: "clip", tube: "collateral", at: [0.34, 0.62], kind: "tie", tool: "tie" },
       { do: "clip", tube: "ligament", at: [0.28, 0.72], kind: "tie", tool: "tie" }, { do: "divide", tube: "ligament", at: 0.5 },
     ],
-    cpb: [...cannulate({ k }), ...clampGoals({ k, ml: 160 })],
+    cpb: [...cannulate({ k, flow: [2.6, 3.2] }), ...clampGoals({ k, ml: 160 })],
     inspect: [
       { do: "cut", slit: "atriotomy", say: n("Open the right atrium", "切开右心房"), first: (t) => t.body.add({ id: "oxygenator", spo2: 12, on: 15, last: Infinity, off: 5 }) },
       { do: "look", in: "atrium", spots: ["anterior", "septal", "fossa", "sinus"], say: n("Look at the short, tethered tricuspid leaflets, and at the bulging oval fossa with its 2 mm opening. Leave that opening as it is", "查看腱索挛缩的三尖瓣，以及膨出的卵圆窝和约2 mm的开口。该开口保留不处理") },
@@ -95,7 +95,7 @@ op({
     "a higher resting cardiac output so that a rate of 145 is normal here, and the rise in oxygen once on bypass",
     "the large thymus and how far it is parted",
     "the exact course of the collateral and of the ligamentum, and two ties on each",
-    "cannulation of the ascending aorta and both cavae, purse strings and tapes, pump flow 2.2 to 2.6 L/min/m²",
+    "cannulation of the ascending aorta and both cavae, purse strings and tapes, pump flow 2.6 to 3.2 L/min/m² (about 150 mL/kg/min for an infant of this weight)",
     "ACT of 480 s or more before cannulation",
     "the aortic cross clamp, 160 mL of cardioplegia into the root and its needle, and the way air is let out (the record gives none of these)",
     "the shape of the two patches, their cutting on a table and the running stitches with their number",

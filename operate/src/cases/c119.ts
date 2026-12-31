@@ -84,6 +84,7 @@ op({
   steps: {
     exploration: [
       ...goIn(), { do: "eat", in: "main", region: "window", tool: "harmonic", share: 0.6, say: n("Open the omentum to lay the pancreas bare", "切开大网膜，显露胰腺") },
+      { do: "press", label: n("Liver and peritoneum searched first: no deposits found", "已先查肝脏与腹膜：未见转移灶"), cue: "tick" },
       { do: "look", spots: ["neck", "tail"], say: n("Feel and look along the pancreas: several masses, the largest in the neck and the tail", "探查胰腺：多发肿物，以胰颈与胰尾最明显") },
     ],
     biliary: [
@@ -115,16 +116,18 @@ op({
     ],
     hepaticojejunostomy: [...loopGoals(), ...bileJoinGoals("join")],
     closure: [
-      { do: "seal", in: "join" }, { do: "wash", at: "join", ml: 2000 }, { do: "dry" }, { do: "look", spots: ["join", "limb"] }, { do: "place", prop: "drain", tol: 4 }, ...goOut(12),
+      { do: "seal", in: "join" }, { do: "wash", at: "join", ml: 2000 }, { do: "dry" }, { do: "look", spots: ["join", "limb"] }, { do: "press", label: n("Colon: the two ends joined side to side with the stapler, pink and airtight (not shown)", "结肠：两断端已用闭合器侧侧吻合，血运好、不漏气（画面未显示）"), cue: "ratchet" }, { do: "place", prop: "drain", tol: 4 }, ...goOut(12),
     ],
   },
   hazards: { "gda-without-test-clamp": { hurts: ["hepaticA"] } },
   synthetic: [
+    "the search of the liver and peritoneum, and that it finds nothing",
+    "the join of the colon: said in words at the end, not shown and not recorded",
     "the incision: midline, skirting the navel",
     "the look of the pancreas, its masses and the great vessels; only where the largest masses lie is recorded",
     "the level at which the bile duct is divided, and a soft clamp on it",
     "the test clamp on the gastroduodenal artery and the pulse read as a share",
-    "how much small bowel and colon is taken, and that the ends of the colon are left stapled: its repair is not recorded or shown",
+    "how much small bowel and colon is taken",
     "which vessels are tied, and the order: splenic artery, then vein, then a small vein and the inferior pancreaticoduodenal artery at the head",
     "how the old Billroth II operation looks: a closed duodenum and a small stomach joined to jejunum",
     "the bowel limb of about 45 cm, and a join in two rows of interrupted absorbable stitches",

@@ -101,6 +101,9 @@ function fluoro(): FieldSpec {
   });
 }
 
+/** The skin over the pedicle, found by coming down from above. */
+const overPedicle: V3 = (() => { const p = at(F, [24, 140, 8]); let z = 40; while (z > -60 && limb.solid(p[0], p[1], z) > 0.4) z -= 0.5; return [p[0], p[1], z]; })();
+
 op({
   num: 83, field, also: { film: fluoro },
   steps: {
@@ -108,7 +111,8 @@ op({
       ...[0, 1, 2, 3].map((i): Goal => ({ do: "hold", at: `c${i}`, tool: "driver", s: 0.8, cue: "ratchet", of: n(`clamp ${i + 1} of the frame, to loosen it`, `松开外固定支架第${i + 1}个固定夹`) })),
       { do: "take", margin: "frameM", tool: "hand", first: (t) => t.field.show("frameH"), say: n("Lift the bar and its clamps off the pins", "将连接杆与固定夹自固定针上取下"), then: (t) => { t.field.props.get("frame")!.goalPhase = 0; } },
       { do: "hold", at: mad(clampAt[0], fo, -26), tool: "driver", s: 2, cue: "ratchet", first: (t) => t.field.show("frame", false), of: n("the four pins, backed out of the bone one after another", "四枚固定针，依次旋出"), then: (t) => { t.field.props.get("pins")!.goalPhase = 0; bled(t, 5); } },
-      { do: "cut", slit: "wound", to: 6, first: (t) => t.field.show("pins", false), then: (t) => parted(t, "wound", 6), say: n("Cut along the inner edge of the flap, as the earlier notes allow: clear of its pedicle and of the vein graft", "依据既往手术记录，沿皮瓣内侧缘切开，避开血管蒂与静脉移植段") },
+      { do: "hold", at: overPedicle, tool: "soft-doppler", s: 1.8, first: (t) => t.field.show("pins", false), of: n("the skin over the flap's pedicle and the vein graft: hear both, then plan the cut away from them", "皮瓣血管蒂与静脉移植段表面：听清两处血流信号，切口避开") },
+      { do: "cut", slit: "wound", to: 6, then: (t) => parted(t, "wound", 6), say: n("Cut along the inner edge of the flap, as the earlier notes and the Doppler allow: clear of its pedicle and of the vein graft", "依据既往手术记录与多普勒定位，沿皮瓣内侧缘切开，避开血管蒂与静脉移植段") },
       { do: "cut", slit: "wound", tool: "bovie", then: (t) => parted(t, "wound") },
       { do: "open", slit: "wound", share: 0.9, say: n("Raise the flap outwards with its blood supply in it. Gently", "连同血供将皮瓣向外侧掀起，动作轻柔"), then: (t) => { held(t, ["l1", "l2", "l3", "membrane"]); for (let i = 0; i < 5; i++) { const q = t.field.props.get(`old${i}`)!; q.shown = 1; q.phase = q.goalPhase = 1; } t.field.show("plate"); const q = t.field.props.get("plate")!; q.phase = q.goalPhase = 1; bled(t, 40, "bleed"); } },
       ...[0, 1, 2, 3, 4].map((i): Goal => ({ do: "hold", at: PS[i].at, tool: "driver", s: 0.8, cue: "ratchet", of: n(`plate screw ${i + 1} of 5`, `钢板螺钉（第${i + 1}枚，共5枚）`), then: (t) => { t.field.props.get(`old${i}`)!.goalPhase = 0; }, first: (t) => { if (i) t.field.show(`old${i - 1}`, false); } })),
@@ -119,9 +123,10 @@ op({
       { do: "open", slit: "sac" },
       { do: "take", margin: "spacerM", tool: "clamp-forceps", say: n("Work the cement spacer loose and lift it out", "松动并取出骨水泥占位器"), then: (t) => bled(t, 60, "bed") },
       { do: "look", spots: ["bed"], say: n("The lining oozes fresh blood: it is alive", "诱导膜新鲜渗血，血运良好") },
+      { do: "hold", at: "bed", tool: "forceps", s: 1.8, of: n("deep tissue samples: five or more, from the bone ends and the membrane, each in its own pot", "深部组织样本：自骨端与诱导膜取5份以上，分别装瓶送培养") },
     ],
     osteotomy: [
-      { do: "saw", margin: "cut1", tool: "limb-gigli", say: n("Upper end: draw the Gigli wire saw through in the marked plane", "近端：用线锯在标记平面内截骨") }, { do: "take", margin: "cut1", then: (t) => bled(t, 30, "canal0") },
+      { do: "saw", margin: "cut1", tool: "limb-gigli", say: n("Upper end: a blunt retractor behind the bone guards the repaired artery. Draw the Gigli wire saw through in the marked plane", "近端：钝性拉钩贴骨保护后方修复的动脉，用线锯在标记平面内截骨") }, { do: "take", margin: "cut1", then: (t) => bled(t, 30, "canal0") },
       { do: "saw", margin: "cut0", say: n("Lower end: square it off with the oscillating saw", "远端：用摆锯修平") }, { do: "take", margin: "cut0", then: (t) => bled(t, 30, "bed") },
     ],
     "distal-cap": [
@@ -150,5 +155,5 @@ op({
     ],
   },
   hazards: { "through-flap": { hurts: ["pedicle", "graft"], notes: ["stray", "too-deep"] }, "unreamed-stem": { notes: ["forced"] } },
-  synthetic: ["the incision: along the inner edge of the flap", "place of the flap's pedicle and of the vein graft", "number and place of the frame's pins (four) and of the plate's screws (five shown)", "height of the two cuts, a few millimetres each, leaving the recorded gap of about 13 cm", "shape and sizes of the printed parts, three pile screws and four modular screws", "reamer sizes", "membrane sewn over the prosthesis", "blood loss (about 270 mL), not recorded", "no tourniquet, because the foot lives on a vein graft and the report names none", "the C-arm check", "washing with 1 litre before closure"],
+  synthetic: ["the incision: along the inner edge of the flap", "place of the flap's pedicle and of the vein graft", "number and place of the frame's pins (four) and of the plate's screws (five shown)", "height of the two cuts, a few millimetres each, leaving the recorded gap of about 13 cm", "shape and sizes of the printed parts, three pile screws and four modular screws", "reamer sizes", "membrane sewn over the prosthesis", "blood loss (about 270 mL), not recorded", "no tourniquet, because the foot lives on a vein graft and the report names none", "the C-arm check", "washing with 1 litre before closure", "listening with the Doppler before the cut", "deep tissue samples for culture when the spacer is out"],
 });

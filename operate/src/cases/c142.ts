@@ -188,7 +188,7 @@ op({
     "explore-vessels": [
       { do: "clear", in: "depths", region: "clot", tool: "dissector", share: 0.6, then: lose(20), say: n("Behind the shin bone wipe the clot away until the torn ends show. Keep off the nerve", "于胫骨后内侧清除血凝块，显露血管断端，保护胫神经") },
       { do: "clip", tube: "pP", at: [0.9], tool: "clip", say: n("Clip each torn end where you can see it, to close it and to mark it", "直视下夹闭并标记各断端") }, { do: "clip", tube: "pD", at: [0.9], tool: "clip" }, { do: "clip", tube: "vP", at: [0.88], tool: "clip" }, { do: "clip", tube: "vD", at: [0.88], tool: "clip" },
-      { do: "hold", at: "mid", tool: "probe", s: 1.8, of: n("the gap between the two ends of the artery", "动脉两断端间缺损"), reads: { label: n("Gap", "缺损长度"), from: 0, to: 4, unit: "cm", digits: 1 } }, { do: "hold", at: "cords", tool: "forceps", s: 1.4, of: n("the torn tendons: tibialis posterior, the flexor of the great toe, Achilles", "胫后肌腱、拇长屈肌腱、跟腱均断裂缺损") },
+      { do: "hold", at: "mid", tool: "probe", s: 1.8, of: n("the gap between the two ends of the artery", "动脉两断端间缺损"), reads: { label: n("Gap", "缺损长度"), from: 0, to: 4, unit: "cm", digits: 1 } }, { do: "press", label: n("Lay a temporary shunt between the two ends of the artery: the foot has blood before the bones are fixed", "于动脉两断端间置入临时分流管：先恢复足部血流，再固定骨折"), cue: "click" }, { do: "hold", at: "cords", tool: "forceps", s: 1.4, of: n("the torn tendons: tibialis posterior, the flexor of the great toe, Achilles", "胫后肌腱、拇长屈肌腱、跟腱均断裂缺损") },
     ],
     fibula: [
       { do: "reduce", in: "fib", piece: "farM", tool: "clamp-forceps", first: (t) => apart(t, "farM", [-9, -10, 0], 0.09, [0, 0, 1]), say: n("Through the outer wound bring the lower part of the fibula and the outer ankle back into line. A piece of the shaft is missing", "经外侧伤口直视下复位腓骨下段及外踝，中下段部分骨缺损") },
@@ -220,11 +220,12 @@ op({
     anastomosis: [
       { do: "clip", in: "tee", tube: "trunk", at: [0.07, 0.24, 0.76, 0.93], tool: "clip", say: n("Everything is ready below. Clip the trunk above and below the branch", "受区已备妥，于分支上下方夹闭降支主干") }, { do: "clip", tube: "vein", at: [0.07, 0.24, 0.76, 0.93], tool: "clip" },
       { do: "divide", tube: "trunk", at: 0.15 }, { do: "divide", tube: "trunk", at: 0.85 }, { do: "divide", tube: "vein", at: 0.15 }, { do: "divide", tube: "vein", at: 0.85, say: n("The flap is free. Carry it to the leg", "断蒂，皮瓣移至小腿创面") },
-      { do: "stitch", in: "join1", slit: "art", n: 6, say: n("Under the microscope, 8/0: the upper end of the T to the upper end of the torn artery", "显微镜下8/0线：T形动脉近端与胫后动脉近侧断端吻合") }, { do: "stitch", slit: "ven", n: 6, say: n("The vein to one of the veins beside it", "静脉与一条伴行静脉吻合") },
+      { do: "stitch", in: "join1", slit: "art", n: 6, say: n("Take the temporary shunt out. Under the microscope, 8/0: the upper end of the T to the upper end of the torn artery", "拆除临时分流管。显微镜下8/0线：T形动脉近端与胫后动脉近侧断端吻合") }, { do: "stitch", slit: "ven", n: 6, say: n("The vein to one of the veins beside it", "静脉与一条伴行静脉吻合") },
       { do: "stitch", in: "join2", slit: "low", n: 6, say: n("The lower end of the T to the lower end of the artery: the gap is bridged", "T形动脉远端与远侧断端吻合，桥接缺损") }, { do: "hold", at: "low-out", tool: "soft-doppler", s: 1.8, first: undone("low"), of: n("the artery below the bridge: clamps off, a pulse again", "桥接远侧动脉：松夹后恢复搏动") },
-      { do: "hold", in: "covered", at: "foot", tool: "soft-finger", s: 1.8, of: n("the right foot: pink again, and warming", "右足：转红、皮温回升"), reads: { label: n("Skin of the foot", "足部皮温"), from: 26, to: 31, unit: "°C" } },
+      { do: "hold", in: "covered", at: "foot", tool: "soft-finger", s: 1.8, of: n("the right foot: pink, and getting warmer", "右足：红润、皮温回升"), reads: { label: n("Skin of the foot", "足部皮温"), from: 26, to: 31, unit: "°C" } },
     ],
     closure: [
+      { do: "press", label: n("Check each muscle compartment of the leg, then write down whether it needs opening and who decided", "逐一检查小腿各筋膜室，记录是否需切开减压及决定者"), cue: "click" },
       { do: "stitch", slit: "front", n: 10, say: n("Sew the flap in over the bone, front edge", "缝合皮瓣前缘，覆盖外露胫骨") }, { do: "stitch", slit: "back", n: 10, say: n("And the back edge, without pull", "无张力缝合皮瓣后缘") },
       { do: "stitch", in: "donor", slit: "donor", n: 11, say: n("Close the thigh", "缝合大腿供区") }, { do: "place", prop: "dress", tool: "hand", tol: 10, say: n("Dress the thigh", "包扎供区") },
       { do: "place", in: "covered", prop: "d1", tool: "hand", tol: 8, say: n("Dress the leg loosely", "小腿松软包扎") }, { do: "place", prop: "d2", tool: "hand", tol: 8, say: n("And leave a window: the flap is looked at every hour", "留置观察窗，每小时观察皮瓣血运") },
@@ -233,6 +234,6 @@ op({
   hazards: { "keep-doubtful-muscle": { notes: ["forced"] }, "blind-clamp": { hurts: ["nerve"] } },
   synthetic: [
     "the exact outline of the wound and which muscle is dead", "where the torn ends and the nerve lie", "the line of the breaks, and four pins in the fixator", "two hollow screws in the kneecap, put in from below: the number is not recorded", "side branches of the flap's vessel", "eighteen stitches in the three joins", "that one vein was joined", "the thigh closed directly: the record does not say", "skin temperatures of the foot", "about 190 mL of blood lost at the operation", "the bones and the fixator are shown in their own views; the leg at the end is shown without the frame",
-    "six litres of saline for washing the wound",
+    "six litres of saline for washing the wound", "a temporary shunt in the artery before the bones are fixed, and taken out before the joins: the record has none", "the check of the muscle compartments at the end",
   ],
 });

@@ -202,6 +202,13 @@ def age_years(p):
     return p["age"] / per_year
 
 
+def fitting(b, texts):
+    """The module's guidelines or references that fit this patient: a brief leaves out those that don't by naming a part of
+    their title in `omitGuidance` (the knee guideline for a hip, the adult guideline for a child)."""
+    omit = b.get("omitGuidance", [])
+    return [t for t in texts if not any(o in t for o in omit)]
+
+
 def core_guidance(b):
     """The core protocol's guidelines and references for this patient: NICE NG89 covers only patients aged 16 and over,
     so a child's case does not cite it (the brief's own `vte` text says how a child is assessed)."""
@@ -392,15 +399,15 @@ def build(b):
     I.append(dict(
         id="vte-assessment", name=L("静脉血栓栓塞（VTE）与出血风险评估、预防方案", "Assess VTE and bleeding risk and set the prophylaxis plan"), kind="other",
         aliases=L(["血栓风险评估", "VTE评估", "血栓预防"], ["vte assessment", "thromboprophylaxis plan", "dvt prophylaxis plan", "vte risk"]), requires=[], risk="none", maxDoses=1,
-        response=T(b.get("vte") or (L("已按NICE NG89评估VTE与出血风险，记录机械预防（弹力袜/间歇充气加压）和药物预防的时机与禁忌（教学步骤：不涉及具体药物与剂量）。",
-                                      "VTE and bleeding risk assessed per NICE NG89; mechanical prophylaxis (stockings or intermittent pneumatic compression) and the timing and contraindications of drug prophylaxis recorded (teaching step: no drug or dose is modelled).")
+        response=T(b.get("vte") or (L("【指南要点】NICE NG89（2018，2025年9月最近更新）要求对手术住院患者同时评估血栓风险与出血风险。【临床解读】结合本例患者与手术权衡两方面风险；弹力袜或间歇充气加压仅在下肢皮肤与血运允许时使用，确认出血已得到控制后再开始药物预防。【模拟设定】记录预防方案、时机与禁忌；不涉及具体药物与剂量。",
+                                      "[Guideline] NICE NG89 (2018, last updated September 2025) asks for both the clot risk and the bleeding risk to be assessed in patients admitted for surgery. [Interpretation] Both are weighed for this patient and this operation; stockings or intermittent compression are used only where the legs and their circulation allow, and drug prophylaxis starts once bleeding is judged to be controlled. [Simulation] The plan, its timing and any contraindication are recorded; no drug or dose is modelled.")
                                     if age_years(b["patient"]) >= 16 else
-                                    L("儿童VTE风险个体化评估（NICE NG89仅适用于16岁及以上）：记录危险因素（中心静脉导管、制动、感染等）与出血风险，早期活动；是否需要机械或药物预防由团队个体化决定（教学步骤：不涉及具体药物与剂量）。",
-                                      "VTE risk assessed individually for a child (NICE NG89 covers only those aged 16 and over): risk factors (central lines, immobility, infection) and bleeding risk recorded, early mobilisation; mechanical or drug prophylaxis decided case by case (teaching step: no drug or dose is modelled)."))),
+                                    L("【临床解读】NICE NG89仅适用于16岁及以上，儿童需个体化评估：记录危险因素（中心静脉导管、制动、感染等）与出血风险，早期活动，是否需要机械或药物预防由团队个体化决定。【模拟设定】不涉及具体药物与剂量。",
+                                      "[Interpretation] NICE NG89 covers only those aged 16 and over, so a child's risk is judged individually: risk factors (central lines, immobility, infection) and bleeding risk are recorded, the child is mobilised early, and mechanical or drug prophylaxis is decided case by case. [Simulation] No drug or dose is modelled."))),
         indicatedWhen={"phase": "preop"}))
     # theatre
     I.append(dict(
-        id="attach-monitor", name=L("连接标准监护：脉搏血氧、心电、无创血压（全麻加呼末二氧化碳）", "Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA)"),
+        id="attach-monitor", name=L("连接标准监护：脉搏血氧、心电、无创血压（全麻及镇静加呼末二氧化碳）", "Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation)"),
         kind="monitoring", aliases=L(["连接监护", "上监护", "接监护仪"], ["attach monitor", "monitoring", "put on the monitor"]), requires=[], risk="none", maxDoses=1,
         response=join(L("按ASA基本监测标准连接监护：脉搏血氧有波形、心电、无创血压定时测量。", "Monitoring attached to the ASA standard: pulse oximeter with a good trace, ECG, non-invasive BP cycling."),
                       L("监护仪上的数值为模拟值，原报告未记录的不代表真实患者。" if b["vitals"].get("simulated", True) else "", "Monitor values are simulated; they stand for nothing the source records." if b["vitals"].get("simulated", True) else ""),
@@ -414,8 +421,8 @@ def build(b):
         aliases=L(["麻醉前核查", "Sign In", "签到核查"], ["sign in", "sign-in", "signin"]), requires=[], risk="none", maxDoses=1, checklist=True,
         response=join(L("团队与患者一起核对身份、手术、部位与知情同意：", "The team checks identity, procedure, site and consent with the patient: "), T(op["name"]),
                       L(f"，{T(op['site'])['zh-CN']}" + ("，标记可见；" if marking else "；"), f", {T(op['site'])['en']}" + (", mark visible; " if marking else "; ")),
-                      L("麻醉机与药品检查完成；脉搏血氧在位工作；过敏史、困难气道/误吸风险、预计失血（>500 mL或儿童>7 mL/kg需备血与两条静脉通路）逐项说明，记录不明的如实说明为不明。",
-                        "anaesthesia machine and medication check complete; pulse oximeter on and working; allergy, difficult airway or aspiration risk and expected blood loss (> 500 mL, or 7 mL/kg in a child, needs blood and two IV lines) each stated, and whatever is unrecorded is stated as unknown."),
+                      L("麻醉机与药品检查完成；脉搏血氧在位工作；过敏史、困难气道/误吸风险、预计失血（>500 mL或儿童>7 mL/kg需两条大口径静脉通路或中心静脉通路，并备好液体与血液）逐项说明，记录不明的如实说明为不明。",
+                        "anaesthesia machine and medication check complete; pulse oximeter on and working; allergy, difficult airway or aspiration risk and expected blood loss (> 500 mL, or 7 mL/kg in a child, needs two large IV lines or a central line, with fluids and blood available) each stated, and whatever is unrecorded is stated as unknown."),
                       T(mod["signIn"]), T(op.get("signIn")) if op.get("signIn") else None),
         reports=["allergy", "fasting"],
         indicatedWhen={"all": [{"phase": "theatre"}, *signin_leaves]}, contraindicatedWhen={"not": {"all": signin_leaves}},
@@ -436,8 +443,8 @@ def build(b):
         id="positioning", name=T(op["position"]["name"]), kind="positioning", posture="lying",
         aliases={k: L(["摆体位", "体位", "安置体位"], ["positioning", "position", "positioned"])[k] + TL(op["position"].get("aliases"))[k] for k in ("zh-CN", "en")},
         requires=[], risk="low", maxDoses=1, checklist=True,
-        response=join(T(op["position"]["text"]), L("受压部位已加垫保护，眼睛闭合保护，四肢与神经无牵拉；体位由术者、麻醉医生和护士共同确认。",
-                                                   " Pressure points padded, eyes closed and protected, limbs and nerves free of stretch; the position agreed by surgeon, anaesthetist and nurse.")),
+        response=join(T(op["position"]["text"]), L("受压部位已加垫保护，四肢与神经无牵拉，眼部无受压（全身麻醉者闭合并保护眼睑）；体位由术者、麻醉医生和护士共同确认。",
+                                                   " Pressure points padded, limbs and nerves free of stretch, the eyes free of pressure (and taped closed when the patient is anaesthetised); the position agreed by surgeon, anaesthetist and nurse.")),
         indicatedWhen=valid("anaesthesia") if mode != "local" else {"intervened": "anaesthesia"},
         contraindicatedWhen={"not": {"intervened": "anaesthesia"}},
         harm=L("麻醉/麻醉准备完成之前摆手术体位：已记录为无效。", "Positioning before the anaesthetic (or its preparation): recorded as invalid.")))
@@ -448,8 +455,8 @@ def build(b):
             aliases={k: L(["消毒铺巾", "皮肤消毒", "铺巾", "消毒"], ["skin prep", "prep and drape", "draping", "skin preparation"])[k] + TL(prep.get("aliases"))[k] for k in ("zh-CN", "en")},
             requires=[], risk="low", maxDoses=1, checklist=True,
             response=T(prep["text"]) if prep.get("text") else join(
-                L("按WHO 2018手术部位感染指南用含酒精的氯己定溶液消毒手术区域，等待完全干燥（含酒精消毒液未干时使用电刀有起火风险），铺无菌巾",
-                  "The operative field is prepared with alcohol-based chlorhexidine (WHO 2018 SSI guideline) and left to dry completely (an alcohol prep still wet when diathermy is used can catch fire), then draped"),
+                L("按WHO 2018手术部位感染指南，完整皮肤用含酒精的氯己定溶液消毒；含酒精溶液不接触黏膜和眼部，也不用于新生儿，氯己定不得接触眼、中耳、脑和脑膜，这些部位改用合适的消毒液。等待完全干燥、无积液（含酒精消毒液未干时使用电刀有起火风险），铺无菌巾",
+                  "Intact skin is prepared with alcohol-based chlorhexidine (WHO 2018 SSI guideline); alcohol is kept off mucosa, the eyes and newborn skin, and chlorhexidine away from the eye, middle ear, brain and meninges, where a suitable alternative is used. The prep is left to dry completely with no pooling (an alcohol prep still wet when diathermy is used can catch fire), then the field is draped"),
                 L("，手术部位标记在铺巾后仍可见。" if marking else "。", "; the site mark remains visible after draping." if marking else ".")),
             indicatedWhen=valid("positioning"), contraindicatedWhen={"not": valid("positioning")},
             harm=L("体位尚未确认就消毒铺巾：已记录为无效。", "Prep and drape before the position is agreed: recorded as invalid.")))
@@ -487,14 +494,14 @@ def build(b):
             indicatedWhen={"all": [{"phase": "theatre"}, {"asked": "allergies"}]}, contraindicatedWhen={"not": {"asked": "allergies"}},
             harm=L("未询问过敏史就给预防性抗菌药：过敏状态未经核对。", "Prophylaxis given without asking about allergies: the allergy status was never checked.")))
     timeout_pre = [valid("sign-in"), {"intervened": "anaesthesia"}, valid("skin-prep" if prep is not False else "positioning")] + ([{"intervened": "antibiotic"}] if has_abx else [])
-    abx_line = (L("预防性抗菌药已在切皮前60分钟内给予", "antibiotic prophylaxis given within the last 60 minutes") if has_abx
+    abx_line = (L("预防性抗菌药已在规定时间窗内给予（切皮前60分钟内；万古霉素等需缓慢输注者为切皮前120分钟内开始），手术时间长或失血多时已计划追加", "antibiotic prophylaxis given within its window (60 minutes before the incision, or started within 120 for a slow infusion such as vancomycin), and a repeat dose planned if the operation is long or blood loss is heavy") if has_abx
                 else join(L("预防性抗菌药：不适用——", "antibiotic prophylaxis: not applicable — "), T(abx["notIndicated"])))
     I.append(dict(
         id="time-out", name=L("WHO 切皮前暂停核查（Time Out）", "WHO Time Out before incision"), kind="consult",
         aliases=L(["暂停核查", "切皮前核查", "Time Out", "术前暂停"], ["time out", "time-out", "timeout"]), requires=[], risk="none", maxDoses=1, checklist=True,
         response=join(L("全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：", "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: "),
                       T(op["name"]), L(f"（{T(op['site'])['zh-CN']}）；", f" ({T(op['site'])['en']}); "),
-                      L("术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格与设备无问题；", "the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment; "),
+                      L("术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格、设备无问题，首次清点已完成并记录在板；", "the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment and that the first count is done and on the board; "),
                       abx_line, L("；必要的影像已展示：", "; essential imaging displayed: "), T(op["imaging"]), L("。", "."), T(mod["timeOut"]),
                       T(op.get("timeOut")) if op.get("timeOut") else None),
         indicatedWhen={"all": timeout_pre}, contraindicatedWhen={"not": {"all": timeout_pre}},
@@ -769,7 +776,7 @@ def build(b):
 
     # ---------------------------------------------------------------- debrief
     db = b["debrief"]
-    refs = [citation(b, with_doi=True)] + list(db.get("references", [])) + core_guidance(b)[1] + [r for r in mod["references"] if r not in db.get("references", [])]
+    refs = [citation(b, with_doi=True)] + list(db.get("references", [])) + core_guidance(b)[1] + [r for r in fitting(b, mod["references"]) if r not in db.get("references", [])]
     DB = dict(
         title=L(f"复盘：{T(op['short'])['zh-CN']}", f"Debrief: {T(op['short'])['en']}"),
         conclusion=T(db["conclusion"]),
@@ -905,7 +912,7 @@ def build(b):
 
     # ---------------------------------------------------------------- the case
     src = b["source"]
-    guidelines = list(dict.fromkeys([*core_guidance(b)[0], *mod["guidelines"], *db.get("guidelines", [])]))
+    guidelines = list(dict.fromkeys([*core_guidance(b)[0], *fitting(b, mod["guidelines"]), *db.get("guidelines", [])]))
     doi = verified_doi(b)
     case = {
         "schema": "clinicalcraft/case@1",
@@ -927,8 +934,8 @@ def build(b):
             **({"doi": doi} if doi else {}),
             "authors": src["authors"],
             "license": "Educational adaptation; source publication and images retain their original rights.",
-            "notes": join(L(f"依据SurgeryCraft数据集第{num:03d}例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与{mod['name']['zh-CN']}专科模块）进行的手术室病例。",
-                            f"Adapted from SurgeryCraft dataset item {num:03d} into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the {mid_sentence(mod['name'])['en']} module). "),
+            "notes": join(L(f"依据SurgeryCraft数据集第{num:03d}例PDF改编为按IMPF围术期SOP（WHO手术安全核查、部位核对流程与{mod['name']['zh-CN']}专科模块）进行的手术室病例。",
+                            f"Adapted from SurgeryCraft dataset item {num:03d} into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the {mid_sentence(mod['name'])['en']} module). "),
                           T(b["notes"]["adaptation"]) if b.get("notes", {}).get("adaptation") else None,
                           L("化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。", " Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.")),
             "review": {

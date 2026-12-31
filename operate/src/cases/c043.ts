@@ -133,7 +133,7 @@ op({
     ],
     connect: [
       { do: "place", in: "belly", prop: "out", tool: "holder", tol: 8, say: n("Bring the filled pump up to the wound", "将已加药的泵置于切口旁") },
-      { do: "thread", prop: "end", tool: "catheter-end", route: "tunnel", to: 1, say: n("Bring the catheter out and push it home on the pump's spout", "引出导管并推紧于泵的接口") },
+      { do: "thread", prop: "end", tool: "catheter-end", route: "tunnel", to: 1, say: n("See clear fluid drip from the end of the catheter, then push it home on the pump's spout", "见导管末端脑脊液滴出后，将其推紧于泵的接口") },
       { do: "place", prop: "pump", tool: "holder", tol: 7, first: (t) => gone(t, "out", "end"), say: n("Coil the slack beneath the pump and seat it in the pocket, its port facing out", "多余导管盘于泵下，将泵置入囊袋，注药口朝外") },
       { do: "hold", at: "eye1", tool: "tie-needle", s: 1.5, of: n("the first eye of the pump: a silk stitch to the fascia", "泵体第一固定孔：丝线缝于筋膜"), then: (t) => show(t, "knot1") }, { do: "hold", at: "eye2", tool: "tie-needle", s: 1.5, of: n("the second eye", "第二固定孔"), then: (t) => show(t, "knot2") },
     ],
@@ -143,5 +143,5 @@ op({
     ],
   },
   hazards: { "advance-after-csf": { notes: ["plunge", "too-deep"] }, "unchecked-pump": { notes: ["setting"] } },
-  synthetic: ["entry on the left of the midline, and the needle's lean of about 18° to the side", "volume of local anaesthetic (10 mL and 20 mL)", "that the needle is seen from behind first and then from the side", "place, size and depth of the pump pocket and its transverse cut", "a 4 cm cut along the needle, the anchor and its stitch", "tunnel in two pushes round the left flank", "filling through the middle port and the wording of the two-person check", "two silk stitches through the eyes of the pump", "volumes of the wash, the stitches and the dressings"],
+  synthetic: ["entry on the left of the midline, and the needle's lean of about 18° to the side", "volume of local anaesthetic (10 mL and 20 mL)", "that the needle is seen from behind first and then from the side", "place, size and depth of the pump pocket and its transverse cut", "a 4 cm cut along the needle, the anchor and its stitch", "tunnel in two pushes round the left flank", "filling through the middle port and the wording of the two-person check", "two silk stitches through the eyes of the pump", "clear fluid seen at the catheter end before it is joined, volumes of the wash, the stitches and the dressings"],
 });

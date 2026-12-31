@@ -53,6 +53,7 @@ Then read `src/core/goals.ts` (every kind of hand work), `src/core/tools.ts` (in
 - Joining things (bowel, vessel, tendon): hide the old ends and show a joined volume with an `open: true` slit across it, then `stitch` it, as in 047.
 - After a specimen goes out: `t.toss("margin")`, `t.field.trim("tube", a, b)`, `t.field.show(id, false)`.
 - More than one view: `also: { skin: () => … }`, and `in: "skin"` or `in: "main"` on the goal where the view changes.
+- An open view with a wound to look into is leaned to 30 degrees off the vertical for you (`src/cases/lean.ts`). If the simulated hand then cannot reach something, give that view a smaller lean in the table there.
 - `then` and `first` are for consequences, never to do the user's work.
 - A thing missing: `addProp(model, (size, args, phase) => ({ parts }))` from `view/props.ts`, `addTissue(kind, like, {...})`, `addTool(id, like, en, zh, {...})`, called at the top of your anatomy file. Give every name you add a prefix of your own file (`thorax-lung`), never one that exists: `grep -rn 'addTissue(\|addProp(\|addTool(' src` shows them. Colours are linear and lit by strong lamps: keep pale tissue under about 0.7, dark metal is c 0.17 to 0.3.
 

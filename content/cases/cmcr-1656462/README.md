@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | plastic-surgery / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 079 (`dataset/079_1656462_额部扩张皮瓣结合耳软骨植入术修复鼻局部缺损一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -59,9 +59,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -97,8 +97,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `strip-capsule` Strip off the capsule and cut into the subdermal layer to make the flap thinner — The expanded flap lives on its pedicle and the subdermal plexus; stripping the capsule and cutting into the subdermal layer damages that plexus, and the distal flap — the folded alar part that matters most — dies. Here the flap was thinned with its thickened capsule kept.
-- `tight-pedicle` Force the pedicle closed into a tube and pull it to the ala under tension — Closing under tension narrows the pedicle, compresses the supratrochlear vessels and pulls the distal wound apart into infection or necrosis. Where the pedicle will not close, a split-thickness graft covers it, and the flap is moved without tension.
+- `strip-capsule` Strip off the capsule and cut into the subdermal layer to make the flap thinner — [Report] The flap was thinned with its thickened capsule kept. [Interpretation] The flap lives on its pedicle and the subdermal plexus; stripping the capsule and cutting into the subdermal layer can easily damage that plexus, and the distal flap, the part that folds into the ala, may die. If it must be thinner, that is left for a later revision.
+- `tight-pedicle` Force the pedicle closed into a tube and pull it to the ala under tension — [Report] Where the pedicle would not close it was covered with a split-thickness graft and kept free of tension; the authors warn that pressure on the pedicle or spasm of its vessels can kill the flap, and that lasting tension at the tip can open, infect or kill the wound edge. [Interpretation] If the flap blanches or turns dusky as the pedicle is sutured, let the stitches out at once and do not wait.
 
 ## Decisions and their keys
 
@@ -107,7 +107,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, what needs specific planning? (Select all that apply) **Key:** Mark both sites: the right ala and the right ear donor / Protect the supratrochlear pedicle: locate the vessels, no vasoconstrictor or pressure on the pedicle
 - **`flap-design`** — After debridement the defect is about 1.0 × 1.2 cm. How do you design the flap? **Key:** An oblique single-lobe flap on the traced supratrochlear vessels, about 30% larger than the defect
 - **`cartilage`** — The thinned flap is ready to fold into the ala. What do you do with the 0.5 × 0.8 cm ear cartilage? **Key:** Set it inside the folded flap as an arched framework
-- **`postop`** — What do you watch and do early after the operation? (Select all that apply) **Key:** Check the flap regularly, especially the folded part for blisters and colour / A soft rubber tube in the nostril for support / Keep the pedicle free of pressure and twisting, with no dressing pressing on it
+- **`postop`** — What do you watch and do early after the operation? (Select all that apply) **Key:** Check the flap regularly, especially the folded part for blisters and colour / A soft rubber tube in the nostril for support / Keep the pedicle free of pressure and twisting, with no dressing pressing on it / Watch forehead, nose and ear for bleeding; keep the airway clear
 - **`evidence`** — What does this one case show? **Key:** Four staged operations with an expanded flap and ear cartilage satisfied this patient
 
 ## The reported course (opened in the review phase)
@@ -123,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 079 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The report describes a four-stage reconstruction. The simulated operation is stage II, which the report centres on (ear cartilage graft and expanded forehead flap transfer); stage I, the expander insertion, is in his surgical history and the expansion record, and stages III and IV in the reported course. The stage II anaesthetic (general), position (supine, as in stage I), cefazolin prophylaxis, skin preparation and tube fixation are teaching design; the first admission's vital signs and examination are in the admission record, and the examination gives only what can be confirmed at stage II. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 079 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). The report describes a four-stage reconstruction. The simulated operation is stage II, which the report centres on (ear cartilage graft and expanded forehead flap transfer); stage I, the expander insertion, is in his surgical history and the expansion record, and stages III and IV in the reported course. The stage II anaesthetic (general), position (supine, as in stage I), cefazolin prophylaxis, skin preparation and tube fixation are teaching design; the first admission's vital signs and examination are in the admission record, and the examination gives only what can be confirmed at stage II. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Pages: the text is on page 320, with figures 2–6 on the colour insert '后插5-1'.
 - To verify: The first-admission temperature of 37.4 °C and respiratory rate of 22/min are copied as reported.
 - Source inconsistency: The methods give filling 'once a week', the discussion 'every 5–7 days' after stage I; they broadly agree, and the simulation uses once a week.
@@ -133,13 +133,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 刘兴盛, 张永明, 刘兴旺, 周蔓钰. 额部扩张皮瓣结合耳软骨植入术修复鼻局部缺损一例. 中国美容整形外科杂志. 2024;35(5):320. doi:10.3969/j.issn.1673-7040.2024.05.018
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

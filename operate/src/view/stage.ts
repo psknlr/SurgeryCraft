@@ -647,7 +647,7 @@ export class Stage {
       this.light(T);
       T.tex("uNoise", 2, this.noise).tex("uVessels", 3, this.vessels).tex("uKinds", 4, this.kinds).tex("uBlood", 5, this.blood!).tex("uShadow", 6, this.shadow);
       T.v3("uBloodLo", f.blood.s.lo).f("uBloodSize", ...(f.blood.n.map((n) => n * f.blood.s.s) as [number, number, number])).f("uBloodOn", 1).f("uGlow", 0).f("uFade", 1);
-      T.f("uShadowOn", this.quality === "high" ? 1 : 0).m("uShadowM", this.shadowM).f("uPrep", this.lens === 0 ? 0.35 : 0).f("uMess", [0.8, 0.45, 0.35, 0][this.lens] * (f.slits.some((q) => q.spec.open) ? 1 : clamp(0.15 + t.lost / (2 * U ** 2), 0, 1))).f("uDry", f.spec.limb && t.body.tourniquet > t.body.sbp ? 0.6 : 0).f("uChar", 0.5);
+      T.f("uShadowOn", this.quality === "high" ? 1 : 0).m("uShadowM", this.shadowM).f("uPrep", this.lens === 0 ? 0.42 : 0).f("uMess", [0.8, 0.45, 0.35, 0][this.lens] * (f.slits.some((q) => q.spec.open) ? 1 : clamp(0.15 + t.lost / (2 * U ** 2), 0, 1))).f("uDry", f.spec.limb && t.body.tourniquet > t.body.sbp ? 0.6 : 0).f("uChar", 0.5);
       T.f("uHot", ...(t.heat > 0.05 ? [...t.tip, t.heat * (t.tool.work === "energy" || t.tool.work === "bipolar" ? 0.7 : 0)] : [0, 0, 0, 0]));
       const w = this.drape ? f.spec.drape ?? { shape: "round", w: f.spec.size * 0.95, h: f.spec.size * 0.7 } : null, wc = f.spec.camera.target;
       T.f("uWin", ...(w ? [wc[0], wc[1], w.w / 2, w.h / 2] : [0, 0, 0, 0])).f("uWinN", w?.shape === "slot" ? 5 : 2.4);

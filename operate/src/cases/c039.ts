@@ -56,8 +56,8 @@ op({
       { do: "divide", in: "main", tube: "tether", at: 0.6, first: (t) => t.field.show("tether"), then: (t) => t.field.show("tether", false), say: n("Cut one side of the tether and draw it out: the pacemaker is on its own", "剪断系绳一侧并抽出：起搏器完全释放") },
       { do: "look", in: "view", spots: ["tip", "sac1", "sac2", "sac3"], s: 0.6, first: (t) => { t.field.show("empty", false); t.field.show("sheath", false); }, of: n("the pacemaker high on the septum, and no dark rim of fluid round the heart", "起搏器位于右室高位间隔，心脏周围无液性暗区") },
     ],
-    closure: closeVein({ in: "main", last: 23, s: 4 }),
+    closure: closeVein({ in: "main", last: 23, s: 4 }).map((g) => (g.do === "stitch" ? { ...g, say: n("Lay a figure-of-eight stitch under the skin round the sheath, ready to be tied", "围绕鞘管预置皮下“8”字缝合，备打结") } : g)),
   },
   hazards: { "sheath-blind": { notes: ["too-far", "forced"] } },
-  synthetic: ["41 cm from the puncture to the middle of the right atrium", "complete heart block at 40 a minute as the resting rhythm, pacing at 60", "three of four hooks holding at the tug test", "figure-of-eight skin stitch and time of pressure", "one apical four-chamber echo view stands for all the echo views used"],
+  synthetic: ["41 cm from the puncture to the middle of the right atrium", "complete heart block at 40 a minute as the resting rhythm, pacing at 60", "three of four hooks holding at the tug test", "figure-of-eight stitch under the skin and time of pressure", "one apical four-chamber echo view stands for all the echo views used"],
 });

@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 049 (`dataset/049_1657588_经后路显微手术切除胸椎神经根束膜囊肿1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -18,7 +18,7 @@ monitor values are **simulated** and say so where they appear.
 
 ## Learning outcomes
 
-1. Recognise a symptomatic thoracic perineural cyst from posture-related, dermatomal pain and the MRI, and tell it apart from silent cysts
+1. Recognise a probably symptomatic thoracic perineural cyst from posture-related pain and the MRI, and tell it apart from silent cysts
 2. Hold an informed discussion when symptoms are mild but the patient wants surgery, treating only the symptomatic lesion
 3. Explain why thoracic levels are localised by imaging, and how lung inflation finds a CSF leak during surgery
 4. Take the operation through the WHO checklist and the spine SOP and plan the post-operative checks
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `strip-root` Peel the adherent cyst wall off the nerve root to remove it completely — The wall is thin and stuck to the inner and front of the root; peeling it off can injure the root and enlarge the dural defect. Partial excision, plugging the leak and packing the cavity are enough.
-- `close-unchecked` Pack and close without a lung-inflation check because no leak was seen — Prone, with the fluid drained, a small leak can retract or stop flowing and be missed; left open, the cyst and symptoms return and a CSF leak can follow. Ask the anaesthetist to inflate the lungs, plug the leak, and inflate again before closing.
+- `strip-root` Peel the adherent cyst wall off the nerve root to remove it completely — [Report] The wall was thin and stuck to the inner and front of the root, and the team removed only part of it. [Interpretation] Peeling it off can injure the root and enlarge the dural defect. Partial excision, plugging the leak and packing the cavity is the safer course.
+- `close-unchecked` Pack and close without a lung-inflation check because no leak was seen — [Interpretation] Prone, with the fluid drained, a small leak can retract or stop flowing and be missed; left open, the cyst and symptoms tend to return, and a CSF leak with meningitis can follow. [Report] The leak was seen only when the anaesthetist inflated the lungs; after plugging, a second inflation showed no leak before closure.
 
 ## Decisions and their keys
 
@@ -123,11 +123,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Past medical and surgical history, medicines, allergies, fasting time, family history and smoking or alcohol are not recorded in the report.
 - Antibiotic prophylaxis, blood loss and VTE prophylaxis are not recorded.
+- Whether an abdominal work-up, a diagnostic root block or pain medicines were tried is not recorded in the report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 049 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the spine surgery module). The positioning supports, antibiotic prophylaxis and VTE prophylaxis are teaching design on the guidance; general anaesthesia, the prone position, C-arm localisation, the operative steps and sizes, the histology and the follow-up are as reported. Past history and medicines are not recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 049 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the spine surgery module). The positioning supports, antibiotic prophylaxis and VTE prophylaxis are teaching design on the guidance; general anaesthesia, the prone position, C-arm localisation, the operative steps and sizes, the histology and the follow-up are as reported. Past history and medicines are not recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The drilling site is printed with an unclear term ('the lower edge of the right … of T10'); the Figure 1E caption says part of the right T10 lamina is missing in Chinese and the right pedicle in English. The simulation says 'the lower edge of the right side of T10' and cites the post-operative CT.
 - Source inconsistency: The history lists 'lying on the left' among the positions without discomfort, contradicting the complaint (pain when lying on the left); the simulation follows the complaint.
 - Source inconsistency: The abstract lists a 'nerve root sleeve plasty', while the discussion says the wall was too thin and the sleeve could not be reconstructed; the simulation follows the discussion (no sleeve plasty).
@@ -138,15 +139,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 杨晓勇, 刘小波, 廖进, 张勇, 周杰, 魏厚禄, 等. 经后路显微手术切除胸椎神经根束膜囊肿1例. 中国临床神经外科杂志. 2024;29(3):190-192.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 9. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
 
 ## Run it
 

@@ -1,9 +1,9 @@
-/** 120 · A thin-walled cyst behind the left colon: the peritoneum opened beside the bowel, the cyst freed from colon, perirenal fat and flank along its loose plane, and brought out whole. */
+/** 120 · A thin-walled cyst behind the left colon: the peritoneum opened beside the bowel, the cyst freed from colon, perirenal fat and flank along its loose plane, and brought out whole in a bag. */
 import type { FieldSpec } from "../core/field.ts";
 import type { Theatre } from "../core/theatre.ts";
 import { add, norm, type V3 } from "../core/vec.ts";
 import { blend, both, capsule, cut, ellipsoid, grow, rind, rough, tube, union, type Sdf } from "../core/sdf.ts";
-import { closeUp, dome, fan, front, morePorts, openEntry, patches, pelvisView, scope, wave, type PortAt } from "../fields/lap.ts";
+import { bagOut, closeUp, dome, fan, front, morePorts, openEntry, patches, pelvisView, scope, wave, type PortAt } from "../fields/lap.ts";
 import { froth, veil, wrap } from "../fields/lap2.ts";
 import { colon, fatty } from "../fields/parts.ts";
 import { n, op } from "./book.ts";
@@ -65,6 +65,7 @@ function field(): FieldSpec {
     },
     margins: [{ id: "whole", in: "cyst", region: () => -9, lo: [0, 0, 0], hi: [1, 1, 1], along: [MIDDLE], name: n("the cyst", "囊肿") }],
     spots: { bulge: film.at(2, 16), colonAt: [-40, -20, -14], colonGrip: [30, -18, -14], cystGrip: add(MIDDLE, [6, 8, 26]), ureter: URETER[6], gonad: GONAD[7], bed: [4, -4, -68], flankAt: [6, 38, -84] },
+    props: [{ id: "bag", name: n("the retrieval bag", "标本袋"), model: "bag", at: [30, 20, 14], dir: [0.1, 0.2, 0.95], size: 66 }],
     lo: [-122, -84, -100], hi: [122, 88, 46], breathes: [-0.6, 0.5, 0.4],
   };
 }
@@ -73,13 +74,13 @@ op({
   num: 120, field,
   also: {
     survey: () => pelvisView({ spots: { ovaryR: [46, -10, -11], ovaryL: [-47, -8, -13] } }),
-    skin: () => front({ ports: PORTS, target: [0, -28], size: 214, extra: { props: [{ id: "cystOut", name: n("the cyst", "囊肿"), model: "cyst-out", at: [58, -62, 13], dir: [0.1, -0.06, 1], up: [0, 1, 0], size: 58 }] } }),
+    skin: () => front({ ports: PORTS, target: [0, -28], size: 214, extra: { props: [bagOut([58, -62], 58)] } }),
   },
   steps: {
     "camera-port": openEntry([12, 12]),
     "working-ports": morePorts(1, 4),
     exploration: [
-      { do: "look", in: "survey", spots: ["womb", "ovaryR", "ovaryL", "bladder"], say: n("Look round the pelvis: womb and both ovaries normal, nothing on the peritoneum", "探查盆腔：子宫及双侧卵巢正常，腹膜未见结节") },
+      { do: "look", in: "survey", spots: ["ovaryR", "ovaryL", "bladder"], say: n("Look round the pelvis: both ovaries normal, nothing on the peritoneum", "探查盆腔：双侧卵巢正常，腹膜未见结节") },
       { do: "look", in: "main", spots: ["colonAt", "bulge"], say: n("Now her left side: a smooth swelling under the peritoneum, behind and beyond the descending colon", "再看左侧：降结肠外后方腹膜下光滑隆起") },
     ],
     "open-gutter": [
@@ -98,10 +99,11 @@ op({
     "wall-plane": [
       { do: "hold", at: "cystGrip", tool: "grasper", s: 1.4, of: n("the cyst: draw it up and towards her right with the closed grasper, without gripping the wall", "囊肿：闭合抓钳将其向头侧和右侧推移，勿钳夹囊壁"), then: (t) => { drawn(["cyst"], UPWARD)(t); } },
       { do: "clear", region: "planeC", share: 0.62 },
-      { do: "take", margin: "whole", tool: "grasper", first: (t) => { const q = t.pieceOf("whole"), v = t.field.vols.get("cyst")!; q.move = [...v.pose]; q.goal = [...v.pose]; }, say: n("It is free all round: lift the cyst out of its bed, whole", "囊肿四周已完全游离：完整提起并移出") },
+      { do: "place", prop: "bag", say: n("Bring the retrieval bag in and open it", "置入并张开标本袋") },
+      { do: "take", margin: "whole", tool: "grasper", first: (t) => { const q = t.pieceOf("whole"), v = t.field.vols.get("cyst")!; q.move = [...v.pose]; q.goal = [...v.pose]; }, say: n("It is free all round: lift the cyst out of its bed, whole, into the bag", "囊肿四周已完全游离：完整提起并放入标本袋"), then: (t) => t.field.show("bag", false) },
     ],
     extraction: [
-      { do: "place", in: "skin", prop: "cystOut", from: [22, -30, 60], tool: "hand", tol: 5, first: (t) => t.field.show("trocar4", false), say: n("Ease the soft cyst out through the 10 mm cut, a little at a time", "经10 mm切口缓慢将柔软的囊肿完整娩出"), then: (t) => t.field.show("cystOut", false) },
+      { do: "place", in: "skin", prop: "sack", from: [22, -30, 60], tool: "hand", tol: 5, first: (t) => t.field.show("trocar4", false), say: n("Ease the closed bag with the soft cyst out through the 10 mm cut, a little at a time", "收紧袋口，经10 mm切口缓慢将装有柔软囊肿的标本袋完整取出"), then: (t) => t.field.show("sack", false) },
     ],
     closure: [
       { do: "look", in: "main", spots: ["bed", "ureter", "flankAt"], say: n("Check the bed: dry, ureter whole. No drain", "检查创面：无渗血，输尿管完好，不放置引流") },
@@ -109,5 +111,5 @@ op({
     ],
   },
   hazards: { "aspirate-cyst": { hurts: ["cyst"] }, "blind-deep-diathermy": { hurts: ["ureter", "gonad"] } },
-  synthetic: ["open first port", "how the peritoneum, colon, perirenal fat, ureter and gonadal vein lie round the cyst", "ureter and gonadal vein looked for and named before the deep plane is opened", "hook diathermy to open and turn back the peritoneum, blunt dissection for the loose planes", "how far the colon and the cyst move when they are drawn aside", "the cyst brought out bare, without a bag, as the record does not mention one", "fascia closed only at the two 10 mm ports"],
+  synthetic: ["open first port", "how the peritoneum, colon, perirenal fat, ureter and gonadal vein lie round the cyst", "ureter and gonadal vein looked for and named before the deep plane is opened", "hook diathermy to open and turn back the peritoneum, blunt dissection for the loose planes", "how far the colon and the cyst move when they are drawn aside", "the cyst brought out in a retrieval bag: the record does not say whether one was used", "the pelvis shown with a womb: the record does not say what was done for her fibroids", "fascia closed only at the two 10 mm ports"],
 });

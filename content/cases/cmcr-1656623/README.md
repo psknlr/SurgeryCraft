@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | hepatobiliary-surgery, general-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 076 (`dataset/076_1656623_荧光腹腔镜下切除胰岛素瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -59,9 +59,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine with head-up tilt | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -93,20 +93,20 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-energy-dissection` Dig deep into the pancreatic neck with an energy device before the main duct is located — The main pancreatic duct runs through the neck: cutting or burning blindly in depth can divide or scorch it and cause a pancreatic fistula. Dissect close to the tumour along the boundary the fluorescence shows, establish the distance to the main duct (intra-operative ultrasound if needed) and change the operation or convert if it is too close.
+- `deep-energy-dissection` Dig deep into the pancreatic neck with an energy device before the main duct is located — [Interpretation] The main pancreatic duct runs through the neck: cutting or burning blindly in depth can divide or scorch it and cause a pancreatic fistula. Dissect close to the tumour along its boundary, measure the distance to the main duct with intra-operative ultrasound first, and change the operation or convert if it is too close. [Guideline] ENETS 2023 suggests enucleation for tumours under about 2 to 3 cm that lie at least 3 mm from the main duct. [Report] The distance is not recorded.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Fasting hypoglycaemia from a pancreatic insulinoma
-- **`plan`** — Which treatment do you plan for her? **Key:** Laparoscopic local excision, with fluorescence to find and check it
+- **`plan`** — Which treatment do you plan for her? **Key:** Prove it with insulin and C-peptide, then excise it locally by laparoscopy
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Hypoglycaemia while fasting and anaesthetised: dextrose and scheduled checks
-- **`completeness`** — The tumour is out. Before you finish the resection, how do you check that the functioning tumour has gone? **Key:** Inject ICG again to check the remnant, and recheck glucose
-- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Scheduled glucose checks for rebound highs or persisting lows / Watch for a pancreatic leak: pain, fever, drain fluid and its amylase / Early mobilisation and VTE prophylaxis as planned
+- **`completeness`** — The tumour is out. Before you finish the resection, how do you check that the functioning tumour has gone? **Key:** Ultrasound of the whole pancreas, plus ICG and glucose
+- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Scheduled glucose checks for rebound highs or persisting lows / Watch for pancreatic leak or bleeding: pain, pulse, drain / Early mobilisation and VTE prophylaxis as planned
 - **`evidence`** — What does this one case show? **Key:** In one patient, fluorescence-guided excision worked, short term
 
 ## The reported course (opened in the review phase)
@@ -123,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 076 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The anaesthetic, position, antibiotic prophylaxis, access and ports, exposure, haemostasis and closure are teaching design based on the guidance; the intra-operative glucose values, ICG dose and the fluorescence findings are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 076 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The anaesthetic, position, antibiotic prophylaxis, access and ports, exposure, haemostasis and closure are teaching design based on the guidance; the intra-operative glucose values, ICG dose and the fluorescence findings are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The report says only that the pancreatic tissue was marked and the tumour excised, not whether it was an enucleation or a local excision with a rim of pancreas; the simulation calls it a local excision.
 - Source inconsistency: The tumour's size differs in three places: 1.0 × 1.1 cm on CT, 1.5 × 1.0 cm at operation and 1.2 × 1.0 × 0.5 cm in the gross specimen (figure legend); CT places it in the head–neck, the operation in the neck. The simulation gives each as the report does.
 - DOI: none printed in the source.
@@ -131,15 +131,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 尹宏祥, 杨柳生, 盛明辉, 孙艳军. 荧光腹腔镜下切除胰岛素瘤1例. 武警医学. 2024;35(9):795-796,805.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. Hofland J, Falconi M, Christ E, Castaño JP, Faggiano A, Lamarca A, et al. European Neuroendocrine Tumor Society 2023 guidance paper for functioning pancreatic neuroendocrine tumour syndromes. J Neuroendocrinol. 2023;35(8):e13318.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); Endocrine Society Clinical Practice Guideline: Evaluation and Management of Adult Hypoglycemic Disorders (2009); ENETS Consensus Guidelines Update for the Management of Patients with Functional Pancreatic Neuroendocrine Tumors and Non-Functional Pancreatic Neuroendocrine Tumors (2016).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); Endocrine Society Clinical Practice Guideline: Evaluation and Management of Adult Hypoglycemic Disorders (2009); ENETS 2023 guidance paper for functioning pancreatic neuroendocrine tumour syndromes.
 
 ## Run it
 

@@ -91,7 +91,7 @@ op({
     ],
     flap: [
       { do: "hold", in: "main", at: "boil", s: 1.4, of: n("the gum at 36, with the lower lip and chin numb", "36处牙龈（下唇及颏部已麻木）"), reads: { label: n("Numb", "麻醉起效"), from: 0, to: 100, unit: "%" } },
-      { do: "cut", slit: "flap-cut", tool: "microblade", say: n("Cut round the necks of 34 to 36, with the upright cuts that make the flap a rectangle", "34～36龈沟内切口加纵行切口，形成矩形瓣") },
+      { do: "cut", slit: "flap-cut", tool: "microblade", say: n("Cut round the necks of 34 to 36, with an upright cut at each end. Keep the front one short: the mental nerve comes out below the premolars", "34～36龈沟内切口加两端纵行切口，形成矩形瓣；近中切口要短，颏神经自前磨牙根方穿出") },
       { do: "sep", margin: "flap", tool: "jaw-elevator", share: 0.8, say: n("Free the flap from the bone with the elevator", "骨膜剥离器贴骨面翻瓣") },
       { do: "flap", margin: "flap", turn: 2.4, first: (t) => hang(t, lift(make())), say: n("Turn the flap down: the outer plate over the root end of 36 is whole", "向下翻瓣：36根尖区颊侧骨板完整") }, { do: "seal" },
     ],
@@ -128,7 +128,7 @@ op({
   },
   hazards: { "off-guide": { hurts: ["ian"], notes: ["plunge", "outside"] } },
   synthetic: [
-    "place and depth of the needle for the nerve block, and 1.7 mL of anaesthetic", "how far the upright cuts run", "design of the printed guide", "course of the nerve about 4 mm below the crypt", "thickness of the outer plate (about 2 mm)", "edges of the window widened a little for sight", "amount of saline", "number and kind of stitches",
+    "place and depth of the needle for the nerve block, and 1.7 mL of anaesthetic", "how far the upright cuts run", "the mental nerve, which is named but not drawn", "design of the printed guide", "course of the nerve about 4 mm below the crypt", "thickness of the outer plate (about 2 mm)", "edges of the window widened a little for sight", "amount of saline", "number and kind of stitches",
   ],
 });
 void cylinder;

@@ -46,10 +46,11 @@ op({
     "c-arm-check": [{ do: "look", in: "film", spots: ["head", "glen", "gt", "lt", "tip"], s: 0.7, say: n("Check on the C-arm: head in the socket, both tuberosities, the tip of the stem in its cement", "C臂透视确认：假体头与肩盂对合、大小结节位置、柄端与骨水泥") }],
     closure: [
       { do: "wash", in: "deep", at: "stem", ml: 1000 }, { do: "seal", then: (t) => bled(t, 40) },
+      { do: "press", label: n("Feel the left radial pulse before closing: as strong as before", "关闭前触摸左桡动脉搏动：与术前一致"), cue: "click" },
       { do: "stitch", in: "main", slit: "wound", n: 8 },
       { do: "hold", at: "bleed", tool: "swab", s: 1.6, of: n("the dressing", "敷料包扎") },
     ],
   },
   hazards: { "yank-arm": { hurts: ["axillary", "plexus"], notes: ["over-retract"] }, restrain: {} },
-  synthetic: ["shape of the fragments and their exact places", "number of plate screws taken out (five shown)", "size of the prosthesis (46 mm head)", "place of the trim", "two wires, and their path", "wash volumes, blood loss (about 230 mL)", "closure, which the report does not describe", "the C-arm picture is drawn from the model"],
+  synthetic: ["the vascular surgeon standing by and the pulse check before closing", "shape of the fragments and their exact places", "number of plate screws taken out (five shown)", "size of the prosthesis (46 mm head)", "place of the trim", "two wires, and their path", "wash volumes, blood loss (about 230 mL)", "closure, which the report does not describe", "the C-arm picture is drawn from the model"],
 });

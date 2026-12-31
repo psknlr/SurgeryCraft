@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroscopy` — Arthroscopic surgery (关节镜手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 080 (`dataset/080_1656390_全踝关节镜下自体髂骨碎片化植入治疗距骨囊肿1例报道.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,7 +19,7 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise superomedial talar cysts from medial joint-line tenderness and the CT
-2. Choose debridement with grafting from the cyst size (over 8 mm) and failed conservative care
+2. Choose debridement with grafting from the size and depth of the lesion and its cyst and failed conservative care
 3. Include the donor site in site marking, prep and drape and the tourniquet plan
 4. Take the operation through the arthroscopy SOP — enter through non-weight-bearing bone, control irrigation pressure, record fluid balance and tourniquet time
 5. State what a single case with six weeks' follow-up can and cannot show
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, tourniquet on the right leg (not yet inflated) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `harvest-at-asis` Cut the graft right at the anterior superior iliac spine — Taking bone right at the ASIS weakens it and invites an avulsion fracture by sartorius, and can injure the lateral femoral cutaneous nerve that runs just medial and below it (numb or burning lateral thigh). Start the harvest at least 2–3 cm behind the ASIS.
-- `high-pump-pressure` Turn the pump pressure right up and keep it there to clear the view — The ankle is small, and sustained high-pressure irrigation pushes fluid into the leg's soft tissues and can cause compartment syndrome. Improve the view with the tourniquet, shaver and radiofrequency haemostasis, use the lowest pressure that keeps the view, record fluid in and out and watch the calf.
+- `harvest-at-asis` Cut the graft right at the anterior superior iliac spine — [Interpretation] Taking bone right at the ASIS weakens it and invites an avulsion fracture by sartorius, and can injure the lateral femoral cutaneous nerve that runs just medial and below it (numb or burning lateral thigh). Start the harvest at least 2–3 cm behind the ASIS. [Report] Only a 5 cm incision along the crest is described; the distance from the ASIS is not given.
+- `high-pump-pressure` Turn the pump pressure right up and keep it there to clear the view — [Interpretation] The ankle is small, and sustained high-pressure irrigation pushes fluid into the leg's soft tissues and can cause compartment syndrome. Improve the view with the tourniquet, shaver and radiofrequency haemostasis, use the lowest pressure that keeps the view, record fluid in and out and watch the calf. [Report] The irrigation pressure is not recorded.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan for him? **Key:** Arthroscopic cyst debridement with autologous iliac graft
 - **`risk`** — Compared with a routine ankle arthroscopy, what else must the set-up provide for? **Key:** Mark and drape the right iliac crest too; harvest before the tourniquet
 - **`cyst-route`** — The cyst is located. How do you get into it? **Key:** A K-wire tunnel through the non-weight-bearing anteromedial talus
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check circulation, sensation, movement and calf tension / Watch the drain and the iliac donor site: haematoma, pain, lateral thigh numbness
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check circulation, sensation, movement and calf tension / Watch the drain and the iliac donor site: haematoma, pain, lateral thigh numbness / Settle clot prevention to match how long he stays off the leg
 - **`evidence`** — What does this one case show? **Key:** Arthroscopic grafting worked here, with better motion and score at 6 weeks
 
 ## The reported course (opened in the review phase)
@@ -125,22 +125,23 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 080 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the arthroscopic surgery module). The anaesthetic technique, the judgement that prophylaxis is not indicated, tourniquet time records, irrigation pressure and the VTE assessment are teaching design on the guidance; the operative steps and figures are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 080 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the arthroscopic surgery module). The anaesthetic technique, the judgement that prophylaxis is not indicated, tourniquet time records, irrigation pressure and the VTE assessment are teaching design on the guidance; the operative steps and figures are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is OCR of a scan with many garbled characters; the ranges of motion, 12 mm × 14 mm, 15 mm, 5 cm and AOFAS 52 and 66 were checked against the page images. No DOI is printed.
 - Source inconsistency: The case text speaks of multiple superomedial talar cysts; the post-operative CT legend says two cavities were filled.
+- Source inconsistency: The report cites Lee et al. (2015) for grafting cysts over 8 mm, but that paper's abstract concludes that microfracture did equally well in small to mid-sized lesions with or without a cyst; the full paper was not read.
 - DOI: none printed in the source.
 
 ## References
 
 1. 王宇, 杨久山. 全踝关节镜下自体髂骨碎片化植入治疗距骨囊肿1例报道. 实用骨科杂志. 2024;30(8):761-763.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS 'Sign Your Site' initiative and Advisory Statement on wrong-site surgery.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAOS 'Sign Your Site' initiative and Advisory Statement on wrong-site surgery; International Consensus Meeting on Cartilage Repair of the Ankle: surgical intervention for small osteochondral lesions (<1 cm) (published online 2026; abstract read); DGOU working group Clinical Tissue Regeneration: operative management of osteochondral lesions of the talus, 2024 recommendations; British Orthopaedic Association Standards for Trauma (BOAST): The Safe Use of Intraoperative Tourniquets (2021).
 
 ## Run it
 

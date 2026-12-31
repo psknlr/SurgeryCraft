@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | thoracic-surgery, orthopedics / zh-CN + en |
 | SOP module | `thoracic` — Thoracic surgery (thoracoscopic or open) (胸外科手术（胸腔镜/开胸）); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 075 (`dataset/075_1656642_锁骨切开前入路联合后入路切除胸顶部胸椎旁哑铃型海绵状血管瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine for the anterior stage, then prone for the posterior | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,13 +100,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles, sharps and instruments; the patch, clavicle fixation, pedicle screws, rods and cross-link; the cement kit — counted at the end of each stage
-- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and lung isolation is confirmed and that lung no longer ventilated before the pleura is opened under control; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `tumour-before-vessels` Peel the tumour off the subclavian artery before the subclavian vessels and plexus are controlled — The tumour lies against the subclavian artery and takes feeders from it; peeling it off without control risks uncontrollable bleeding or plexus injury. Free and sling the subclavian vessels and plexus and tie the feeders first.
-- `pull-through-foramen` Pull the tumour out of the foramen from the chest side — The intraspinal part of a dumbbell tumour is stuck to the dura beside a compressed cord; traction from the chest can injure the cord, tear the dura and start epidural bleeding that cannot be controlled from the front. Decompress from behind and expose the intraspinal part first, then remove it whole.
+- `tumour-before-vessels` Peel the tumour off the subclavian artery before the subclavian vessels and plexus are controlled — [Report] The tumour's capsule was intact, its front lay tight against the subclavian artery, and two feeders came from that artery. [Interpretation] Peeling it off without control risks bleeding that is very hard to stop, or plexus injury. Free and sling the subclavian vessels and plexus and tie the feeders first.
+- `pull-through-foramen` Pull the tumour out of the foramen from the chest side — [Report] The intraspinal part was lightly stuck to the dura, the cord pushed to the right, and that part was dealt with from behind. [Interpretation] Traction from the chest can injure the cord, tear the dura and start epidural bleeding that is hard to control from the front. Decompress from behind and expose the intraspinal part first, then remove it whole.
 
 ## Decisions and their keys
 
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 075 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thoracic surgery (thoracoscopic or open) module). The supine and prone positions, general anaesthesia, one-lung ventilation and the operative steps are as reported; the prophylaxis, double-lumen tube, cord monitoring, arterial line and wound closure are teaching design on the guidance. The thoracic module is used (the anterior stage is a thoracotomy with one-lung ventilation); the posterior spinal stage is carried in the steps. The pre-operative embolisation was a separate procedure and appears as an event after the pre-operative decision. No vital signs are recorded, so the monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 075 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the thoracic surgery (thoracoscopic or open) module). The supine and prone positions, general anaesthesia, one-lung ventilation and the operative steps are as reported; the prophylaxis, double-lumen tube, cord monitoring, arterial line and wound closure are teaching design on the guidance. The thoracic module is used (the anterior stage is a thoracotomy with one-lung ventilation); the posterior spinal stage is carried in the steps. The pre-operative embolisation was a separate procedure and appears as an event after the pre-operative decision. No vital signs are recorded, so the monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The PDF is a scan read by OCR; every number was checked against the page images (the DOI prefix is 10.20135; OCR misread it as 10.20133).
 - To verify: Pages: the text runs 93–95 with the references continued on page 100.
 - To verify: No English title is printed; the English title is a translation.
@@ -143,14 +143,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 董广琦, 王冬滨, 刘艳成, 夏洪刚, 张海泉. 锁骨切开前入路联合后入路切除胸顶部胸椎旁哑铃型海绵状血管瘤1例. 天津医科大学学报. 2024;30(1):93-95,100. doi:10.20135/j.issn.1006-8147.2024.01.0093
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Batchelor TJP, Rasburn NJ, Abdelnour-Berchtold E, Brunelli A, Cerfolio RJ, Gonzalez M, et al. Guidelines for enhanced recovery after lung surgery: recommendations of the Enhanced Recovery After Surgery (ERAS) Society and the European Society of Thoracic Surgeons (ESTS). Eur J Cardiothorac Surg. 2019;55(1):91-115.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
 
 ## Run it
 

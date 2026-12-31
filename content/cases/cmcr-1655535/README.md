@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `structural-heart` — Transcatheter structural heart intervention (经导管结构性心脏病介入); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 093 (`dataset/093_1655535_一站式经导管主动脉瓣置换术联合经皮冠状动脉介入术治疗主动脉瓣反流一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -69,17 +69,17 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 8 | Theatre: checks and anaesthesia | Supine, right arm out on a radial board, both groins exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine, right arm out on a radial board, both groins exposed (valid) | checklist procedure |
 | 10 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
 | 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
-| 12 | The operation | Local infiltration at the right wrist and right radial artery access | WHO Time Out before incision (valid) | checklist procedure |
-| 13 | The operation | Multi-view coronary angiography | WHO Time Out before incision (valid) and Local infiltration at the right wrist and right radial artery access (valid) | checklist procedure |
+| 12 | The operation | Local infiltration at the right wrist, right radial artery access and heparin | WHO Time Out before incision (valid) | checklist procedure |
+| 13 | The operation | Multi-view coronary angiography | WHO Time Out before incision (valid) and Local infiltration at the right wrist, right radial artery access and heparin (valid) | checklist procedure |
 | 14 | The operation | Place two stents in the LAD lesions | WHO Time Out before incision (valid) and Multi-view coronary angiography (valid) and decision `pci-scope` answered | checklist procedure |
 | 15 | The operation | Into the TAVR phase: induce general anaesthesia and secure the airway | WHO Time Out before incision (valid) and Place two stents in the LAD lesions (valid) | checklist procedure |
 | 16 | The operation | Temporary pacing lead via the left subclavian vein, rapid pacing tested | WHO Time Out before incision (valid) and Into the TAVR phase: induce general anaesthesia and secure the airway (valid) | checklist procedure |
@@ -105,13 +105,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; the bail-out plan (open surgery or mechanical support, as the hospital can offer) agreed and staffed.
 - **Sign Out:** valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned.
 - **Counted items:** guidewires, sheaths, balloon or stent delivery systems, sharps and swabs
-- **Teaching point:** Transcatheter valve SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
+- **Teaching point:** Transcatheter valve SOP: the heart team decides first; where rapid pacing is planned, a test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
 - **Colleagues correct:** No need to test rapid pacing before deploying the valve.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `release-unpaced` Release the valve on the beating heart without rapid pacing — Pure regurgitation, no leaflet calcium and an outflow tract (26.0 mm) wider than the annulus (24.9 mm): the valve anchors almost by radial force alone; without rapid pacing a vigorous beat and the regurgitant jet can push the half-released valve out of place, even embolising it into the aorta or ventricle.
-- `release-unchecked` Release the valve at an estimated depth without checking its position on angiography — Without calcium the annulus is nearly invisible on fluoroscopy; released without an angiographic check, a valve too high may migrate or leak around its edge, and one too low compresses the conduction system and the anterior mitral leaflet.
+- `release-unpaced` Release the valve on the beating heart without rapid pacing — [Interpretation] Pure regurgitation, no leaflet calcium and an outflow tract (26.0 mm) wider than the annulus (24.9 mm): the valve anchors almost by radial force alone; without rapid pacing a vigorous beat and the regurgitant jet can push the half-released valve out of place, even embolising it into the aorta or ventricle. Test capture and the fall in pressure first, then release. [Report] Here the valve was released with pacing at 180/min.
+- `release-unchecked` Release the valve at an estimated depth without checking its position on angiography — [Interpretation] Without calcium the annulus is nearly invisible on fluoroscopy; released without an angiographic check, a valve too high may migrate or leak around its edge, and one too low compresses the conduction system and the anterior mitral leaflet. [Report] Here the position was set on angiography before the release.
 
 ## Decisions and their keys
 
@@ -136,7 +136,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 093 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the transcatheter structural heart intervention module). The coronary part was done under local and the TAVR under general anaesthesia; the SOP frame has one anaesthetic step, so local is the mode and the induction of general anaesthesia is a step of the procedure (step 4). The rapid-pacing test, femoral puncture and closure, heparin and ACT, the temporary pacing lead, the position and the prophylaxis are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 093 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the transcatheter structural heart intervention module). The coronary part was done under local and the TAVR under general anaesthesia; the SOP frame has one anaesthetic step, so local is the mode and the induction of general anaesthesia is a step of the procedure (step 4). The rapid-pacing test, femoral puncture and closure, heparin and ACT, the temporary pacing lead, the position and the prophylaxis are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The scanned numbers (troponin 2.243 ng/mL, NT-proBNP 14,372.00 pg/mL, each echo and CT measurement, the stent sizes, pacing at 180/min, the follow-up echoes) were checked against the page images; OCR misreadings of 瓣, 狭窄 and 窦 were corrected from the images.
 - Source inconsistency: The admission examination records a heart rate of 121 and an 'irregular rhythm', while the admission ECG reads sinus rhythm; the simulation quotes each as recorded.
 - DOI: `10.3969/j.issn.1001-9057.2024.02.014` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -144,16 +144,18 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 陈祥洲, 胡正, 陈静. 一站式经导管主动脉瓣置换术联合经皮冠状动脉介入术治疗主动脉瓣反流一例. 临床内科杂志. 2024;41(2):119-120. doi:10.3969/j.issn.1001-9057.2024.02.014
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Vahanian A, Beyersdorf F, Praz F, Milojevic M, Baldus S, Bauersachs J, et al. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2022;43(7):561-632.
-9. Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143(5):e72-e227.
+2. Praz F, Borger MA, Lanz J, Marin-Cuartas M, Abreu A, Adamo M, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2025;46(44):4635-4736.
+3. Ten Berg J, Sibbing D, Rocca B, Van Belle E, Chevalier B, Collet JP, et al. Management of antithrombotic therapy in patients undergoing transcatheter aortic valve implantation: a consensus document of the ESC Working Group on Thrombosis and the European Association of Percutaneous Cardiovascular Interventions (EAPCI), in collaboration with the ESC Council on Valvular Heart Disease. Eur Heart J. 2021;42(23):2265-2269.
+4. Lawton JS, Tamis-Holland JE, Bangalore S, Bates ER, Beckie TM, Bischoff JM, et al. 2021 ACC/AHA/SCAI Guideline for Coronary Artery Revascularization. Circulation. 2022;145(3):e18-e114.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143(5):e72-e227.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC/EACTS Guidelines for the management of valvular heart disease; 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2025 ESC/EACTS Guidelines for the management of valvular heart disease; 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease; 2025 ESC/EACTS Guidelines for the management of valvular heart disease (the tables of new and revised recommendations were read, not the whole document); ESC Working Group on Thrombosis and EAPCI consensus document: Management of antithrombotic therapy in patients undergoing transcatheter aortic valve implantation (2021; the abstract and the American College of Cardiology's published summary were read); 2021 ACC/AHA/SCAI Guideline for Coronary Artery Revascularization (citation confirmed; the recommendations used here were read in the guideline's slide set).
 
 ## Run it
 

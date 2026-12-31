@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | general-surgery, urology, oncology / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-29. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 033 (`dataset/033_1658537_达芬奇机器人辅助切除胃恶性肿瘤合并肾上腺嗜铬细胞瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,7 +19,7 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise a hypervascular adrenal mass in a patient with gastric cancer, and explain why it is treated as a phaeochromocytoma until excluded and never biopsied
-2. Explain the preparation by the Endocrine Society guideline: alpha-blockade and volume first, beta-blockade only afterwards, with pressure and heart rate targets
+2. Explain the preparation by the phaeochromocytoma guidelines: alpha-blockade and volume first, beta-blockade only afterwards, with pressure and heart rate targets
 3. Take a two-stage robotic operation through the WHO checklist and the robotic SOP — undock before repositioning, warn the anaesthetist before handling the tumour, treat the fall in pressure once it is out
 4. Set the post-operative priorities: ICU pressure monitoring and weaning the pressor, glucose, early feeding and mobilisation under ERAS
 5. State what a single case report can and cannot show
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status as unknown and record the precautions | asked `allergies` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Left lateral decubitus, jack-knifed head-down and feet-down and tilted back 15° (adrenal stage) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,13 +100,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed.
 - **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded (and for a liver resection the total inflow occlusion time).
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion.
+- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding that cannot be controlled quickly, or an arrest, is met with the rehearsed emergency undocking and conversion, pressure being kept on the bleeding point while the arms come off.
 - **Colleagues correct:** The table can be moved while the robot is docked.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `turn-docked` Roll him from lateral to supine with the arms still docked — Moving the patient or table while docked drives the instruments and cannulae through the liver, inferior vena cava and other organs and tears the abdominal wall. Undock every arm, turn him, recheck the pressure points, then dock again.
-- `squeeze-tumour` Squeeze and pull on the tumour to speed the dissection — Squeezing a phaeochromocytoma releases a flood of catecholamines — a hypertensive crisis, arrhythmia, even myocardial ischaemia. Dissect gently outside the capsule, deal with the connecting vessels first, and warn the anaesthetist before touching it.
+- `turn-docked` Roll him from lateral to supine with the arms still docked — [Interpretation] Moving the patient or table while docked drives the instruments and cannulae through the liver, inferior vena cava and other organs and tears the abdominal wall. Undock every arm, turn him, recheck the pressure points, then dock again.
+- `squeeze-tumour` Squeeze and pull on the tumour to speed the dissection — [Interpretation] Squeezing a phaeochromocytoma can release a flood of catecholamines and cause a hypertensive crisis, arrhythmia or even myocardial ischaemia. Dissect gently outside the capsule, deal with the connecting vessels first, and warn the anaesthetist before touching it. [Report] The discussion also warns of a brief, steep rise in pressure when the tumour is squeezed.
 
 ## Decisions and their keys
 
@@ -114,7 +114,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which plan do you choose? **Key:** After alpha-blockade, one robotic operation: adrenal tumour first, then D2 gastrectomy
 - **`risk`** — What is the key preparation for this operation? **Key:** Operate once alpha-blocked, with an arterial line, two IV lines and vasoactive drugs
 - **`hypotension`** — The adrenal tumour is just out and the pressure has dropped to 90/50 mmHg. What do you do? **Key:** Rapid fluids and a noradrenaline infusion; start the gastrectomy once he is stable
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** ICU with arterial pressure monitoring while the vasopressor is weaned / Monitor glucose for hypoglycaemia after the phaeochromocytoma is removed / Early drinking, getting up and planned removal of tubes under ERAS
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** ICU: arterial pressure, weaning the pressor, watching for bleeding and a stump leak / Monitor glucose for hypoglycaemia after the phaeochromocytoma is removed / Early drinking, getting up and planned removal of tubes under ERAS
 - **`evidence`** — What does this one case show? **Key:** In this one patient, one robotic operation removed both tumours, home on day 11
 
 ## The reported course (opened in the review phase)
@@ -131,12 +131,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 033 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The anaesthetic and monitoring, the pre-induction arterial line, the vasoactive drugs, the docking direction, bagging, the closure details, cefazolin, the VTE assessment and post-operative glucose monitoring are teaching design on the guidance; so is the head-up tilt (15–30°) of the gastric stage; the operative steps follow the text and Figs 3 and 4 in order. The baseline vital signs are those after preparation (125/80 mmHg, 70/min); the admission pressure of 143/97 mmHg is an examination finding. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 033 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the robot-assisted surgery module). The anaesthetic and monitoring, the pre-induction arterial line, the vasoactive drugs, the docking direction, bagging, the closure details, cefazolin, the VTE assessment and post-operative glucose monitoring are teaching design on the guidance; so is the head-up tilt (15–30°) of the gastric stage; the operative steps follow the text and Figs 3 and 4 in order. The baseline vital signs are those after preparation (125/80 mmHg, 70/min); the admission pressure of 143/97 mmHg is an examination finding. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The article runs to pages 153–158 of volume 16, issue 2; the supplementary pages are the article's own pages 153–158.
 - Source inconsistency: The gastric-stage position is printed 'then supine, head-down feet-up 30°', the reverse of the head-up tilt usual for distal gastrectomy and possibly a slip. The operation record keeps it as printed; the teaching workflow uses a head-up tilt, typically 15–30° (two published robotic gastrectomy techniques use 15° and 20°), and no angle is scored. The adrenal stage ('left lateral, jack-knifed head-down and feet-down, tilted back 15°') is unaffected.
-- Source inconsistency: The hormone results say 'only adrenaline raised' and list a raised normetanephrine and urinary noradrenaline, yet conclude 'no clear hormone excess'; the simulation gives them as written, and the diagnosis decision does not rest on that conclusion.
+- Source inconsistency: The hormone results say 'only adrenaline raised', give normetanephrine 154.0 pg/mL and urinary noradrenaline 247.6 μg/24 h with no reference range, and conclude 'no clear hormone excess'. The simulation gives them as written and does not call the last two raised; the diagnosis decision does not rest on that conclusion.
 - Source inconsistency: The discussion calls 'fast in, slow out' typical of malignancy, then uses it to 'exclude metastasis'; the histology shows a phaeochromocytoma with an intact capsule and Ki67 about 1 %, which the authors nonetheless describe as having 'some malignant tendency'.
 - Source inconsistency: The tumour measured about 4.5 × 3.0 cm at exploration and 3.8 × 3.0 × 1.5 cm on histology; the node total in the text is 42 (39 + 3).
+- Source inconsistency: The outside biopsy read moderately differentiated adenocarcinoma, the resected specimen poorly differentiated with a small signet-ring part; both are kept as printed.
 - DOI: `10.3969/j.issn.1674-4136.2024.02.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
@@ -144,15 +145,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 魏潇, 邓正明, 徐彦, 江志伟. 达芬奇机器人辅助切除胃恶性肿瘤合并肾上腺嗜铬细胞瘤1例. 中国肿瘤外科杂志. 2024;16(2):153-158. doi:10.3969/j.issn.1674-4136.2024.02.010
 2. Lenders JW, Duh QY, Eisenhofer G, Gimenez-Roqueplo AP, Grebe SK, Murad MH, et al. Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2014;99(6):1915-1942.
 3. Mortensen K, Nilsson M, Slim K, Schäfer M, Mariette C, Braga M, et al. Consensus guidelines for enhanced recovery after gastrectomy: Enhanced Recovery After Surgery (ERAS®) Society recommendations. Br J Surg. 2014;101(10):1209-1229.
-4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-10. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
+4. Tanabe A, Katabami T, Hashimoto S, Izawa S, Ichijo T, Otsuki M, et al. Japan Endocrine Society clinical practice guideline for the diagnosis and management of pheochromocytoma and paraganglioma 2025. Endocr J. 2026;73(1):115-157.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2014); ERAS Society consensus guidelines for enhanced recovery after gastrectomy (2014).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); Japan Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2025); ERAS Society consensus guidelines for enhanced recovery after gastrectomy (2014); Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2014; listed as retired by the society in 2026).
 
 ## Run it
 

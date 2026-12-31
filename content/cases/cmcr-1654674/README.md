@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | hepatobiliary-surgery, general-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 118 (`dataset/118_1654674_腹腔镜复杂多发性肝海绵状血管瘤切除术1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,7 +19,7 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise multiple hepatic haemangiomas from ultrasound, contrast CT and tumour markers and tell them from hepatocellular carcinoma and metastases
-2. State the indications to treat a liver haemangioma (symptoms, progressive growth) and choose the management
+2. Explain that most liver haemangiomas are watched, when one goes to a liver team for treatment (growth, compression) and how to choose the management
 3. Take the operation through the WHO checklist and the laparoscopy SOP — blood and a bleeding plan, timed hilar clamping, the lowest working pressure, specimens labelled by site and counts
 4. Set the early priorities after liver resection: the drain, liver function and albumin, early recovery
 5. State what a single case report can and cannot show
@@ -68,9 +68,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, head-up tilt | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,18 +104,18 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `high-pressure-tamponade` Turn the insufflation pressure above 20 mmHg to tamponade bleeding from the cut liver — With hepatic veins open on the cut surface, a high insufflation pressure drives CO₂ into the circulation — gas embolism — and compresses the vena cava, cutting venous return. Bleeding from the cut surface is controlled by hilar clamping, clips or sutures at the lowest working pressure agreed at the Time Out; if it cannot be controlled, convert to open.
-- `untimed-pringle` Leave the hilum clamped until all three resections are done, without announcing or timing it — Continuous, untimed inflow occlusion prolongs liver ischaemia and worsens post-operative liver dysfunction. Clamp on and clamp off are announced and recorded; each period is limited (here, once, for 20 minutes) and longer needs are met by intermittent clamping with reperfusion in between.
+- `high-pressure-tamponade` Turn the insufflation pressure above 20 mmHg to tamponade bleeding from the cut liver — [Interpretation] With hepatic veins open on the cut surface, a high insufflation pressure can drive CO₂ into the circulation — gas embolism — and compresses the vena cava, cutting venous return. Bleeding from the cut surface is controlled by hilar clamping, clips or sutures at the lowest working pressure agreed at the Time Out; if it cannot be controlled, convert to open.
+- `untimed-pringle` Leave the hilum clamped until all three resections are done, without announcing or timing it — [Interpretation] Continuous, untimed inflow occlusion prolongs liver ischaemia and can worsen liver dysfunction afterwards. Clamp on and clamp off are announced and recorded and each period is limited; longer needs are met by intermittent clamping with reperfusion in between. [Report] Here the hilum was clamped once, for 20 minutes.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Multiple hepatic cavernous haemangiomas
-- **`plan`** — How do you manage her now? **Key:** Laparoscopic partial liver resection
+- **`plan`** — How do you manage her now? **Key:** Exclude other causes, team review, then laparoscopic resection
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Bleeding: blood ready, hilar clamping and a conversion plan
 - **`extent`** — Exploration confirms four well-defined haemangiomas in three places. What do you remove, and how? **Key:** Left lateral section, plus the caudate and right-lobe tumours
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch the drain volume and character (blood, bile) and the vital signs / Recheck the blood count, liver function and albumin / Early eating and walking, with VTE prophylaxis as planned
@@ -135,24 +135,27 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 118 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The anaesthetic, position, pneumoperitoneum and port details and antibiotic prophylaxis are teaching design based on the guidance; the admission complaint 'haemangioma found at a check-up' is rendered as 'liver lesions found at a check-up' so as not to give away the diagnosis. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 118 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The anaesthetic, position, pneumoperitoneum and port details and antibiotic prophylaxis are teaching design based on the guidance; the admission complaint 'haemangioma found at a check-up' is rendered as 'liver lesions found at a check-up' so as not to give away the diagnosis. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The case section was reassembled from two-column PDF text; re-check the ultrasound and CT measurements, the intra-operative sizes, the 20-minute clamp time, the 50 mL blood loss and the day-1 counts against the PDF page.
 - Source inconsistency: The history says her appetite has been poor for six months and, in the same paragraph, that eating and sleep are fine; the simulation keeps the poor appetite and leaves eating out of the general state.
 - Source inconsistency: The discussion places one site in the 'right lateral lobe' while the case section says 'right lobe'; the simulation uses 'right lobe'.
+- Source inconsistency: The largest tumour measures 7.6 cm on ultrasound, 6.8 cm on CT and about 9 × 6 cm at operation; each is quoted as printed.
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.05.397` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 王茂歌, 栾鹏翔, 潘云淼, 张文杰, 程玉刚, 朱健康, 等. 腹腔镜复杂多发性肝海绵状血管瘤切除术1例报告. 腹腔镜外科杂志. 2024;29(5):397-400. doi:10.13499/j.cnki.fqjwkzz.2024.05.397
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. European Association for the Study of the Liver. EASL clinical practice guidelines on the management of benign liver tumours. J Hepatol. 2016;65(2):386-398.
+3. Joliat GR, Kobayashi K, Hasegawa K, Thomson JE, Padbury R, Scott M, et al. Guidelines for perioperative care for liver surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2022. World J Surg. 2023;47(1):11-34.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); EASL Clinical Practice Guidelines on the management of benign liver tumours (2016); ERAS Society guidelines for perioperative care for liver surgery (2022).
 
 ## Run it
 

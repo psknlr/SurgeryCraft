@@ -108,7 +108,7 @@ op({
   synthetic: [
     "three ports, their places and sizes (the record gives none)",
     "tidal volume left on the left lung, and a fall of 2 points of saturation as it is let down on ECMO",
-    "three firings of the 45 mm stapler and the course of the line about a centimetre from the tumour",
+    "three firings of the 45 mm stapler and the course of the line, drawn wider of the tumour than the recorded specimen shows",
     "wide surface vessels drawn as six branches",
     "opening the specimen on the side table to see the recorded cut surface",
     "saline test at 15 to 25 cmH2O, 800 mL of saline",

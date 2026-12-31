@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | dermatology, plastic-surgery, oncology / zh-CN + en |
 | SOP module | `soft-tissue` — Soft-tissue tumour and superficial surgery (软组织肿瘤与体表手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 045 (`dataset/045_1657851_Mohs显微描记手术治疗小汗腺汗孔癌一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine with the head turned to the right | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -97,8 +97,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-to-fascia` Cut through the superficial temporal fascia and keep going deeper — The frontal branch of the facial nerve runs beneath the superficial temporal fascia; going through it can leave the brow unable to lift and the forehead smooth on that side, and cut the superficial temporal vessels. CT shows no periosteal or bone involvement, so there is no reason to go deeper blind. If the deep margin is positive, take another Mohs layer at that spot by the map.
-- `close-before-margins` Rotate a flap to close the wound before the frozen sections report — The point of Mohs is that every margin is confirmed clear before repair; closing with a flap first can bury residual tumour beneath it, where recurrence is hard to see and re-excision far larger. Wait for the result and repair once every margin is clear.
+- `deep-to-fascia` Cut through the superficial temporal fascia and keep going deeper — [Interpretation] The frontal branch of the facial nerve runs beneath the superficial temporal fascia; going through it can leave the brow unable to lift and the forehead smooth on that side, and cut the superficial temporal vessels. There is no reason to go deeper blind: if the deep margin is positive, take another Mohs layer at that spot by the map. [Report] CT showed no periosteal or bone involvement, and the margins were clear at the superficial temporal fascia.
+- `close-before-margins` Rotate a flap to close the wound before the frozen sections report — [Interpretation] The point of Mohs is that every margin is confirmed clear before repair; closing with a flap first can bury residual tumour beneath it, where recurrence is hard to see and re-excision far larger. Wait for the result and repair once every margin is clear.
 
 ## Decisions and their keys
 
@@ -123,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 045 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The anaesthetic (local infiltration), position, management while waiting for frozen sections, donor site, graft fixation, the decision against prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps follow the text and Fig 3. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 045 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the soft-tissue tumour and superficial surgery module). The anaesthetic (local infiltration), position, management while waiting for frozen sections, donor site, graft fixation, the decision against prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps follow the text and Fig 3. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The text does not say how many Mohs stages were taken; the defect of about 5 × 5.5 cm is larger than a 2.5 cm lesion plus 5 mm on each side (about 3.5 cm), and the difference is not explained (perhaps the earlier scar or further stages).
 - DOI: `10.12144/zgmfskin202402113` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
@@ -132,14 +132,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 毕兆华, 谢凯, 刘国艳, 陈声利, 郭璇. Mohs显微描记手术治疗小汗腺汗孔癌一例. 中国麻风皮肤病杂志. 2024;40(2):113-115. doi:10.12144/zgmfskin202402113
 2. Le NS, Janik S, Liu DT, Grasl S, Faisal M, Pammer J, et al. Eccrine porocarcinoma of the head and neck: meta-analysis of 120 cases. Head Neck. 2020;42(9):2644-2659.
 3. Miyamoto K, Yanagi T, Maeda T, Ujiie H. Diagnosis and management of porocarcinoma. Cancers (Basel). 2022;14(21):5232.
-4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+4. Wright TI, Baddour LM, Berbari EF, Roenigk RK, Phillips PK, Jacobs MA, et al. Antibiotic prophylaxis in dermatologic surgery: advisory statement 2008. J Am Acad Dermatol. 2008;59(3):464-473.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

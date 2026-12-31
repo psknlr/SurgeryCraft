@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 45 minutes |
 | Specialty / languages | radiology / zh-CN + en |
 | SOP module | `endovascular` — Endovascular intervention (血管腔内介入); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 105 (`dataset/105_1655007_支架植入结合低剂量白蛋白紫杉醇治疗小细胞肺癌合并肺动脉狭窄1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, both groins prepared and draped | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -95,8 +95,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `oversize-balloon` Go up to a bigger balloon at high pressure to abolish the residual stenosis — After mediastinal radiotherapy and a lobectomy her mediastinum is scarred and the vessel wall poor: over-dilatation can tear the pulmonary artery with bleeding that is almost impossible to control, and a sudden flood into the long-compressed right lung can cause reperfusion oedema. A 30 % residual is enough to restore oxygenation.
-- `blind-stent` Deploy the stent without first defining the stenosis on angiography — Without the length and the two ends of the stenosis, the stent may miss part of it, jut into the main pulmonary artery and compromise the left, or cover the upper-lobe branch; in a critically ill patient a redo costs time and safety.
+- `oversize-balloon` Go up to a bigger balloon at high pressure to abolish the residual stenosis — [Report] After mediastinal radiotherapy and surgery her mediastinum is scarred and the vessel wall poor; the authors stress avoiding reperfusion injury; they stopped at a 30 % residual, and two days later her saturation was 95–100 % on air. [Interpretation] Over-dilatation can tear the pulmonary artery, with bleeding into the chest that is very hard to control, and a sudden flood into the long-compressed right lung can cause oedema.
+- `blind-stent` Deploy the stent without first defining the stenosis on angiography — [Interpretation] Without the length and the two ends of the stenosis, the stent may miss part of it, jut into the main pulmonary artery and compromise the left, or cover the upper-lobe branch; in a critically ill patient a redo costs time and safety. [Report] The operators defined the stenosis through the Cobra catheter before they released the stent.
 
 ## Decisions and their keys
 
@@ -121,23 +121,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 105 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the endovascular intervention module). She is intubated and comatose, so a relative gives the history and consents; the report mentions no family, and making him her husband is teaching design. The report records no antibiotic; the simulation treats percutaneous endovascular stenting as not needing routine prophylaxis (teaching design). Her consciousness and saturation on arrival are used as the examination record; no baseline vital signs are recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 105 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the endovascular intervention module). She is intubated and comatose, so a relative gives the history and consents; the report mentions no family, and making him her husband is teaching design. The report records no antibiotic; the simulation treats percutaneous endovascular stenting as not needing routine prophylaxis (teaching design). Her consciousness and saturation on arrival are used as the examination record; no baseline vital signs are recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The scanned numbers (right pulmonary artery 2 mm, saturation below 80 % and as low as 60 %, the 8F sheath, 5F catheters, the 14 × 60 mm stent, 50 % and 30 % residuals, the 12 × 80 mm balloon at 12 atm for 5 s, 95–100 % afterwards, nab-paclitaxel 60 mg/m²) were checked against the page images. The schedule is printed as 'd1, d4, d7' and quoted as printed.
 - Source inconsistency: The text reports a follow-up CT pulmonary angiogram without a date (after the day-2 description), while the Figure 1 legend says 'CT on day 3'; the simulation uses day 3.
+- Source inconsistency: The discussion says her survival is now beyond six months, but the stent was placed on 10 September 2023 and the paper received on 20 November 2023, about ten weeks later; the starting point is unclear (it may have been updated in revision).
+- Source inconsistency: The text places the stent and then uses the balloon; the legend of Figure 1④ says 'balloon dilatation, stent released', the other way round. The simulation follows the text.
 - DOI: `10.3969/j.issn.1008-794X.2024.11.019` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 季硕超, 崔新江, 孙源慧, 王鹏, 于志军. 支架植入结合低剂量白蛋白紫杉醇治疗小细胞肺癌合并肺动脉狭窄1例. 介入放射学杂志. 2024;33(11):1252-1254. doi:10.3969/j.issn.1008-794X.2024.11.019
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+2. Gupta J, Patel R, Patel N, Wynne D, Ghasemi-Rad M. Pulmonary artery stenting in cancer patients: a single-center experience. Radiol Case Rep. 2024;19(11):5370-5375.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ACR Manual on Contrast Media (2023).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ACR Manual on Contrast Media (2025 edition or later; online manual, updated continuously).
 
 ## Run it
 

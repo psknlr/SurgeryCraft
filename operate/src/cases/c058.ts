@@ -49,7 +49,7 @@ function field(): FieldSpec {
 op({
   num: 58, field,
   steps: {
-    tourniquet: [{ do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 200, ok: [350, 350], on: (t, v) => void (t.body.tourniquet = v) }],
+    tourniquet: [{ do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 100, ok: [200, 260], on: (t, v) => void (t.body.tourniquet = v), say: n("Set it from his systolic pressure: add 70 to 130 mmHg. For about 128 mmHg that is 200 to 260 mmHg. The report used 350 mmHg", "按收缩压设定：加70～130 mmHg。收缩压约128 mmHg时为200～260 mmHg。原报告用350 mmHg") }],
     exposure: [
       { do: "cut", slit: "wound", to: 9, then: (t) => parted(t, "wound", 9), say: n("Cut skin and fat along the midline mark. A slow stroke cuts deeper", "沿正中标线切开皮肤和皮下脂肪。刀走得越慢，切得越深") },
       { do: "cut", slit: "wound", tool: "bovie", then: (t) => parted(t, "wound"), say: n("Open the capsule along the inner border of the patella", "沿髌骨内缘切开关节囊") },
@@ -112,10 +112,10 @@ op({
       { do: "stitch", slit: "med", n: 7, say: n("Close the inner retinaculum with the barbed suture", "用倒刺线缝合髌旁支持带") },
       { do: "inject", spots: ["patTop", "gapMed", "gapLat"], ml: 60, tint: 0.3, swell: 0.6, of: n("the pain-relief mixture round the joint", "关节周围镇痛“鸡尾酒”") },
       { do: "stitch", slit: "wound", n: 9, first: (t) => { kneeShut(t); for (const k of ["mpfl", "strapT", "whip", "anchorP", "anchorF"]) t.field.show(k, false); } },
-      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 350, step: 10, start: 350, ok: [0, 0], on: (t, v) => { t.body.tourniquet = v; bled(t, 60); } },
+      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 300, step: 10, start: 230, ok: [0, 0], on: (t, v) => { t.body.tourniquet = v; bled(t, 60); } },
       { do: "hold", at: "front", tool: "hand", s: 2, of: n("the compression dressing", "加压包扎") },
     ],
   },
   hazards: { "skip-feeler": { notes: ["malposition"] }, "force-eversion": { hurts: ["patellar-tendon"], notes: ["over-retract"] } },
-  synthetic: ["shape of the bones, after the words of the report (horseshoe femur, short outer condyle, hollow outer plateau)", "order of the robot's cuts and the pose of its arm", "implants shown press-fitted: the report does not say how they were fixed", "keel preparation", "gap values", "path of the new inner ligament and the two anchor sites (patella and inner epicondyle)", "path of the moved tendons", "wash and injection volumes", "time of letting the tourniquet down", "range shown when testing (40 to 92°; the report gives 10 to 90°)"],
+  synthetic: ["shape of the bones, after the words of the report (horseshoe femur, short outer condyle, hollow outer plateau)", "order of the robot's cuts and the pose of its arm", "implants shown press-fitted: the report does not say how they were fixed", "keel preparation", "gap values", "path of the new inner ligament and the two anchor sites (patella and inner epicondyle)", "path of the moved tendons", "wash and injection volumes", "tourniquet pressure accepted, from a systolic pressure of about 128 mmHg that is itself supplied: the report used 350 mmHg and gives no blood pressure", "time of letting the tourniquet down", "range shown when testing (40 to 92°; the report gives 10 to 90°)"],
 });

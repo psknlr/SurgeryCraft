@@ -58,7 +58,7 @@ op({
     ],
     resection: [
       { do: "eat", region: "top", tool: "sc-loop", share: 0.62, say: n("Draw the loop towards you in strips: take down what bulges", "电切环由远及近分条切除突入腔内的瘤体"), then: (t) => { t.body.lose(25); } }, { do: "seal", tool: "sc-ball", say: n("Stop what bleeds before going on, so that you can see", "先止血，保持视野清晰") },
-      { do: "eat", region: "rest", tool: "sc-loop", share: 0.55, say: n("Go on down to its base, and no deeper: not through the wall", "继续切至基底，切勿全层切穿"), then: (t) => { t.field.show("chips"); t.body.lose(30); } },
+      { do: "eat", region: "rest", tool: "sc-loop", share: 0.55, say: n("Let the gas bubble out from under the front wall, then go on down to its base, and no deeper: not through the wall", "先放出前壁下方积聚的气泡，再继续切至基底，切勿全层切穿"), then: (t) => { t.field.show("chips"); t.body.lose(30); } },
     ],
     haemostasis: [
       { do: "seal", tool: "sc-ball", say: n("Coagulate each bleeding point on the bed", "逐一电凝创面出血点") },

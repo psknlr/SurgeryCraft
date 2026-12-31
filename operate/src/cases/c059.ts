@@ -166,6 +166,7 @@ op({
     ],
     "r-closure": cover(false),
     "l-exposure": [
+      { do: "press", label: n("Before the second knee: the anaesthetist says pressure, oxygen and blood loss allow it", "开始第二侧之前：麻醉医生确认血压、氧合与失血允许继续"), cue: "click" },
       ...expose(true),
       { do: "look", spots: ["frac", "inner", "patella"], say: n("Find the old break of the inner condyle: slanting, not joined, hard ends with scar between", "查看内侧髁陈旧骨折：斜形、未愈合、断端硬化并夹有瘢痕") },
       { do: "saw", margin: "ttb", tool: "osteotome", share: 0.7, say: n("This time cut the tubercle block first", "本侧先行胫骨结节截骨") },
@@ -194,5 +195,5 @@ op({
     "l-closure": cover(true),
   },
   hazards: { "keep-impacting": { notes: ["forced"] }, "skin-over-implant": {} },
-  synthetic: ["shape of the bones, after the words of the report", "size of the reserved flap", "thickness of the cuts and of the patella left (14 mm)", "implants shown without cement: the report does not say how they were fixed", "implant sizes and stem length on the left", "distance the tubercle is moved (14 mm), two screws and one wire on each side", "two K-wires and two screws in the left condyle", "site of the tibial split", "how far each knee opened on testing", "blood loss (about 360 mL for both knees)", "no tourniquet shown, as none is recorded", "range shown when testing (40 to 110°; the report gives 0 to 110°)"],
+  synthetic: ["shape of the bones, after the words of the report", "size of the reserved flap", "thickness of the cuts and of the patella left (14 mm)", "implants shown without cement: the report does not say how they were fixed", "implant sizes and stem length on the left", "distance the tubercle is moved (14 mm), two screws and one wire on each side", "two K-wires and two screws in the left condyle", "site of the tibial split", "how far each knee opened on testing", "blood loss (about 360 mL for both knees)", "the check with the anaesthetist between the two knees", "no tourniquet shown, as none is recorded", "range shown when testing (40 to 110°; the report gives 0 to 110°)"],
 });

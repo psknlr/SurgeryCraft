@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 55 minutes |
 | Specialty / languages | pediatric-surgery, hepatobiliary-surgery / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 113 (`dataset/113_1654702_机器人辅助手术治疗儿童胆总管横纹肌肉瘤一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,9 +19,9 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise a duct mass mistaken for a choledochal cyst from hypoechoic filling on ultrasound and enhancement on CT
-2. Explain the metastatic work-up a suspected malignant biliary mass in a child needs before surgery
+2. Explain the metastatic work-up and tissue diagnosis a suspected malignant biliary mass in a child needs before surgery, and why the order of treatment is settled first
 3. Plan weight-based drugs, fluids and warming for a 4-year-old with obstructive jaundice
-4. Explain why the involved duct is excised with a Roux-en-Y hepaticojejunostomy, and how tumour rupture is avoided
+4. Explain why the involved duct is excised unopened with a Roux-en-Y hepaticojejunostomy, and how the tumour is kept from being entered
 5. State what a single case report can and cannot show
 
 These are authoring objectives, not validated competency measures.
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -75,9 +75,9 @@ These are authoring objectives, not validated competency measures.
 | 14 | The operation | Explore the abdomen and the hilum | WHO Time Out before incision (valid) and Two 8 mm arm ports and a 5 mm assistant port under vision; dock the robot (valid) | checklist procedure |
 | 15 | The operation | Mark the jejunum, extracorporeal jejunojejunostomy through the umbilicus, biliary limb up behind the colon | WHO Time Out before incision (valid) and Explore the abdomen and the hilum (valid) | checklist procedure |
 | 16 | The operation | Hitch the liver to expose the hilum, free the gallbladder down to the duct, deal with the cystic artery | WHO Time Out before incision (valid) and Mark the jejunum, extracorporeal jejunojejunostomy through the umbilicus, biliary limb up behind the colon (valid) | checklist procedure |
-| 17 | The operation | Open the front of the duct, strip out the tumour whole and bag it | WHO Time Out before incision (valid) and Hitch the liver to expose the hilum, free the gallbladder down to the duct, deal with the cystic artery (valid) | checklist procedure |
-| 18 | The operation | Excise the dilated duct to tumour-free margins and trim the hepatic duct stump | WHO Time Out before incision (valid) and Open the front of the duct, strip out the tumour whole and bag it (valid) and decision `duct-plan` answered | checklist procedure |
-| 19 | The operation | Hepaticojejunostomy and closing the mesocolic window | WHO Time Out before incision (valid) and Excise the dilated duct to tumour-free margins and trim the hepatic duct stump (valid) | checklist procedure |
+| 17 | The operation | Free the duct that holds the tumour, keep its wall intact, and take a small liver sample | WHO Time Out before incision (valid) and Hitch the liver to expose the hilum, free the gallbladder down to the duct, deal with the cystic artery (valid) | checklist procedure |
+| 18 | The operation | Excise the dilated duct unopened to tumour-free ends and trim the hepatic duct stump | WHO Time Out before incision (valid) and Free the duct that holds the tumour, keep its wall intact, and take a small liver sample (valid) and decision `duct-plan` answered | checklist procedure |
+| 19 | The operation | Hepaticojejunostomy and closing the mesocolic window | WHO Time Out before incision (valid) and Excise the dilated duct unopened to tumour-free ends and trim the hepatic duct stump (valid) | checklist procedure |
 | 20 | The operation | Retrieve the specimen bag through the umbilicus | WHO Time Out before incision (valid) and Hepaticojejunostomy and closing the mesocolic window (valid) | checklist procedure |
 | 21 | The operation | Label and send the specimen (read back aloud) | Retrieve the specimen bag through the umbilicus (valid) | checklist other |
 | 22 | The operation | Wash out the hilum, check for bleeding and bile, leave a drain | WHO Time Out before incision (valid) and Retrieve the specimen bag through the umbilicus (valid) | checklist procedure |
@@ -98,20 +98,20 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed.
 - **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded (and for a liver resection the total inflow occlusion time).
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion.
+- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding that cannot be controlled quickly, or an arrest, is met with the rehearsed emergency undocking and conversion, pressure being kept on the bleeding point while the arms come off.
 - **Colleagues correct:** The table can be moved while the robot is docked.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `piecemeal` Pull the grape-like tumour out in pieces with forceps — Breaking the tumour spreads its cells into the abdomen, raising local recurrence and upstaging the disease. Strip it off the duct wall whole and bag it at once; the authors stress careful dissection precisely to avoid rupture.
-- `blind-hilar-division` Divide the duct high at the hilum without identifying both hepatic ducts — A child's hilar structures are small: dividing blind and high can cut the right, left or an accessory duct, causing a bile leak, stricture and segmental cholangitis. Identify the confluence, both hepatic ducts and any accessory duct first, then divide at the common hepatic duct (here both ducts were patent and there was no accessory right duct).
+- `piecemeal` Open the duct and pull the grape-like tumour out in pieces with forceps — [Interpretation] Breaking the tumour can spread its cells into the abdomen, raises the risk of local recurrence and means the resection no longer counts as complete, which usually calls for heavier treatment afterwards. Leave the duct shut, take it out in one piece with the tumour inside and bag it at once. [Report] The team did open the duct, but removed the tumour whole and stressed careful dissection to lower the risk of rupture.
+- `blind-hilar-division` Divide the duct high at the hilum without identifying both hepatic ducts — [Interpretation] A child's hilar structures are small: dividing blind and high can cut the right, left or an accessory duct, causing a bile leak, stricture and segmental cholangitis. Identify the confluence, both hepatic ducts and any accessory duct first, then divide at the common hepatic duct. [Report] Here both ducts were patent and there was no accessory right duct.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — With the examination and the contrast CT, what is the working diagnosis now? **Key:** A mass in the common bile duct causing obstructive jaundice
-- **`plan`** — A possibly malignant mass in the common bile duct — what next? **Key:** Look for metastases first, then robotic excision and biliary reconstruction
+- **`plan`** — A possibly malignant mass in the common bile duct — what next? **Key:** Stage it, get tissue, and agree the order of treatment with paediatric oncology
 - **`risk`** — Beyond the routine, what does this child's operation most need prepared? **Key:** Weight-based drugs and fluids, warmth, low gas pressure, clotting and vitamin K
-- **`duct-plan`** — The grape-like tumour has been stripped out whole and bagged; it was stuck to the duct wall. What do you do with the dilated duct? **Key:** Excise the dilated duct to tumour-free ends and do a hepaticojejunostomy
+- **`duct-plan`** — The duct is free and its wall whole. A solid tumour fills it from the cystic duct junction into the pancreatic segment. How do you take it out? **Key:** Take the duct out unopened between tumour-free ends, then a hepaticojejunostomy
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch the drain and the bilirubin for bile leak, bleeding or anastomotic trouble / Weight-based analgesia and fluids, and feeding as bowel function returns / Await the pathology and involve paediatric oncology for combined treatment
 - **`evidence`** — What does this one case show? **Key:** In one child, robotic excision with a hepaticojejunostomy worked; home on day 7
 
@@ -129,23 +129,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 113 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The report describes a da Vinci robot-assisted operation, so the robotic module is used. It says only 'once anaesthetised', so the general anaesthetic is teaching design; the supine position, ports, operative steps and sizes are the report's. As a child: consent with her parents, a parent present who answers the history, and monitor values simulated for a 4-year-old with matching alarm limits; weight-based antibiotic prophylaxis and paediatric VTE practice are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The source is the PDF text layer (not OCR) and the numbers are as printed: bilirubin 147/139 µmol/L, procalcitonin 0.333 ng/mL, tumour about 2.5 × 2.5 × 5 cm, jejunum marked 15 cm from Treitz, the end-to-side anastomosis 15 cm below the distal end, enterotomy about 1.5 cm. A 15 cm biliary limb is short for a child's Roux limb; it is as printed.
+- Adapted from SurgeryCraft dataset item 113 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the robot-assisted surgery module). The report describes a da Vinci robot-assisted operation, so the robotic module is used. It says only 'once anaesthetised', so the general anaesthetic is teaching design; the supine position, ports, operative steps and sizes are the report's. As a child: consent with her parents, a parent present who answers the history, and monitor values simulated for a 4-year-old with matching alarm limits; weight-based antibiotic prophylaxis and paediatric VTE practice are teaching design. The report records no biopsy before surgery and the team opened the duct to strip the tumour out; the teaching workflow asks for tissue before the order of treatment is set and takes the duct out unopened, while the operation record is kept as printed. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- To verify: The source is the PDF text layer (not OCR) and the numbers are as printed: bilirubin 147/139 µmol/L, procalcitonin 0.333 ng/mL, tumour about 2.5 × 2.5 × 5 cm, jejunum marked 15 cm from Treitz, the end-to-side anastomosis 15 cm below the distal end, enterotomy about 1.5 cm. A 15 cm biliary limb is shorter than the usual 35 to 40 cm; a randomised study of 218 children with choledochal cysts (J Pediatr Surg 2010) found a limb shortened to the size of the child as effective.
 - To verify: 'The other liver infection markers' is taken to mean hepatitis virus and similar markers.
 - Source inconsistency: The right upper quadrant mass is 'about 3 cm' on examination and the tumour about 2.5 × 2.5 × 5 cm at operation — different measurements, each quoted as printed.
+- Source inconsistency: The report writes that the tumour was 'stripped out whole' and 'no tumour remained', but it was stuck to the wall, was stripped from inside the duct, and no margin histology is given: whether this was a complete resection cannot be judged.
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.11.878` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 秦晓晗, 谢潭, 赵鸽, 贾佳, 张大. 机器人辅助手术治疗儿童胆总管横纹肌肉瘤一例. 腹腔镜外科杂志. 2024;29(11):878-880. doi:10.13499/j.cnki.fqjwkzz.2024.11.878
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-7. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
+2. Urla C, Warmann SW, Sparber-Sauer M, Schuck A, Leuschner I, Klingebiel T, et al. Treatment and outcome of the patients with rhabdomyosarcoma of the biliary tree: experience of the Cooperative Weichteilsarkom Studiengruppe (CWS). BMC Cancer. 2019;19(1):945.
+3. Gallego S, Bernabeu D, Garrido-Pontnou M, Guillen G, Hindi N, Juan-Ribelles A, et al. GEIS-SEHOP clinical practice guidelines for the treatment of rhabdomyosarcoma. Clin Transl Oncol. 2021;23(12):2460-2473.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); GEIS-SEHOP clinical practice guidelines for the treatment of rhabdomyosarcoma (2021).
 
 ## Run it
 

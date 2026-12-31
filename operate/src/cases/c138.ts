@@ -153,7 +153,9 @@ op({
     ],
     "posterior-wall": [
       { do: "look", in: "joint", spots: ["back", "front"], s: 0.8, say: n("Head flexed. The ends come together without a pull", "头颈前屈，两断端无张力靠拢") }, { do: "stitch", slit: "back", n: 3, say: n("Three 3-0 Prolene stitches: the soft back wall to the plate of the cricoid", "3-0 Prolene缝合3针，将气管膜部与环状软骨板对合") },
-      { do: "press", label: n("The lower tube is taken out", "拔除远端导管"), cue: "click", then: (t) => hide(t, "low65") }, { do: "place", prop: "wire", tool: "hand", tol: 5, say: n("A guidewire through the mouth, past the join", "经口置入导丝越过吻合口") }, { do: "place", prop: "oral75", tool: "hand", tol: 5, say: n("A 7.5 mm tube without a wire coil, over the guidewire, its tip below the join", "沿导丝经口置入7.5 mm不带加强丝导管，尖端越过吻合口"), then: (t) => hide(t, "wire") },
+      { do: "place", prop: "wire", tool: "hand", tol: 5, say: n("She is ventilated well through the lower tube. A guidewire through the mouth and past the join, while that tube is still in", "先经远端导管充分通气。远端导管仍在位时，经口置入导丝越过吻合口") },
+      { do: "press", label: n("The wire is in place: the lower tube comes out", "导丝已到位，拔除远端导管"), cue: "click", then: (t) => hide(t, "low65") }, { do: "place", prop: "oral75", tool: "hand", tol: 5, say: n("At once, a 7.5 mm tube without a wire coil over the guidewire, its tip below the join", "随即沿导丝经口置入7.5 mm不带加强丝导管，尖端越过吻合口"), then: (t) => hide(t, "wire") },
+      { do: "press", label: n("Cuff up, wire out, CO₂ curve on the screen", "套囊充气，拔除导丝，二氧化碳波形确认"), cue: "click" },
     ],
     "anterior-wall": [{ do: "stitch", slit: "front", n: 7, say: n("Now the front: the arch of the cricoid to the ring, 5 mm apart", "间断缝合环状软骨弓与气管环，针距5 mm") }, { do: "look", spots: ["front"], s: 0.8, say: n("No leak, no gap", "吻合口严密、无漏气") }],
     "level-vi": [
@@ -168,6 +170,7 @@ op({
   },
   hazards: { "right-rln-blind": { hurts: ["rln-1"] } },
   synthetic: [
+    "The guidewire laid before the lower tube comes out, and the CO₂ curve after the change: the record says only that a 7.5 mm tube went in by mouth over a wire.",
     "The apron cut and the flap: the record gives no incision or technique.",
     "The size and look of the tumour, the nodes drawn on the left, and how the left nerve runs into it. The record gives what it invades: rings 1 to 5, the coat and muscle of the gullet, the cricoid and the left nerve.",
     "Which vessels are tied, and their order.",

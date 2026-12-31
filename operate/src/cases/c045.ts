@@ -29,7 +29,7 @@ function field(): FieldSpec {
     tubes: [
       { id: "sta", name: n("the superficial temporal artery", "颞浅动脉"), kind: "nk-artery", pts: stfA, r: (u) => 1.25 - 0.4 * u, flow: "artery", critical: true, moves: 0.8 }, { id: "sta2", name: n("its parietal branch", "颞浅动脉顶支"), kind: "nk-artery", pts: stfB, r: 0.8, flow: "artery", critical: true, moves: 0.8 },
       { id: "stv", name: n("the superficial temporal vein", "颞浅静脉"), kind: "nk-vein", pts: vein, r: 1.25, flow: "vein", critical: true, moves: 0.8 },
-      { id: "frontal", name: n("the frontal branch of the facial nerve", "面神经颞支"), kind: "nerve", pts: nerve([[30, -46], [10, -30], [-10, -10], [-30, 6], [-50, 20]]), r: 0.7, critical: true, moves: 0.5 },
+      { id: "frontal", name: n("the frontal branch of the facial nerve", "面神经额支"), kind: "nerve", pts: nerve([[30, -46], [10, -30], [-10, -10], [-30, 6], [-50, 20]]), r: 0.7, critical: true, moves: 0.5 },
     ],
     slits: [
       { id: "ring", name: n("the marked margin, 5 mm outside the growth", "肿物外5 mm标记线"), path: ringPath(C[0], C[1], RX, RY, T0, -90, 270, 40), out: [0, 0, 1], depth: FAT - 0.7, max: 3, in: ["skin"], spring: 0.5, thread: "nylon" },
@@ -79,6 +79,7 @@ op({
   num: 45, field, also: { map, collar, turned }, start: clean,
   steps: {
     infiltration: [
+      { do: "press", label: n("Ask him to raise both eyebrows, and write down what you see before the local anaesthetic goes in", "请患者抬起双侧眉毛，注射局麻药之前先记录所见"), cue: "tick" },
       { do: "inject", spots: ["i0", "i1", "i2", "i3", "i4", "i5", "i6", "i7"], ml: 8, swell: 0.5, of: n("1% lidocaine with adrenaline 1:200 000 round the marked area, drawing back each time", "1%利多卡因加1:200 000肾上腺素，环绕病灶逐点浸润，注射前回抽") },
       { do: "hold", at: "test", s: 1.5, of: n("a pin beside the growth: he feels touch, no pain", "针尖轻触病灶旁皮肤：有触觉，无痛觉"), reads: { label: n("Numb", "麻醉起效"), from: 0, to: 100, unit: "%" } },
     ],
@@ -88,7 +89,7 @@ op({
     ],
     excision: [
       { do: "cut", slit: "ring", say: n("Cut round the line, the blade leaning so that the edge slopes, through skin and fat", "沿标记线环形切开皮肤和皮下，刀刃倾斜使切缘呈斜面"), then: (t) => t.body.lose(3) }, { do: "seal", tool: "bipolar" },
-      { do: "sep", margin: "bowl", tool: "scissors", share: 0.6, say: n("Lift it off the superficial temporal fascia. Stay on top of the fascia: the frontal branch lies beneath it", "于颞浅筋膜表面分离并掀起组织，勿穿过筋膜，其深面有面神经颞支") },
+      { do: "sep", margin: "bowl", tool: "scissors", share: 0.6, say: n("Lift it off the superficial temporal fascia. Stay on top of the fascia: the frontal branch lies beneath it", "于颞浅筋膜表面分离并掀起组织，勿穿过筋膜，其深面有面神经额支") },
       { do: "take", margin: "bowl", say: n("Lift the tissue off whole, keeping it the way it lay", "完整取下组织，保持原有方位"), then: (t) => { for (const i of ["mark", "zones"]) t.field.show(i, false); t.body.lose(4); } },
     ],
     mapping: [
@@ -117,6 +118,7 @@ op({
   },
   hazards: { "deep-to-fascia": { hurts: ["fascia", "sta", "sta2", "stv", "frontal", "temporalis"], notes: ["too-deep"] } },
   synthetic: [
+    "the check of both eyebrows before the local anaesthetic: the record does not say what was found",
     "local anaesthetic: drug, 8 mL in eight places at the temple and 8 mL at the donor site, and the pin test",
     "how far the growth can be felt beyond its 2.5 cm (about 4 cm across); with the 5 mm margin this gives the recorded gap of 5 × 5.5 cm",
     "four zones, their numbers and the two colours of ink",

@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | cardiology, cardiac-surgery / zh-CN + en |
 | SOP module | `structural-heart` — Transcatheter structural heart intervention (经导管结构性心脏病介入); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 056 (`dataset/056_1657500_经导管穿刺房间隔行二尖瓣瓣中瓣置换治疗二尖瓣生物瓣膜衰败1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -64,9 +64,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | General anaesthesia with tracheal intubation | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine | General anaesthesia with tracheal intubation | checklist positioning |
@@ -76,8 +76,8 @@ These are authoring objectives, not validated competency measures.
 | 13 | The operation | Place a temporary pacing wire via the right internal jugular vein | WHO Time Out before incision (valid) | checklist procedure |
 | 14 | The operation | Puncture the left femoral artery and place a 6F sheath | WHO Time Out before incision (valid) and Place a temporary pacing wire via the right internal jugular vein (valid) | checklist procedure |
 | 15 | The operation | From the right femoral vein, puncture the atrial septum under fluoroscopy and 3D TOE | WHO Time Out before incision (valid) and Puncture the left femoral artery and place a 6F sheath (valid) | checklist procedure |
-| 16 | The operation | Park a wire in the left upper pulmonary vein and dilate the septal puncture stepwise with peripheral balloons | WHO Time Out before incision (valid) and From the right femoral vein, puncture the atrial septum under fluoroscopy and 3D TOE (valid) | checklist procedure |
-| 17 | The operation | Steer a super-stiff wire across the prosthesis to the LV apex and set up the delivery rail | WHO Time Out before incision (valid) and Park a wire in the left upper pulmonary vein and dilate the septal puncture stepwise with peripheral balloons (valid) | checklist procedure |
+| 16 | The operation | Give heparin, park a wire in the left upper pulmonary vein and dilate the septal puncture stepwise with peripheral balloons | WHO Time Out before incision (valid) and From the right femoral vein, puncture the atrial septum under fluoroscopy and 3D TOE (valid) | checklist procedure |
+| 17 | The operation | Steer a super-stiff wire across the prosthesis to the LV apex and set up the delivery rail | WHO Time Out before incision (valid) and Give heparin, park a wire in the left upper pulmonary vein and dilate the septal puncture stepwise with peripheral balloons (valid) | checklist procedure |
 | 18 | The operation | Advance the SAPIEN 3 26, confirm its orientation and set the working angle from CT and DSA | WHO Time Out before incision (valid) and Steer a super-stiff wire across the prosthesis to the LV apex and set up the delivery rail (valid) | checklist procedure |
 | 19 | The operation | Release the valve stepwise under rapid pacing at 180/min | WHO Time Out before incision (valid) and Advance the SAPIEN 3 26, confirm its orientation and set the working angle from CT and DSA (valid) and decision `release` answered | checklist procedure |
 | 20 | The operation | Immediate TOE of the valve, paravalvular leak and LV outflow tract | WHO Time Out before incision (valid) and Release the valve stepwise under rapid pacing at 180/min (valid) | checklist procedure |
@@ -98,13 +98,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** valve size against the CT measurements, access and alternative access, rapid-pacing test plan confirmed; the bail-out plan (open surgery or mechanical support, as the hospital can offer) agreed and staffed.
 - **Sign Out:** valve position and function (gradient, paravalvular leak), access haemostasis and limb perfusion, conduction disturbance recorded; post-procedure monitoring planned.
 - **Counted items:** wires (the pre-shaped super-stiff wire included), the transseptal needle and sheath, the peripheral balloons, the steerable sheath, the temporary pacing wire and the valve delivery system (counted in and out)
-- **Teaching point:** Transcatheter valve SOP: the heart team decides first; a rapid-pacing test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
+- **Teaching point:** Transcatheter valve SOP: the heart team decides first; where rapid pacing is planned, a test confirms capture before the valve is deployed; valve function, paravalvular leak, coronaries and conduction are assessed straight after deployment; limb perfusion is checked after access closure.
 - **Colleagues correct:** No need to test rapid pacing before deploying the valve.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `no-pacing-release` Release the valve without rapid pacing — In the mitral position each ventricular beat pushes on the valve; releasing a balloon-expandable valve without rapid pacing can drive it into the left atrium or ventricle, where it migrates or embolises — release it stepwise under rapid pacing.
-- `blind-septal` Puncture the septum on fluoroscopy alone, without waiting for TOE — With a 62 mm left atrium and a heart remodelled by previous valve surgery, a poor puncture site can injure the aorta or the back wall of the left atrium and cause tamponade, and it leaves the delivery sheath off-axis to the mitral valve; puncture only once 3D TOE confirms the site and height.
+- `no-pacing-release` Release the valve without rapid pacing — [Interpretation] In the mitral position each ventricular beat pushes on the valve; inflating without rapid pacing can drive it into the left atrium or ventricle, where it migrates or embolises. Test that pacing captures and the pressure falls, then release stepwise. [Report] Here it was released stepwise under rapid pacing at 180/min.
+- `blind-septal` Puncture the septum on fluoroscopy alone, without waiting for TOE — [Report] The authors note that a poor puncture site can injure the aorta or the back wall of the left atrium and cause tamponade, and that it affects how the sheath lines up with the mitral valve; 3D TOE guided this one. [Interpretation] With a 62 mm left atrium and a heart changed by earlier valve surgery, fluoroscopy alone is easily misled. Puncture once echo has confirmed the site and height and ruled out a clot in the left atrium, and look at the pericardium straight after.
 
 ## Decisions and their keys
 
@@ -128,28 +128,30 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 056 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the transcatheter structural heart intervention module). Antibiotic prophylaxis, anaesthetic details, position and VTE prophylaxis are teaching design based on the guidance; access, pacing, transseptal puncture and dilation, valve sizes, release and the immediate assessment are as reported. Imaging is given as step text (the theatre has no C-arm). Anticoagulation is not recorded, so it appears as an item to check, not a drug. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 056 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the transcatheter structural heart intervention module). Antibiotic prophylaxis, anaesthetic details, position and VTE prophylaxis are teaching design based on the guidance; access, pacing, transseptal puncture and dilation, valve sizes, release and the immediate assessment are as reported. Imaging is given as step text (the theatre has no C-arm). Anticoagulation is not recorded, so it appears as an item to check, not a drug. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: NT-proBNP is printed as '2 747 μg/L (reference below 125 μg/L)'; kept with the printed unit, which is probably ng/L (pg/ml).
 - To verify: The valve is printed as 'Edward Sapien 3'; treated as the Edwards SAPIEN 3.
 - To verify: The purpose of the 6F left femoral arterial sheath, and how the septal opening and femoral vessels were dealt with, are not stated.
 - To verify: The 7.6 mm valve-to-septum distance is read from the Figure 1C label, not the text.
 - To verify: Severe tricuspid regurgitation and ascites before the procedure; the report does not say how the tricuspid valve was managed or how the ascites resolved.
+- To verify: The immediate gradient of 10 mmHg is not labelled mean or peak; at 4 months the mean was 4 mmHg, so the two cannot be compared directly.
 - Source inconsistency: The abstract says there were no complications; the immediate TOE recorded a trace paravalvular leak (none clearly seen at 4 months).
 - DOI: `10.3969/j.issn.1004-8812.2024.05.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 高政, 刘伟丽, 屈占军, 赵庆哲, 江磊. 经导管穿刺房间隔行二尖瓣瓣中瓣置换治疗二尖瓣生物瓣膜衰败1例. 中国介入心脏病学杂志. 2024;32(5):288-290. doi:10.3969/j.issn.1004-8812.2024.05.010
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Vahanian A, Beyersdorf F, Praz F, Milojevic M, Baldus S, Bauersachs J, et al. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2022;43(7):561-632.
-9. Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143(5):e72-e227.
+2. Praz F, Borger MA, Lanz J, Marin-Cuartas M, Abreu A, Adamo M, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2025;46(44):4635-4736.
+3. Van Gelder IC, Rienstra M, Bunting KV, Casado-Arroyo R, Caso V, Crijns HJGM, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). Eur Heart J. 2024;45(36):3314-3414.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation. 2021;143(5):e72-e227.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC/EACTS Guidelines for the management of valvular heart disease; 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2025 ESC/EACTS Guidelines for the management of valvular heart disease; 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease; 2025 ESC/EACTS Guidelines for the management of valvular heart disease (the tables of new and revised recommendations were read, not the whole document); 2024 ESC Guidelines for the management of atrial fibrillation (citation confirmed; the American College of Cardiology's published summary was read).
 
 ## Run it
 

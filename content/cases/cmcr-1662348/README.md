@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | gynecology / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 014 (`dataset/014_1662348_先天性Ⅱ型残角子宫手术切除1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Lithotomy | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -97,21 +97,21 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `cut-into-uterus` Wedge into the unicornuate uterus's wall to be sure of clearance — She wants another pregnancy, and a unicornuate uterus is already high-risk; cutting into its wall or cavity weakens it and raises the risk of rupture in a later pregnancy. Cut along the edge of the horn and keep the unicornuate uterus intact.
-- `blind-diathermy` Use diathermy on the right side-wall adhesions before finding the ureter — The horn is densely stuck to the side wall with the ureter close by; blind diathermy can cause a thermal ureteric injury that only shows days later as a leak or stricture. Find the ureter first, then divide the adhesions.
+- `cut-into-uterus` Wedge into the unicornuate uterus's wall to be sure of clearance — [Interpretation] She wants another pregnancy, and a unicornuate uterus is already high-risk; cutting into its wall or cavity weakens it and raises the risk of rupture in a later pregnancy. Cut along the edge of the horn and keep the unicornuate uterus intact.
+- `blind-diathermy` Use diathermy on the right side-wall adhesions before finding the ureter — [Report] The back of the horn was densely stuck to the uterine and pelvic side walls. [Interpretation] The ureter lies close by, and blind diathermy can cause a thermal injury that only shows days later as a leak or stricture. Find the ureter first, then divide the adhesions.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — From the ultrasound and MRI, which uterine anomaly is this? **Key:** Unicornuate uterus with a separate right horn
 - **`plan`** — Her pain is worsening and she wants another pregnancy. What is the best management? **Key:** Laparoscopic removal of the right horn and tube
-- **`risk`** — Beyond the routine, what must be confirmed before she goes to theatre? **Key:** A negative pregnancy test
+- **`risk`** — Beyond the routine, what has to be settled before she goes to theatre? (Select all that apply) **Key:** A negative pregnancy test / Imaging of both kidneys and ureters
 - **`ovary`** — The right ovary looks normal. To free the horn, which structures do you divide? **Key:** Round and utero-ovarian ligaments, ovary kept
-- **`postop`** — What matters in the first day or two after surgery? (Select all that apply) **Key:** Early walking and eating, catheter out on day 1 / Explain shoulder pain from the gas, give analgesia / Counsel that pregnancy in a unicornuate uterus is high-risk
+- **`postop`** — What matters in the first day or two after surgery? (Select all that apply) **Key:** Early walking and eating, catheter out on day 1 / Check pulse, abdomen and oxygen before blaming the gas for shoulder pain / Counsel that pregnancy in a unicornuate uterus is high-risk
 - **`evidence`** — With the histology and follow-up, what does this case show? **Key:** In one case, laparoscopic excision went well
 
 ## The reported course (opened in the review phase)
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 014 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The simulated operation is the reported laparoscopic excision of the right horn with right salpingectomy and adhesiolysis; the order and numbers are from the report, and the adhesiolysis details and ureter identification are teaching design. In the report the salpingectomy was added during surgery after the family consented; the simulation puts it in the pre-operative consent. The pregnancy test, the prophylactic antibiotic (single-dose cefazolin) and the VTE assessment are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 014 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The simulated operation is the reported laparoscopic excision of the right horn with right salpingectomy and adhesiolysis; the order and numbers are from the report, and the adhesiolysis details and ureter identification are teaching design. In the report the salpingectomy was added during surgery after the family consented; the simulation puts it in the pre-operative consent. The pregnancy test, the prophylactic antibiotic (single-dose cefazolin) and the VTE assessment are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The mass's size at surgery is printed 'about 443 cm' (checked on the page image), perhaps 4 × 4 × 3 cm with the multiplication signs lost; left unchanged.
 - To verify: The platelet unit is printed ×10¹²/L and the red cell range 4.0–10.0 ×10¹²/L, both likely typing errors.
 - Source inconsistency: CA-125 of 34.20 U/mL (range 0–25) is above the limit, yet the text calls it 'near the upper limit of normal'.
@@ -139,15 +139,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 白欣. 先天性Ⅱ型残角子宫手术切除1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. Khati NJ, Frazier AA, Brindle KA. The unicornuate uterus and its variants: clinical presentation, imaging findings, and associated complications. J Ultrasound Med. 2012;31(2):319-331.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); RCOG Green-top Guideline No. 49: Preventing entry-related gynaecological laparoscopic injuries (2008).
 
 ## Run it
 

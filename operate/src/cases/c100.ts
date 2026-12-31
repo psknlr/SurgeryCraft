@@ -97,7 +97,7 @@ op({
       { do: "cut", in: "main", slit: "wound", to: 5, say: n("Cut skin and fat in the midline, from below the skull to C3", "自枕骨下至C3沿后正中线切开皮肤和皮下") },
       { do: "cut", slit: "wound", tool: "bovie", say: n("Stay in the pale midline ligament down to the bone: it hardly bleeds", "沿项韧带切至骨面，此层出血少") },
       { do: "open", slit: "wound", then: (t) => t.field.show("spread") },
-      { do: "clear", region: "left", tool: "elevator", share: 0.62, say: n("Strip the left side of C1 and C2. On the arch, stay within 1.5 cm of the midline and low: the artery runs above", "骨膜下剥离左侧C1、C2。后弓处勿超出中线旁1.5 cm，并保持在下缘，椎动脉在其上方") },
+      { do: "clear", region: "left", tool: "elevator", share: 0.62, say: n("Strip the left side of C1 and C2. On the arch keep to its lower edge and go out no further than the screw entry point: the artery runs above, and in a small child it lies close to the midline", "骨膜下剥离左侧C1、C2。后弓处保持在下缘，向外不超过进钉点：椎动脉在其上方，幼儿的椎动脉离中线更近") },
       { do: "clear", region: "right", tool: "elevator", share: 0.62, say: n("The same on the right", "右侧同法"), then: (t) => t.clear("mid") }, { do: "seal", tool: "bipolar" },
     ],
     "c1-screws": [...place("c1L"), ...place("c1R")],
@@ -119,9 +119,9 @@ op({
     ],
     closure: [
       { do: "wash", ml: 100, at: "bleed", say: n("Wash gently beside the graft", "在植骨旁轻柔冲洗") }, { do: "seal", tool: "bipolar" },
-      { do: "stitch", slit: "wound", n: 9, first: (t) => t.field.show("spread", false), say: n("Close muscle, ligament and skin in layers. The halo and traction stay on", "逐层缝合肌肉、项韧带和皮肤，头环牵引继续保留") },
+      { do: "stitch", slit: "wound", n: 9, first: (t) => t.field.show("spread", false), say: n("Close muscle, ligament and skin in layers. The fixation now holds the neck: let the traction off, and put the collar on before he is moved", "逐层缝合肌肉、项韧带和皮肤。内固定已稳定颈椎：解除牵引，搬动前戴好颈托") },
     ],
   },
   hazards: { "free-hand-c2": { hurts: ["vaL", "vaR", "dura"], notes: ["off-axis"] } },
-  synthetic: ["length of the incision (5 cm)", "which level took which screws: 26 mm at C1 and 22 mm at C2", "entry points and lean of the screws, and 86% of the length opened before each screw", "how far forward C1 lay (4.6 mm) and that it was drawn back with forceps on to rods already seated in C2", "torque of 3 N·m", "sizes of the vertebrae, taken from published CT measurements of small children", "the C-arm pictures", "that the graft was laid as chips on both sides of the midline", "volume of the wash"],
+  synthetic: ["length of the incision (5 cm)", "which level took which screws: 26 mm at C1 and 22 mm at C2", "entry points and lean of the screws, and 86% of the length opened before each screw", "how far forward C1 lay (4.6 mm) and that it was drawn back with forceps on to rods already seated in C2", "torque of 3 N·m", "sizes of the vertebrae, taken from published CT measurements of small children", "the C-arm pictures", "that the graft was laid as chips on both sides of the midline", "volume of the wash", "that the traction is let off once the screws are locked: the record gives a collar afterwards but not when the halo came off"],
 });

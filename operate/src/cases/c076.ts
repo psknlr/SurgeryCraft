@@ -81,7 +81,7 @@ op({
       { do: "eat", region: "curtain", tool: "harmonic", share: 0.6, then: open },
       { do: "look", spots: ["tail", "head", "tumour"], say: n("Follow the pancreas from tail to head: a small firm lump in the neck", "自胰尾至胰头探查：胰颈部可见一质韧小结节") },
       { do: "hold", at: "tumour", tool: "probe", s: 1.8, of: n("the lump: feel how firm it is and measure it", "肿瘤：触诊质地并测量"), reads: { label: n("Longest side", "最大径"), from: 0, to: 1.5, unit: "cm", digits: 1 } },
-      { do: "press", label: n("Read back the glucose: 2.6 mmol/L", "复述血糖：2.6 mmol/L") },
+      { do: "press", label: n("Read back the glucose: 2.6 mmol/L. Wait while glucose goes into the vein", "复述血糖：2.6 mmol/L。等待静脉补充葡萄糖") },
     ],
     icg: [
       { do: "inflate", prop: "dose", tool: "syringe", label: n("indocyanine green into the vein", "静脉推注吲哚菁绿"), unit: "mg", ok: [7.6, 8.4], max: 12, s: 2.4, say: n("Hold to have the dye pushed in: 8.0 mg, fast", "按住快速静脉推注吲哚菁绿8.0 mg") },
@@ -99,7 +99,7 @@ op({
     ],
     "icg-recheck": [
       wait(["After the second push", "第二次推注后"], [29, 32], 45, () => undefined, opened, "after"),
-      { do: "look", spots: ["bed", "tail", "head", "liver"], say: n("The liver shines, the pancreas stays dark: nothing is left behind", "肝脏显影，胰腺无荧光：无残留") },
+      { do: "look", spots: ["bed", "tail", "head", "liver"], say: n("The liver shines, the pancreas stays dark: no glow is left. This supports the ultrasound, it does not replace it", "肝脏显影，胰腺无荧光。这只是辅助，不能代替术中超声") },
     ],
     retrieval: [
       { do: "seal", in: "main", tool: "bipolar" },
@@ -109,5 +109,5 @@ op({
     closure: [...closeUp(PORTS), { do: "press", label: n("Read back the glucose: 4.3 mmol/L", "复述血糖：4.3 mmol/L") }],
   },
   hazards: { "deep-energy-dissection": { hurts: ["duct"] } },
-  synthetic: ["open first port, three more ports and where they lie, gas pressure 12 to 14 mmHg", "lesser sac entered through the gastrocolic ligament with ultrasonic shears", "mark made with the hook round the edge of the glow", "distance to the main pancreatic duct (4 mm) read with an ultrasound probe before cutting", "tumour shelled out with ultrasonic shears just outside the mark", "second look at 30 s after a second push, dose not given in the record", "bipolar forceps and 200 mL washout for the raw surface, no drain shown", "bag taken out through the 12 mm port"],
+  synthetic: ["open first port, three more ports and where they lie, gas pressure 12 to 14 mmHg", "lesser sac entered through the gastrocolic ligament with ultrasonic shears", "mark made with the hook round the edge of the glow", "distance to the main pancreatic duct (4 mm) read with an ultrasound probe before cutting", "tumour shelled out with ultrasonic shears just outside the mark", "second look at 30 s after a second push, dose not given in the record", "glucose given into the vein at 2.6 mmol/L: the record gives the value, not the treatment", "bipolar forceps and 200 mL washout for the raw surface, no drain shown", "bag taken out through the 12 mm port"],
 });

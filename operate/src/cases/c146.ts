@@ -164,7 +164,7 @@ op({
       { do: "cut", slit: "mouth", tool: "microblade", say: n("Open the dura at the mouth of the optic canal", "切开视神经管开口处硬膜"), then: (t) => { t.field.slit("mouth").want = 6.4; show(t, true, "oph1", "oph2"); } }, ...feeder("oph1", 0.55), ...feeder("oph2", 0.55),
     ],
     "other-feeders": [
-      { do: "clear", region: "strands", tool: "micro-dissector", share: 0.6, say: n("Free the tumour from the chiasm and the right optic nerve in small sharp and blunt steps. It is stuck tight: do not pull", "锐性与钝性结合，逐步分离肿瘤与视交叉、右视神经的紧密粘连，不可牵拉"), then: (t) => show(t, false, "strands") }, ...feeder("aca", 0.5), ...feeder("cho", 0.5),
+      { do: "clear", region: "strands", tool: "micro-dissector", share: 0.6, say: n("Free the tumour from the chiasm and the right optic nerve in small sharp and blunt steps. It is stuck tight: do not pull. Then cut each feeding branch close to the tumour and keep the main arteries", "锐性与钝性结合，逐步分离肿瘤与视交叉、右视神经的紧密粘连，不可牵拉；随后贴近肿瘤离断各供瘤支，保留主干动脉"), then: (t) => show(t, false, "strands") }, ...feeder("aca", 0.5), ...feeder("cho", 0.5),
     ],
     "draining-vein": [
       { do: "look", spots: ["mass"], s: 1, say: n("The supply is cut: the tumour pales and softens. Only the vein is left", "供血动脉全部离断，肿瘤颜色变淡、张力下降，仅余引流静脉") }, ...feeder("vein", 0.55),

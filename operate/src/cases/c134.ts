@@ -109,7 +109,10 @@ op({
       { do: "look", in: "scope", spots: ["m", "o", "i"], s: 0.6, say: n("Under the microscope: find the three strands before anything is cut", "显微镜下：切除前先辨认三条分支") },
       { do: "clear", region: "webO", tool: "micro-dissector", share: 0.6, say: n("Tease the outer strand off the mass", "轻柔剥离外侧支与肿物间粘连") },
       { do: "clear", region: "webI", tool: "micro-dissector", share: 0.6, say: n("Then the inner strand", "同法游离内侧支") },
-      { do: "hold", at: "ruin", tool: "limb-hook", s: 1.6, of: n("the middle strand below the mass: it is destroyed and cannot be kept", "肿物远端的中间支：结构严重破坏，无法保留") },
+      { do: "hold", at: "ruin", tool: "limb-hook", s: 1.6, of: n("the middle strand below the mass: its structure is destroyed", "肿物远端的中间支：结构严重破坏") },
+      { do: "hold", at: "o", tool: "stimulator", s: 1.2, of: n("the outer strand with the handheld stimulator: the foot lifts, so it is kept", "手持刺激器轻触外侧支：足背伸，予以保留") },
+      { do: "hold", at: "i", tool: "stimulator", s: 1.2, of: n("the inner strand: the toes curl down, so it is kept", "轻触内侧支：足趾屈曲，予以保留") },
+      { do: "hold", at: "ruin", tool: "stimulator", s: 1.2, of: n("the middle strand: nothing moves. Only now is it safe to say that it cannot be kept", "轻触中间支：足部无活动，至此方可确认无法保留") },
     ],
     excision: [
       { do: "clip", tube: "vasa", at: [0.02, 0.98], tool: "limb-tie", kind: "tie", say: n("Tie the small vessel that crosses the mass, at both ends", "结扎跨过肿物表面的小血管两端") },
@@ -138,5 +141,5 @@ op({
     ],
   },
   hazards: { "blind-enucleation": { hurts: ["outer", "inner", "trunk"], notes: ["outside"] }, "tension-repair": { notes: ["over-retract", "uneven-bite"] } },
-  synthetic: ["course and thickness of the three strands", "the small vessel on the mass", "how each end was brought across, and five stitches a side", "pull on the joins (a figure for teaching)", "which side the local flap was raised on, and its size", "wash volume", "path of the drain"],
+  synthetic: ["the handheld nerve stimulator and what the foot does: the report used no nerve monitoring", "moving the knee to test the joins", "course and thickness of the three strands", "the small vessel on the mass", "how each end was brought across, and five stitches a side", "pull on the joins (a figure for teaching)", "which side the local flap was raised on, and its size", "wash volume", "path of the drain"],
 });

@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | neurosurgery, oncology / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 149 (`dataset/149_1620458_手术治疗多中心性脑胶质瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -64,9 +64,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head slightly raised | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -102,8 +102,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `lumbar-puncture` Do a lumbar puncture first to measure the pressure and look for lymphoma cells — With two huge frontal masses, oedema and raised pressure, draining spinal fluid can trigger a fatal herniation. The diagnosis comes from the surgical specimen, not a lumbar puncture.
-- `dura-slash` Slash the tense dura wide open without lowering the pressure first — Opening a tense dura in one sweep lets the brain balloon out and be cut on the dural and bone edges. Pressure-lowering measures are confirmed with the anaesthetist first (head up, normal carbon dioxide, osmotherapy), then a small nick with a blade and a stepwise radial opening.
+- `lumbar-puncture` Do a lumbar puncture first to measure the pressure and look for lymphoma cells — [Interpretation] With two huge frontal masses, oedema and raised pressure, draining spinal fluid can trigger a fatal herniation. The diagnosis comes from the surgical specimen, not a lumbar puncture.
+- `dura-slash` Slash the tense dura wide open without lowering the pressure first — [Interpretation] Opening a tense dura in one sweep lets the brain balloon out and be cut on the dural and bone edges. Pressure-lowering measures are confirmed with the anaesthetist first (head up, normal carbon dioxide, osmotherapy). [Report] Here the dura was tense to touch; it was nicked with a blade, then opened radially.
 
 ## Decisions and their keys
 
@@ -128,23 +128,29 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 149 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). The deterioration on day 2 appears as a nurse's call and the pre-operative decision; antibiotic prophylaxis, the head position, the anaesthetic aims and cross-matching are teaching design on the guidance; the steps and numbers follow the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 149 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). The deterioration on day 2 appears as a nurse's call and the pre-operative decision; antibiotic prophylaxis, the head position, the anaesthetic aims, cross-matching, telling the family and the post-operative MRI are teaching design; the steps and numbers follow the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source has a text layer; the lesion sizes (83 × 50 mm, 72 × 50 mm), the bone flaps, the blood loss and the post-operative values were checked.
 - Source inconsistency: The outside CT is 'a right frontal lesion' in the abstract and 'bilateral frontal lesions' in the text. The pathology says 'both frontotemporal', though the left lesion was frontal.
 - Source inconsistency: The day-1 CT is described as 'good clearance of the haematoma', though no haematoma was described before surgery; the final diagnosis includes 'brain herniation', though no herniation signs are described.
+- Source inconsistency: The report says the left tumour was removed along the border 'shown by MR enhancement', though the left lesion barely enhanced; the case says 'the border on the MRI'. The pathology gives a WHO grade 2 part on both sides, while the staining is listed for left and right separately.
 - DOI: the source prints `10.3760/cma.j.cmcr20250711-02801`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 苗凌瑞, 汤华, 朱翔晖. 手术治疗多中心性脑胶质瘤1例. 中国临床案例成果数据库. 2025;7.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Weller M, van den Bent M, Preusser M, Le Rhun E, Tonn JC, Minniti G, et al. EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood. Nat Rev Clin Oncol. 2021;18(3):170-186.
+3. Goldbrunner R, Foroglou N, Signorelli F, Schucht P, Jakola AS, Minniti G, et al. EANS-EANO guidelines on the extent of resection in gliomas. Neuro Oncol. 2026;28(1):38-54.
+4. Walbert T, Harrison RA, Schiff D, Avila EK, Chen M, Kandula P, et al. SNO and EANO practice guideline update: Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors. Neuro Oncol. 2021;23(11):1835-1844.
+5. Tunkel AR, Hasbun R, Bhimraj A, Byers K, Kaplan SL, Scheld WM, et al. 2017 Infectious Diseases Society of America's Clinical Practice Guidelines for Healthcare-Associated Ventriculitis and Meningitis. Clin Infect Dis. 2017;64(6):e34-e65.
+6. Hassaneen W, Levine NB, Suki D, Salaskar AL, de Moura Lima A, McCutcheon IE, et al. Multiple craniotomies in the management of multifocal and multicentric glioblastoma. J Neurosurg. 2011;114(3):576-584.
+7. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+8. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+9. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+10. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+11. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+12. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021); WHO Classification of Tumours of the Central Nervous System, 5th edition (2021).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (2021); WHO Classification of Tumours of the Central Nervous System, 5th edition (2021); EANS-EANO guidelines on the extent of resection in gliomas (2026); SNO and EANO practice guideline update: Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors (2021); Infectious Diseases Society of America's Clinical Practice Guidelines for Healthcare-Associated Ventriculitis and Meningitis (2017).
 
 ## Run it
 

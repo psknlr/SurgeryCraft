@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | general-surgery, hepatobiliary-surgery / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 022 (`dataset/022_1659171_胰体尾切除+脾脏切除术治疗胰腺胸膜瘘1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -57,7 +57,7 @@ These are authoring objectives, not validated competency measures.
 - `pleural-fluid` Pleural fluid analysis (biochemistry, cytology, amylase and lipase) (essential): 8 January: the right fluid is an exudate; liquid-based cytology shows lymphocytes and mesothelial cells. 12 January: fluid-to-serum protein ratio above 0.5 and a high fluid LDH (values not printed). 22 January, cell block: many eosinophils. Repeated after octreotide was started: lipase 11 671 U/L and amylase 4101 U/L — fluid of pancreatic origin likely. No reference ranges printed.
 - `gi-studies` Contrast swallow and gastroscopy (useful): Contrast study normal; gastroscopy: superficial gastritis.
 - `parasites` Parasite tests (useful): A seven-item parasite panel and stool tests for parasites are negative.
-- `bloods` Blood tests (useful): Random glucose on admission 9.8 mmol/L. 12 January: CRP and procalcitonin negative. After octreotide: blood eosinophils raised, CRP and procalcitonin about normal (values not printed). The blood count, serum amylase and lipase, liver and renal function, lipids and clotting are not reported.
+- `bloods` Blood tests (useful): Random glucose on admission 9.8 mmol/L. 12 January: CRP and procalcitonin negative. After octreotide was started on 29 January he had a high fever for about 3 days with no other complaint: blood eosinophils raised, CRP and procalcitonin about normal (values not printed); the team put the fever down to pancreatic enzymes irritating the pleura. The blood count, serum amylase and lipase, liver and renal function, lipids and clotting are not reported.
 
 **Diagnosis.** Pancreaticopleural fistula (pancreas to right pleura) with chronic pancreatitis, pseudocyst formation and calcification, a small pericardial effusion and hyperlipidaemia.
 
@@ -69,9 +69,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -107,8 +107,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `vein-first` Tie the splenic vein while the splenic artery is still open — With arterial inflow still open the spleen engorges and splits and bleeds — worse when it is large and stuck. Tie the splenic artery first, then the vein.
-- `open-stump` Head for closure without securing the pancreatic stump and duct — An open stump and duct are the main source of a post-operative pancreatic fistula, with collections, infection and bleeding. Close the stump with a stapler or sutures, tie the duct when it is seen, and drain beside it.
+- `vein-first` Tie the splenic vein while the splenic artery is still open — [Interpretation] If the splenic vein is tied while the artery still feeds the spleen, the spleen engorges and can split and bleed, worse when it is large and stuck. Control the splenic artery first, then the vein. [Report] The note records dealing with the splenic vein and tying the arteries concerned, but names neither the arteries nor their order.
+- `open-stump` Head for closure without securing the pancreatic stump and duct — [Interpretation] With the stump and duct left open, pancreatic juice keeps leaking into the abdomen, causing collections and infection and, at worst, eroding an artery with major bleeding. Close the stump with a stapler or sutures, tie the duct when it is seen, and drain beside it. [Report] How the stump was closed is not recorded.
 
 ## Decisions and their keys
 
@@ -116,7 +116,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — The pancreaticopleural fistula is confirmed. What should the first treatment be? **Key:** Chest drainage, gut rest and octreotide
 - **`risk`** — Resection of the pancreatic body and tail is planned, quite possibly with the spleen, and his vaccine history is unknown. Beyond the routine, what most needs its own plan before surgery? **Key:** Consent for splenectomy and vaccinate first
 - **`resection`** — There is a 2 cm opening in the mid-pancreas with its tract running upward, and the large spleen is densely stuck to the tail. What now? **Key:** Body and tail with the spleen, en bloc
-- **`postop`** — In the first few days after surgery, what are the priorities? (Select all that apply) **Key:** Drain output and drain fluid amylase / Glucose checks for new diabetes / Asplenia advice, fever plan, vaccines
+- **`postop`** — In the first few days after surgery, what are the priorities? (Select all that apply) **Key:** Drains: volume, colour, amylase; leak or bleed / Glucose checks for new diabetes / Asplenia advice, fever plan, vaccines
 - **`evidence`** — With the histology and follow-up in hand, which conclusion does this report support? **Key:** Benign disease; later course unknown
 
 ## The reported course (opened in the review phase)
@@ -133,7 +133,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 022 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported distal pancreatectomy with splenectomy through an upper midline incision; the order and numbers are from the report. The report decided on splenectomy during the operation; here a possible splenectomy is in the consent and the choice is an intra-operative decision. Vaccination, the prophylactic antibiotic, the anaesthetic detail, the stump reminder, drain amylase monitoring and VTE prophylaxis are teaching design. The pancreatic fistula definition cites the ISGPS 2016 update, which the report does not cite. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 022 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported distal pancreatectomy with splenectomy through an upper midline incision; the order and numbers are from the report. The report decided on splenectomy during the operation; here a possible splenectomy is in the consent and the choice is an intra-operative decision. Vaccination, the prophylactic antibiotic, the anaesthetic detail, the stump reminder, drain amylase monitoring and VTE prophylaxis are teaching design. The pancreatic fistula definition cites the ISGPS 2016 update, which the report does not cite. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The page header reads 'CHINESE MEDICAL CASE REPOSITORY 2025, 7' while the citation line gives '2026 (2026-01-16)'; entered as 2025, volume 7 from the header. The English title says 'pancreatic tail resection' where the Chinese says body and tail.
 - To verify: The operative note's 'liver abnormal after separation' follows 'organs normal' and may be a slip for 'no abnormality'; left as printed in the record and omitted from the step.
 - To verify: The discussion says upper abdominal MRI with MRCP directly showed the pancreas-to-pleura tract, but the investigations give no MRI result or date.
@@ -144,21 +144,24 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The text dates the upper abdominal CT 25 January; the Figure 6 legend says 27 January.
 - Source inconsistency: The discussion says the fistula was handled well 'with no recurrence or infection', yet he was lost to follow-up after discharge.
 - Source inconsistency: The abstract calls the bleeding minimal (about 200 mL), yet 3 units of red cells and 400 mL of plasma were transfused without a stated indication.
+- Source inconsistency: The Chinese history records long-term heavy drinking and smoking, both given up; the English abstract says he denies long-term heavy drinking or smoking. The Chinese text is followed here.
+- Source inconsistency: The CT of 25 January reports a little ascites; the operative note says there was none.
 - DOI: the source prints `10.3760/cma.cmcr20251113-05275`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 戴帆琦. 胰体尾切除+脾脏切除术治疗胰腺胸膜瘘1例. 中国临床案例成果数据库. 2025;7.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-9. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+2. Bassi C, Marchegiani G, Dervenis C, et al. The 2016 update of the International Study Group (ISGPS) definition and grading of postoperative pancreatic fistula: 11 years after. Surgery. 2017;161(3):584-591.
+3. Carson JL, Stanworth SJ, Guyatt G, Valentine S, Dennis J, Bakhtary S, et al. Red blood cell transfusion: 2023 AABB international guidelines. JAMA. 2023;330(19):1892-1902.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022); International Study Group of Pancreatic Surgery (ISGPS): 2016 update of the definition and grading of postoperative pancreatic fistula (2017).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); International Study Group of Pancreatic Surgery (ISGPS): 2016 update of the definition and grading of postoperative pancreatic fistula (2017); AABB International Guidelines: Red blood cell transfusion (2023); Australian Immunisation Handbook: vaccination for people with asplenia and hyposplenia.
 
 ## Run it
 

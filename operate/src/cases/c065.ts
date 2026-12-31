@@ -104,6 +104,6 @@ op({
   },
   hazards: { "dry-cut": { notes: ["setting"] }, "over-resection": { notes: ["plunge"] } },
   synthetic: [
-    "local anaesthetic: volume (1.7 mL) and places of injection", "length and exact place of the upright incision", "cooling flow of 40 to 80 mL/min", "size and shape of the bone defect and the thickness of bone over it", "the thin rim of bone trimmed so that the crypt can be cleaned", "depth of the root-end preparation (3 mm)", "colour of the root-end filling (the material is not recorded)", "how the gel is parted and pressed, and the place the blood is drawn from", "number and kind of stitches", "the palatal side of the anaesthetic is not shown, as the view is from the lip side",
+    "local anaesthetic: volume (1.7 mL) and places of injection", "length and exact place of the upright incision", "cooling flow of 40 to 80 mL/min", "size and shape of the bone defect and the thickness of bone over it", "the thin rim of bone trimmed so that the crypt can be cleaned", "depth of the root-end preparation (3 mm)", "60 mL and 40 mL of saline for washing", "colour of the root-end filling (the material is not recorded)", "how the gel is parted and pressed, and the place the blood is drawn from", "number and kind of stitches", "the palatal side of the anaesthetic is not shown, as the view is from the lip side",
   ],
 });

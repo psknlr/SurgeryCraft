@@ -601,8 +601,8 @@
     "anaesthesia": {
       "mode": "local",
       "text": {
-        "zh": "（原报告未记录麻醉方式。ICD植入常在局部麻醉下进行，必要时由麻醉医生加用镇静；本模拟按局部麻醉实施，属教学设定。用药参考Brugada综合征的药物安全清单，避免可诱发Ⅰ型心电图的钠通道阻滞类药物。）",
-        "en": "(The report does not record the anaesthetic. ICD implantation is usually done under local anaesthesia, with sedation from the anaesthetist when needed; the simulation uses local anaesthesia as teaching design. Drugs are chosen with the Brugada drug-safety lists in mind, avoiding sodium-channel blockers that can provoke the type 1 pattern.)"
+        "zh": "（原报告未记录麻醉方式。ICD植入常在局部麻醉下进行，必要时由麻醉医生加用镇静；本模拟按局部麻醉实施，属教学设定。用药参考Brugada综合征的药物安全清单，避免可诱发Ⅰ型心电图的钠通道阻滞类药物；该清单把布比卡因、普鲁卡因和丙泊酚列为应避免的药物，并特别提到丙泊酚长时间输注。局麻药的种类和总量由麻醉医生定。）",
+        "en": "(The report does not record the anaesthetic. ICD implantation is usually done under local anaesthesia, with sedation from the anaesthetist when needed; the simulation uses local anaesthesia as teaching design. Drugs are chosen with the Brugada drug-safety lists in mind, avoiding sodium-channel blockers that can provoke the type 1 pattern; the lists name bupivacaine, procaine and propofol as drugs to avoid, prolonged propofol infusion above all. The anaesthetist chooses the local anaesthetic and its total dose.)"
       }
     },
     "position": {
@@ -664,8 +664,8 @@
       "surgery"
     ],
     "signIn": {
-      "zh": "Brugada综合征：发热及时处理，避免可诱发心律失常的药物（参照Brugada药物安全清单）；体外除颤电极片在植入全程连接。",
-      "en": "Brugada syndrome: fever treated promptly and drugs that can provoke arrhythmia avoided (per the Brugada drug-safety lists); external defibrillation pads connected throughout."
+      "zh": "Brugada综合征：发热及时处理，避免可诱发心律失常的药物（参照Brugada药物安全清单）；体外除颤电极片在植入全程连接，ICD识别与治疗功能打开并确认后才取下；局麻药不用布比卡因，术前体温正常。",
+      "en": "Brugada syndrome: fever treated promptly and drugs that can provoke arrhythmia avoided (per the Brugada drug-safety lists); external defibrillation pads connected throughout and taken off only once the ICD detection and therapies are on and confirmed; bupivacaine not used as the local anaesthetic; temperature normal beforehand."
     },
     "timeOut": {
       "zh": "器械类型（单腔/双腔/皮下ICD原报告未记录）与左侧植入路径；是否做除颤阈值测试的决定与镇静、除颤准备。",
@@ -847,8 +847,8 @@
       },
       "kind": "monitoring",
       "response": {
-        "zh": "程控仪确认起搏与感知正常，设定室颤识别区与除颤治疗参数（具体参数原报告未记录；是否做除颤阈值测试原报告未记录，本模拟不做诱颤测试，教学设定）。",
-        "en": "The programmer confirms normal pacing and sensing, and the VF zone and shock therapy are set (settings not recorded; whether defibrillation testing was done is not recorded — the simulation does not induce VF, as teaching design)."
+        "zh": "程控仪确认起搏与感知正常，设定室颤识别区与除颤治疗参数，打开识别与治疗功能并再次确认，此后才可取下体外除颤电极片（具体参数原报告未记录；是否做除颤阈值测试原报告未记录，本模拟不做诱颤测试，教学设定）。",
+        "en": "The programmer confirms normal pacing and sensing, the VF zone and shock therapy are set, and detection and therapies are switched on and checked before the external pads come off (settings not recorded; whether defibrillation testing was done is not recorded — the simulation does not induce VF, as teaching design)."
       }
     },
     {
@@ -903,8 +903,8 @@
       "risk": "high",
       "scope": "preop",
       "harm": {
-        "zh": "他已有自发性Ⅰ型Brugada心电图，诊断已经成立；钠通道阻滞剂激发试验不会增加诊断信息，却可能诱发室性心律失常，指南不推荐用于已有Ⅰ型图形的患者。",
-        "en": "He already has a spontaneous type 1 Brugada ECG, so the diagnosis stands; a sodium-channel blocker challenge adds nothing and can provoke ventricular arrhythmia — guidance advises against it in a patient with a type 1 pattern."
+        "zh": "【原报告】静息和动态心电图都是自发性Ⅰ型。【指南要点】ESC 2022不推荐对已有Ⅰ型图形的患者做钠通道阻滞剂试验。【临床解读】诊断已经成立，试验不增加信息，却可能诱发室性心律失常。",
+        "en": "[Report] The resting and ambulatory ECGs both show a spontaneous type 1 pattern. [Guideline] ESC 2022 does not recommend a sodium-channel blocker test in a patient who already has a type 1 pattern. [Interpretation] The diagnosis stands; the test adds nothing and can provoke ventricular arrhythmia."
       },
       "response": {
         "zh": "药已经在配了——带教医生叫停：他的心电图已经是自发性Ⅰ型。",
@@ -933,8 +933,8 @@
       "risk": "high",
       "scope": "operation",
       "harm": {
-        "zh": "诱发室颤是可致命的操作：清醒患者会经历除颤，ICD若未能转复必须立即体外除颤。经静脉左侧ICD已不常规做除颤阈值测试；如需测试，须由麻醉医生镇静，体外除颤器连接并充电备用。",
-        "en": "Inducing VF can kill: an awake patient would feel the shock, and if the ICD fails an external shock is needed at once. Defibrillation testing is no longer routine for a left-sided transvenous ICD; if it is done, the anaesthetist sedates and an external defibrillator is connected and charged."
+        "zh": "【临床解读】诱发室颤是可致命的操作：清醒患者会经历除颤，ICD若未能转复必须立即体外除颤。经静脉左侧ICD已不常规做除颤阈值测试；如需测试，须由麻醉医生镇静，体外除颤器连接并充电备用。",
+        "en": "[Interpretation] Inducing VF can kill: an awake patient would feel the shock, and if the ICD fails an external shock is needed at once. Defibrillation testing is no longer routine for a left-sided transvenous ICD; if it is done, the anaesthetist sedates and an external defibrillator is connected and charged."
       },
       "response": {
         "zh": "程控仪上已选好诱颤程序——麻醉医生叫停：没有镇静，体外除颤也没准备好。",
@@ -1035,8 +1035,8 @@
             "en": "An ICD for primary prevention after shared decision-making, plus trigger avoidance"
           },
           "feedback": {
-            "zh": "符合本例：团队以自发性Ⅰ型心电图和猝死家族史为高危特征，与他充分沟通后植入ICD。注意：对无症状者植入ICD的指南推荐较弱（如程序刺激可诱发室颤时“可考虑”），需个体化权衡并发症与获益。",
-            "en": "As in this case: the team took the spontaneous type 1 ECG and the family history of sudden death as high-risk features and, after full discussion with him, implanted an ICD. Note that guidance for ICDs in asymptomatic patients is weak (e.g. 'may be considered' when programmed stimulation induces VF); benefit and complications are weighed for the individual."
+            "zh": "本例就是这样做的，但这不是唯一合理的答案。【原报告】团队以自发性Ⅰ型心电图和猝死家族史为高危特征，与他充分沟通后植入ICD；是否做过程序刺激未记录。【指南要点】ESC 2022：心脏骤停或持续性室速后推荐植入ICD，心律失常性晕厥应考虑；无症状者只有在程序刺激诱发室颤时才“可考虑”。2026年专家共识认为，猝死家族史能否预测事件仍不明确。【临床解读】因此原报告的依据弱于它所说的“符合指南推荐”。避免诱因、定期随访而暂不植入，同样合理。谈话要讲清：他32岁，今后几十年可能遇到误放电、导线故障和多次换机；不需要起搏者也可筛查是否适合皮下ICD。",
+            "en": "This is what was done, but it is not the only reasonable answer. [Report] The team took the spontaneous type 1 ECG and the family history of sudden death as high-risk features and, after full discussion with him, implanted an ICD; whether programmed stimulation was done is not recorded. [Guideline] ESC 2022: an ICD is recommended after cardiac arrest or sustained VT and should be considered after arrhythmic syncope; without symptoms it only 'may be considered', when programmed stimulation induces VF. A 2026 expert consensus says it remains unclear whether a family history of sudden death predicts events. [Interpretation] The case for the device is therefore weaker than the report's statement that it follows the guidelines. Avoiding triggers with regular follow-up and no device for now is also reasonable. He should hear that at 32 he faces decades of possible inappropriate shocks, lead failure and generator changes, and that someone who needs no pacing can be screened for a subcutaneous ICD."
           }
         },
         {
@@ -1047,8 +1047,8 @@
             "en": "He has no symptoms — reassure and discharge with no follow-up"
           },
           "feedback": {
-            "zh": "不对：无症状不等于无风险；至少需要危险分层、规律随访，并告知避免发热不处理、饮酒和诱发药物。",
-            "en": "No: no symptoms is not no risk; he needs risk stratification, follow-up and advice on treating fever, alcohol and provoking drugs."
+            "zh": "不对：不植入ICD可以讨论，不随访不行。无症状不等于无风险；至少需要危险分层、规律随访，并告知避免发热不处理、饮酒和诱发药物。",
+            "en": "No: going without an ICD can be discussed, going without follow-up cannot. No symptoms is not no risk; he needs risk stratification, follow-up and advice on treating fever, alcohol and provoking drugs."
           }
         },
         {
@@ -1100,8 +1100,8 @@
             "en": "Defibrillation pads on throughout, no provoking drugs, fever treated promptly"
           },
           "feedback": {
-            "zh": "正确：Brugada综合征的室颤可被发热、饮酒和某些药物（钠通道阻滞剂等）诱发；植入完成前ICD还不能保护他，体外除颤必须随时可用。",
-            "en": "Correct: VF in Brugada syndrome can be triggered by fever, alcohol and certain drugs (sodium-channel blockers and others); until the ICD is in he has no protection, so external defibrillation must be ready."
+            "zh": "正确。【指南要点】ESC 2022：避免可诱发的药物、可卡因和过量饮酒，发热及时用退热药。【临床解读】发热、饮酒和某些药物（钠通道阻滞剂等）可诱发他的室颤；局麻药也要选，布比卡因在应避免之列。ICD的识别与治疗打开之前，它不能保护他，体外除颤必须随时可用。",
+            "en": "Correct. [Guideline] ESC 2022: avoid provoking drugs, cocaine and excess alcohol, and treat fever promptly. [Interpretation] Fever, alcohol and certain drugs (sodium-channel blockers and others) can trigger VF in him; the local anaesthetic matters too, and bupivacaine is on the list to avoid. Until the ICD has its detection and therapies switched on it does not protect him, so external defibrillation must be ready."
           }
         },
         {
@@ -1166,8 +1166,8 @@
             "en": "Sensing, threshold and impedance satisfactory and the lead stable"
           },
           "feedback": {
-            "zh": "正确：R波感知足够才能可靠识别室颤，阈值和阻抗正常、导线稳定才能保证起搏与除颤；不满意时先调整导线位置。",
-            "en": "Correct: adequate R-wave sensing is what lets the device recognise VF, and a good threshold, normal impedance and a stable lead are what make pacing and shocks work; if not, reposition first."
+            "zh": "正确。【临床解读】R波感知足够才能可靠识别室颤，阈值和阻抗正常、导线稳定才能保证起搏与除颤；不满意时先调整导线位置。固定后阈值或阻抗突变、血压下降，要想到导线穿孔。【模拟设定】测试数值是模拟值，原报告未记录。",
+            "en": "Correct. [Interpretation] Adequate R-wave sensing is what lets the device recognise VF, and a good threshold, normal impedance and a stable lead are what make pacing and shocks work; if not, reposition first. A sudden change in threshold or impedance after fixing the lead, or a falling pressure, raises the question of perforation. [Simulation] The test values are simulated; the report gives none."
           }
         },
         {
@@ -1229,20 +1229,20 @@
             "en": "Watch the pocket for haematoma, oozing and infection"
           },
           "feedback": {
-            "zh": "正确：囊袋血肿与感染是器械植入最常见的早期并发症。",
-            "en": "Correct: pocket haematoma and infection are the commonest early complications of a device."
+            "zh": "正确。【临床解读】囊袋血肿与感染是重要的早期并发症，血肿本身也增加感染机会；不要用针抽血肿。他若发热，一方面要立即退热，因为发热可诱发室颤，另一方面要查是否器械感染。",
+            "en": "Correct. [Interpretation] Pocket haematoma and infection are important early complications, and a haematoma itself makes infection more likely; it is not needled. A fever in him needs two things: bringing it down at once, since it can trigger VF, and looking for device infection."
           }
         },
         {
           "id": "cxr-interrogation",
           "correct": true,
           "text": {
-            "zh": "胸片排除气胸、确认导线位置，出院前程控检查",
-            "en": "Chest film for pneumothorax and lead position, and a device check before discharge"
+            "zh": "胸片查气胸与导线，低血压先查心包，出院前程控",
+            "en": "Chest film, a device check, and a heart scan if the pressure falls"
           },
           "feedback": {
-            "zh": "正确：穿刺可致气胸，导线可脱位；出院前程控确认感知与阈值。",
-            "en": "Correct: venous puncture can cause a pneumothorax and leads can dislodge; a device check before discharge confirms sensing and threshold."
+            "zh": "正确。【临床解读】穿刺可致气胸，导线可脱位，螺旋电极可穿出薄的右心室壁；胸痛、低血压或阈值突变时立即做超声，查心包积液和填塞。出院前程控确认感知、阈值，以及识别与治疗功能已打开。【原报告】术中及术后未发生并发症。",
+            "en": "Correct. [Interpretation] Venous puncture can cause a pneumothorax, leads can dislodge, and a screw-in tip can go through the thin wall of the right ventricle: chest pain, a low pressure or a sudden change in threshold means an echo at once for effusion and tamponade. The check before discharge confirms sensing, threshold and that detection and therapies are on. [Report] There were no complications during or after the procedure."
           }
         },
         {
@@ -1253,8 +1253,8 @@
             "en": "Teach him to avoid triggers and offer screening to first-degree relatives such as his son"
           },
           "feedback": {
-            "zh": "正确：发热及时退热、避免过量饮酒和诱发药物；Brugada综合征为常染色体显性遗传，子女应筛查。",
-            "en": "Correct: treat fever promptly, avoid heavy drinking and provoking drugs; Brugada syndrome is autosomal dominant, so his children should be screened."
+            "zh": "正确。【指南要点】ESC 2022：发热及时退热，避免过量饮酒和诱发药物。【临床解读】Brugada综合征一般按常染色体显性遗传看待，但外显率不一，一级亲属（包括儿子）应请心内科评估；还要教他放电后怎么办：一次放电且感觉良好，当天联系门诊；连续放电或晕倒，立即呼叫急救。",
+            "en": "Correct. [Guideline] ESC 2022: treat fever promptly and avoid heavy drinking and provoking drugs. [Interpretation] Brugada syndrome is usually handled as autosomal dominant, though not every carrier shows it, so first-degree relatives, his son included, are seen by cardiology. Teach him what to do after a shock as well: one shock and feeling well, ring the clinic the same day; repeated shocks or a collapse, call an ambulance."
           }
         },
         {
@@ -1410,8 +1410,8 @@
         "en": "The differentials fall to evidence: no pain, normal enzymes and coronaries exclude infarction; normal electrolytes and no drugs exclude phenocopy; a normal right ventricle argues against ARVC."
       },
       {
-        "zh": "无症状患者是否植入ICD是个体化决策：本例依据自发性Ⅰ型与猝死家族史，与患者共同决定。",
-        "en": "An ICD in an asymptomatic patient is an individual decision: here it rested on the spontaneous type 1 pattern and the family history, decided with him."
+        "zh": "【临床解读】无症状患者是否植入ICD是个体化决策，这里没有唯一答案：本例依据自发性Ⅰ型与猝死家族史，与患者共同决定；指南对无症状者的支持较弱，且以程序刺激结果为条件，而本例没有这项记录。",
+        "en": "[Interpretation] An ICD in an asymptomatic patient is an individual decision with no single right answer: here it rested on the spontaneous type 1 pattern and the family history, decided with him. Guideline support without symptoms is weak and depends on the result of programmed stimulation, which is not recorded here."
       }
     ],
     "teachingPoints": [
@@ -1426,7 +1426,8 @@
       {
         "zh": "常染色体显性遗传：确诊后应对一级亲属进行筛查。",
         "en": "Autosomal dominant inheritance: once one person is diagnosed, first-degree relatives are screened."
-      }
+      },
+      {"zh": "【临床解读】ICD的识别与治疗功能打开并确认后，才取下体外除颤电极片；术后低血压或胸痛，先用超声排除导线穿孔和心包填塞。", "en": "[Interpretation] The external pads come off only once the ICD detection and therapies are on and checked; low pressure or chest pain afterwards calls for an echo to exclude lead perforation and tamponade."}
     ],
     "boundaries": {
       "zh": "原报告没有记录任何手术细节（麻醉、侧别、器械类型、静脉入路、导线参数、程控参数、是否做除颤阈值测试）；模拟中的手术步骤均按经静脉ICD植入常规编写，属教学设定。",
@@ -1442,10 +1443,11 @@
         "en": "Smoking and alcohol are not recorded."
       }
     ],
-    "references": [],
+    "references": ["Nademanee K, Wilde AA, Ackerman MJ, et al. Contemporary Perspectives on J-Wave Syndromes: An Expert Consensus Statement. J Arrhythm. 2026;42:e70284."],
     "guidelines": [
       "2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death",
-      "2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death"
+      "2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death",
+      "APHRS expert consensus statement on J-wave syndromes (2026)"
     ]
   },
   "unknowns": [
@@ -1472,8 +1474,8 @@
       "en": "He already has a spontaneous type 1 ECG — no drug challenge. This implant is primary prevention, an individual decision taken with him."
     },
     "anaesthetist": {
-      "zh": "Brugada综合征：镇静和局麻用药参照Brugada药物安全清单，避免钠通道阻滞类药物；体温要监测，发热及时处理；ICD植入完成前他没有保护，除颤器随时可用。",
-      "en": "Brugada syndrome: sedatives and local anaesthetics chosen from the Brugada drug lists, sodium-channel blockers avoided; temperature watched and fever treated; until the ICD is in he has no protection, so the defibrillator stays ready."
+      "zh": "Brugada综合征：镇静和局麻用药参照Brugada药物安全清单，避免钠通道阻滞类药物，局麻不用布比卡因，也不长时间输注丙泊酚；体温要监测，发热及时处理；ICD植入完成前他没有保护，除颤器随时可用。",
+      "en": "Brugada syndrome: sedatives and local anaesthetics chosen from the Brugada drug lists, sodium-channel blockers avoided, no bupivacaine for the local and no long propofol infusion; temperature watched and fever treated; until the ICD is in he has no protection, so the defibrillator stays ready."
     }
   },
   "utterances": [
@@ -1543,7 +1545,12 @@
       {
         "zh": "器械类型（单腔、双腔或皮下ICD）未记录，模拟按经静脉单根除颤导线编写；如能获得原手术记录请核对。",
         "en": "The device type (single- or dual-chamber or subcutaneous) is not recorded; the simulation assumes a transvenous single defibrillation lead — check against the original operation note if available."
-      }
+      },
+      {
+        "zh": "原报告讨论称本例植入ICD符合指南推荐；ESC 2022对无症状者仅在程序刺激诱发室颤时“可考虑”（经综述核对，未读指南全文），而本例未记录程序刺激。请临床专家确认反馈中对替代方案的表述是否恰当。",
+        "en": "The report says the implant follows guideline recommendations; ESC 2022 only says it may be considered without symptoms when programmed stimulation induces VF (checked through a review, not the full guideline), and none is recorded here. A clinical expert should confirm that the feedback words the alternatives fairly."
+      },
+      {"zh": "局麻药种类未记录；Brugada药物清单把布比卡因、普鲁卡因列为应避免，请麻醉专家确认本院替代药物与总量。", "en": "The local anaesthetic is not recorded; the Brugada drug list names bupivacaine and procaine as drugs to avoid. An anaesthetist should confirm the local alternative and its total dose."}
     ],
     "contradictions": [
       {
@@ -1551,5 +1558,11 @@
         "en": "The abstract says coronary angiography showed no stenosis while the text says coronary CT angiography did, and figure 3's caption says angiography; the 'symptoms and signs' section says the ECG was found at a check-up while the history says family screening; the red cell count is printed in ×10⁹/L (presumably ×10¹²/L); the English affiliation says Department of Endocrinology while the Chinese says cardiology; the discussion calls the 32-year-old 'middle-aged'."
       }
     ]
-  }
+  },
+  "vte": {
+    "zh": "按NICE NG89评估VTE与出血风险。【原报告】D-二聚体0.2 µg/mL，没有抗栓用药的记录；VTE措施未记录。【临床解读】32岁、能自由走动、手术时间短，血栓风险低；器械囊袋血肿会增加感染机会，因此不常规使用抗凝药，术后当天下床活动，左臂肿胀或疼痛时查上肢静脉血栓。【模拟设定】原报告未记录；教学设定：不涉及具体药物与剂量。",
+    "en": "VTE and bleeding risk assessed per NICE NG89. [Report] D-dimer 0.2 µg/mL and no antithrombotic drug on record; VTE measures are not recorded. [Interpretation] He is 32, walks freely and has a short operation, so his clot risk is low, while a haematoma in the pocket makes infection more likely: no routine anticoagulant, up and walking the same day, and a swollen or painful left arm is checked for a vein clot. [Simulation] Not recorded in the report; teaching design, with no drug or dose modelled."
+  },
+  "version": "1.1.0",
+  "reviewedAt": "2026-12-31"
 }

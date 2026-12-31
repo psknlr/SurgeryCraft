@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `hand-nerve` — Hand and peripheral nerve surgery (手外科与周围神经手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 078 (`dataset/078_1656530_手术治疗腕管综合征合并肘管综合征及狭窄性腱鞘炎1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -64,9 +64,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, right arm abducted on a hand table, upper-arm tourniquet | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-thumb-cut` Cut straight down through the thumb crease to the sheath without retracting and protecting the digital nerves — The radial digital nerve of the thumb crosses obliquely just under the skin over the A1 pulley: a deep stroke through a transverse incision divides it and leaves the radial side of the thumb permanently numb. Cut skin only, spread bluntly and retract to both sides, and see the digital nerves before opening the sheath.
-- `radial-side-release` Divide the carpal ligament blindly along its radial side — The median nerve's recurrent (thenar motor) branch usually arises on the radial side of the ligament and sometimes pierces it; his thenar muscles are already badly wasted, and injuring that branch would end thumb opposition for good. Divide the ligament under direct vision along its ulnar side with the nerve and the branch in view.
+- `blind-thumb-cut` Cut straight down through the thumb crease to the sheath without retracting and protecting the digital nerves — [Interpretation] The radial digital nerve of the thumb crosses obliquely just under the skin over the A1 pulley: a deep stroke through a transverse incision can divide it and leave the radial side of the thumb numb for good. Cut skin only, spread bluntly and retract to both sides, and see the digital nerves before opening the sheath. [Report] The edges were retracted to both sides before the sheath was exposed.
+- `radial-side-release` Divide the carpal ligament blindly along its radial side — [Interpretation] The median nerve's recurrent (thenar motor) branch usually leaves on the radial side of the nerve and sometimes pierces the ligament; his thenar muscles are already badly wasted, and injuring that branch could end thumb opposition. Divide the ligament under direct vision along its ulnar side with the nerve and the branch in view, and stay on the near side of the hook of the hamate, away from the ulnar vessels and nerve. [Report] The tunnel was "divided completely"; the side of the cut is not given.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan for him? **Key:** One sitting: ulnar transposition, carpal tunnel and thumb release
 - **`risk`** — Beyond the routine, what in this operation most needs its own check? **Key:** Each of the three sites marked and named in the consent
 - **`transposition-check`** — Before the ulnar nerve is moved forward, what must be confirmed so that no new compression is made? **Key:** No tether at Struthers or the fascia below, no kink once moved
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch wound ooze, finger colour, swelling, sensation and circulation / Forearm plaster, with the unoperated fingers kept moving
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch wound ooze, finger colour, swelling, sensation and circulation / Fingers moving from the first day, left clear of the plaster
 - **`evidence`** — What does this one case show? **Key:** Treating all three at once, clear gains in symptoms and function at 6 weeks
 
 ## The reported course (opened in the review phase)
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 078 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the hand and peripheral nerve surgery module). The position, tourniquet records, VTE assessment and the judgement that prophylaxis is not indicated are teaching design on the guidance. The report lets the tourniquet down and closes each of the three wounds in turn; the SOP frame counts only once, before the last closure (a limit of the format). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 078 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the hand and peripheral nerve surgery module). The position, tourniquet records, VTE assessment and the judgement that prophylaxis is not indicated are teaching design on the guidance. The report lets the tourniquet down and closes each of the three wounds in turn; the SOP frame counts only once, before the last closure (a limit of the format). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is OCR of a scan ('medial humeral epicondyle' and 'radial side' were garbled); checked against the page images.
 - Source inconsistency: The discussion says the claw was 'clearly improved' at six weeks, the conclusion 'slightly improved'; the simulation reports both. The report records post-operative 'anti-infection' treatment but no pre-operative prophylaxis.
 - DOI: `10.3969/j.issn.1671-2722.2024.03.046` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -134,13 +134,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 程启华, 赵志, 张林山, 陈杰, 孙西北, 刘海昌, 等. 手术治疗腕管综合征合并肘管综合征及狭窄性腱鞘炎1例. 实用手外科杂志. 2024;38(3):423-424. doi:10.3969/j.issn.1671-2722.2024.03.046
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Management of Carpal Tunnel Syndrome (2016).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAOS/ASSH Clinical Practice Guideline: Management of Carpal Tunnel Syndrome (2024); British Orthopaedic Association Standards for Trauma (BOAST): The Safe Use of Intraoperative Tourniquets (2021).
 
 ## Run it
 

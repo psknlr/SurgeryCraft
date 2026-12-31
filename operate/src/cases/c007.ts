@@ -138,8 +138,8 @@ op({
   num: 7, field, also: { film: fluoro, cast },
   steps: {
     tourniquet: [
-      { do: "hold", at: "calf", tool: "swab", s: 1.8, of: n("the raised leg: wrap the rubber bandage from the foot up to drive the blood out", "抬高的小腿：自足部向近端缠绕驱血带") },
-      { do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "kPa", min: 20, max: 80, step: 5, start: 30, ok: [50, 50], on: (t, v) => void (t.body.tourniquet = v * 7.5) },
+      { do: "hold", at: "calf", tool: "hand", s: 1.8, of: n("the raised leg, so that the blood drains out of it", "抬高的小腿，使静脉血回流"), say: n("Lift the leg and hold it up. No bandage is wrapped round it: he has a leg fracture and a clot risk", "抬高小腿并保持。下肢骨折、有血栓风险，不缠驱血带") },
+      { do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "kPa", min: 0, max: 60, step: 2, start: 0, ok: [26, 34], on: (t, v) => void (t.body.tourniquet = v * 7.5), say: n("Set it from his systolic pressure: add 70 to 130 mmHg. For about 128 mmHg that is 26 to 34 kPa. The report used 50 kPa", "按收缩压设定：加70~130 mmHg。收缩压约128 mmHg时为26~34 kPa。原报告用50 kPa") },
       { do: "press", label: n("Say the time aloud: tourniquet up", "大声报时：止血带已充气"), cue: "click" },
     ],
     exposure: [
@@ -188,11 +188,11 @@ op({
       { do: "pack", in: "cast", region: "pad", layer: 0, tool: "limb-roll", of: n("the compression dressing and padding", "加压敷料与石膏衬垫") },
       { do: "hold", at: "sole", tool: "hand", s: 1.6, of: n("the foot, at a right angle to the leg", "足部，使踝关节保持功能位"), reads: { label: n("Ankle", "踝关节角度"), from: 112, to: 90, unit: "°" } },
       { do: "pack", region: "hard", layer: 1, tool: "limb-roll", of: n("the below-knee plaster", "小腿石膏") },
-      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "kPa", min: 0, max: 50, step: 5, start: 50, ok: [0, 0], on: (t, v) => { t.body.tourniquet = v * 7.5; bled(t, 20); } },
+      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "kPa", min: 0, max: 60, step: 5, start: 30, ok: [0, 0], on: (t, v) => { t.body.tourniquet = v * 7.5; bled(t, 20); } },
     ],
   },
   hazards: { "forced-manipulation": { notes: ["forced"] }, "blind-anterior-dissection": { hurts: ["spn"], notes: ["over-retract", "stray"] } },
-  synthetic: ["shape of the bones and of the three breaks, after the words of the report", "how nine screws are shared along the plate", "lengths of the screws and wires", "how far each piece is displaced", "the dropped wires and the first wire between the bones taken out once the screws are in", "drain path and wash volume", "how the small free piece in the joint was dealt with is not recorded: it is left as found", "the C-arm picture is drawn from the model"],
+  synthetic: ["shape of the bones and of the three breaks, after the words of the report", "how nine screws are shared along the plate", "lengths of the screws and wires", "how far each piece is displaced", "the dropped wires and the first wire between the bones taken out once the screws are in", "drain path and wash volume", "how the small free piece in the joint was dealt with is not recorded: it is left as found", "the C-arm picture is drawn from the model", "the tourniquet pressure accepted, 26 to 34 kPa: systolic pressure plus 70 to 130 mmHg after BOAST 2021; the report used 50 kPa", "how far round and how high the plaster goes: the report says only a plaster in the functional position"],
 });
 function tr(id: string): { at: V3; to: V3 } { return track({ props: Object.values(M) } as FieldSpec, id); }
 void add; void mul; void box; void tr;

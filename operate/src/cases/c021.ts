@@ -71,7 +71,7 @@ function flank(): FieldSpec {
       { ...packAt("packA", [-20, 44, -34], 150, 52, { bow: 6, seed: 4, shown: false }), dir: [0, -0.35, 1], name: n("a hot saline pack in the bed of the colon", "置于腹膜后创面的热盐水纱垫") }, { ...packAt("packB", [2, 14, 1], 62, 54, { bow: 14, seed: 7, shown: false }), name: n("a hot saline pack round the tumour", "包绕肿瘤的热盐水纱垫") },
       laid("drainA", ["the F22 drain to the splenic fossa", "脾窝F22引流管"], "line", 3.6, [[36, 84, 10], [10, 66, -24], [-30, 48, -46], [-74, 40, -44], [-116, 44, -44]], { mat: "white", stripe: "blue", holes: 14 }), laid("drainB", ["the F22 drain to the pelvis", "盆腔F22引流管"], "line", 3.6, [[-6, -58, 46], [18, -34, 10], [46, -22, -26], [84, -28, -52], [124, -44, -60]], { mat: "white", stripe: "blue", holes: 14 }),
     ],
-    spots: { small: [-10, -72, 10], wide: g.at(xu(-46), 1.6, 1), tumour: land(g.solid, [2, 16, 60], [0, 0, -1]), lowPart: g.at(xu(46), 1.6, 1), edge: g.at(xu(30), 0.8, 1), ureterAt: URETER[4], gonadAt: GONAD[5], bed: [-10, 30, -58], stumpLow: g.at(xu(92), 1.5, 1), stumpHigh: g.at(xu(-90), 1.5, 1), tags: g.at(xu(24), 2.0, 5) },
+    spots: { small: [-10, -72, 10], wide: g.at(xu(-46), 1.6, 1), tumour: land(g.solid, [2, 16, 60], [0, 0, -1]), lowPart: g.at(xu(46), 1.6, 1), edge: g.at(xu(30), 0.8, 1), ureterAt: URETER[4], gonadAt: GONAD[5], bed: [-10, 30, -58], packSpot: [-20, 44, -30], stumpLow: g.at(xu(92), 1.5, 1), stumpHigh: g.at(xu(-90), 1.5, 1), tags: g.at(xu(24), 2.0, 5) },
     lo: [-146, -100, -86], hi: [146, 100, 40], breathes: [0.4, 0.1, 0.7],
   };
 }
@@ -143,7 +143,8 @@ op({
     ],
     colostomy: [...drawUp("site", { split: n("Open the external oblique in the line of its fibres and split the muscle", "沿纤维方向切开腹外斜肌腱膜并分开肌肉"), draw: n("the end of the transverse colon: out through the new hole, no twist", "横结肠近端：经造口处提出，无扭转") }), ...mature("site", { say: n("Fix it to the peritoneum, then turn the edge back and sew it to the skin all round", "肠壁与腹膜固定后，断端外翻与皮肤缝合一周"), bag: false })],
     closure: [
-      { do: "place", in: "main", prop: "drainA", tool: "grasper", tol: 7, first: (t) => t.field.show("packA", false) }, { do: "place", prop: "drainB", tool: "grasper", tol: 7 },
+      { do: "hold", in: "main", at: "packSpot", tool: "grasper", s: 1.4, of: n("the hot pack in the bed of the colon: take it out. No pack stays behind", "腹膜后创面的热盐水纱垫：取出，不得遗留"), then: (t) => t.field.show("packA", false) },
+      { do: "place", prop: "drainA", tool: "grasper", tol: 7 }, { do: "place", prop: "drainB", tool: "grasper", tol: 7 },
       ...STABS.flatMap((q, i): Goal[] => [
         { do: "cut", in: "skin", slit: `stab${q.id}`, first: (t) => { if (!i) { t.field.show("out", false); lay(t, "bud"); } } },
         { do: "place", prop: `out${q.id}`, tol: 4 }, { do: "stitch", slit: `stab${q.id}`, n: 1, say: n("Fix it to the skin", "将其缝扎固定于皮肤") },
@@ -155,5 +156,5 @@ op({
     ],
   },
   hazards: { "grasp-dilated": { hurts: ["colon", "small"] }, "ureter-blind": { hurts: ["ureter", "gonad"] } },
-  synthetic: ["port sizes and gas pressure 12 to 14 mmHg", "how far the bowel is blown up above the growth and slack below it", "the lateral fold opened along the white line with ultrasonic shears", "the vessels taken are the left colic artery and the inferior mesenteric vein, three clips on each (the record does not say which)", "how the ureter and gonadal vessels lie", "the length of the right-sided cut, 58 mm", "disc of skin 30 mm across, colostomy sewn with eight stitches", "where the two drains lie and leave the skin, and the silk stitch that holds each", "the omentum comes out with the colon: how it was divided is not recorded and is not played"],
+  synthetic: ["port sizes and gas pressure 12 to 14 mmHg", "how far the bowel is blown up above the growth and slack below it", "the lateral fold opened along the white line with ultrasonic shears", "the vessels taken are the left colic artery and the inferior mesenteric vein, three clips on each (the record does not say which)", "how the ureter and gonadal vessels lie", "the length of the right-sided cut, 58 mm", "disc of skin 30 mm across, colostomy sewn with eight stitches", "where the two drains lie and leave the skin, and the silk stitch that holds each", "the omentum comes out with the colon: how it was divided is not recorded and is not played", "the pack is taken out of the bed of the colon before the drains go in"],
 });

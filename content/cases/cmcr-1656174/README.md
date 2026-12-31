@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 083 (`dataset/083_1656174_血管移植、游离皮瓣结合3D打印骨重建治疗小腿Gustilo ⅢC型开放骨折伴大段骨缺损一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, the left leg prepared free in the field | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,14 +100,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `through-flap` Cut straight through the middle of the flap without checking the earlier operation notes — The free flap lives on its anastomosed pedicle and the foot's blood supply on the vein graft laid in at the first operation; a blind incision can divide either, losing the flap or the foot's circulation and exposing the prosthesis. Plan the incision from the earlier notes, clear of the pedicle and the graft.
-- `unreamed-stem` Hammer the proximal component in without reaming — Forcing an unreamed stem can split the proximal tibia or set the prosthesis off line, ruining its initial stability. Ream first, then insert, as was done here.
+- `through-flap` Cut straight through the middle of the flap without checking the earlier operation notes — [Interpretation] The free flap lives on its anastomosed pedicle and the foot on the vein graft and the repaired posterior tibial artery from the first operation; a blind incision can divide the pedicle or the graft, losing the flap or the foot's circulation and exposing the prosthesis. Plan the incision from the earlier notes and a vascular study, clear of them. [Report] The incision used for this operation is not described.
+- `unreamed-stem` Hammer the proximal component in without reaming — [Interpretation] Forcing an unreamed stem can split the proximal tibia or set the prosthesis off line, ruining its initial stability. Ream first, then insert. [Report] The proximal canal was reamed before the component went in.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — How do you classify the original injury, and what is the problem now? **Key:** A Gustilo IIIC open fracture, now a 13 cm tibial gap under a healed flap
 - **`plan`** — How will you rebuild the 13 cm gap in the tibia? **Key:** A custom 3D-printed titanium prosthesis designed from thin-slice CT
-- **`risk`** — Before a long metal prosthesis goes into a leg that was once heavily contaminated, what must be established and explained? **Key:** Infection controlled (negative cultures, healed flap); infection and loosening risks explained
+- **`risk`** — Before a long metal prosthesis goes into a leg that was once heavily contaminated, what must be established and explained? **Key:** Look again for deep infection, and explain the infection and loosening risks
 - **`rotation`** — Before you fix the cap to the distal tibia, what must you set? **Key:** Rotation: line the foot up with the knee before any screw goes in
 - **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Partial weight-bearing on crutches from week 1, with ankle and toe exercises / Watch the foot's circulation and the flap and wound for redness or discharge / Serial radiographs for callus and for loosening or sclerosis at the bone ends
 - **`evidence`** — What does this one case show? **Key:** One patient walking at 1 week, with no loosening at 7 months
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 083 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the fracture and bone reconstruction surgery module). The simulated operation is the third (the 3D-printed reconstruction); the emergency limb-saving operation and the flap are given as earlier records. The reconstruction's anaesthetic, position, incision planning, antibiotic prophylaxis, cross-match and VTE assessment are teaching design on the guidance; the operative steps and figures come from the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 083 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the fracture and bone reconstruction surgery module). The simulated operation is the third (the 3D-printed reconstruction); the emergency limb-saving operation and the flap are given as earlier records. The reconstruction's anaesthetic, position, incision planning, vascular study, deep tissue sampling, antibiotic prophylaxis, cross-match and VTE assessment are teaching design on the guidance; the operative steps and figures come from the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF with mixed two-column extraction; 13, 10, 8 and 2 cm, 20 × 15 cm, day 50, slices within 1 mm and the follow-up scores were checked against the text.
 - To verify: The fibular plate, external fixator and lateral locking plate were placed 'after the second debridement'; the Fig. 2 legend reads 'fracture fixation after the second debridement 1 week after surgery', so the simulation places them at a second operation about a week later.
 - Source inconsistency: The text says the prosthesis was designed '2 months after surgery' and the reconstruction done '6 months after the flap', while the Fig. 3 legend says 'designed 2 months after the injury' and 'implanted 6 months after the injury'; the simulation follows the text.
@@ -135,15 +135,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 张微微, 贾长军, 王聪, 吴凡, 陈国辉, 毛荣翔, 等. 血管移植、游离皮瓣结合3D打印骨重建治疗小腿Gustilo ⅢC型开放骨折伴大段骨缺损一例. 生物骨科材料与临床研究. 2024;21(1):86-89. doi:10.3969/j.issn.1672-5972.2024.01.017
 2. Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma. 2011;70(3):751-754.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+3. Govaert GAM, Kuehl R, Atkins BL, Trampuz A, Morgenstern M, Obremskey WT, et al. Diagnosing fracture-related infection: current concepts and recommendations. J Orthop Trauma. 2020;34(1):8-17.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); BOAST: Open fractures (British Orthopaedic Association and BAPRAS, 2017); EAST Practice Management Guidelines: prophylactic antibiotic use in open fractures (2011 update).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); BOAST: Open fractures (British Orthopaedic Association and BAPRAS, 2017); EAST Practice Management Guidelines: prophylactic antibiotic use in open fractures (2011 update); Fracture-Related Infection (FRI) Consensus Group: diagnosing fracture-related infection, recommendations (2020).
 
 ## Run it
 

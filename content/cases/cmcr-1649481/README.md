@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 144 (`dataset/144_1649481_手术治疗左侧板障型脑膜瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -68,9 +68,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned to the right in three-pin fixation | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -105,8 +105,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `lever-bone` Lever the invaded bone up without freeing the dura — The tumour is stuck to the dura and into the brain; prising the bone up tears dura, tumour and cortex and starts bleeding that is hard to control. The dura is freed from the bone under vision with a dissector before the bone comes out.
-- `avulse-tumour` Grab the tumour and pull it off the brain — This is the dominant hemisphere and the tumour is vascular and tightly stuck to the brain; pulling tears the cortex and its draining veins, causing bleeding and loss of speech or movement. It is separated along its membranous plane under the microscope, with haemostasis as you go.
+- `lever-bone` Lever the invaded bone up without freeing the dura — [Interpretation] Prising the bone up tears dura, tumour and cortex and starts bleeding that is hard to control; near the midline it can also injure the sagittal sinus and let air into open veins. The dura is freed from the bone under vision with a dissector before the bone comes out. [Report] The tumour was stuck to the dura and entered the frontoparietal brain; how the dura was freed is not described.
+- `avulse-tumour` Grab the tumour and pull it off the brain — [Interpretation] Pulling tears the cortex and its draining veins, causing bleeding and loss of speech or movement. The tumour is separated along its membranous plane under the microscope, with haemostasis as you go. [Report] The authors treat the left as the dominant hemisphere; the tumour was very vascular and tightly stuck to the brain.
 
 ## Decisions and their keys
 
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 144 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, the anaesthetic details and cross-matching are teaching design on the guidance; the steps and numbers follow the report. The report diagnoses 'grade 3 hypertension' on a reading of 160/90 mmHg; the pre-operative blood-pressure decision is built on the recorded reading. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 144 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, the anaesthetic details and cross-matching are teaching design on the guidance; the steps and numbers follow the report. The report diagnoses 'grade 3 hypertension' on a reading of 160/90 mmHg; the pre-operative blood-pressure decision is built on the recorded reading. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source has a text layer; the urine table's colour, glucose, pH and specific-gravity rows are shifted, copied as printed and flagged.
 - Source inconsistency: The diagnosis is 'grade 3 hypertension', but the recorded pressure is 160/90 mmHg (grade 2 by its systolic value) and he denies any history of hypertension.
 - Source inconsistency: The plain MRI's largest section is printed '52 cm × 5.4 cm', plainly a slip; the sizes differ between sources (CT 4.1 × 7.1 cm, contrast MRI 7.4 × 8.0 cm, at operation 4 × 4 cm outside and 5 × 5 cm inside the skull).
@@ -142,15 +142,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 张海平, 李娓. 手术治疗左侧板障型脑膜瘤1例. 中国临床案例成果数据库. 2025;7.
-2. Hartle A, McCormack T, Carlisle J, Anderson S, Pichel A, Beckett N, et al. The measurement of adult blood pressure and management of hypertension before elective surgery: Joint Guidelines from the Association of Anaesthetists of Great Britain and Ireland and the British Hypertension Society. Anaesthesia. 2016;71(3):326-337.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. McCormack T, Wickham A, McDonagh STJ, Wiles MD, Faconti L, Brooks R, et al. Measurement and management of adult blood pressure in the peri-operative period: updated guidelines from the Association of Anaesthetists and the British and Irish Hypertension Society. Anaesthesia. 2026;81(3):402-414.
+3. Goldbrunner R, Stavrinou P, Jenkinson MD, Sahm F, Mawrin C, Weber DC, et al. EANO guideline on the diagnosis and management of meningiomas. Neuro Oncol. 2021;23(11):1821-1834.
+4. Walbert T, Harrison RA, Schiff D, Avila EK, Chen M, Kandula P, et al. SNO and EANO practice guideline update: Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors. Neuro Oncol. 2021;23(11):1835-1844.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and management of meningiomas (2021); AAGBI and British Hypertension Society joint guidelines on the measurement of adult blood pressure and management of hypertension before elective surgery (2016).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EANO guidelines on the diagnosis and management of meningiomas (2021); Association of Anaesthetists and British and Irish Hypertension Society: Measurement and management of adult blood pressure in the peri-operative period (2026, replacing the 2016 AAGBI/BHS guideline); SNO and EANO practice guideline update: Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors (2021); WHO Classification of Tumours of the Central Nervous System, 5th edition (2021).
 
 ## Run it
 

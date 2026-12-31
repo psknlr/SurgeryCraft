@@ -180,6 +180,6 @@ op({
     ],
   },
   hazards: { "forced-extraction": { notes: ["forced"] } },
-  synthetic: ["1.8 mL of mepivacaine", "how far 11 leans (its turn of about 60° is recorded)", "how much of the crown of 11 is reshaped", "where the calculus lies on 11 and 22", "exact course of the groove on the palatal side of 22", "3 mm deep root-end hole", "etching gel and 20 seconds of curing light", "which lower teeth are reduced (41, 31, 32) and by how much"],
+  synthetic: ["1.8 mL of mepivacaine", "how far 11 leans (its turn of about 60° is recorded)", "how much of the crown of 11 is reshaped", "where the calculus lies on 11 and 22", "exact course of the groove on the palatal side of 22", "3 mm deep root-end hole", "saline for each wash (40 or 60 mL)", "etching gel and 20 seconds of curing light", "which lower teeth are reduced (41, 31, 32) and by how much"],
 });
 void (null as unknown as Theatre);

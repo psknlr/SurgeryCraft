@@ -109,6 +109,6 @@ op({
   },
   hazards: { "steep-bevel": { notes: ["setting"] } },
   synthetic: [
-    "local anaesthetic: volume (1.7 mL) and places of injection", "how far the upright cuts run and how the papillae are lifted", "size of the two bone defects", "a cut within 10° of a right angle asked for (the record's own angle is not given, and its commentary calls the cut steep)", "blue dye (the dye is not recorded)", "3 mm depth of both root-end cavities", "shape of the fold on the cut surface", "number and kind of stitches",
+    "local anaesthetic: volume (1.7 mL) and places of injection", "how far the upright cuts run and how the papillae are lifted", "size of the two bone defects", "a cut within 10° of a right angle asked for (the record's own angle is not given, and its commentary calls the cut steep)", "blue dye (the dye is not recorded)", "3 mm depth of both root-end cavities", "saline for each wash (20 or 60 mL)", "shape of the fold on the cut surface", "number and kind of stitches",
   ],
 });

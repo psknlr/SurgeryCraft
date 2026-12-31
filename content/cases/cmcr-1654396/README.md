@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | anesthesiology, oncology / zh-CN + en |
 | SOP module | `neuromodulation` — Neuromodulation and intrathecal drug delivery implants (神经调控与鞘内给药系统植入); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 130 (`dataset/130_1654396_半植入式鞘内泵治疗慢性癌痛合并脊髓中央管扩张症1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Left lateral position, an ECG electrode stuck over the spine at the level of the scapular tip as a marker | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -92,14 +92,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - **Sign In:** device model and programmer, antithrombotic interruption, infection risk and prophylaxis, fluoroscopy and lead protection checked.
 - **Time Out:** entry level (fluoroscopy), catheter or lead and pump or generator pocket site, prophylactic antibiotic given confirmed.
-- **Sign Out:** catheter tip position, programming and drug concentration recorded; CSF leak and infection watch.
+- **Sign Out:** catheter or lead tip position, programming and, for a pump, drug and concentration recorded; new leg weakness, numbness, back pain or loss of bladder control reported at once (spinal haematoma); sedation and breathing watched when an intrathecal opioid is used; CSF leak and infection watch.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Intrathecal pump and neuromodulation SOP: antithrombotics stopped and coagulation confirmed beforehand; prophylactic antibiotic before the incision; catheter tip position confirmed by fluoroscopy and recorded; drug concentration and programming double-checked.
+- **Teaching point:** Intrathecal pump and neuromodulation SOP: every antithrombotic drug reviewed with its prescriber beforehand, stopped or bridged for the interval that drug needs, coagulation confirmed, and a time set for restarting after the needle or catheter; prophylactic antibiotic before the incision; catheter tip position confirmed by fluoroscopy and recorded; drug, concentration and programming double-checked; sedation and breathing watched after any intrathecal opioid is started.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `thoracic-puncture` Puncture at a thoracic level, over the cord, to shorten the catheter run — A puncture above the conus risks spearing the cord, and here the cord's central canal is dilated from C5 to T10. The subarachnoid space is entered below the conus (L2–3) and the catheter threaded up to the target level.
-- `withdraw-through-needle` Pull the catheter back through the needle to adjust it — The bevel can shear the catheter and leave a fragment in the subarachnoid space. To reposition, the needle and catheter come out together, or the catheter is adjusted once the needle is out.
+- `thoracic-puncture` Puncture at a thoracic level, over the cord, to shorten the catheter run — [Interpretation] A puncture above the conus risks spearing the cord, and here the cord's central canal is dilated from C5 to T10. The subarachnoid space is entered below the conus (L2–3) and the catheter threaded up to the target level.
+- `withdraw-through-needle` Pull the catheter back through the needle to adjust it — [Interpretation] The bevel can shear the catheter and leave a fragment in the subarachnoid space. To reposition, the needle and catheter come out together, or the catheter is adjusted once the needle is out.
 
 ## Decisions and their keys
 
@@ -108,7 +108,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Before intrathecal delivery, what must this patient's spinal MRI show above all? **Key:** CSF still flows around the dilated canal, so the drug can spread
 - **`tip-level`** — Where will you put the catheter tip, and why? **Key:** About T6: secure, and still at the right level if the drug changes
 - **`pump-check`** — Before the pump is connected, what must the team do? **Key:** Two people check the morphine dose, volume, rate and bolus
-- **`postop`** — What matters early on and at follow-up? (Select all that apply) **Key:** Oxygen, with ECG, saturation, breathing and sedation watched / Watch for catheter kinking, epidural bleeding, cord injury and tip granuloma / Adjust the dose monthly by pain and boluses, aiming for rest pain below NRS 4
+- **`postop`** — What matters early on and at follow-up? (Select all that apply) **Key:** Oxygen, with ECG, saturation, breathing and sedation watched / Check leg power, infection, catheter kinks and tip granuloma / Adjust the dose monthly by pain and boluses, aiming for rest pain below NRS 4
 - **`evidence`** — What does this one case show? **Key:** With CSF flow kept, the pump worked well here, without complications
 
 ## The reported course (opened in the review phase)
@@ -124,23 +124,28 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 130 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the neuromodulation and intrathecal drug delivery implants module). The anaesthetic, antibiotic, position and steps follow the report; the two-person check, naloxone, aseptic care of the port needle and the respiratory monitoring requirements are teaching design on the guidance. The report records no examination or vital signs; monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 130 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the neuromodulation and intrathecal drug delivery implants module). The anaesthetic, antibiotic, position and steps follow the report; the two-person check, naloxone, aseptic care of the port needle and the respiratory monitoring requirements are teaching design on the guidance. The report records no examination or vital signs; monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The MRI's 'high signal on PDW1' is copied as printed (the PDF page reads the same); it may mean proton-density weighting and has not been reinterpreted.
+- To verify: The report gave 2000 mL of glucose and saline 'to replace CSF' after the operation; this is copied as printed. It gives no evidence that intravenous fluid does so, and it is not a recommendation.
 - Source inconsistency: The source says a CT-guided LEFT pleural biopsy showed 'RIGHT malignant pleural mesothelioma' (the PDF page reads the same); everything else points to the left, and the simulation copies the text with a note.
 - DOI: `10.11724/jdmu.2023.04.20` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 何吉海, 李东白, 可雨奇. 半植入式鞘内泵治疗慢性癌痛合并脊髓中央管扩张症1例. 大连医科大学学报. 2023;45(4):379-381. doi:10.11724/jdmu.2023.04.20
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Deer TR, Pope JE, Hayek SM, Bux A, Buchser E, Eldabe S, et al. The Polyanalgesic Consensus Conference (PACC): recommendations on intrathecal drug infusion systems best practices and guidelines. Neuromodulation. 2017;20(2):96-132.
+2. Deer TR, Hayek SM, Grider JS, Pope JE, Brogan SE, Gulati A, et al. The Polyanalgesic Consensus Conference (PACC): Updates on Clinical Pharmacology and Comorbidity Management in Intrathecal Drug Delivery for Cancer Pain. Neuromodulation. 2025;28(7):1029-1053.
+3. Narouze S, Benzon HT, Provenzano D, Buvanendran A, De Andres J, Deer T, et al. Interventional Spine and Pain Procedures in Patients on Antiplatelet and Anticoagulant Medications (Second Edition): Guidelines From the American Society of Regional Anesthesia and Pain Medicine, the European Society of Regional Anaesthesia and Pain Therapy, the American Academy of Pain Medicine, the International Neuromodulation Society, the North American Neuromodulation Society, and the World Institute of Pain. Reg Anesth Pain Med. 2018;43(3):225-262.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Deer TR, Hayek SM, Grider JS, Hagedorn JM, McDowell GC, Kim P, et al. The Polyanalgesic Consensus Conference (PACC): intrathecal drug delivery guidance on safety and therapy optimization when treating chronic noncancer pain. Neuromodulation. 2024;27(7):1107-1139.
+11. Deer TR, Hayek SM, Grider JS, Pope JE, Brogan SE, Gulati A, et al. The Polyanalgesic Consensus Conference (PACC): updates on clinical pharmacology and comorbidity management in intrathecal drug delivery for cancer pain. Neuromodulation. 2025;28(7):1029-1053.
+12. Deer TR, Provenzano DA, Hanes M, Pope JE, Thomson SJ, Russo MA, et al. The Neurostimulation Appropriateness Consensus Committee (NACC) recommendations for infection prevention and management. Neuromodulation. 2017;20(1):31-50.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Polyanalgesic Consensus Conference (PACC) recommendations on intrathecal drug delivery (2017); Neuromodulation Appropriateness Consensus Committee recommendations on infection prevention (2017); ASA Practice Guidelines for the Prevention, Detection, and Management of Respiratory Depression Associated with Neuraxial Opioid Administration (2016).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); Polyanalgesic Consensus Conference (PACC) guidance on intrathecal drug delivery (2024, chronic noncancer pain; cancer pain in a companion paper); Neurostimulation Appropriateness Consensus Committee (NACC) recommendations for infection prevention and management (2017); ASA Practice Guidelines for the Prevention, Detection, and Management of Respiratory Depression Associated with Neuraxial Opioid Administration (2016); Polyanalgesic Consensus Conference (PACC) update on intrathecal drug delivery for cancer pain (published online 2024; abstract only); ASRA guidelines: interventional spine and pain procedures in patients on antiplatelet and anticoagulant medications (2nd edition, 2018; intervals checked in a published summary, full text not read).
 
 ## Run it
 

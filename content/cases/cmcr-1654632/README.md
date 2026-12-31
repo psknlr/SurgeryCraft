@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | hepatobiliary-surgery, general-surgery / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 124 (`dataset/124_1654632_肝胆管盆式Roux-en-Y吻合术治疗复杂肝内胆管结石一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -59,15 +59,15 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
 | 9 | Theatre: checks and anaesthesia | Skin preparation and draping | Supine (valid) | checklist procedure |
-| 10 | Theatre: checks and anaesthesia | Ceftriaxone (prophylaxis) | asked `allergies` | medication |
-| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Ceftriaxone (prophylaxis) | checklist consult |
+| 10 | Theatre: checks and anaesthesia | Ceftriaxone with metronidazole (treatment dose, before the incision) | asked `allergies` | medication |
+| 11 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Ceftriaxone with metronidazole (treatment dose, before the incision) | checklist consult |
 | 12 | The operation | Open and explore; divide the dense upper abdominal adhesions sharply with diathermy | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Free the old anastomosis from the duodenum | WHO Time Out before incision (valid) and Open and explore; divide the dense upper abdominal adhesions sharply with diathermy (valid) | checklist procedure |
 | 14 | The operation | Lower the hilar plate, keeping clear of the portal vein behind | WHO Time Out before incision (valid) and Free the old anastomosis from the duodenum (valid) | checklist procedure |
@@ -99,8 +99,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-diathermy` Cut deep into the back of the hilum with diathermy, without lowering the hilar plate — After earlier operations the hilum is scarred and distorted, with the portal vein right behind the ducts: cutting deep into the back wall without lowering the hilar plate can injure the portal vein or hepatic artery and cause major bleeding. Lower the hilar plate and open the ducts along their front wall.
-- `blind-grabbing` Grab blindly and forcefully deep in the small intrahepatic ducts — Third-order ducts are narrow and thin-walled, beside portal and hepatic vein branches: blind deep grabbing can perforate them, causing haemobilia or a bile leak. Flush the stones out with the catheter and take deep ones under choledochoscopic vision.
+- `deep-diathermy` Cut deep into the back of the hilum with diathermy, without lowering the hilar plate — [Report] The old anastomosis was opened lengthwise with diathermy only after the hilar plate was lowered clear of the portal vein behind. [Interpretation] After earlier operations the hilum is scarred and distorted, with the portal vein right behind the ducts: cutting deep into the back wall without lowering the hilar plate can injure the portal vein or hepatic artery and cause major bleeding. Lower the hilar plate and open the ducts along their front wall.
+- `blind-grabbing` Grab blindly and forcefully deep in the small intrahepatic ducts — [Report] Stones were cleared with forceps and catheter irrigation in turn, then checked with the choledochoscope. [Interpretation] Third-order ducts are narrow and thin-walled, beside portal and hepatic vein branches: blind deep grabbing can perforate them, causing haemobilia or a bile leak. Flush the stones out with the catheter and take deep ones under choledochoscopic vision.
 
 ## Decisions and their keys
 
@@ -108,7 +108,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — What treatment do you choose? **Key:** Elective: open the old anastomosis, clear the stones, pelvis hepaticojejunostomy and jejunostomy
 - **`risk`** — What does the pre-operative preparation focus on? **Key:** Control the infection and abscess, build up nutrition, correct the anaemia, cross-match
 - **`clearance`** — Forceps and irrigation have brought out about 50 stones. What before the anastomosis? **Key:** Choledochoscopy of each segment for residual stones and strictures
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch the drains for bile or anastomotic leak / Follow temperature and white count; adjust antimicrobial treatment / Nutritional support; correct low albumin and oedema
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Watch the drains and vital signs for bleeding or a bile leak / Watch for sepsis from the ducts; adjust antibiotics to the cultures / Early oral or enteral feeding; go on correcting the anaemia
 - **`evidence`** — What does this one case show? **Key:** One patient smooth at 14 days; long-term stone recurrence unknown
 
 ## The reported course (opened in the review phase)
@@ -125,25 +125,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 124 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The position, antibiotic prophylaxis (ceftriaxone, one of the ASHP/IDSA/SIS/SHEA 2013 options for open biliary surgery), invasive monitoring and blood are teaching design; the general anaesthetic is recorded. The anaemia and poor nutrition come from the discussion, with no values. The silk suture comes from the discussion; the simulation reports it in the anastomosis step and the debrief, not as a recommendation. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 124 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The position, antibiotics (ceftriaxone with metronidazole: active cholangitis with a liver abscess, and TG18 suggests anaerobic cover when there is a biliary–enteric anastomosis), invasive monitoring and blood are teaching design; the general anaesthetic is recorded. The anaemia and poor nutrition come from the discussion, with no values. The silk suture comes from the discussion; the simulation reports it in the anastomosis step and the debrief, not as a recommendation, and sews with absorbable suture in the played operation. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The author list was extracted with pdfminer (黄东方, 杜也牧, 徐建波, 王业波) because pdftotext lost it; check against the page.
 - Source inconsistency: The giant stone's size cites Figure 4E, which shows the pelvis anastomosis (4D is the stone specimen); the jejunostomy lies about 10 cm beyond the anastomosis in the case and 10–15 cm in the discussion.
 - Source inconsistency: The title says Roux-en-Y, but the text joins the ducts to the 'existing afferent loop' of what was a side-to-side choledochojejunostomy; whether a new Roux loop was made is not stated. The discussion advises bowel preparation 48 hours before surgery, which current enhanced-recovery practice does not; the simulation leaves it out.
+- Source inconsistency: The discussion advises a single everted continuous layer of 5-0 or 6-0 atraumatic suture, but interrupted silk with reinforcement was used; it also dates both earlier operations to 20 years ago, while the case section gives 20 and 19 years.
 - DOI: `10.11952/j.issn.1007-1954.2024.02.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 黄东方, 杜也牧, 徐建波, 王业波. 肝胆管盆式Roux-en-Y吻合术治疗复杂肝内胆管结石一例. 肝胆胰外科杂志. 2024;36(2):107-109. doi:10.11952/j.issn.1007-1954.2024.02.010
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-9. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+2. Fujita N, Yasuda I, Endo I, et al. Evidence-based clinical practice guidelines for cholelithiasis 2021. J Gastroenterol. 2023;58(9):801-833.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022); Tokyo Guidelines 2018 (TG18) for acute cholangitis.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in liver surgery (2022); Tokyo Guidelines 2018 (TG18) for acute cholangitis; Japanese Society of Gastroenterology: Evidence-based clinical practice guidelines for cholelithiasis 2021 (2023).
 
 ## Run it
 

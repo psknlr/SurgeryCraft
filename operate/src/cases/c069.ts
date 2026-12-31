@@ -150,8 +150,8 @@ op({
     ],
     pedicle: [
       { do: "clip", in: "main", tube: "ureter", at: [0.62, 0.68], tool: "clip", say: n("Clip the ureter low down", "于低位夹闭输尿管") }, { do: "divide", tube: "ureter", at: 0.65 }, { do: "clip", tube: "gonadal", at: [0.12, 0.2], tool: "clip" }, { do: "divide", tube: "gonadal", at: 0.16 },
-      { do: "clip", tube: "artery", at: [0.18, 0.26], tool: "clip", say: n("The artery first, close to the aorta. The clock of warm ischaemia starts", "先于近主动脉处夹闭肾动脉，开始计热缺血时间") }, { do: "divide", tube: "artery", at: 0.4, first: (t) => t.field.close("artery", 0.46, "burnt") },
-      { do: "clip", tube: "vein", at: [0.16, 0.26], tool: "clip", say: n("Then the vein", "再夹闭肾静脉") }, { do: "divide", tube: "vein", at: 0.38, first: (t) => t.field.close("vein", 0.44, "burnt") },
+      { do: "staple", tube: "artery", at: 0.32, say: n("Vascular stapler across the artery first, close to the aorta. Clips alone are not safe on it. The clock of warm ischaemia starts", "先以血管切割闭合器于近主动脉处离断肾动脉，不可仅用夹子，开始计热缺血时间") },
+      { do: "staple", tube: "vein", at: 0.3, say: n("Then the vein", "再离断肾静脉") },
       { do: "take", margin: "all-kidney", tool: "grasper", say: n("Straight out through the low cut: warm for 3 minutes in all", "立即经Gibson切口取出，热缺血时间3 min"), then: (t) => { t.toss("all-adrenal"); t.toss("all-fat"); for (const q of ["ureter", "artery", "vein"]) void q; lost(30)(t); } },
     ],
     "cold-perfusion": [
@@ -194,6 +194,7 @@ op({
   synthetic: [
     "four ports, their places, and gas at 12 to 15 mmHg",
     "the colon turned down first; ureter and gonadal vein divided before the artery and the vein",
+    "a vascular stapler on the renal artery and vein (the record does not say how they were closed)",
     "300 mL of cold solution; a leak test at 80 to 120 mmHg",
     "a small opening of the collecting system, a run along the base and two locking clips",
     "vein and artery both joined end to side to the external iliac vessels; the ureter sewn to the bladder over a stent",

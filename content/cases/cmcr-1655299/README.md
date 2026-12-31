@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 40 minutes |
 | Specialty / languages | orthopedics, oncology / zh-CN + en |
 | SOP module | `soft-tissue` — Soft-tissue tumour and superficial surgery (软组织肿瘤与体表手术); anaesthesia: neuraxial |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 097 (`dataset/097_1655299_足背部恶性黑色素瘤病灶切除植骨融合1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Combined spinal-epidural anaesthesia | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, right foot exposed | Combined spinal-epidural anaesthesia | checklist positioning |
@@ -98,8 +98,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `esmarch-over-tumour` Exsanguinate by wrapping an Esmarch bandage tightly up over the tumour — Squeezing a malignant tumour can push tumour cells into veins and lymphatics; in tumour surgery a tourniquet, if used, goes up after elevation alone — never with an Esmarch squeezed over the lesion.
-- `contaminated-reconstruction` Go straight on to the reconstruction with the gloves and instruments used on the tumour — Gloves and instruments that have touched the tumour can seed it into the graft bed, the tendon tunnel and any donor site; change gloves and instruments (and re-drape if needed) after the excision, before reconstructing.
+- `esmarch-over-tumour` Exsanguinate by wrapping an Esmarch bandage tightly up over the tumour — [Interpretation] Squeezing a malignant tumour may push tumour cells into veins and lymphatics; in tumour surgery a tourniquet, if used, goes up after elevation alone, never with an Esmarch squeezed over the lesion. [Report] Whether a tourniquet was used is not recorded.
+- `contaminated-reconstruction` Go straight on to the reconstruction with the gloves and instruments used on the tumour — [Interpretation] Gloves and instruments that have touched the tumour may seed it into the graft bed, the tendon tunnel and any donor site; change gloves and instruments (and re-drape if needed) after the excision, before reconstructing.
 
 ## Decisions and their keys
 
@@ -120,29 +120,32 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Allergies, previous operations, fasting time, family history and smoking or alcohol are not recorded in the report.
 - Pre-operative staging, the position, tourniquet, the inactivation method, prophylaxis and VTE prophylaxis are not recorded.
+- Any anticoagulant, the time the epidural catheter came out and the specimen margins are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 097 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The position, antibiotic prophylaxis, the change of instruments after the excision, the skin-margin and staging checks and the VTE plan are teaching design based on the guidance; the combined spinal-epidural anaesthetic is as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 097 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the soft-tissue tumour and superficial surgery module). The position, antibiotic prophylaxis, the change of instruments after the excision, the skin-margin and staging checks and the VTE plan are teaching design based on the guidance; the combined spinal-epidural anaesthetic is as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: '同种异体人工腓骨段' is ambiguous (allograft or artificial bone); the simulation describes an allogeneic fibular segment and keeps the source wording.
 - To verify: The source is a three-column page whose extracted text was out of order; every sentence was checked against the rendered page.
 - Source inconsistency: Histology reports metastasis in the navicular, yet the operation note describes resection only of the medial cuneiform and the base of the first metatarsal, with a tendon tunnel drilled in the navicular; how much of the navicular was treated is not stated.
 - Source inconsistency: The report does not say how the local pathology was obtained or whether she was staged before the operation.
+- Source inconsistency: The report calls the tumour in the medial cuneiform and navicular 'metastasis'; lying right under the lesion it may equally be direct invasion. The simulation speaks of invasion of bone and keeps the report's wording in the pathology.
 - DOI: `10.3969/j.issn.1008-0287.2024.06.020` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 苑滋潭, 颜秉阳, 李景银. 足背部恶性黑色素瘤病灶切除植骨融合1例. 临床骨科杂志. 2024;27(6):833. doi:10.3969/j.issn.1008-0287.2024.06.020
-2. Michielin O, van Akkooi ACJ, Ascierto PA, Dummer R, Keilholz U; ESMO Guidelines Committee. Cutaneous melanoma: ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2019;30(12):1884-1901.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Amaral T, Ottaviano M, Arance A, Blank C, Chiarion-Sileni V, Donia M, et al. Cutaneous melanoma: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol. 2025;36(1):10-30.
+3. Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine Evidence-Based Guidelines (fifth edition). Reg Anesth Pain Med. 2026;51(11):1233-1261 (first published online in 2025).
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESMO Clinical Practice Guidelines for cutaneous melanoma: diagnosis, treatment and follow-up (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESMO Clinical Practice Guideline for cutaneous melanoma: diagnosis, treatment and follow-up (2024, in print 2025); ASRA Pain Medicine evidence-based guidelines: regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (5th edition, 2025; citation confirmed, full text not read).
 
 ## Run it
 

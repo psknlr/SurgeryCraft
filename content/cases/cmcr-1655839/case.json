@@ -1,7 +1,7 @@
 {
   "schema": "clinicalcraft/case@1",
   "id": "cmcr-1655839",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": {
     "zh-CN": "突发下腹痛5小时，停止排气排便",
     "en": "Sudden lower abdominal pain for 5 hours, no wind or stool since"
@@ -43,8 +43,8 @@
       "en": "Plan aspiration prevention for emergency obstruction surgery: gastric decompression and rapid-sequence induction"
     },
     {
-      "zh-CN": "根据肠管活力与污染情况决定是否放补片，并按超出缺损3 cm以上的原则修补",
-      "en": "Decide on a mesh from bowel viability and contamination, and repair with more than 3 cm of overlap"
+      "zh-CN": "根据肠管活力与污染情况决定是否放补片，并按缺损大小计算补片四周的超出量",
+      "en": "Decide on a mesh from bowel viability and contamination, and work out its overlap on each side from the size of the defect"
     },
     {
       "zh-CN": "说明单个病例报告能说明和不能说明的内容",
@@ -68,27 +68,28 @@
     ],
     "license": "Educational adaptation; source publication and images retain their original rights.",
     "notes": {
-      "zh-CN": "依据SurgeryCraft数据集第088例PDF改编为按IMPF围术期SOP（WHO手术安全核查、通用流程与腹腔镜腹部手术专科模块）进行的手术室病例。进腹方式、胃管减压与快速顺序诱导、术中倾斜、预防性抗菌药与关闭为依据指南的教学设定；体位（平卧）、全身麻醉、穿刺孔、术中所见与修补步骤及尺寸按原报告。化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。",
-      "en": "Adapted from SurgeryCraft dataset item 088 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The entry technique, nasogastric decompression and rapid-sequence induction, the table tilt, antibiotic prophylaxis and closure are teaching design based on the guidance; the supine position, general anaesthesia, ports, findings, repair steps and sizes are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed."
+      "zh-CN": "依据SurgeryCraft数据集第088例PDF改编为按IMPF围术期SOP（WHO手术安全核查、部位核对流程与腹腔镜腹部手术专科模块）进行的手术室病例。进腹方式、胃管减压与快速顺序诱导、术中倾斜、预防性抗菌药与关闭为依据指南的教学设定；体位（平卧）、全身麻醉、穿刺孔、术中所见与修补步骤及尺寸按原报告。化名、医院场景、SOP步骤、决策、评分与术中监护数值为教学设定；原报告的事实未改动。",
+      "en": "Adapted from SurgeryCraft dataset item 088 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The entry technique, nasogastric decompression and rapid-sequence induction, the table tilt, antibiotic prophylaxis and closure are teaching design based on the guidance; the supine position, general anaesthesia, ports, findings, repair steps and sizes are the report's. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed."
     },
     "review": {
       "status": "editorial",
-      "reviewedAt": "2026-12-10",
+      "reviewedAt": "2026-12-31",
       "reviewers": [
         "SurgeryCraft editorial review (AI-assisted)"
       ],
       "guidelines": [
         "WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist)",
-        "The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery",
-        "ASA Standards for Basic Anesthetic Monitoring (2020 amendment)",
-        "ASA Practice Guidelines for Preoperative Fasting (2023)",
+        "The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol)",
+        "ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025)",
+        "ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update",
         "ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013)",
         "WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018)",
-        "NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019)",
+        "NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025)",
         "ASA Physical Status Classification System (2020)",
-        "AORN Guideline for prevention of unintentionally retained surgical items",
+        "AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition)",
         "ASA Practice Guidelines for Postanesthetic Care (2013)",
-        "EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002)"
+        "EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002)",
+        "WSES guidelines for emergency repair of complicated abdominal wall hernias (2017 update)"
       ],
       "notes": {
         "zh-CN": "人工智能辅助编写，并对照原报告与所引指南进行了编辑核对；尚未经执业医师审核，用于教学前请由该专科的临床医生审核。",
@@ -1139,15 +1140,15 @@
         "phase": "preop"
       },
       "response": {
-        "zh-CN": "已按NICE NG89评估VTE与出血风险，记录机械预防（弹力袜/间歇充气加压）和药物预防的时机与禁忌（教学步骤：不涉及具体药物与剂量）。",
-        "en": "VTE and bleeding risk assessed per NICE NG89; mechanical prophylaxis (stockings or intermittent pneumatic compression) and the timing and contraindications of drug prophylaxis recorded (teaching step: no drug or dose is modelled)."
+        "zh-CN": "【指南要点】NICE NG89（2018，2025年9月最近更新）：血栓风险增高的腹部手术患者从入院起给予机械预防；血栓风险超过出血风险时，加用药物预防至少7天，肾功能不全者减量或改药。【临床解读】88岁、急诊腹部手术，血栓风险增高；用药前先查肾功能（原报告未记录），剂量按体重和肾功能定。【模拟设定】间歇充气加压，早期下床；不涉及具体药物与剂量（原报告未记录；教学设定）。",
+        "en": "[Guideline] NICE NG89 (2018, last updated September 2025): for abdominal surgery in people at increased risk, mechanical prophylaxis from admission, and a drug for at least 7 days when the clotting risk outweighs the bleeding risk, with the dose or agent adjusted in renal impairment. [Interpretation] At 88 and after emergency abdominal surgery her clotting risk is raised; renal function is checked first (it is not recorded) and the dose fits her weight and kidneys. [Simulation] Intermittent pneumatic compression and early mobilisation; no drug or dose is modelled (not recorded in the report; teaching design)."
       }
     },
     {
       "id": "attach-monitor",
       "name": {
-        "zh-CN": "连接标准监护：脉搏血氧、心电、无创血压（全麻加呼末二氧化碳）",
-        "en": "Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA)"
+        "zh-CN": "连接标准监护：脉搏血氧、心电、无创血压（全麻及镇静加呼末二氧化碳）",
+        "en": "Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation)"
       },
       "kind": "monitoring",
       "aliases": {
@@ -1258,8 +1259,8 @@
         "en": "A Sign In before its checks: recorded as invalid. Finish the risk assessment, consent and site marking, attach the monitor and ask about allergies and fasting, then sign in."
       },
       "response": {
-        "zh-CN": "团队与患者一起核对身份、手术、部位与知情同意：急诊腹腔镜探查＋左侧闭孔疝腹膜前补片修补术，左侧闭孔，标记可见；麻醉机与药品检查完成；脉搏血氧在位工作；过敏史、困难气道/误吸风险、预计失血（>500 mL或儿童>7 mL/kg需备血与两条静脉通路）逐项说明，记录不明的如实说明为不明。腹腔镜系统、气腹机、二氧化碳供气与能量平台检查；中转开腹器械备用。急诊肠梗阻：误吸风险高，胃管已置入减压，吸引在位；补片（约6 cm×6 cm可裁剪）与3-0倒刺线已备；高龄，注意保温与受压部位。",
-        "en": "The team checks identity, procedure, site and consent with the patient: Emergency laparoscopic exploration and preperitoneal mesh repair of the left obturator hernia, the left obturator foramen, mark visible; anaesthesia machine and medication check complete; pulse oximeter on and working; allergy, difficult airway or aspiration risk and expected blood loss (> 500 mL, or 7 mL/kg in a child, needs blood and two IV lines) each stated, and whatever is unrecorded is stated as unknown. Laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby. Emergency bowel obstruction: high aspiration risk, nasogastric tube in and decompressing, suction ready; a trimmable mesh (about 6 × 6 cm) and 3-0 barbed suture available; very elderly — warming and pressure areas attended to."
+        "zh-CN": "团队与患者一起核对身份、手术、部位与知情同意：急诊腹腔镜探查＋左侧闭孔疝腹膜前补片修补术，左侧闭孔，标记可见；麻醉机与药品检查完成；脉搏血氧在位工作；过敏史、困难气道/误吸风险、预计失血（>500 mL或儿童>7 mL/kg需两条大口径静脉通路或中心静脉通路，并备好液体与血液）逐项说明，记录不明的如实说明为不明。腹腔镜系统、气腹机、二氧化碳供气与能量平台检查；中转开腹器械备用。急诊肠梗阻：误吸风险高，胃管已置入减压，吸引在位；补片（约6 cm×6 cm可裁剪）与3-0倒刺线已备；高龄，注意保温与受压部位。已开始静脉补液，电解质、肾功能与乳酸已送检（原报告均未记录，教学设定），但不因等结果而拖延手术。",
+        "en": "The team checks identity, procedure, site and consent with the patient: Emergency laparoscopic exploration and preperitoneal mesh repair of the left obturator hernia, the left obturator foramen, mark visible; anaesthesia machine and medication check complete; pulse oximeter on and working; allergy, difficult airway or aspiration risk and expected blood loss (> 500 mL, or 7 mL/kg in a child, needs two large IV lines or a central line, with fluids and blood available) each stated, and whatever is unrecorded is stated as unknown. Laparoscopy tower, insufflator, CO₂ supply and energy platform checked; open conversion set on standby. Emergency bowel obstruction: high aspiration risk, nasogastric tube in and decompressing, suction ready; a trimmable mesh (about 6 × 6 cm) and 3-0 barbed suture available; very elderly — warming and pressure areas attended to. Intravenous fluid is running and electrolytes, renal function and lactate have been sent (none is recorded; teaching design), without holding up the operation."
       }
     },
     {
@@ -1396,8 +1397,8 @@
         "en": "Positioning before the anaesthetic (or its preparation): recorded as invalid."
       },
       "response": {
-        "zh-CN": "平卧位（原报告记录）；双臂收于体侧，高龄皮肤与骨突处加垫；术中可头低并向右倾斜，使小肠离开左侧盆壁（倾斜为教学设定）。受压部位已加垫保护，眼睛闭合保护，四肢与神经无牵拉；体位由术者、麻醉医生和护士共同确认。",
-        "en": "Supine (as reported); arms tucked, her frail skin and bony points padded; head-down with a tilt to the right during the operation lets the small bowel fall away from the left pelvic wall (the tilt is teaching design). Pressure points padded, eyes closed and protected, limbs and nerves free of stretch; the position agreed by surgeon, anaesthetist and nurse."
+        "zh-CN": "平卧位（原报告记录）；双臂收于体侧，高龄皮肤与骨突处加垫；术中可头低并向右倾斜，使小肠离开左侧盆壁（倾斜为教学设定）。受压部位已加垫保护，四肢与神经无牵拉，眼部无受压（全身麻醉者闭合并保护眼睑）；体位由术者、麻醉医生和护士共同确认。",
+        "en": "Supine (as reported); arms tucked, her frail skin and bony points padded; head-down with a tilt to the right during the operation lets the small bowel fall away from the left pelvic wall (the tilt is teaching design). Pressure points padded, limbs and nerves free of stretch, the eyes free of pressure (and taped closed when the patient is anaesthetised); the position agreed by surgeon, anaesthetist and nurse."
       }
     },
     {
@@ -1440,8 +1441,8 @@
         "en": "Prep and drape before the position is agreed: recorded as invalid."
       },
       "response": {
-        "zh-CN": "按WHO 2018手术部位感染指南用含酒精的氯己定溶液消毒手术区域，等待完全干燥（含酒精消毒液未干时使用电刀有起火风险），铺无菌巾，手术部位标记在铺巾后仍可见。",
-        "en": "The operative field is prepared with alcohol-based chlorhexidine (WHO 2018 SSI guideline) and left to dry completely (an alcohol prep still wet when diathermy is used can catch fire), then draped; the site mark remains visible after draping."
+        "zh-CN": "按WHO 2018手术部位感染指南，完整皮肤用含酒精的氯己定溶液消毒；含酒精溶液不接触黏膜和眼部，也不用于新生儿，氯己定不得接触眼、中耳、脑和脑膜，这些部位改用合适的消毒液。等待完全干燥、无积液（含酒精消毒液未干时使用电刀有起火风险），铺无菌巾，手术部位标记在铺巾后仍可见。",
+        "en": "Intact skin is prepared with alcohol-based chlorhexidine (WHO 2018 SSI guideline); alcohol is kept off mucosa, the eyes and newborn skin, and chlorhexidine away from the eye, middle ear, brain and meninges, where a suitable alternative is used. The prep is left to dry completely with no pooling (an alcohol prep still wet when diathermy is used can catch fire), then the field is draped; the site mark remains visible after draping."
       }
     },
     {
@@ -1535,8 +1536,8 @@
         "en": "Prophylaxis given without asking about allergies: the allergy status was never checked."
       },
       "response": {
-        "zh-CN": "将植入补片：头孢唑林2 g已在切皮前60分钟内静脉输完。（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
-        "en": "A mesh will be implanted: cefazolin 2 g given IV within the 60 minutes before incision. (The report does not record prophylaxis; this follows the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)"
+        "zh-CN": "将植入补片：头孢唑林2 g已在切皮前60分钟内静脉输完。单次预防即可；如术中发现肠坏死或需切除肠管，改按污染手术用药并覆盖厌氧菌。（原报告未记录预防性抗菌药；此为依据ASHP/IDSA/SIS/SHEA 2013指南的教学设定。）",
+        "en": "A mesh will be implanted: cefazolin 2 g given IV within the 60 minutes before incision. One dose is enough; if the bowel proves necrotic or has to be resected, the cover is changed to suit a contaminated field, with anaerobes included. (The report does not record prophylaxis; this follows the ASHP/IDSA/SIS/SHEA 2013 guideline as teaching design.)"
       }
     },
     {
@@ -1606,8 +1607,8 @@
         "en": "A Time Out before the Sign In, the anaesthetic, positioning, prep and drape and prophylaxis is out of order: recorded as invalid; the operation stays locked until a Time Out after them."
       },
       "response": {
-        "zh-CN": "全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：急诊腹腔镜探查＋左侧闭孔疝腹膜前补片修补术（左侧闭孔）；术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格与设备无问题；预防性抗菌药已在切皮前60分钟内给予；必要的影像已展示：腹部CT（左侧闭孔疝，疝近端肠管扩张梗阻）。核对部位与侧别、影像已展示、气腹压力上限、关键步骤与中转开腹的条件。术者说明：先还纳嵌顿肠管并判断血运；肠管有活力且无污染才放补片，若坏死需切除时改变修补方式；补片在腹膜前间隙覆盖闭孔并超出缺损至少3 cm，注意闭孔神经与血管。",
-        "en": "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: Emergency laparoscopic exploration and preperitoneal mesh repair of the left obturator hernia (the left obturator foramen); the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment; antibiotic prophylaxis given within the last 60 minutes; essential imaging displayed: the abdominal CT (left obturator hernia, obstructed and dilated bowel proximal to it). Site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open. The surgeon states: reduce the trapped loop first and judge its viability; a mesh goes in only if the bowel is viable and there is no contamination, and the repair changes if a resection is needed; the mesh lies in the preperitoneal space over the obturator foramen at least 3 cm beyond the defect, clear of the obturator nerve and vessels."
+        "zh-CN": "全体暂停：团队成员互报姓名与角色；确认患者、术式与部位：急诊腹腔镜探查＋左侧闭孔疝腹膜前补片修补术（左侧闭孔）；术者讲述关键步骤、预计时间与出血；麻醉医生讲述患者特殊问题；护士确认灭菌合格、设备无问题，首次清点已完成并记录在板；预防性抗菌药已在规定时间窗内给予（切皮前60分钟内；万古霉素等需缓慢输注者为切皮前120分钟内开始），手术时间长或失血多时已计划追加；必要的影像已展示：腹部CT（左侧闭孔疝，疝近端肠管扩张梗阻）。核对部位与侧别、影像已展示、气腹压力上限、关键步骤与中转开腹的条件。术者说明：先还纳嵌顿肠管并判断血运；肠管有活力且无污染才放补片，若坏死需切除时改变修补方式；补片在腹膜前间隙覆盖闭孔，各方向都要超出缺损，置入前量好尺寸，注意闭孔神经与血管。",
+        "en": "Everyone stops: team members introduce themselves by name and role; the patient, procedure and site are confirmed: Emergency laparoscopic exploration and preperitoneal mesh repair of the left obturator hernia (the left obturator foramen); the surgeon states the critical steps, expected duration and blood loss; the anaesthetist states patient-specific concerns; the nurses confirm sterility and equipment and that the first count is done and on the board; antibiotic prophylaxis given within its window (60 minutes before the incision, or started within 120 for a slow infusion such as vancomycin), and a repeat dose planned if the operation is long or blood loss is heavy; essential imaging displayed: the abdominal CT (left obturator hernia, obstructed and dilated bowel proximal to it). Site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open. The surgeon states: reduce the trapped loop first and judge its viability; a mesh goes in only if the bowel is viable and there is no contamination, and the repair changes if a resection is needed; the mesh lies in the preperitoneal space over the obturator foramen with overlap on every side, measured before it goes in, clear of the obturator nerve and vessels."
       }
     },
     {
@@ -1783,8 +1784,8 @@
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Two working ports in the right abdomen under vision."
       },
       "response": {
-        "zh-CN": "见小肠肠管疝入左侧闭孔，近端小肠轻度扩张，远端小肠空虚；腹腔内无明显积液。",
-        "en": "Small bowel has herniated into the left obturator foramen; the bowel above it is mildly dilated and the bowel below collapsed; no significant free fluid."
+        "zh-CN": "见小肠肠管疝入左侧闭孔，近端小肠轻度扩张，远端小肠空虚；腹腔内无明显积液。作者在讨论中写明未见其他腹部疝。",
+        "en": "Small bowel has herniated into the left obturator foramen; the bowel above it is mildly dilated and the bowel below collapsed; no significant free fluid. In their discussion the authors say no other hernia was seen."
       }
     },
     {
@@ -1982,8 +1983,8 @@
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Incise the peritoneum 3 cm above the obturator, free and reduce the sac and open the preperitoneal space."
       },
       "response": {
-        "zh-CN": "裁剪约6 cm×6 cm补片，卷起后自脐部操作孔置入腹腔，放入腹膜前间隙，平铺展开覆盖闭孔及其周围（补片材质与是否固定原报告未记录；作者在讨论中推荐大网孔轻量聚丙烯补片）。",
-        "en": "A mesh trimmed to about 6 × 6 cm is rolled, passed in through the umbilical port, placed in the preperitoneal space and spread flat over the obturator foramen and its surroundings (the mesh material and any fixation are not recorded in the report; in their discussion the authors recommend a large-pore lightweight polypropylene mesh)."
+        "zh-CN": "裁剪约6 cm×6 cm补片，卷起后自脐部操作孔置入腹腔，放入腹膜前间隙，平铺展开覆盖闭孔及其周围（补片材质与是否固定原报告未记录；作者在讨论中推荐大网孔轻量聚丙烯补片）。【临床解读】6 cm补片居中覆盖1.3 cm的疝囊颈，四周只能超出约2.3 cm，少于作者在讨论中引用的3～5 cm；要达到3 cm，补片至少需约7.5 cm见方。",
+        "en": "A mesh trimmed to about 6 × 6 cm is rolled, passed in through the umbilical port, placed in the preperitoneal space and spread flat over the obturator foramen and its surroundings (the mesh material and any fixation are not recorded in the report; in their discussion the authors recommend a large-pore lightweight polypropylene mesh). [Interpretation] Centred on a 1.3 cm neck, a 6 cm mesh reaches only about 2.3 cm beyond it on each side, less than the 3 to 5 cm the authors cite in their discussion; 3 cm all round would need a mesh of about 7.5 cm square."
       }
     },
     {
@@ -2118,8 +2119,8 @@
         "en": "This step's preceding steps are not done — out of SOP order: recorded as invalid. First: Close the peritoneal incision with a running 3-0 barbed suture; the closing count."
       },
       "response": {
-        "zh-CN": "直视下拔除穿刺器，放尽气腹，缝合切口完成手术（缝合方法原报告未记录）。",
-        "en": "The ports come out under vision, the gas is released and the incisions sutured (the method is not recorded in the report)."
+        "zh-CN": "放气前再看一次曾嵌顿的肠段，确认色泽与蠕动仍好（教学设定）。直视下拔除穿刺器，放尽气腹，缝合切口完成手术（缝合方法原报告未记录）。",
+        "en": "Before the gas is let out the once-trapped loop is looked at again: still pink and moving (teaching design). The ports come out under vision, the gas is released and the incisions sutured (the method is not recorded in the report)."
       }
     },
     {
@@ -2335,8 +2336,8 @@
         "always": true
       },
       "harm": {
-        "zh-CN": "嵌顿肠管水肿、脆弱，强力牵拉可撕裂浆膜甚至穿孔，造成污染后就不能放补片。应轻柔牵拉配合腹腔外压，必要时松解疝环，切开方向避开闭孔血管与神经。",
-        "en": "A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and if the neck must be released, cut away from the obturator vessels and nerve."
+        "zh-CN": "【临床解读】嵌顿肠管水肿、脆弱，强力牵拉可撕裂浆膜甚至穿孔，造成污染后就不能放补片。应轻柔牵拉配合腹腔外压，必要时松解疝环，切开方向避开闭孔血管与神经。",
+        "en": "[Interpretation] A trapped loop is oedematous and fragile: hauling on it can tear the serosa or perforate it, and contamination then rules out a mesh. Use gentle traction with external pressure, and if the neck must be released, cut away from the obturator vessels and nerve."
       },
       "response": {
         "zh-CN": "抓钳正用力拖拽肠管——助手喊停，肠壁浆膜已发白。",
@@ -2369,8 +2370,8 @@
         "always": true
       },
       "harm": {
-        "zh-CN": "闭孔神经与闭孔血管就在闭孔管内：在此打钉可致神经痛、内收无力或难以控制的出血。补片应平铺覆盖并超出缺损边缘，靠关闭的腹膜固定（本例以倒刺线关闭腹膜）。",
-        "en": "The obturator nerve and vessels run through the canal: tacks there cause neuralgia, adductor weakness or bleeding that is hard to control. The mesh lies flat with overlap beyond the defect and is held by the closed peritoneum (closed here with a barbed suture)."
+        "zh-CN": "【临床解读】闭孔神经与闭孔血管就在闭孔管内：在此打钉可致神经痛、内收无力或难以控制的出血。补片应平铺覆盖闭孔，由关闭的腹膜压住；如需固定，避开闭孔管和血管。【原报告】以3-0倒刺线关闭腹膜，未提到用钉固定。",
+        "en": "[Interpretation] The obturator nerve and vessels run through the canal: tacks there can cause neuralgia, adductor weakness or bleeding that is hard to control. The mesh lies flat over the foramen and is held by the closed peritoneum; any fixation keeps clear of the canal and the vessels. [Report] The peritoneum was closed with a 3-0 barbed suture; no tacks are mentioned."
       },
       "response": {
         "zh-CN": "钉枪正对准闭孔管——巡回护士和助手同时喊停。",
@@ -2804,8 +2805,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不对：嵌顿的闭孔疝很少能自行回纳，等待会使肠管绞窄坏死；闭孔疝死亡率可高达70%，主要源于延误。",
-            "en": "No: an incarcerated obturator hernia rarely reduces on its own, and waiting lets the bowel strangulate; mortality can reach 70%, mostly from delay."
+            "zh-CN": "不对：嵌顿的闭孔疝很少能自行回纳，等待会使肠管绞窄坏死；原报告讨论引用的闭孔疝死亡率最高达70%；一项2026年系统综述中，需切除肠管者30天死亡率19.6%，不需切除者3.9%。",
+            "en": "No: an incarcerated obturator hernia rarely reduces on its own, and waiting lets the bowel strangulate; the report's discussion quotes a mortality of up to 70%, and in a 2026 systematic review 30-day mortality was 19.6% when bowel had to be resected against 3.9% when it did not."
           }
         },
         {
@@ -2864,8 +2865,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：肠梗阻、禁食时间不明的88岁老人按饱胃处理；诱导前胃管减压、快速顺序诱导，并注意高龄患者的血流动力学与保温。",
-            "en": "Correct: an 88-year-old with obstruction and an unknown fasting time is a full stomach; decompress with a nasogastric tube before a rapid-sequence induction, and watch her haemodynamics and temperature."
+            "zh-CN": "正确。【临床解读】肠梗阻、进食时间不明的88岁老人按饱胃处理；诱导前胃管减压、快速顺序诱导，先补液，警惕诱导后低血压，并注意保温。【模拟设定】原报告只写全身麻醉，胃管与诱导方式未记录（教学设定）。",
+            "en": "Correct. [Interpretation] An 88-year-old with obstruction and an unknown last meal is a full stomach: decompress with a nasogastric tube before a rapid-sequence induction, give fluid first, expect the pressure to fall after induction, and keep her warm. [Simulation] The report says only that she had a general anaesthetic; the tube and the induction are not recorded (teaching design)."
           }
         },
         {
@@ -2933,13 +2934,13 @@
         {
           "id": "preperitoneal-mesh",
           "text": {
-            "zh-CN": "腹膜前放补片，覆盖闭孔并超出缺损3 cm以上",
-            "en": "Preperitoneal mesh over the foramen, more than 3 cm beyond the defect"
+            "zh-CN": "腹膜前平铺补片，四周都超出缺损",
+            "en": "Flat preperitoneal mesh, overlapping the defect all round"
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：肠管存活、无污染，补片修补复发率低；本例游离超过疝囊颈3 cm，置入约6 cm×6 cm补片平铺覆盖闭孔，再关闭腹膜。",
-            "en": "Correct: with viable bowel and no contamination a mesh repair recurs least; here the dissection went more than 3 cm beyond the neck and a mesh of about 6 × 6 cm was laid flat over the foramen before the peritoneum was closed."
+            "zh-CN": "正确。【指南要点】WSES 2017：肠管嵌顿但没有绞窄、也不需切除肠管时，推荐用合成补片修补。【原报告】在疝囊颈周围游离超过3 cm，置入约6 cm×6 cm补片平铺覆盖闭孔，再关闭腹膜。【临床解读】6 cm补片对1.3 cm的疝囊颈，四周实际只超出约2.3 cm；作者自己引用的原则是3～5 cm，选补片时应先量好，宁大勿小。",
+            "en": "Correct. [Guideline] WSES 2017 recommends repair with a synthetic mesh for incarcerated bowel without strangulation or resection. [Report] The space was opened more than 3 cm around the neck and a mesh of about 6 × 6 cm laid flat over the foramen before the peritoneum was closed. [Interpretation] Over a 1.3 cm neck a 6 cm mesh overlaps by only about 2.3 cm a side, while the rule the authors cite is 3 to 5 cm: measure first and err on the large side."
           }
         },
         {
@@ -2950,8 +2951,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不是首选：肠管坏死或污染时才避免补片；本例肠管存活、无污染，嵌顿本身不是补片的禁忌。",
-            "en": "Not the first choice: mesh is avoided when the bowel is dead or the field contaminated; here the bowel is viable and clean, and incarceration alone does not rule out mesh."
+            "zh-CN": "不是首选：单纯缝合主要留给肠管坏死、术野污染或病情不允许延长手术时；本例肠管存活、无污染，嵌顿本身不是补片的禁忌。",
+            "en": "Not the first choice: a suture alone is mainly for dead bowel, a contaminated field or a patient too ill for a longer operation; here the bowel is viable and clean, and incarceration alone does not rule out mesh."
           }
         },
         {
@@ -3004,8 +3005,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：嵌顿过的肠段可能迟发坏死或穿孔；出现发热、腹膜炎体征或梗阻不缓解需及时复查。",
-            "en": "Correct: a once-trapped loop can necrose or perforate late; fever, peritonism or a persisting obstruction calls for prompt review."
+            "zh-CN": "正确。【临床解读】这是最可能致命的并发症：嵌顿过的肠段可在还纳后迟发坏死或穿孔。心率加快、发热、腹痛加重、腹膜炎体征或梗阻不缓解，都要立即复查并考虑再次探查；高龄者体征可以很轻。",
+            "en": "Correct. [Interpretation] This is the complication most likely to kill her: a once-trapped loop can necrose or perforate after it has been reduced. A rising pulse, fever, worsening pain, peritonism or a persisting obstruction calls for review at once and a low threshold to look again; at her age the signs can be slight."
           }
         },
         {
@@ -3016,8 +3017,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：88岁患者术后谵妄、肺部并发症和血栓风险高；镇痛、定向、早期活动和按NICE NG89评估的血栓预防都重要。",
-            "en": "Correct: at 88 she is at high risk of delirium, chest complications and thrombosis; analgesia, orientation, early mobilisation and NICE NG89-based prophylaxis all matter."
+            "zh-CN": "正确。【临床解读】88岁患者术后谵妄、肺部并发症和血栓风险高；镇痛、定向、早期活动和血栓预防都重要。【原报告】术后住院经过未记录。",
+            "en": "Correct. [Interpretation] At 88 she is at high risk of delirium, chest complications and thrombosis; analgesia, orientation, early mobilisation and clot prevention all matter. [Report] Her post-operative stay is not described."
           }
         },
         {
@@ -3028,8 +3029,8 @@
           },
           "correct": true,
           "feedback": {
-            "zh-CN": "正确：腹腔镜修补、未切除肠管，排气后即可逐步进食，有利于高龄患者营养与恢复。",
-            "en": "Correct: after a laparoscopic repair without resection she can eat once wind passes, which helps an elderly patient's nutrition and recovery."
+            "zh-CN": "正确。【临床解读】未切除肠管，恶心缓解、胃管引流减少、肠功能开始恢复后逐步经口进食，注意误吸，有利于高龄患者营养与恢复。",
+            "en": "Correct. [Interpretation] With no resection she can start eating step by step once nausea has settled, the tube drains little and the bowel is working, with care about aspiration; this helps an elderly patient's nutrition and recovery."
           }
         },
         {
@@ -3052,8 +3053,8 @@
           },
           "correct": false,
           "feedback": {
-            "zh-CN": "不对：清洁补片修补的预防性抗菌药在术后24小时内停用；延长使用不减少感染，反增耐药与艰难梭菌感染。",
-            "en": "No: prophylaxis for a clean mesh repair stops within 24 hours; longer courses do not reduce infection and add resistance and C. difficile."
+            "zh-CN": "不对：清洁补片修补的预防性抗菌药在术后24小时内停用；延长使用未见减少感染，反增耐药与艰难梭菌感染。",
+            "en": "No: prophylaxis for a clean mesh repair stops within 24 hours; longer courses have not been shown to reduce infection and add resistance and C. difficile."
           }
         }
       ]
@@ -3729,8 +3730,8 @@
             ]
           ],
           "say": {
-            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
-            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."
+            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，切皮前、关闭前和离室前都要清点并与记录相符。清点不符时立即告知术者，先查找切口、术野和手术间，不能先关闭；仍找不到时，在病情允许的情况下离室前拍片确认。",
+            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before the incision, before closure and before leaving theatre, and must match the record. If they do not, the surgeon is told at once and the wound, field and room are searched before anything is closed; if the item is still missing an X-ray is taken before the patient leaves, if their condition allows."
           },
           "marks": [
             "before closure",
@@ -3781,8 +3782,8 @@
     {
       "role": "attending",
       "knowledge": {
-        "zh-CN": "主刀/带教医生：用苏格拉底式提问引导学员；区分原报告事实与教学设计；按SOP推进，任何一步的前置条件未满足就暂停。先在镜下看清闭孔里的肠管，轻柔还纳，别硬拽；还纳后仔细看颜色、蠕动和系膜搏动。肠管活、没污染才放补片，平铺超出疝环3 cm以上，别往闭孔管里打钉。腹腔镜SOP：建立气腹后第一个穿刺器在直视下置入，其余穿刺器在镜下直视置入；维持能完成手术的最低气腹压；解剖不清时暂停、求助或中转，中转不是失败。",
-        "en": "Attending surgeon and teacher: Socratic questions; keeps source facts apart from teaching design; moves by the SOP and stops whenever a step's entry criteria are not met. Look at the loop in the obturator first and ease it back — no hauling; then check its colour, peristalsis and mesenteric pulse. Mesh only if it is alive and the field clean, laid flat more than 3 cm beyond the neck, and no tacks into the canal. Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure."
+        "zh-CN": "主刀/带教医生：用苏格拉底式提问引导学员；区分原报告事实与教学设计；按SOP推进，任何一步的前置条件未满足就暂停。先在镜下看清闭孔里的肠管，轻柔还纳，别硬拽；还纳后仔细看颜色、蠕动和系膜搏动。肠管活、没污染才放补片，平铺，四周尽量超出疝环3 cm，放之前先量；别往闭孔管里打钉。收尾前再看一眼那段肠管。腹腔镜SOP：第一个入口采用团队熟练的方法建立，进镜后立即检查有无副损伤；其余穿刺器均在镜下直视置入；维持能完成手术的最低气腹压；解剖不清时暂停、求助或中转，中转不是失败。",
+        "en": "Attending surgeon and teacher: Socratic questions; keeps source facts apart from teaching design; moves by the SOP and stops whenever a step's entry criteria are not met. Look at the loop in the obturator first and ease it back — no hauling; then check its colour, peristalsis and mesenteric pulse. Mesh only if it is alive and the field clean, laid flat, reaching 3 cm beyond the neck on every side if you can, so measure first; no tacks into the canal. Look at that loop once more before we finish. Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure."
       },
       "corrections": [
         {
@@ -3861,8 +3862,8 @@
             ]
           ],
           "say": {
-            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
-            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."
+            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内给予（万古霉素、氟喹诺酮类输注时间长，应在切皮前120分钟内开始输注），以保证切皮时组织浓度足够；切皮后才给，预防效果较差。如发现漏给，应立即告知团队并补给，而不是就此省略。",
+            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (vancomycin or a fluoroquinolone runs in slowly and is started within the 120 minutes before) so that tissue levels are adequate at incision; given afterwards it protects less well. If it turns out to have been missed, tell the team and give it at once rather than leave it out."
           },
           "marks": [
             "60 minutes",
@@ -3897,8 +3898,8 @@
             ]
           ],
           "say": {
-            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，关闭前和离室前都要清点并与记录相符；清点不符时先查找，不能先关闭。",
-            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before closure and before leaving theatre and must match the record; a discrepancy is searched for before anything is closed."
+            "zh-CN": "纠正：只要使用了纱布、缝针、锐器或器械，切皮前、关闭前和离室前都要清点并与记录相符。清点不符时立即告知术者，先查找切口、术野和手术间，不能先关闭；仍找不到时，在病情允许的情况下离室前拍片确认。",
+            "en": "Correction: whenever swabs, needles, sharps or instruments are used, they are counted before the incision, before closure and before leaving theatre, and must match the record. If they do not, the surgeon is told at once and the wound, field and room are searched before anything is closed; if the item is still missing an X-ray is taken before the patient leaves, if their condition allows."
           },
           "marks": [
             "before closure",
@@ -4021,8 +4022,8 @@
             ]
           ],
           "say": {
-            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内输注完毕（万古霉素、氟喹诺酮类为120分钟内），以保证切皮时组织浓度足够；切皮后才给达不到预防目的。",
-            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (120 for vancomycin or a fluoroquinolone) so that tissue levels are adequate at incision; given afterwards it does not prevent infection."
+            "zh-CN": "纠正：预防性抗菌药应在切皮前60分钟内给予（万古霉素、氟喹诺酮类输注时间长，应在切皮前120分钟内开始输注），以保证切皮时组织浓度足够；切皮后才给，预防效果较差。如发现漏给，应立即告知团队并补给，而不是就此省略。",
+            "en": "Correction: prophylaxis is given within the 60 minutes before the incision (vancomycin or a fluoroquinolone runs in slowly and is started within the 120 minutes before) so that tissue levels are adequate at incision; given afterwards it protects less well. If it turns out to have been missed, tell the team and give it at once rather than leave it out."
           },
           "marks": [
             "60 minutes",
@@ -4132,8 +4133,8 @@
         "en": "Incarceration with obstruction needs emergency surgery; with mild distension and no peritonitis, laparoscopy can explore, reduce and judge the bowel."
       },
       {
-        "zh-CN": "补片的前提是肠管存活、无污染；补片平铺覆盖闭孔并超出缺损3 cm以上，避开闭孔神经血管。",
-        "en": "A mesh needs viable bowel and a clean field; it lies flat over the foramen more than 3 cm beyond the defect, clear of the obturator nerve and vessels."
+        "zh-CN": "补片的前提是肠管存活、无污染；补片平铺覆盖闭孔，四周超出缺损3 cm以上才够稳妥（本例6 cm补片实际约2.3 cm），避开闭孔神经血管。",
+        "en": "A mesh needs viable bowel and a clean field; it lies flat over the foramen, ideally 3 cm or more beyond the defect on every side (about 2.3 cm with the 6 cm mesh here), clear of the obturator nerve and vessels."
       }
     ],
     "boundaries": {
@@ -4148,6 +4149,10 @@
       {
         "zh-CN": "术后住院经过与并发症；随访只有1年。",
         "en": "The post-operative stay and any complications; follow-up is one year."
+      },
+      {
+        "zh-CN": "大腿内侧放射痛（Howship–Romberg征）、血钾、肾功能与乳酸原报告未记录。",
+        "en": "Pain down the inner thigh (the Howship–Romberg sign), potassium, renal function and lactate are not recorded."
       }
     ],
     "teachingPoints": [
@@ -4160,12 +4165,12 @@
         "en": "Emergency obstruction surgery is a full stomach: nasogastric decompression and rapid-sequence induction, and an unknown fasting time is recorded as unknown."
       },
       {
-        "zh-CN": "嵌顿本身不是补片的禁忌；肠坏死或污染时才避免补片。",
-        "en": "Incarceration alone does not rule out mesh; necrosis or contamination does."
+        "zh-CN": "嵌顿本身不是补片的禁忌：没有绞窄、不需切除肠管时推荐合成补片（WSES 2017）；肠坏死或污染时另行选择。",
+        "en": "Incarceration alone does not rule out mesh: without strangulation or resection a synthetic mesh is recommended (WSES 2017); necrosis or contamination calls for a different choice."
       },
       {
-        "zh-CN": "腹腔镜SOP：建立气腹后第一个穿刺器在直视下置入，其余穿刺器在镜下直视置入；维持能完成手术的最低气腹压；解剖不清时暂停、求助或中转，中转不是失败。",
-        "en": "Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure."
+        "zh-CN": "腹腔镜SOP：第一个入口采用团队熟练的方法建立，进镜后立即检查有无副损伤；其余穿刺器均在镜下直视置入；维持能完成手术的最低气腹压；解剖不清时暂停、求助或中转，中转不是失败。",
+        "en": "Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure."
       },
       {
         "zh-CN": "WHO手术安全核查（2009）三个时点各有前提：麻醉前核查（身份、部位、同意、监护、过敏、气道、失血）、切皮前暂停核查（团队、关键步骤、预防性抗菌药、影像）、离室前核查（术式、清点、标本、恢复期问题）；未记录的信息如实说明，不能当作阴性。",
@@ -4174,11 +4179,13 @@
     ],
     "references": [
       "岑发杰, 徐胜, 袁恩泉, 林丽, 王卫星, 黄顺荣, 等. 腹腔镜应用于嵌顿性闭孔疝修补一例. 临床外科杂志. 2024;32(10):1086-1087. doi:10.3969/j.issn.1005-6483.2024.10.022",
+      "Birindelli A, Sartelli M, Di Saverio S, Coccolini F, Ansaloni L, van Ramshorst GH, et al. 2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias. World J Emerg Surg. 2017;12:37.",
+      "Bademkıran E. Obturator hernia in adults: a systematic review of CT diagnosis and surgical management. Hernia. 2026;30(1).",
       "World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.",
-      "The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.",
+      "The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.",
       "Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.",
-      "Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.",
-      "National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).",
+      "Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.",
+      "National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).",
       "World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.",
       "Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143."
     ],

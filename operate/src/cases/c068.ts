@@ -68,7 +68,7 @@ op({
       ...[0, 1, 2, 3].map((i) => ({ do: "place", prop: `pin${i}`, tool: "sc-pinner", tol: 2.4, say: n(["Spread the cuff on cork and pin the oral side", "Pin the left side", "Pin the anal side", "Pin the right side, then into formalin"][i], ["将黏膜缘展平于软木板，固定口侧", "固定左侧缘", "固定肛侧", "固定右侧缘，随后置入福尔马林"][i]) }) as const),
     ],
     "bed-check": [
-      { do: "wash", in: "main", at: "bed", ml: 60, of: n("the bed, through the scope", "经内镜冲洗创面") }, { do: "look", spots: ["left", "bed", "right"], tool: "sc-eye", s: 0.9, say: n("Go over the bed from side to side: muscle everywhere, no hole", "由一侧至另一侧逐处检查创面：固有肌层完整，无穿孔") }, { do: "seal", tool: "sc-coag", say: n("Any vessel that shows", "处理可见血管") },
+      { do: "wash", in: "main", at: "bed", ml: 60, of: n("the bed, through the scope", "经内镜冲洗创面") }, { do: "look", spots: ["left", "bed", "right"], tool: "sc-eye", s: 0.9, say: n("Go over the bed from side to side: muscle everywhere, no hole", "由一侧至另一侧逐处检查创面：固有肌层完整，无穿孔") }, { do: "seal", tool: "sc-coag", say: n("Any vessel that is bleeding, with a brief touch", "点触处理出血的血管") },
     ],
     "clip-closure": [
       { do: "stitch", in: "shut", slit: "hole", n: 6, tool: "sc-clipper", say: n("Close from one end with clips, edge to edge, until no bed shows", "自一端开始用软组织夹逐枚对合，至创面完全闭合"), then: clipped },

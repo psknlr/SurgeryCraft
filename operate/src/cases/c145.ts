@@ -147,7 +147,7 @@ op({
     pocket: [
       { do: "seal", tool: "bipolar" }, { do: "wash", in: "pocket", at: "mid", ml: 300, say: n("Rinse the space", "冲洗腔隙") },
       { do: "cut", slit: "edge", tool: "bovie", then: calm(), say: n("Open the lower outer border of the chest muscle", "切开胸大肌外下缘") }, { do: "open", slit: "edge", share: 0.75 },
-      { do: "clear", region: "loose", tool: "dissector", share: 0.55, then: calm(), say: n("Lift the muscle off the ribs and make a space for the expander", "自肋骨表面掀起胸大肌，形成扩张器腔隙") }, { do: "dry" },
+      { do: "clear", region: "loose", tool: "dissector", share: 0.55, then: calm(), say: n("Lift the muscle off the ribs and make a space for the expander. Stay on top of the ribs: the lung is just below the gaps between them", "自肋骨表面掀起胸大肌，形成扩张器腔隙；沿肋骨表面分离，不进入肋间，其深面即胸膜") }, { do: "dry" },
     ],
     expander: [
       { do: "press", label: n("Rinse once more, change gloves, open the expander now", "再次冲洗，更换手套后再打开扩张器") },
