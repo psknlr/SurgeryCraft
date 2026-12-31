@@ -86,6 +86,7 @@ function field(): FieldSpec {
     props: [
       laid("hitchA", ["the stitch that lifts the gallbladder", "悬吊胆囊的缝线"], "line", 0.42, [[-49, 26, 9], [-50, 34, 16], [-53, 52, 26], [-56, 70, 32]], { mat: "blue" }), laid("hitchB", ["the stitch that lifts the round ligament", "悬吊肝圆韧带的缝线"], "line", 0.42, [lerp3(low0, [24, 64, 22], 0.2), add(lerp3(low0, [24, 64, 22], 0.22), [5, -1, 6]), [26, 38, -8], [32, 60, 10]], { mat: "blue" }),
       { id: "bag", name: n("the specimen bag", "标本袋"), model: "bag", at: [-40, -34, 8], dir: [0.2, 0.35, 0.9], size: 44 },
+      { id: "bagD", name: n("the bag for the duct", "胆管标本袋"), model: "bag", at: [-40, -34, 8], dir: [0.2, 0.35, 0.9], size: 52 },
       laid("drain", ["the drain by the join", "吻合口旁引流管"], "line", 1.9, [[-70, -22, 16], [-54, -14, -4], [-36, -4, -26], [-18, 4, -40], [0, 6, -46]], { mat: "white", stripe: "blue", holes: 10 }),
     ],
     spots: { ductAt: land(OUT, [-3, -12, 30], [0, 0, -1]), fundus: [-49, 19, 14], roundAt: add(lerp3(low0, [24, 64, 22], 0.2), [0, -2, 4]), inside: [-4, -12, -14], fork: [4.5, 25, -43], hilum: [2, 10, -38], limbAt: [2, 8, -14], bitAt: BIT },
@@ -162,18 +163,18 @@ op({
     ],
     choledochotomy: [
       { do: "eat", region: "film", tool: "robot-scissors", share: 0.5, first: (t) => { t.field.vols.get("bed")!.spec.still = true; } },
-      { do: "cut", slit: "choledoch", tool: "robot-scissors", say: n("Open the front wall of the duct lengthways", "纵行剪开胆总管前壁") }, { do: "open", slit: "choledoch", tool: "robot-spread" },
-      { do: "look", spots: ["inside"], s: 1.1, say: n("Like a bunch of grapes, filling the duct and stuck to its wall", "腔内充满葡萄串样肿瘤，与胆管壁粘连") },
-      { do: "clear", region: "stuck", tool: "robot-bipolar", share: 0.4, first: (t) => { t.field.vols.get("stuck")!.spec.still = false; }, say: n("Strip between tumour and wall. Do not pull on the grapes", "于肿瘤与管壁之间轻柔剥离，切勿牵拉致破碎") },
-      { do: "take", margin: "grapes", tool: "robot-grasper", first: (t) => { free(t, "tumour"); t.field.show("stuck", false); }, say: n("Lift it out in one piece", "完整取出肿瘤") },
+      { do: "look", spots: ["ductAt"], s: 1.2, say: n("The tumour is inside and stuck to the wall. Leave the duct shut: it comes out in one piece", "肿瘤在管腔内并与管壁粘连。不要切开胆管，稍后整段切除") },
       { do: "sep", margin: "bit", tool: "robot-scissors", share: 0.4, first: (t) => free(t, "liver"), say: n("A small piece from the edge of the liver", "切取肝缘小块组织") }, { do: "take", margin: "bit", tool: "robot-grasper", then: (t) => { const v = t.field.vols.get("liver")!.spec; v.still = v.critical = true; } }, { do: "seal", tool: "robot-seal" },
-      { do: "place", prop: "bag", tool: "grasper", tol: 5, say: n("Both straight into the bag", "两份标本立即装入标本袋"), then: (t) => t.field.show("bag", false) },
+      { do: "place", prop: "bag", tool: "grasper", tol: 5, say: n("The liver sample into a bag of its own", "肝组织单独装入标本袋"), then: (t) => t.field.show("bag", false) },
     ],
     "duct-excision": [
       ...clipCut("lower", 0.34, 0.62, 0.48, { say: n("Follow the duct down to where it is narrow and clean. Clip it there and divide", "向远端游离至胆管变细、无肿瘤处，夹闭后离断") }),
       { do: "look", spots: ["fork", "hilum"], s: 1.1, say: n("Right and left hepatic ducts both open, no extra duct on the right. Only now divide", "确认左右肝管通畅、无右副肝管，方可离断") },
+      { do: "clip", tube: "upper", at: [0.24], say: n("One clip on the tumour side first, so that nothing spills when the duct is cut", "先在瘤侧夹闭一枚，离断时避免内容物外溢") },
       { do: "divide", tube: "upper", at: 0.42, tool: "robot-scissors", say: n("Divide at the common hepatic duct", "于肝总管处离断") },
-      { do: "take", margin: "tubeout", tool: "robot-grasper", first: (t) => { const f = t.field; free(t, "duct"); free(t, "gall"); f.trim("upper", 0, 0.42); f.trim("lower", 0, 0.48); f.trim("cysticA", 0.56, 1); f.show("cystic", false); f.show("film", false); f.show("hitchA", false); }, say: n("Take the wide duct away with the gallbladder", "连同胆囊移除扩张胆管"), then: (t) => { t.field.free(t.field.margins.get("sac")!); t.toss("sac"); t.field.show("bed", false); t.body.lose(4); } },
+      { do: "take", margin: "tubeout", tool: "robot-grasper", first: (t) => { const f = t.field; f.show("tumour", false); f.show("stuck", false); free(t, "duct"); free(t, "gall"); f.trim("upper", 0, 0.42); f.trim("lower", 0, 0.48); f.trim("cysticA", 0.56, 1); f.show("cystic", false); f.show("film", false); f.show("hitchA", false); }, say: n("Lift the duct away, still shut, with the tumour inside and the gallbladder on it", "将未切开的含瘤胆管连同胆囊整段取下"), then: (t) => { t.field.free(t.field.margins.get("sac")!); t.toss("sac"); t.field.show("bed", false); t.body.lose(4); } },
+      { do: "place", prop: "bagD", tool: "grasper", tol: 5, say: n("Straight into the bag, unopened", "不切开，立即装入标本袋"), then: (t) => t.field.show("bagD", false) },
+      { do: "press", label: n("Both cut ends of the duct to frozen section: no tumour seen", "胆管两端切缘送冰冻病理：未见肿瘤") },
       { do: "sep", in: "join", margin: "trim", tool: "robot-scissors", share: 0.4, first: (t) => free(t, "stump"), say: n("Trim the end of the hepatic duct into a trumpet", "修整肝总管断端呈喇叭口状") }, { do: "take", margin: "trim", tool: "robot-grasper", then: (t) => { t.field.vols.get("stump")!.spec.critical = true; } },
     ],
     hepaticojejunostomy: [
@@ -187,8 +188,12 @@ op({
       { do: "wash", in: "main", at: "hilum", ml: 300, of: n("the hilum with warm saline", "以温生理盐水冲洗肝门区") }, { do: "dry" },
       { do: "look", spots: ["hilum"], s: 1, say: n("No blood, no bile", "无活动性出血，无胆漏") }, { do: "place", prop: "drain", tool: "robot-grasper", tol: 5 },
     ],
-    closure: closeUp(PORTS, "main"),
+    closure: [
+      { ...closeUp([], "main")[0], start: 9 } as Goal,
+      { do: "hold", in: "skin", at: "fascia0", tool: "needle", s: 1.4, first: (t) => t.field.show("trocar0", false), of: n("the fascia of the widened cut in the navel: close it with a deep stitch", "扩大的脐部切口深面筋膜：深部缝合关闭") },
+      ...closeUp(PORTS, "main").slice(1),
+    ],
   },
   hazards: { piecemeal: { hurts: ["tumour"] }, "blind-hilar-division": { hurts: ["rhd", "lhd"] } },
-  synthetic: ["where the ports sit in millimetres on a small child", "gas pressure 8 to 10 mmHg", "bowel divided with a stapler outside the navel, three stitches for its end, six for the join, three for the mesentery", "how cystic duct and artery lie, two clips on the artery", "size of the piece of liver, about 1 cm", "six bites behind and seven in front for the bile duct join, three for the mesocolon", "300 mL of saline for the washout; where the drain lies", "the robot stands at the child's head", "the gallbladder goes out with the duct"],
+  synthetic: ["where the ports sit in millimetres on a small child", "gas pressure 8 to 10 mmHg", "bowel divided with a stapler outside the navel, three stitches for its end, six for the join, three for the mesentery", "how cystic duct and artery lie, two clips on the artery", "size of the piece of liver, about 1 cm", "six bites behind and seven in front for the bile duct join, three for the mesocolon", "300 mL of saline for the washout; where the drain lies", "the robot stands at the child's head", "the gallbladder goes out with the duct", "the duct taken out unopened with the tumour inside, a clip on the tumour side, and frozen section of both ends: the record opened the duct and stripped the tumour out first", "the fascia of the navel cut closed on its own"],
 });

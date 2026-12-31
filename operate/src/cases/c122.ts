@@ -73,7 +73,7 @@ op({
   num: 122, field,
   also: { skin: () => abdomen({ path: roundNavel(142, -58), name: ["the midline cut", "正中切口"], target: [0, 44] }), loop: () => loopView(), pj: () => glandJoin(), hj: () => bileJoin({ r: 6.6, props: [joinDrain(["the drain, below the liver and by the joins", "肝下及吻合口旁引流管"])] }) },
   steps: {
-    exploration: [...goIn(), { do: "look", in: "main", spots: ["liver", "ligament", "tumour"], say: n("Feel the tissue left of the ligament and round the coeliac trunk: hard, with many large nodes; the tumour is fixed to the portal vein", "探查：肝十二指肠韧带左侧及腹腔干周围组织质硬，多发肿大淋巴结；肿瘤与门静脉固定") }],
+    exploration: [...goIn(), { do: "press", label: n("Liver and peritoneum searched first: no deposits found", "已先查肝脏与腹膜：未见转移灶"), cue: "tick" }, { do: "look", in: "main", spots: ["liver", "ligament", "tumour"], say: n("Feel the tissue left of the ligament and round the coeliac trunk: hard, with many large nodes; the tumour is fixed to the portal vein", "探查：肝十二指肠韧带左侧及腹腔干周围组织质硬，多发肿大淋巴结；肿瘤与门静脉固定") }],
     adhesiolysis: [{ do: "eat", region: "bands", tool: "scissors", share: 0.58 }, { do: "seal" }],
     hepatoduodenal: [
       { do: "eat", region: "hard", tool: "harmonic", share: 0.62, say: n("Clear the hard tissue off the hepatic arteries, a layer at a time, staying on the vessel wall", "沿血管外膜逐层清除肝动脉周围质硬组织，骨骼化血管"), then: (t) => t.body.lose(80) },
@@ -105,10 +105,11 @@ op({
     ],
     pancreaticojejunostomy: [...loopGoals(), ...glandJoinGoals("pj")],
     hepaticojejunostomy: bileJoinGoals("hj"),
-    closure: [{ do: "look", in: "pj", spots: ["join"], s: 0.9, say: n("Look again at the join of gland and bowel: dry", "再次检查胰肠吻合口：无渗血") }, { do: "seal", in: "hj" }, { do: "wash", at: "join", ml: 2000 }, { do: "dry" }, { do: "place", prop: "drain", tol: 4 }, ...goOut(12)],
+    closure: [{ do: "look", in: "pj", spots: ["join"], s: 0.9, say: n("Look again at the join of gland and bowel: dry", "再次检查胰肠吻合口：无渗血") }, { do: "seal", in: "hj" }, { do: "press", label: n("Stomach joined to the jejunum, below the bile duct join: open and airtight (not shown)", "胃断端与胆肠吻合口远侧空肠吻合：通畅、不漏气（画面未显示）"), cue: "tick" }, { do: "wash", at: "join", ml: 2000 }, { do: "dry" }, { do: "place", prop: "drain", tol: 4 }, ...goOut(12)],
   },
   hazards: { "gda-untested": { hurts: ["hepaticA"] }, "neck-before-pv-plane": { hurts: ["portal", "smv"] } },
   synthetic: [
+    "the search of the liver and peritoneum, and that it finds nothing",
     "the incision: midline, skirting the navel",
     "the adhesions, hard tissue and nodes as modelled",
     "the test clamp on the gastroduodenal artery and the pulse read as a share",
@@ -116,7 +117,7 @@ op({
     "how much stomach is taken (stapled across its lower part)",
     "where the first cut in the gland lies, and where the second",
     "the way gland is joined to bowel: duct to lining within two outer rows; the bile duct join in two rows",
-    "the join of stomach and bowel: not recorded, so not shown",
+    "the join of stomach and bowel: said in words at the end, not shown and not recorded",
     "one drain, washout, layered closure",
     "about 330 mL of blood lost: not recorded",
   ],

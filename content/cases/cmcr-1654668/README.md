@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | general-surgery, pediatrics / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 121 (`dataset/121_1654668_全内脏反位腹腔镜阑尾切除术1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -65,9 +65,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head down and tilted to his right; surgeon on his right | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,13 +100,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `right-iliac-incision` Make the usual right iliac fossa (McBurney) incision or set the ports up for a right-sided appendix — In situs inversus totalis the appendix is in his left lower abdomen: a habitual right-sided incision is wrong-site surgery, delaying treatment and adding a needless wound. Go by the patient's own left and right — the CT and the mark — and mirror the set-up.
-- `unbagged-extraction` Pull the inflamed appendix straight out through a port without a bag — Dragging a suppurating appendix through a port can tear it and smear pus and bacteria through the wound, adding wound infection and abscess. Bag it, then retrieve it.
+- `right-iliac-incision` Make the usual right iliac fossa (McBurney) incision or set the ports up for a right-sided appendix — [Interpretation] In situs inversus totalis the appendix is in his left lower abdomen: a habitual right-sided incision is wrong-site surgery, delaying treatment and adding a needless wound. Go by the patient's own left and right — the CT and the mark — and mirror the set-up.
+- `unbagged-extraction` Pull the inflamed appendix straight out through a port without a bag — [Interpretation] Dragging a suppurating appendix through a port can tear it and smear pus and bacteria through the wound, adding wound infection and abscess. Bag it, then retrieve it.
 
 ## Decisions and their keys
 
@@ -114,7 +114,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — How do you treat him? **Key:** Emergency laparoscopic appendicectomy
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Mirror anatomy: mark the left, mirror the ports and ECG leads
 - **`setup`** — Before the first port: where does the surgeon stand, and where do the ports go? **Key:** Surgeon on his right; right periumbilical camera, right and left lower ports
-- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Continue antibiotics for the suppurative appendicitis and recheck the blood count / Watch the drain fluid and remove the drain and catheter early / Start with fluids, build up the diet and get him up early
+- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Antibiotics by what was found: no long course if not perforated / Watch the drain fluid and remove the drain and catheter early / Start with fluids, build up the diet and get him up early
 - **`evidence`** — What is the main lesson of this case? **Key:** Left lower pain can be appendicitis in situs inversus — think in mirror image
 
 ## The reported course (opened in the review phase)
@@ -131,21 +131,23 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 121 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The patient is a 15-year-old minor; consent is taken from him together with his parent as guardian (the report: with the consent of the patient and family). The induction, the monitoring changes for dextrocardia, the tilt and pre-operative prophylaxis are teaching design based on the guidance; every side is the patient's own. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 121 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The patient is a 15-year-old minor; consent is taken from him together with his parent as guardian (the report: with the consent of the patient and family). The induction, the monitoring changes for dextrocardia, the tilt and pre-operative prophylaxis are teaching design based on the guidance; every side is the patient's own. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The endocarditis distractor relies on the general conclusion of the AHA 2007 guideline (no specific prophylaxis for gastrointestinal surgery); have the clinical reviewer confirm the wording.
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.03.237` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 陈国礼, 瞿文昆, 邹元章, 王文生. 全内脏反位腹腔镜阑尾切除术1例报告. 腹腔镜外科杂志. 2024;29(3):237-239. doi:10.13499/j.cnki.fqjwkzz.2024.03.237
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-7. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. Podda M, Ceresoli M, De Simone B, et al. Diagnosis and treatment of acute appendicitis: 2025 edition of the World Society of Emergency Surgery Jerusalem guidelines. JAMA Surg. 2026;161(3):283-295.
+3. Wilson WR, Gewitz M, Lockhart PB, et al. Prevention of viridans group streptococcal infective endocarditis: a scientific statement from the American Heart Association. Circulation. 2021;143(20):e963-e978.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); AHA Prevention of infective endocarditis: guidelines from the American Heart Association (2007).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); WSES Jerusalem guidelines on acute appendicitis (2020 update and 2025 edition); AHA Prevention of infective endocarditis: guidelines from the American Heart Association (2007), with the 2021 scientific statement.
 
 ## Run it
 

@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 039 (`dataset/039_1658243_经胸超声心动图引导下心脏起搏器植入术一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -57,9 +57,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, right groin exposed, chest left clear for the echo probe | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -97,8 +97,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `sheath-blind` Keep pushing the delivery sheath when its tip cannot be seen on echo — There is no X-ray here: the wire-measured distance and the 'double-track' tip on echo are the only way to know where the large-bore sheath is. Pushed on blind, it can tear the right atrium or enter another vessel, causing tamponade or major bleeding. Stop at the measured distance and see the tip in the mid right atrium on echo; if it cannot be seen, stop, and convert to fluoroscopy if needed.
-- `release-unconfirmed` Release the pacemaker before echo confirms contact and the gooseneck — Released without stable contact on the septum, the tines may not hold — the device can dislodge and embolise — or may catch thin wall and perforate it into tamponade. Without fluoroscopy, contact and the gooseneck on transthoracic echo are the evidence that must be seen before release.
+- `sheath-blind` Keep pushing the delivery sheath when its tip cannot be seen on echo — [Interpretation] There is no X-ray here: the wire-measured distance and the 'double-track' tip on echo are the only way to know where the large-bore sheath is. Pushed on blind, it can tear the right atrium or enter another vessel, causing tamponade or major bleeding. Stop at the measured distance and see the tip in the mid right atrium on echo; if it cannot be seen, stop, and convert to fluoroscopy if needed.
+- `release-unconfirmed` Release the pacemaker before echo confirms contact and the gooseneck — [Interpretation] Released without stable contact on the septum, the tines may not hold — the device can dislodge and embolise — or may catch thin wall and perforate it into tamponade. Without fluoroscopy, contact and the gooseneck on transthoracic echo are the evidence that must be seen before release.
 
 ## Decisions and their keys
 
@@ -106,7 +106,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — She needs pacing restored. Which approach? **Key:** A leadless pacemaker placed via the femoral vein
 - **`risk`** — She has dementia and cannot cooperate, and her pacemaker battery is flat. What most needs settling before theatre? **Key:** Consent with her family; GA by an anaesthetist
 - **`release-check`** — The delivery system is across the tricuspid valve at the septum. With no X-ray, what confirms the position before release? **Key:** Echo shows the cup on the septum and a gooseneck
-- **`postop`** — In her first days back on the ward, what are the priorities? (Select all that apply) **Key:** Watch the right groin for bleeding or haematoma / Check the device before discharge / Family at her side, few sedatives, watch for delirium
+- **`postop`** — In her first days back on the ward, what are the priorities? (Select all that apply) **Key:** Watch the right groin for bleeding or haematoma / Repeat echo for effusion, and a device check / Family at her side, few sedatives, watch for delirium
 - **`evidence`** — Implanted under ultrasound alone, with a normal device check and no complications in hospital. What does this case show? **Key:** Feasible in her; safety needs many more cases
 
 ## The reported course (opened in the review phase)
@@ -122,7 +122,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 039 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). She has dementia, so her family member gives the history. The anaesthetic (general), the position, cefazolin prophylaxis, the plan to convert to fluoroscopy, pericardiocentesis readiness and delirium prevention are teaching design; the monitor's heart rate of 40/min is simulated (the report records no vital signs; the value fits an escape rhythm in complete AV block without pacing). The report's 'femoral puncture, 11F sheath, heparin' is split into a sheath step and a heparin step. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 039 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac implantable electronic device procedures module). She has dementia, so her family member gives the history. The anaesthetic (general), the position, cefazolin prophylaxis, the plan to convert to fluoroscopy, pericardiocentesis readiness and delirium prevention are teaching design; the monitor's heart rate of 40/min is simulated (the report records no vital signs; the value fits an escape rhythm in complete AV block without pacing). The report's 'femoral puncture, 11F sheath, heparin' is split into a sheath step and a heparin step. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The text is embedded in the PDF, and the numbers (11F, 4000 U, 18F, 0.5 V/0.24 ms, 1000 Ω) are as printed; the side comes from the legend of figure 1A ('right femoral puncture'), while the text says only 'femoral vein'.
 - To verify: Anaesthetic: the report says only that she returned to the ward after waking, which could mean general anaesthesia or deep sedation — please verify.
 - To verify: The abstract calls this the 'first' leadless pacemaker implanted under echocardiographic guidance alone; that cannot be checked from the report itself, so the simulation attributes it to the authors.
@@ -134,14 +134,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 张道良, 刘俊, 江勇, 欧阳文斌, 赵广智, 潘湘斌. 经胸超声心动图引导下心脏起搏器植入术一例. 中国循环杂志. 2024;39(10):1025-1027. doi:10.3969/j.issn.1000-3614.2024.10.012
 2. Crossley GH, Piccini JP, Longacre C, Higuera L, Stromberg K, El-Chami MF. Leadless versus transvenous single-chamber ventricular pacemakers: 3-year follow-up of the Micra CED study. J Cardiovasc Electrophysiol. 2023;34(4):1015-1023.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 9. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
 
 ## Run it
 

@@ -234,10 +234,11 @@ op({
     ],
     closure: [
       { do: "press", in: "skin", label: n("Undock: instruments out first, then the arms", "撤离机械臂：先退出器械，再移开机械臂"), then: (t) => { for (const id of ["armC", "armR1", "armR2", "armT"]) t.field.show(id, false); } },
-      { do: "cut", slit: "mini", first: (t) => t.field.show("trocar4", false) }, { do: "open", slit: "mini" },
+      closeUp([], "main")[0],
+      { do: "cut", in: "skin", slit: "mini", first: (t) => t.field.show("trocar4", false) }, { do: "open", slit: "mini" },
       { do: "place", prop: "sack", tool: "hand", tol: 7, say: n("Bring the bag out whole", "完整取出标本袋"), then: (t) => { t.field.show("sack", false); t.field.slit("mini").want = 12; } },
       { do: "hold", at: "mini", tool: "needle", s: 2, of: n("the deep layers of this cut", "取标本切口深层：分层关闭"), then: (t) => { t.field.slit("mini").want = 3; } }, { do: "stitch", slit: "mini", n: 8 },
-      ...closeUp(PORTS, "main"),
+      ...closeUp(PORTS, "main").slice(1),
     ],
   },
   hazards: { "pedicle-unclamped": { hurts: ["leftP"] }, "hard-traction": { hurts: ["liver", "dusky"], notes: ["over-retract"] } },

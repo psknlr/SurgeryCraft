@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | general-surgery, colorectal-surgery / zh-CN + en |
 | SOP module | `soft-tissue` — Soft-tissue tumour and superficial surgery (软组织肿瘤与体表手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 139 (`dataset/139_1651980_臀部切口切除骨盆直肠间隙至坐骨直肠窝巨大皮脂腺囊肿1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone jack-knife position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -105,8 +105,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `rectal-wall-diathermy` Cut quickly in large bites with diathermy on the rectal side, off the plane of the cyst wall — The apex lies against the right rectal wall beside the right neurovascular bundle: diathermy off the cyst plane can perforate the rectum or cause a late fistula, bleeding and nerve injury. Stay on the cyst wall with blunt and sharp dissection and see the rectal wall before dividing anything.
-- `leave-wall` Empty the cyst and take only the easy wall, leaving the parts against the rectum and sacrum — Retained wall is the main cause of recurrence of cysts like this and can leave a chronic sinus; with mural nodules on MRI it may also leave behind the tissue pathology needs to see. The whole wall comes out.
+- `rectal-wall-diathermy` Cut quickly in large bites with diathermy on the rectal side, off the plane of the cyst wall — [Interpretation] Diathermy off the cyst plane can perforate the rectum or cause a late fistula, bleeding and nerve injury. Stay on the cyst wall with blunt and sharp dissection and see the rectal wall before dividing anything. [Report] The apex lay tight against the rectal wall, and once it was out the right rectal wall and the right neurovascular bundle could be seen.
+- `leave-wall` Empty the cyst and take only the easy wall, leaving the parts against the rectum and sacrum — [Report] The authors regard complete removal of the wall as the key to avoiding recurrence. [Interpretation] Retained wall can also leave a chronic sinus, and with mural nodules on MRI it may hold the very tissue pathology needs to see. The whole wall comes out.
 
 ## Decisions and their keys
 
@@ -127,12 +127,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Allergies, medicines, fasting time, previous operations and smoking or alcohol are not recorded in the report.
 - Height and weight, vital signs, laboratory values, antibiotic prophylaxis, blood loss and operating time are not recorded.
+- Whether a contrast MRI was done, whether a connection with the dural sac was looked for, and whether the rectum was tested during the operation are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 139 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The protective details of the prone jack-knife position and antibiotic prophylaxis are teaching design on the guidance; sending the contents for culture at decompression follows the culture result the report gives. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 139 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the soft-tissue tumour and superficial surgery module). The protective details of the prone jack-knife position and antibiotic prophylaxis are teaching design on the guidance; sending the contents for culture at decompression follows the culture result the report gives. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF; its numbers (14.8 × 7.3 × 7.6 cm; 13.9, 7.3 and 6.8 cm; a 10 cm incision; 12.0 × 9.0 × 3.0 cm; EF 72 %; 0.6 cm nodules; 6–8 voids a day; days 1, 4, 7 and 10) are entered as printed.
+- To verify: The contents were keratin and the discussion describes a stratified squamous lining, which present-day classification would more likely call an epidermoid cyst; the report diagnoses a sebaceous cyst, and the simulation keeps its wording.
 - Source inconsistency: The MRI report gives 14.8 × 7.3 × 7.6 cm at the largest section, a figure legend gives 13.9, 7.3 and 6.8 cm on another coronal view, and the (decompressed) specimen measured 12.0 × 9.0 × 3.0 cm; the simulation lists each as printed without reconciling them.
 - DOI: the source prints `10.3760/cma.j.cmcr20250227-00773`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
@@ -140,14 +142,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 陈恒伟. 臀部切口切除骨盆直肠间隙至坐骨直肠窝巨大皮脂腺囊肿1例. 中国临床案例成果数据库. 2025;7(1).
 2. Gronchi A, Miah AB, Dei Tos AP, Abecassis N, Bajpai J, Bauer S, et al. Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2021;32(11):1348-1365.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Burke JR, Shetty K, Thomas O, Kowal M, Quyn A, Sagar P. The management of retrorectal tumours: tertiary centre retrospective study. BJS Open. 2022;6(2):zrac044.
+4. Gong J, Xu Y, Zhang Y, Qiao L, Xu H, Zhu P, et al. Primary malignant tumours and malignant transformation of cysts in the retrorectal space: MRI diagnosis and treatment outcomes. Gastroenterol Rep (Oxf). 2022;10:goac048.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021).
 
 ## Run it
 

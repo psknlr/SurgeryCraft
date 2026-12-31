@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | respiratory-medicine, thoracic-surgery / zh-CN + en |
 | SOP module | `airway-endoscopy` — Interventional airway endoscopy (气道内镜介入); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 006 (`dataset/006_1666594_经支气管镜切除左主支气管乳头状瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -65,9 +65,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | General anaesthesia with a laryngeal mask airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, head and neck neutral | General anaesthesia with a laryngeal mask airway | checklist positioning |
@@ -78,15 +78,15 @@ These are authoring objectives, not validated competency measures.
 | 13 | The operation | Snare on the argon high-frequency unit: tighten, coagulate and cut in turn until the tumour is off | WHO Time Out before incision (valid) and Pass the snare through the working channel and loop it round the tumour (valid) and decision `fire-safety` answered | checklist procedure |
 | 14 | The operation | Retrieve the resected tumour with a foreign-body basket | WHO Time Out before incision (valid) and Snare on the argon high-frequency unit: tighten, coagulate and cut in turn until the tumour is off (valid) | checklist procedure |
 | 15 | The operation | Label and send the specimen (read back aloud) | Retrieve the resected tumour with a foreign-body basket (valid) | checklist other |
-| 16 | The operation | Send a frozen section and wait for the result | WHO Time Out before incision (valid) and Retrieve the resected tumour with a foreign-body basket (valid) | checklist other |
-| 17 | The operation | Inspect the resection bed and the lumen beyond, and confirm there is no bleeding | WHO Time Out before incision (valid) and Send a frozen section and wait for the result (valid) | checklist procedure |
-| 18 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Inspect the resection bed and the lumen beyond, and confirm there is no bleeding (valid) | checklist other |
-| 19 | The operation | Withdraw the scope and finish; the anaesthetist removes the laryngeal mask and wakes her | WHO Time Out before incision (valid) and Inspect the resection bed and the lumen beyond, and confirm there is no bleeding (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
+| 16 | The operation | Inspect the resection bed and the lumen beyond, and confirm there is no bleeding | WHO Time Out before incision (valid) and Retrieve the resected tumour with a foreign-body basket (valid) | checklist procedure |
+| 17 | The operation | Send a frozen section and wait for the result | WHO Time Out before incision (valid) and Inspect the resection bed and the lumen beyond, and confirm there is no bleeding (valid) | checklist other |
+| 18 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Send a frozen section and wait for the result (valid) | checklist other |
+| 19 | The operation | Withdraw the scope and finish; the anaesthetist removes the laryngeal mask and wakes her | WHO Time Out before incision (valid) and Send a frozen section and wait for the result (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
 | 20 | The operation | WHO Sign Out before the patient leaves theatre | Withdraw the scope and finish; the anaesthetist removes the laryngeal mask and wakes her (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
 | 21 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
 | 22 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
 
-The operation's own steps (`extensions.sop.steps`): `scope-in`, `inspect`, `snare`, `resection`, `retrieval`, `frozen`, `wound-check`, `finish`; the closing count comes
+The operation's own steps (`extensions.sop.steps`): `scope-in`, `inspect`, `snare`, `resection`, `retrieval`, `wound-check`, `frozen`, `finish`; the closing count comes
 before `finish`. Phases: assessment → preop (once the plan is decided) → theatre
 (once preparation is done; the patient moves to the theatre) → operation (after a valid Time Out) → recovery (after a
 valid Sign Out; the patient moves to the PACU) → review (after the post-operative decision and opening the record).
@@ -97,13 +97,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** lesion site (tracheal or bronchial segment), ventilation mode, inspired oxygen and energy-device rules (fire prevention), bleeding and airway-obstruction plans confirmed.
 - **Sign Out:** airway patency and bleeding checked, specimens, ventilation; airway watch and oximetry afterwards.
 - **Counted items:** bronchoscope accessories (snare, foreign-body basket), syringes, swabs and instruments
-- **Teaching point:** Airway intervention SOP: the shared airway is planned beforehand; with diathermy, laser or argon the inspired oxygen is reduced to the lowest tolerated (usually ≤ 30 %) to prevent airway fire; bleeding has a plan (suction, cold saline, haemostasis, isolation).
+- **Teaching point:** Airway intervention SOP: the shared airway is planned beforehand; with diathermy, laser or argon the inspired oxygen is reduced to the lowest tolerated (usually ≤ 30 %) to lower the risk of airway fire, and the anaesthetist and operator agree before each use; if there is a fire, the tube comes out, all airway gases stop and saline goes in at once; bleeding has a plan (suction, cold saline, haemostasis, isolation).
 - **Colleagues correct:** High inspired oxygen is safer during airway diathermy.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `energise-high-oxygen` Switch on the argon high-frequency current with the inspired oxygen still high — Oxygen-rich gas, an energy device and fuel (the laryngeal mask, the scope, the tissue) in the same airway can ignite and burn the airway, even fatally. Ask the anaesthetist to bring the inspired oxygen to the lowest tolerated (usually ≤ 30 %) and wait for it to fall before activating.
-- `forceps-avulsion` Tear the tumour out piece by piece with biopsy forceps — The tumour was friable and bled at biopsy: tearing at it repeatedly in the left main bronchus without coagulation can flood the airway and spill into the other lung, bleeding that is hard to control through the scope — and it leaves no intact specimen. Snare it, coagulate and cut in turn, and retrieve it whole in a basket.
+- `energise-high-oxygen` Switch on the argon high-frequency current with the inspired oxygen still high — [Interpretation] Oxygen-rich gas, an energy device and fuel (the laryngeal mask, the scope, the tissue) in the same airway can ignite and burn the airway, even fatally. [Guideline] ASA fire advisory (2013): bring the delivered oxygen down to the minimum that avoids hypoxia and wait a few minutes before using an ignition source. [Simulation] This case uses 30 % as the ceiling; it is a common figure, and the advisory itself gives no number.
+- `forceps-avulsion` Tear the tumour out piece by piece with biopsy forceps — [Report] The tissue was friable and bled easily at the first biopsy. [Interpretation] Tearing at it repeatedly in the left main bronchus without coagulation can flood the airway and spill into the other lung, bleeding that is hard to control through the scope, and it leaves no intact specimen. Snare it, coagulate and cut in turn, and retrieve it whole in a basket.
 
 ## Decisions and their keys
 
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 006 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the interventional airway endoscopy module). The anaesthetic drugs and ventilation, lowering the inspired oxygen before activation, the position, the bleeding plan and VTE prophylaxis are teaching design based on the guidance; no antibiotic prophylaxis (an airway endoscopic procedure). The steps, frozen and paraffin histology and follow-up are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 006 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the interventional airway endoscopy module). The anaesthetic drugs and ventilation, lowering the inspired oxygen before activation, the position, the bleeding plan and VTE prophylaxis are teaching design based on the guidance; no antibiotic prophylaxis (an airway endoscopic procedure). The steps, frozen and paraffin histology and follow-up are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The pre-operative 'slight cough and wheeze' come from the outcome sentence ('her slight cough, exertional chest tightness and wheeze settled'); the history itself records only mild exertional chest tightness and breathlessness.
 - To verify: 'Long-term second-hand smoke' comes from the authors' discussion of the cause; whether she herself smokes or drinks is not recorded.
 - To verify: '氩气高频电' is rendered as the 'argon high-frequency electrosurgical unit'; the equipment and whether argon plasma coagulation was also used are not stated.
@@ -139,15 +139,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 周桂智, 杨艳丽, 洪超煜, 王艳. 经支气管镜切除左主支气管乳头状瘤1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Apfelbaum JL, Caplan RA, Barker SJ, Connis RT, Cowles C, Ehrenwerth J, et al. Practice advisory for the prevention and management of operating room fires: an updated report by the American Society of Anesthesiologists Task Force on Operating Room Fires. Anesthesiology. 2013;118(2):271-290.
+2. Mahmood K, Frazer-Green L, Gonzalez AV, Shofer SL, Argento AC, Welsby I, et al. Management of central airway obstruction: an American College of Chest Physicians clinical practice guideline. Chest. 2025;167(1):283-295.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Apfelbaum JL, Caplan RA, Barker SJ, Connis RT, Cowles C, Ehrenwerth J, et al. Practice advisory for the prevention and management of operating room fires: an updated report by the American Society of Anesthesiologists Task Force on Operating Room Fires. Anesthesiology. 2013;118(2):271-290.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013); American College of Chest Physicians clinical practice guideline on the management of central airway obstruction (2025).
 
 ## Run it
 

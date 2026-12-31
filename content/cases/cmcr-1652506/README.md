@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 55 minutes |
 | Specialty / languages | plastic-surgery, oncology / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 137 (`dataset/137_1652506_单侧DIEP乳房重建联合VLNT及腹壁整形术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Recognise secondary arm lymphoedema after breast cancer treatment from the history, examination and measurements, and tell it from recurrence, thrombosis and infection
 2. State what makes one-stage DIEP reconstruction with VLNT and abdominoplasty suitable
 3. Choose the flap pedicle from the CTA, and confirm the recipient vessels before dividing it
-4. Keep a free flap perfused through a long microsurgical operation — warmth, volume, vasoconstrictors only when needed — and redose the antibiotic on time
+4. Keep a free flap perfused through a long microsurgical operation: warmth, volume, a cause sought for low pressure before a small dose of vasopressor, and the antibiotic redosed on time
 5. Plan post-operative flap, drain and VTE care, and judge the early effect of VLNT correctly
 
 These are authoring objectives, not validated competency measures.
@@ -67,9 +67,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine (repositioned for the abdominal closure) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,15 +104,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `divide-pedicle-early` Divide the flap pedicle before the recipient vessels are ready — Once the pedicle is divided the flap is ischaemic, and an irradiated recipient bed can take longer than expected; longer ischaemia raises the risk of flap loss. The internal mammary vessels are exposed and confirmed usable before the pedicle is divided.
-- `blind-node-harvest` Take a large block of deep groin nodes without following the mapping — Taking groin nodes is destructive, and removing those that drain the leg can give the donor leg lymphoedema. The ICG and ultrasound mapping is followed and only the superficial ilioinguinal node tissue taken, keeping the leg's drainage.
+- `divide-pedicle-early` Divide the flap pedicle before the recipient vessels are ready — [Report] The recipient site was prepared first, with 2–3 cm of the internal mammary vessels exposed, and the flap raised afterwards. [Interpretation] Once the pedicle is divided the flap is ischaemic, and an irradiated recipient bed can take longer than expected; longer ischaemia raises the risk of flap loss. Both the internal mammary artery and the vein are confirmed usable before the pedicle is divided.
+- `blind-node-harvest` Take a large block of deep groin nodes without following the mapping — [Report] The authors call groin node harvest a destructive procedure that may give the donor area lymphoedema, and mapped the nodes with ICG fluorescence and ultrasound beforehand. [Guideline] International Society of Lymphology consensus (2023): lymphoedema of the donor area has been reported several times, and reverse lymphatic mapping may lower the risk. [Interpretation] Follow the mapping and take only the superficial ilioinguinal node tissue, keeping the leg's drainage.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — How do you sum up her problems? **Key:** Post-mastectomy defect, secondary arm lymphoedema and a lax abdominal wall
 - **`plan`** — Which plan answers her three problems? **Key:** One-stage DIEP reconstruction, VLNT and abdominoplasty
 - **`risk`** — What does the CTA mean for the flap design? **Key:** Base the flap on the right dominant perforator alone
-- **`flap-physiology`** — The anastomosis is next. How should the anaesthetist manage the circulation now? **Key:** Warm, well filled, normotensive, vasoconstrictors avoided
+- **`flap-physiology`** — The anastomosis is next. How should the anaesthetist manage the circulation now? **Key:** Warm and well filled, with a small dose of vasopressor only if needed
 - **`postop`** — What are the early post-operative priorities? (Select all that apply) **Key:** Check flap colour, warmth, capillary refill and Doppler at set intervals / Watch every drain and the axillary wound for lymph leakage / A long operation with abdominoplasty: VTE prophylaxis as assessed
 - **`evidence`** — What does this one case show? **Key:** One stage was feasible: breast and abdomen clearly better, the arm only a little
 
@@ -130,23 +130,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 137 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). Antibiotic prophylaxis and redosing, warming and fluid management, protection of the right arm and VTE prophylaxis are teaching design on the guidance; the steps and numbers follow the report. The caesarean is taken from the caesarean scar recorded on examination. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 137 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). Antibiotic prophylaxis and redosing, warming and fluid management, protection of the right arm and VTE prophylaxis are teaching design on the guidance; the steps and numbers follow the report. The caesarean is taken from the caesarean scar recorded on examination. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source has a text layer; the circumferences were checked against Table 1. The table's '左时上10 cm' is read as '10 cm above the left elbow'.
 - Source inconsistency: The text calls the arm improvement 'limited', yet Table 1 shows 10–16% reductions at several right-arm levels; the simulation reports both as printed.
+- Source inconsistency: The abstract says that the arm lymphoedema 'improved'; the text calls the improvement 'limited' and the discussion 'not yet evident'.
 - DOI: the source prints `10.3760/cma.cmcr20250416-01535`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 秦傲霜, 李越, 李沁卓, 马戈甲, 郭小伟, 刘宾. 单侧DIEP乳房重建联合VLNT及腹壁整形术1例. 中国临床案例成果数据库. 2026;8.
 2. Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. International Society of Lymphology. The diagnosis and treatment of peripheral lymphedema: 2023 consensus document of the International Society of Lymphology. Lymphology. 2023;56:133-151.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); International Society of Lymphology Consensus Document on the diagnosis and treatment of peripheral lymphedema (2020); ERAS Society guidelines for perioperative care in breast reconstruction (2017).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); International Society of Lymphology Consensus Document on the diagnosis and treatment of peripheral lymphedema (2023); ERAS Society guidelines for perioperative care in breast reconstruction (2017).
 
 ## Run it
 

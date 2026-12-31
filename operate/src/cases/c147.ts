@@ -162,6 +162,7 @@ op({
       { do: "sep", margin: "whole", tool: "microscissors", share: 0.64, say: n("It is stuck fast to the S1 root. Cut the bands one by one along the root. Never pull", "囊肿与S1神经根紧密粘连。沿神经根逐一锐性剪断粘连带，切勿牵拉") },
       { do: "take", margin: "whole", tool: "forceps", then: (t) => { t.field.show("web", false); t.field.show("sac", false); t.field.show("freed"); t.field.show("patty", false); t.body.lose(60); }, say: n("Lift the cyst out whole, for histology", "完整取出囊肿，送病理") },
       { do: "look", spots: ["rootTop", "rootMid", "rootLow"], say: n("Follow the right S1 root from the sac to its hole: it is whole", "自硬膜囊至骶孔探查右侧S1神经根：连续完整") },
+      { do: "look", spots: ["rootTop"], s: 1.4, say: n("Ask the anaesthetist to hold the lungs inflated for a moment and watch where the cyst began: no clear fluid comes out", "请麻醉医生短暂鼓肺，观察囊肿起始处：无清亮液体流出") },
     ],
     "root-decompression": [
       { do: "eat", region: "recR", tool: "kerrison", share: 0.6 }, { do: "eat", region: "recL", tool: "kerrison", share: 0.6, then: (t) => t.body.lose(50) },
@@ -182,5 +183,5 @@ op({
     ],
   },
   hazards: { "avulse-cyst": { hurts: ["rootR", "sac", "freed", "roots"] } },
-  synthetic: ["level check with a marker needle at L5/S1", "entry points and lean of the screws", "how the roof was cut (ultrasonic bone scalpel) and exactly where it stops at L5 and S2", "that the root stuck to the cyst was the right S1 root, running along its front and inner side", "how much bone was taken from the two root canals and how far the slack roots move (7 and 8 mm)", "source and place of the graft: the bone removed, laid as chips between the L5 transverse processes and the wings of the sacrum", "rods of 5.5 mm, torque of 10 N·m and the last X-rays", "sizes of the vertebrae, sac and roots", "how the 500 mL of blood loss is shared out over the steps", "place of the drain and volume of the wash", "that the cyst pushes the sac to the left"],
+  synthetic: ["a lung inflation to look for a leak of spinal fluid after the cyst is out", "level check with a marker needle at L5/S1", "entry points and lean of the screws", "how the roof was cut (ultrasonic bone scalpel) and exactly where it stops at L5 and S2", "that the root stuck to the cyst was the right S1 root, running along its front and inner side", "how much bone was taken from the two root canals and how far the slack roots move (7 and 8 mm)", "source and place of the graft: the bone removed, laid as chips between the L5 transverse processes and the wings of the sacrum", "rods of 5.5 mm, torque of 10 N·m and the last X-rays", "sizes of the vertebrae, sac and roots", "how the 500 mL of blood loss is shared out over the steps", "place of the drain and volume of the wash", "that the cyst pushes the sac to the left"],
 });

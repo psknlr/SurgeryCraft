@@ -95,7 +95,7 @@ op({
   num: 97, field, also: { top: () => film("top"), side: () => film("side") },
   steps: {
     "lesion-excision": [
-      { do: "cut", slit: "ring", say: n("Cut round the pigmented skin, clear of its edge", "于色素病变边缘外环形切开皮肤") },
+      { do: "cut", slit: "ring", say: n("Cut round the pigmented skin on the planned margin, clear of its edge", "按计划切缘，于色素病变边缘外环形切开皮肤") },
       { do: "sep", margin: "patch", tool: "scalpel", share: 0.6 }, { do: "take", margin: "patch", say: n("Take the skin off: grey-black in the middle, and firm, greyish-white to pale yellow tumour beneath", "取下病变皮肤：中央灰黑色，深面为质韧的灰白淡黄色肿瘤") },
       { do: "cut", slit: "long", say: n("Carry the cut up towards the ankle and down over the first metatarsal", "切口向近端踝部及远端第1跖骨方向延长") }, { do: "open", slit: "long", first: (t) => { t.field.show("skin", false); t.field.show("after"); recut(t, "long", "after"); } }, { do: "seal", then: lose(30) },
       { do: "look", spots: ["ta", "cun", "nav"], say: n("Tibialis anterior is half torn, the medial cuneiform destroyed, the edge of the navicular gone", "胫骨前肌腱部分断裂，内侧楔骨破坏，舟骨边缘缺损") },
@@ -110,6 +110,7 @@ op({
     inactivation: [
       { do: "eat", region: "navEdge", tool: "curette", share: 0.45, say: n("Curette the eaten edge of the navicular to clean bone", "刮除舟骨受累边缘，至健康骨质") },
       { do: "wash", at: "bed", ml: 3000, say: n("Soak and wash the bed of the tumour", "瘤床灭活并反复冲洗") }, { do: "dry" }, { do: "seal", tool: "bipolar" },
+      { do: "press", label: n("Send samples from the cut faces of the navicular and the metatarsal. Nothing is rebuilt until they are clear", "舟骨与跖骨断面取样送检，确认无肿瘤后再重建"), cue: "tick", say: n("The record gives no margin check here, and its final histology found tumour in the navicular too", "原报告未记录术中切缘检查，术后病理在舟骨内也查见肿瘤") },
       { do: "press", label: n("New gloves and clean instruments before anything is rebuilt", "重建前更换手套及无菌器械"), cue: "click" },
     ],
     "tendon-reconstruction": [
@@ -135,6 +136,7 @@ op({
   },
   hazards: { "contaminated-reconstruction": { notes: ["setting"] } },
   synthetic: [
+    "the samples from the cut faces of bone and that they are clear: no margin check is recorded",
     "size of the piece of skin taken (3.2 × 4.2 cm in the model) and the longer cut up and down the foot",
     "order: metatarsal sawn first, then the cuneiform with the tumour freed and lifted out",
     "how far the navicular was eaten, and that its edge was curetted; how the bed was inactivated is not recorded and is shown only as soaking and washing",

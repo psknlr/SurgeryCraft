@@ -3,6 +3,7 @@ import type { Anaesthesia, Baseline } from "../core/body.ts";
 import type { FieldSpec, Name } from "../core/field.ts";
 import type { Goal } from "../core/goals.ts";
 import type { CaseSpec, Theatre } from "../core/theatre.ts";
+import { leaned } from "./lean.ts";
 
 export interface Entry {
   id: string;
@@ -49,7 +50,8 @@ export function caseOf(o: Op): CaseSpec {
   for (const k of Object.keys(o.steps)) if (!ids.includes(k)) throw new Error(`case ${o.num}: the record has no step ${k} (it has ${ids.join(", ")})`);
   for (const k of Object.keys(o.hazards ?? {})) if (!e.hazards.some((h) => h.id === k)) throw new Error(`case ${o.num}: the record has no hazard ${k} (it has ${e.hazards.map((h) => h.id).join(", ")})`);
   return {
-    id: e.id, num: e.num, title: e.title, operation: e.operation, patient: e.patient, anaesthesia: e.mode, baseline: e.baseline, field: o.field, also: o.also, start: o.start,
+    id: e.id, num: e.num, title: e.title, operation: e.operation, patient: e.patient, anaesthesia: e.mode, baseline: e.baseline, start: o.start,
+    field: () => leaned(o.num, "main", o.field()), also: o.also && Object.fromEntries(Object.entries(o.also).map(([k, f]) => [k, () => leaned(o.num, k, f())])),
     steps: e.steps.map((s) => ({ ...s, goals: o.steps[s.id] ?? [] })).filter((s) => s.goals.length),
     hazards: e.hazards.map((h) => ({ ...h, ...(o.hazards?.[h.id] ?? {}) })),
   };

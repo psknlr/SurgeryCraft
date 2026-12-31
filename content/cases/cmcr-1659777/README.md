@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | general-surgery / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 019 (`dataset/019_1659777_膀胱破裂修补术结合降结肠造口术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,8 +61,8 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
-| 4 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 5 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 6 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 7 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -73,7 +73,7 @@ These are authoring objectives, not validated competency measures.
 | 12 | The operation | Suction the fluid and explore the abdomen and pelvis fully | WHO Time Out before incision (valid) and Midline incision round the umbilicus, entering in layers (valid) | checklist procedure |
 | 13 | The operation | Close the bladder rupture with a continuous full-thickness 2-0 absorbable suture | WHO Time Out before incision (valid) and Suction the fluid and explore the abdomen and pelvis fully (valid) and decision `bladder-plan` answered | checklist procedure |
 | 14 | The operation | Insert a three-way catheter and test the repair with fluid | WHO Time Out before incision (valid) and Close the bladder rupture with a continuous full-thickness 2-0 absorbable suture (valid) | checklist procedure |
-| 15 | The operation | Loop descending colostomy through a separate left lower incision | WHO Time Out before incision (valid) and Insert a three-way catheter and test the repair with fluid (valid) | checklist procedure |
+| 15 | The operation | Loop descending colostomy through a separate left lower incision | WHO Time Out before incision (valid) and Insert a three-way catheter and test the repair with fluid (valid) and decision `diversion` answered | checklist procedure |
 | 16 | The operation | Wash out the abdomen and pelvis with warm saline until clear | WHO Time Out before incision (valid) and Loop descending colostomy through a separate left lower incision (valid) | checklist procedure |
 | 17 | The operation | Place a pelvic drain out through a stab incision on the right | WHO Time Out before incision (valid) and Wash out the abdomen and pelvis with warm saline until clear (valid) | checklist procedure |
 | 18 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Place a pelvic drain out through a stab incision on the right (valid) | checklist other |
@@ -97,16 +97,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `stoma-in-wound` Bring the colostomy out through the midline wound — A stoma through the main incision soils the wound, sharply raising infection, dehiscence and parastomal hernia, and makes the appliance hard to fit. Make a separate circular incision through the rectus.
-- `nonabsorbable-bladder` Close the bladder with a non-absorbable suture — A non-absorbable suture exposed in the bladder becomes a nidus for stones and infection. The bladder is always closed with absorbable sutures.
+- `stoma-in-wound` Bring the colostomy out through the midline wound — [Interpretation] A stoma through the main incision soils the wound, adds to the risk of infection, dehiscence and parastomal hernia, and makes the appliance hard to fit. Make a separate circular incision through the rectus, away from the midline. [Report] Here a separate opening about 3 cm across was made in the left lower abdomen.
+- `nonabsorbable-bladder` Close the bladder with a non-absorbable suture — [Guideline] The EAU guideline on urological trauma (2026): the bladder is closed with absorbable sutures. [Interpretation] A non-absorbable suture exposed inside the bladder becomes a nidus for stones and infection.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most fitting diagnosis before surgery? **Key:** Peritonitis from a perforation, site unknown
 - **`plan`** — What next? **Key:** Resuscitate, antibiotics, emergency laparotomy
 - **`risk`** — Beyond the routine, what most needs to be in place before this emergency operation? **Key:** Sepsis care: fluids, antibiotics and a catheter
-- **`bladder-plan`** — The bowel has no hole; the anterior bladder neck has an intraperitoneal rupture about 2 cm across. What does the bladder need? **Key:** Absorbable closure, catheter and a leak test
-- **`postop`** — In the first week after surgery, what are the priorities? (Select all that apply) **Key:** Keep the catheter draining for weeks before review / Stop antibiotics once infection is controlled / Nutrition, correct the low albumin, stoma care
+- **`bladder-plan`** — The small bowel has been run and has no hole; the anterior bladder neck has a rupture about 2 cm across, open to the abdominal cavity. What does the bladder need? **Key:** Absorbable closure, catheter and a leak test
+- **`diversion`** — The bladder is repaired and holds water. The small bowel has no hole, but the tap elsewhere was said to look like faeces and the colon is widely distended. Should a colostomy be added? **Key:** Recheck colon and rectum, then weigh it up
+- **`postop`** — In the first week after surgery, what are the priorities? (Select all that apply) **Key:** Keep the catheter; cystogram before removal / Stop antibiotics once infection is controlled / Nutrition, early return to eating, stoma care
 - **`evidence`** — What does this case show? **Key:** One case: a colostomy with no bowel injury, need unproven
 
 ## The reported course (opened in the review phase)
@@ -122,7 +123,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 019 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported emergency laparotomy with bladder repair and loop descending colostomy. The open abdominal module is used: general surgeons operated, the core is exploration and control of intra-abdominal infection, and urology came in as a consultation. The steps and numbers are from the report; the intra-operative decision is the bladder repair (one best answer), and the contested colostomy is left to the review decision. The antibiotic regimen (ceftriaxone with metronidazole), stoma-site marking and the full-stomach induction are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 019 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported emergency laparotomy with bladder repair and loop descending colostomy. The open abdominal module is used: general surgeons operated, the core is exploration and control of intra-abdominal infection, and urology came in as a consultation. The steps and numbers are from the report; the intra-operative decision is the bladder repair (one best answer), and the contested colostomy is left to the review decision. The antibiotic regimen (ceftriaxone with metronidazole), stoma-site marking and the full-stomach induction are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The report gives no cause for the bladder rupture (no trauma or surgery) and mentions no haematuria or voiding difficulty ('urine normal').
 - To verify: Seven urine and seven drain volumes are listed for the six days from 14 to 19 February.
 - Source inconsistency: The abstract's diagnosis is 'peritonitis due to bowel rupture', yet the bowel was intact and the cause was a bladder rupture.
@@ -135,16 +136,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 赵志浩. 膀胱破裂修补术结合降结肠造口术1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-9. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+2. Scott MJ, Aggarwal G, Aitken RJ, Anderson ID, Balfour A, Foss NB, et al. Consensus guidelines for perioperative care for emergency laparotomy Enhanced Recovery After Surgery (ERAS) Society recommendations part 2: emergency laparotomy: intra- and postoperative care. World J Surg. 2023;47(8):1850-1880.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Gustafsson UO, Rockall TA, Wexner S, How KY, Emile S, Marchuk A, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2025. Surgery. 2025;184:109397.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2025); EAU Guidelines on Urological Trauma (2026); Surgical Infection Society Guidelines on the Management of Intra-Abdominal Infection: 2024 Update; Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2026); ERAS Society consensus guidelines for perioperative care for emergency laparotomy, part 2 (2023).
 
 ## Run it
 

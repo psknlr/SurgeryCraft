@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | gastroenterology / zh-CN + en |
 | SOP module | `gi-endoscopy` — Therapeutic GI endoscopy (ESD/EMR) (消化内镜治疗（ESD/EMR）); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 009 (`dataset/009_1665191_浆膜下注射辅助内镜切除胃固有肌层肿瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -18,7 +18,7 @@ monitor values are **simulated** and say so where they appear.
 
 ## Learning outcomes
 
-1. Recognise a gastric submucosal tumour of the muscularis propria from gastroscopy and EUS, and explain why a GIST and a leiomyoma cannot be told apart beforehand
+1. Recognise a gastric submucosal tumour of the muscularis propria from gastroscopy and EUS, and explain why images alone do not separate a GIST from a leiomyoma
 2. Choose endoscopic resection or surveillance for a muscularis propria tumour of 2 cm or less by the consensus, with a perforation plan
 3. Take the procedure through the WHO checklist and the endoscopic SOP — CO₂, mark, lift, incise, dissect, close the bed and orient the specimen
 4. Set the priorities after a deep endoscopic resection — delayed perforation and bleeding, and a staged return to eating
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Left lateral position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -94,7 +94,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### What the specialty module adds
 
-- **Sign In:** endoscope, CO₂ insufflation, electrosurgical unit and haemostasis tools (clips, coagulation forceps) checked; antithrombotic interruption verified.
+- **Sign In:** endoscope, CO₂ insufflation, electrosurgical unit and haemostasis tools (clips, coagulation forceps) checked; the antithrombotic plan verified: what was stopped and when, what is deliberately continued, and when it restarts.
 - **Time Out:** lesion site and extent, marking plan, perforation and bleeding plan (clips, surgical back-up) confirmed.
 - **Sign Out:** resection bed inspected and treated, specimen pinned flat with orientation marked; fasting, bleeding and perforation watch afterwards.
 - **Counted items:** endoscopic accessories (injection needle, DUAL knife, clips, dental floss, retrieval net), swabs and instruments
@@ -102,8 +102,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `needle-into-serosa` Push the exposed injection needle into the subserosa to inject — The subserosa is very thin (usually under 0.5 mm) and the needle's depth is hard to control; it easily goes through the serosa, perforating and forcing a full-thickness resection. Keep the needle inside its sheath and inject with the sheath pressed against the serosa.
-- `ignore-distension` Keep insufflating and dissecting while the abdomen grows tense — A tense abdomen with rising airway pressure means a perforation with pneumoperitoneum; more gas builds a tension pneumoperitoneum that impairs ventilation and circulation. Stop insufflating, close the defect with clips, decompress with a needle if needed and consider surgery.
+- `needle-into-serosa` Push the exposed injection needle into the subserosa to inject — [Report] The subserosa is usually under 0.5 mm thick; the depth of an ordinary injection needle is hard to control, and it easily goes through the serosa and forces a change of operation. [Interpretation] Keep a needle tip away from bare serosa: retract it into its sheath and inject with the sheath pressed against the serosa. If it does perforate, close the hole with clips, or go to a full-thickness resection and close that.
+- `ignore-distension` Keep insufflating and dissecting while the abdomen grows tense — [Interpretation] A tense abdomen with rising airway pressure should be taken as a perforation with pneumoperitoneum until shown otherwise; more gas can build a tension pneumoperitoneum that impairs ventilation and circulation. Stop insufflating, decompress with a needle if needed, close the defect and get a surgical opinion. [Guideline] The ESGE Technical Review (2023) advises CO₂ rather than air for ESD, and closing an immediate perforation with clips as soon as possible, ideally once a good plane for further dissection is secured.
 
 ## Decisions and their keys
 
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — The team decides to remove this lesion of about 1.5 cm. How? **Key:** Endoscopic en-bloc resection, full thickness if needed
 - **`risk`** — Beyond the routine, what in this muscularis propria resection most needs its own plan? **Key:** A perforation plan: intubated GA, CO₂, clips, surgical help
 - **`serosa-plan`** — The tumour is exposed and hard against the serosa; one more cut may perforate. What did the operator do next in this case? **Key:** Needle kept sheathed, pressure injection against the serosa
-- **`postop`** — In the first two or three days, what are the priorities? (Select all that apply) **Key:** Nil by mouth, then clear fluids at about 48 hours if well / Watch for pain, fever and peritonism — delayed perforation / Watch for haematemesis, melaena and the haemoglobin
+- **`postop`** — In the first two or three days, what are the priorities? (Select all that apply) **Key:** Nil by mouth with acid suppression; fluids at about 48 hours if well / Watch for pain, fever and peritonism — delayed perforation / Watch for haematemesis, melaena and the haemoglobin
 - **`evidence`** — With the histology in hand, what does this case show? **Key:** In one case, the injection allowed full removal with serosa kept
 
 ## The reported course (opened in the review phase)
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 009 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the therapeutic GI endoscopy (ESD/EMR) module). The simulated procedure is the reported endoscopic subserosal dissection (ESSD). The steps come from the discussion and the legend of Figure 1 (marking, injection, incision, floss traction, division of the muscularis propria, needle-less subserosal injection, dissection, clip closure). The position, no antibiotic prophylaxis and VTE management are teaching design; the anaesthetic (intubated GA with CO₂) is as reported. The report records 'no known drug allergy' but not her medicines or fasting time. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 009 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the therapeutic GI endoscopy (ESD/EMR) module). The simulated procedure is the reported endoscopic subserosal dissection (ESSD). The steps come from the discussion and the legend of Figure 1 (marking, injection, incision, floss traction, division of the muscularis propria, needle-less subserosal injection, dissection, clip closure). The position, no antibiotic prophylaxis and VTE management are teaching design; the anaesthetic (intubated GA with CO₂) is as reported. The report records 'no known drug allergy' but not her medicines or fasting time. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The cited consensus (Chin J Dig Endosc 2023;40(4):253-263) is entered from the report's reference [7]; its DOI is not added and needs the maintainer's check.
 - To verify: The citation line gives the DOI as 10.3760/cma.j.cmcr20260105-00050 (with 'j.'), the DOI field on the first page as 10.3760/cma.cmcr20260105-00050; the simulation uses the DOI field.
 - Source inconsistency: The pathology text places the tumour 'in the muscularis propria', while the legend of Figure 2A says the lesion 'arises from the lamina propria of the mucosa'.
@@ -139,15 +139,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 常真, 李彬龙, 张敏, 张晓利, 林涛. 浆膜下注射辅助内镜切除胃固有肌层肿瘤1例. 中国临床案例成果数据库. 2026;8.
 2. 中华医学会消化内镜学分会外科学组，中华医学会消化内镜学分会经自然腔道内镜手术学组，中国医师协会内镜医师分会消化内镜专业委员会，等. 中国消化道黏膜下肿瘤内镜诊治专家共识（2023版）. 中华消化内镜杂志. 2023;40(4):253-263.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Pimentel-Nunes P, Libânio D, Bastiaansen BAJ, Bhandari P, Bisschops R, Bourke MJ, et al. Endoscopic submucosal dissection for superficial gastrointestinal lesions: European Society of Gastrointestinal Endoscopy (ESGE) Guideline - Update 2022. Endoscopy. 2022;54(6):591-622.
+3. Libânio D, Pimentel-Nunes P, Bastiaansen B, Bisschops R, Bourke MJ, Deprez PH, et al. Endoscopic submucosal dissection techniques and technology: European Society of Gastrointestinal Endoscopy (ESGE) Technical Review. Endoscopy. 2023;55(4):361-389.
+4. Deprez PH, Moons LMG, O'Toole D, Gincul R, Seicean A, Pimentel-Nunes P, et al. Endoscopic management of subepithelial lesions including neuroendocrine neoplasms: European Society of Gastrointestinal Endoscopy (ESGE) Guideline. Endoscopy. 2022;54(4):412-429.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. Pimentel-Nunes P, Libânio D, Bastiaansen BAJ, Bhandari P, Bisschops R, Bourke MJ, et al. Endoscopic submucosal dissection for superficial gastrointestinal lesions: European Society of Gastrointestinal Endoscopy (ESGE) Guideline - Update 2022. Endoscopy. 2022;54(6):591-622.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESGE Guideline: Endoscopic submucosal dissection for superficial gastrointestinal lesions (2022 update); BSG/ESGE guideline on endoscopy in patients on antiplatelet or anticoagulant therapy (2021 update); 中国消化道黏膜下肿瘤内镜诊治专家共识（2023版）.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESGE Guideline: Endoscopic submucosal dissection for superficial gastrointestinal lesions (2022 update); BSG/ESGE guideline on endoscopy in patients on antiplatelet or anticoagulant therapy (2021 update); 中国消化道黏膜下肿瘤内镜诊治专家共识（2023版）; ESGE Technical Review: Endoscopic submucosal dissection techniques and technology (2023); ESGE Guideline: Endoscopic management of subepithelial lesions including neuroendocrine neoplasms (2022).
 
 ## Run it
 

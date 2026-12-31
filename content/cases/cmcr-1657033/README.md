@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 55 minutes |
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 070 (`dataset/070_1657033_腰腹联合入路机器人辅助马蹄肾右肾部分切除术1例报告(_大家泌尿网_观看手术视频).zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -59,9 +59,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Left lateral decubitus with the flank raised | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -96,13 +96,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed.
 - **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded (and for a liver resection the total inflow occlusion time).
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion.
+- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding that cannot be controlled quickly, or an arrest, is met with the rehearsed emergency undocking and conversion, pressure being kept on the bleeding point while the arms come off.
 - **Colleagues correct:** The table can be moved while the robot is docked.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `move-table-docked` Tilt the operating table with the robot still docked to improve the view — Once docked the ports are held by the arms; moving the table drags them through the body wall and moves the instruments inside, injuring vessels or organs, and the patient can slide. Undock first (or use a table integrated with the robot) and re-dock after the change.
-- `cut-before-control` Start cutting the parenchyma before every artery to the right moiety is found and controlled — A horseshoe kidney often has several, aberrant arteries; cutting a 5 cm tumour that reaches the pelvis without control brings heavy bleeding and a blind field, threatens the margin and may force conversion or loss of the kidney. Find every artery to the right moiety from the CT angiography and clamp before cutting.
+- `move-table-docked` Tilt the operating table with the robot still docked to improve the view — [Interpretation] Once docked the ports are held by the arms; moving the table drags them through the body wall and moves the instruments inside, injuring vessels or organs, and the patient can slide. Undock first (or use a table integrated with the robot) and re-dock after the change.
+- `cut-before-control` Start cutting the parenchyma before every artery to the right moiety is found and controlled — [Interpretation] A horseshoe kidney often has several, aberrant arteries; cutting a 5 cm tumour that reaches the pelvis without control can bring heavy bleeding and a blind field, threaten the margin and even force conversion or loss of the kidney. Find every artery to the right moiety from the CT angiography and clamp before cutting. [Report] Two right renal arteries were dissected out here before the kidney was cut.
 
 ## Decisions and their keys
 
@@ -127,10 +127,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 070 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The position is as reported (left lateral, flank raised); its protective details, antibiotic prophylaxis and the anaesthetic details are teaching design on the guidance; the intra-operative decision is built on the order of repair after the pelvis was opened (the reported steps). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 070 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the robot-assisted surgery module). The position is as reported (left lateral, flank raised); its protective details, antibiotic prophylaxis and the anaesthetic details are teaching design on the guidance; the intra-operative decision is built on the order of repair after the pelvis was opened (the reported steps). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked against the page images (53.2 × 50.6 × 50.3 mm; GFR 23.9 and 23.7 mL/(min·1.73 m²); about 2 cm; 3–4 cm; 50.0 × 50.0 mm; 5.0 mm; 4-0 and 3-0 sutures; warm ischaemia 30 min; operating time 270 min; blood loss about 300 mL; haemoglobin 119.0 and 102.0 g/L; creatinine 47.0 and 55.0 μmol/L; 2 months); re-check against the PDF.
-- Source inconsistency: The text says two right renal arteries were dissected out and 'the main right renal artery' clamped, while the Figure 2D legend says 'the two right renal arteries found and clamped'; the simulation follows the text and notes the legend.
-- Source inconsistency: The renal scan shows moderately impaired filtration (split GFR totalling about 47.6 mL/(min·1.73 m²)) while the creatinine is 47.0 μmol/L and the laboratory tests are 'without clear abnormality'; both are listed as printed.
+- Source inconsistency: The text says two right renal arteries were dissected out and 'the main right renal artery' clamped, while the Figure 2D legend says 'the two right renal arteries found and clamped'; the simulation follows the text and notes the legend. The hand-played operation clamps both arteries, as the legend has it, because control of every feeding artery before the cut is the safer course.
+- Source inconsistency: The renal scan shows moderately impaired filtration (split GFR totalling about 47.6 mL/(min·1.73 m²)) while the creatinine is 47.0 μmol/L and the laboratory tests are 'without clear abnormality'; both are listed as printed. A renal scan may underestimate total GFR in a horseshoe kidney, so the simulation says only that the scan reads as moderately impaired and does not treat it as established renal failure.
 - DOI: `10.3969/j.issn.1009-8291.2024.09.014` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
@@ -138,15 +138,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 张家龙, 施浩强, 王利娜, 梁朝朝. 腰腹联合入路机器人辅助马蹄肾右肾部分切除术1例报告. 现代泌尿外科杂志. 2024;29(9):819-822. doi:10.3969/j.issn.1009-8291.2024.09.014
 2. Numakura K, Muto Y, Yamamoto R, Koizumi A, Nara T, Kanda S, et al. Robotic-assisted laparoscopic partial nephrectomy for renal cell carcinoma in horseshoe kidney: a hybrid technique with conventional laparoscopic surgery. Int Cancer Conf J. 2020;9(4):199-202.
 3. Petros F, Sukumar S, Haber GP, Dulabon L, Bhayani S, Stifelman M, et al. Multi-institutional analysis of robot-assisted partial nephrectomy for renal tumors >4 cm versus ≤4 cm in 445 consecutive patients. J Endourol. 2012;26(6):642-646.
-4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-10. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
+4. Bex A, Ghanem YA, Albiges L, Bonn S, Campi R, Capitanio U, et al. European Association of Urology guidelines on renal cell carcinoma: the 2025 update. Eur Urol. 2025;87(6):683-696.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+11. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); EAU Guidelines on Renal Cell Carcinoma (2024).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); EAU Guidelines on Renal Cell Carcinoma (2026).
 
 ## Run it
 

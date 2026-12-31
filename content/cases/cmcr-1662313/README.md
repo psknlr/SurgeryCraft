@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | plastic-surgery / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 016 (`dataset/016_1662313_鼻唇沟带蒂皮瓣联合耳甲腔复合组织瓣重建外伤性鼻部分缺损1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -58,9 +58,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned to the right | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -92,8 +92,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `dry-graft` Leave the harvested composite graft uncovered on the back table — The composite graft has no blood supply; in the air it dries and dies quickly, and it can be thrown away as waste. Wrap it in saline gauze at once and tell the scrub nurse to keep it apart.
-- `thin-pedicle` Strip the subcutaneous tissue from the flap's pedicle to make it thinner and easier to shape — A pedicled nasolabial flap lives on the vessels in its pedicle's subcutaneous tissue; stripping it now destroys the supply the delay is meant to build and the distal, prefabricated part dies. Thinning waits for pedicle division, guided by the flap's perfusion.
+- `dry-graft` Leave the harvested composite graft uncovered on the back table — [Report] The composite graft was wrapped in saline gauze once taken. [Interpretation] It has no blood supply; in the air it dries out and dies, and it can be thrown away as waste. Wrap it at once and tell the scrub nurse to keep it apart.
+- `thin-pedicle` Strip the subcutaneous tissue from the flap's pedicle to make it thinner and easier to shape — [Report] The authors stress protecting the vessels in the flap's pedicle, and the flap was thinned only when it was divided at stage III. [Interpretation] The flap lives on the vessels in its pedicle's subcutaneous tissue; stripping it now destroys the supply that the delay is meant to build, and the distal, prefabricated part may die.
 
 ## Decisions and their keys
 
@@ -117,22 +117,23 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 016 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The report describes three stages; the simulation runs stage I on day 2 of the admission (graft harvest, skin graft, nasolabial flap prefabrication and delay), the point the admission data fit; the stage II transfer and stage III division are read in the review. The anaesthetic, position, preparation, tube position and VTE assessment are teaching design; under ASHP 2013 this stage is clean with no implant, so no prophylaxis is given (the report records no antibiotic). Sizing the flap about 10% larger than the defect and pressure dressings for at least 2 weeks come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 016 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). The report describes three stages; the simulation runs stage I on day 2 of the admission (graft harvest, skin graft, nasolabial flap prefabrication and delay), the point the admission data fit; the stage II transfer and stage III division are read in the review. The anaesthetic, position, preparation, tube position and VTE assessment are teaching design; under ASHP 2013 this stage is clean with no implant, so no prophylaxis is given (the report records no antibiotic). Sizing the flap about 10% larger than the defect and pressure dressings for at least 2 weeks come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The text is the PDF's embedded text, checked: age 55, injured August 2023, two thirds of the left ala missing, stage I on day 2, graft about 1.5 × 1.5 cm, flap 0.6 × 6.0 cm, a month between each stage, 5-0 and 7-0 sutures, VSS 0 at 2 years; the test values copied one by one ('μmo1/L' read as μmol/L).
 - To verify: Stage II sutures the ear cartilage to the 'inferior turbinate's outer cartilage'; read as the remaining alar cartilage — the wording is probably a slip.
+- Source inconsistency: The nasolabial flap is printed as 0.6 × 6.0 cm, but the composite graft buried under it is about 1.5 × 1.5 cm and the authors want the flap 10% larger than the defect: a flap 0.6 cm wide can hardly cover a graft 1.5 cm wide, so the width may be a misprint. The simulation keeps the printed figures.
 - DOI: the source prints `10.3760/cma.cmcr20250910-04253`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 孙雨桐, 刘玲, 王勃霏, 向光俊. 鼻唇沟带蒂皮瓣联合耳甲腔复合组织瓣重建外伤性鼻部分缺损1例. 中国临床案例成果数据库. 2026;8.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

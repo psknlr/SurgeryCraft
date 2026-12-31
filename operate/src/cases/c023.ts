@@ -118,16 +118,20 @@ op({
     ],
     "leak-test": [
       { do: "wash", at: "bed", ml: 60, of: n("warm saline into the chest, until the bronchus is under it", "温盐水注入胸腔，浸没支气管") },
-      { do: "dial", label: n("airway pressure held for the leak test", "试漏时维持的气道压"), unit: "cmH₂O", min: 0, max: 35, step: 1, start: 4, ok: [12, 20], on: (t, v) => { if (v > 25) t.field.say({ type: "note", code: "overpressure" }); }, then: (t) => lay(t, "water") },
+      { do: "dial", label: n("airway pressure for the leak test, blocker let down", "放松封堵器，试漏时维持的气道压"), unit: "cmH₂O", min: 0, max: 35, step: 1, start: 4, ok: [12, 20], on: (t, v) => { if (v > 25) t.field.say({ type: "note", code: "overpressure" }); }, then: (t) => lay(t, "water") },
       { do: "look", spots: ["leak"], s: 1.6, say: n("Bubbles rise from the lower lobe bronchus: there is a leak", "右肺下叶支气管处有气泡溢出：存在漏气") },
       { do: "dry", say: n("Suck the water out", "吸净盐水"), then: (t) => { t.field.show("water", false); mop(t); } },
     ],
     "bronchus-repair": [
       { do: "look", in: "close", spots: ["hole"], s: 1, say: n("Find the hole in the bronchus", "找到支气管破口") },
       { do: "stitch", slit: "hole", n: 4, say: n("Four fine stitches of 5-0 PDS across the hole", "5-0 PDS线间断缝合4针修补破口") },
+      { do: "wash", in: "main", at: "bed", ml: 60, of: n("warm saline into the chest again: test the repair", "再次注入温盐水：检验修补处"), first: (t) => lay(t, "mend") },
+      { do: "dial", label: n("airway pressure to test the repair, blocker let down", "放松封堵器，检验修补处的气道压"), unit: "cmH₂O", min: 0, max: 35, step: 1, start: 4, ok: [12, 20], on: (t, v) => { if (v > 25) t.field.say({ type: "note", code: "overpressure" }); } },
+      { do: "look", spots: ["leak"], s: 1.4, say: n("No bubbles now: the bronchus is tight", "已无气泡溢出：支气管修补处不漏气") },
+      { do: "dry", say: n("Suck the water out", "吸净盐水"), then: mop },
     ],
     drain: [
-      { do: "place", in: "main", prop: "drain", tool: "grasper", tol: 6, first: (t) => lay(t, "mend"), say: n("Lead the drain up along the spine", "沿脊柱旁放置胸腔引流管") },
+      { do: "place", in: "main", prop: "drain", tool: "grasper", tol: 6, say: n("Lead the drain up along the spine", "沿脊柱旁放置胸腔引流管") },
       { do: "hold", in: "skin", at: "port2", tool: "needle", s: 1.8, of: n("the drain, out through the ninth space port: tie it in and connect the water seal", "引流管（经第9肋间操作孔引出）：缝扎固定并接水封瓶"), first: (t) => { t.field.show("trocar2", false); lay(t, "drain-out"); } },
     ],
     closure: [
@@ -139,7 +143,7 @@ op({
   synthetic: [
     "a fall of 5 points of saturation on one lung",
     "one small vessel to the cyst, sealed and cut", "that the leak is about 3 mm long and lies on the lower side of the bronchus",
-    "airway pressures of 12 to 20 cmH2O and 60 mL of saline for the test", "path of the drain, and that it leaves through the ninth space port",
+    "airway pressures of 12 to 20 cmH2O and 60 mL of saline for each test, and letting the blocker down for them", "the second water test after the repair (not recorded in the report)", "that the end clipped on the cyst is a stalk", "path of the drain, and that it leaves through the ninth space port",
     "the re-inflation of the lung before closing, number of stitches in the skin", "shape of cyst, vein, bronchus, gullet and lung, made from adult anatomy at half size",
   ],
 });

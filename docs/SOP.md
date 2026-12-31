@@ -51,9 +51,10 @@ operation → recovery → review. None of them can be switched by the learner. 
 previous one's objective is met or its gate is valid.
 
 The wording of the checklist follows the WHO Surgical Safety Checklist (2009). Site marking follows
-the Joint Commission Universal Protocol. Monitoring follows the ASA basic monitoring standard;
-fasting, the ASA 2023 practice guideline. Prophylaxis follows ASHP/IDSA/SIS/SHEA 2013 and WHO 2018
-(within 60 minutes before the incision, 120 for vancomycin or a fluoroquinolone). VTE assessment
+the Joint Commission's National Performance Goals (2026), which carry what was the Universal Protocol.
+Monitoring follows the ASA basic monitoring standard (amended October 2025); fasting, the ASA 2017
+practice guideline with its 2023 update. Prophylaxis follows ASHP/IDSA/SIS/SHEA 2013 (within 60 minutes
+before the incision; vancomycin or a fluoroquinolone started within 120) and WHO 2018. VTE assessment
 follows NICE NG89 for patients aged 16 and over; a child's case does not cite NG89, and its VTE step
 states how a child is assessed. Retained items follow AORN; recovery, ASA postanesthetic care. These
 are the `CORE_GUIDELINES` of the library.
@@ -61,7 +62,8 @@ are the `CORE_GUIDELINES` of the library.
 A module's checklist items must fit every case that uses it: an item that holds only for some
 operations is worded as a condition ("when fluoroscopy is used", "for a cemented implant"), and
 guidance that fits only some operations (such as endodontic guidance for apical surgery) is cited by
-those briefs, not by the module.
+those briefs, not by the module. A brief drops a module's guideline that does not fit its patient with
+`omitGuidance`, a list of parts of titles (the knee guideline for a hip, an adult guideline for a child).
 
 ### Specialty modules
 

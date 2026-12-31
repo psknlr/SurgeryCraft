@@ -1,4 +1,4 @@
-/** 024 · The only kidney, opened: down through the eleventh space along an old scar, the tumour found with ultrasound because nothing shows on the surface, the vessels clamped, kidney split, the fish-flesh growth lifted out whole with its cup, the hollow soaked, and all of it sewn shut. */
+/** 024 · The only kidney, opened: down through the eleventh space along an old scar, the tumour found with ultrasound because nothing shows on the surface, the vessels clamped, kidney split, the fish-flesh growth lifted out whole with its cup, the hollow rinsed, and all of it sewn shut. */
 import type { FieldSpec, PropSpec, VolSpec } from "../core/field.ts";
 import type { Theatre } from "../core/theatre.ts";
 import { noise3 } from "../core/noise.ts";
@@ -58,7 +58,7 @@ function split(): FieldSpec {
     volumes: [{ id: "tumour", name: n("the tumour in the upper calyx of the kidney", "上盏内肿瘤"), solid: tumour, lo: add(TC, [-17, -13, -12]), hi: add(TC, [18, 13, 14]), h: 0.5, moves: 0.5, critical: true, layers: [{ kind: "sc-fish" }] }, { id: "cup", name: n("the wall of the calyx, all round the tumour", "肿瘤周围肾盏壁"), solid: cup, lo: add(TC, [-20, -15, -14]), hi: add(TC, [20, 15, 5]), h: 0.55, moves: 0.5, layers: [{ kind: "urothelium" }] }],
     regions: { cuff: { in: "cup", region: (x, y, z) => Math.max(TC[2] - 2.5 - z, 1.7 - tumour(x, y, z)), lo: add(TC, [-20, -15, -5]), hi: add(TC, [20, 15, 5]), name: n("the wall of the calyx, outside the tumour", "肿瘤外侧肾盏壁") } },
     margins: [{ id: "mass", in: "tumour", region: () => -9, lo: [0, 0, 0], hi: [1, 1, 1], along: [TC], name: n("the tumour with its calyx", "肿瘤及所在肾盏") }, { id: "shell", in: "cup", region: () => -9, lo: [0, 0, 0], hi: [1, 1, 1], along: [add(TC, [13, 0, -2])], name: n("the wall of the calyx", "肾盏壁") }],
-    props: [{ id: "soak", name: n("the solution standing in the hollow", "残腔内药液"), model: "sc-pool", at: [0, 1, -19], dir: [0, 0, 1], up: [0, 1, 0], size: 13, args: { rx: 25, ry: 14 } }, laid("tube", ["the drain inside the kidney", "肾内引流管"], "line", 3.2, [add(TC, [-7, -1, -4]), add(TC, [1, -1, -3]), [10, -5, -26], [19, -10, -12], [30, -26, 4], [44, -46, 20]], { mat: "rubber" })],
+    props: [{ id: "soak", name: n("the saline standing in the hollow", "残腔内盐水"), model: "sc-pool", at: [0, 1, -19], dir: [0, 0, 1], up: [0, 1, 0], size: 13, args: { rx: 25, ry: 14 } }, laid("tube", ["the drain inside the kidney", "肾内引流管"], "line", 3.2, [add(TC, [-7, -1, -4]), add(TC, [1, -1, -3]), [10, -5, -26], [19, -10, -12], [30, -26, 4], [44, -46, 20]], { mat: "rubber" })],
     spots: { growth: add(TC, [0, 0, 9]), hollow: add(TC, [0, 0, -8]) },
   });
   return f;
@@ -100,9 +100,8 @@ op({
       { do: "take", margin: "mass", tool: "forceps", first: (t) => { t.field.vols.get("tumour")!.spec.critical = false; }, say: n("Lift it out whole, with its calyx, straight into a bag", "将肿瘤连同肾盏完整取出，直接装入标本袋"), then: (t) => { t.toss("shell"); lost(12)(t); } },
     ],
     instil: [
-      { do: "wash", at: "hollow", ml: 150, of: n("gemcitabine 3.0 g in 150 mL of sterile distilled water, into the hollow", "吉西他滨3.0 g（溶于灭菌蒸馏水150 mL）注入残腔"), then: (t) => pour(t, "soak") },
-      { do: "dial", label: n("time it is left to soak", "浸泡时间"), unit: "min", min: 0, max: 10, step: 1, start: 0, ok: [5, 5] },
-      { do: "dry", say: n("Suck all of it out", "吸净药液"), then: (t) => t.field.show("soak", false) },
+      { do: "wash", at: "hollow", ml: 150, of: n("the hollow, quickly, with warm saline: the clock is running", "残腔（温生理盐水快速冲洗，注意缺血计时）"), then: (t) => pour(t, "soak") },
+      { do: "dry", say: n("Suck it dry and go straight to the repair", "吸净液体，随即修补"), then: (t) => t.field.show("soak", false) },
     ],
     repair: [
       { do: "seal", tool: "bipolar", share: 0.6, say: n("Small vessels in the cut face", "处理创面小血管") }, { do: "place", prop: "tube", tool: "forceps", tol: 4, say: n("Leave a drain inside the kidney", "留置肾内引流管一根") },
@@ -122,6 +121,7 @@ op({
   synthetic: [
     "the mass lies about 14 mm deep",
     "artery clamped before vein, vein released first",
+    "a quick rinse of the hollow with 150 mL of warm saline; the report soaked it for 5 minutes with gemcitabine here, which is not played because the kidney is clamped and the benefit is unproven",
     "a finger sweep of the pleura before the deep cut",
     "small vessels in the bed touched with bipolar forceps, a run of suture along the base and two locking clips",
     "how the 100 mL of blood loss is shared out over the steps",

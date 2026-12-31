@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | thoracic-surgery / zh-CN + en |
 | SOP module | `thoracic` — Thoracic surgery (thoracoscopic or open) (胸外科手术（胸腔镜/开胸）); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 020 (`dataset/020_1659765_荧光胸腔镜下修补腹膜透析左侧胸腹瘘1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -34,7 +34,7 @@ These are authoring objectives, not validated competency measures.
 - `hpi` — I used to get 100 to 200 millilitres a day. In the two weeks before my late-November check it went negative — about minus 200 to minus 100 a day. The CT then showed a small to moderate amount of fluid in the left chest, and they told me to cut down on fluid and salt; two weeks later the scan showed a bit more.
 - `symptoms` — None of those. No tightness or breathlessness, no fever, no cough; I feel fine, eat, sleep and open my bowels normally. I still pass about 1500 millilitres of urine a day, same as before, and my weight hasn't really changed.
 - `pd-regimen` — Daytime only, nothing in overnight: two bags a day of 1.5 % glucose dialysate, 2 litres each, twelve hours of dwell in total during the day.
-- `pmh` — In August 2022 I was diagnosed with chronic glomerulonephritis, stage 4 kidney disease; my kidneys kept getting worse and I started peritoneal dialysis last year. I've also had high blood pressure for over two years. No other long-term illnesses.
+- `pmh` — In August 2022 I was diagnosed with chronic glomerulonephritis, stage 4 kidney disease; my kidneys kept getting worse, and after the catheter went in in June 2024 I started peritoneal dialysis. I've also had high blood pressure for over two years. No other long-term illnesses.
 - `psh` — On 24 June 2024 I had my dialysis catheter put in — through the skin with a needle.
 - `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
 - `allergies` — Whether I'm allergic to any medicine — I honestly couldn't say. *(unrecorded: the patient cannot say)*
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Right lateral decubitus (left side up) with a padded support pressing on the abdomen | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -97,13 +97,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** side and lobe or segment, imaging displayed; with one-lung ventilation, tube position rechecked by bronchoscope after the turn, and lung isolation confirmed before the first port or the pleura is opened.
 - **Sign Out:** chest drain primed and connected, re-expansion and air-leak test, specimens; post-operative analgesia and chest physiotherapy planned.
 - **Counted items:** swabs, needles (including the 3-0 barbed suture), polyester felt pledgets and patch offcuts, sharps and instruments
-- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and the first port goes in only once the lung is down; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
+- **Teaching point:** Thoracic SOP: with one-lung ventilation, the double-lumen tube is confirmed by bronchoscope before and after the turn, and lung isolation is confirmed and that lung no longer ventilated before the pleura is opened under control; the drain primed and connected before re-expansion; early mobilisation and breathing exercises afterwards (ERAS lung surgery).
 - **Colleagues correct:** The first port can go in before the lung is down.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-bites` Take big full-thickness bites through the central tendon — Beneath the left diaphragm lie the stomach, spleen and colon, and the pericardium sits against the front of the central tendon; blind deep bites can puncture them. The defect is about 3 mm — a superficial running suture with pledgets is enough.
-- `nsaid-analgesia` Prescribe an NSAID as routine post-operative analgesia — She has stage 5 kidney disease and, off dialysis, depends on her residual function (urine about 1500 ml/day); an NSAID can damage that function further and raise the potassium. Use paracetamol, a regional block or an opioid dosed for her kidneys.
+- `deep-bites` Take big full-thickness bites through the central tendon — [Interpretation] Beneath the left diaphragm lie the stomach, spleen and colon, and the pericardium rests on the central tendon; blind deep bites can puncture them or the heart. [Report] The defect was about 3 mm across and was closed with a running suture and felt pledgets; no large full-thickness bites are described.
+- `nsaid-analgesia` Prescribe an NSAID as routine post-operative analgesia — [Report] Stage 5 kidney disease, managed without dialysis while PD is stopped, with about 1500 ml of urine a day. [Interpretation] She now depends on her residual function; an NSAID can damage it further and raise the potassium. Use paracetamol, a regional block, or an opioid chosen and dosed for her kidneys (morphine is avoided because its active metabolites accumulate).
 
 ## Decisions and their keys
 
@@ -127,7 +127,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 020 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the thoracic surgery (thoracoscopic or open) module). Antibiotic prophylaxis (cefazolin, with non-absorbable felt implanted), perioperative renal protection and analgesia, pressure care and VTE prophylaxis are teaching design based on the guidance; the anaesthetic, position and abdominal compression, the indocyanine green technique and the repair steps are as reported. The report records no examination, so the simulation has no examination items. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 020 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the thoracic surgery (thoracoscopic or open) module). Antibiotic prophylaxis (cefazolin, with non-absorbable felt implanted), perioperative renal protection and analgesia, pressure care and VTE prophylaxis are teaching design based on the guidance; the anaesthetic, position and abdominal compression, the indocyanine green technique and the repair steps are as reported. The report records no examination, so the simulation has no examination items. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The covering material is printed as absorbable 'polyethylene glycol acid', probably meaning polyglycolic acid (PGA) sheets; the simulation keeps the printed wording with a note.
 - To verify: The English title prints 'fluoroscopic thoracoscopy' for fluorescence thoracoscopy; kept as printed.
 - Source inconsistency: The follow-up says PD restarted on day 20 (3 bags, 1.3 L dwell each) and also that on day 20, after another ultrasound, the pre-operative prescription (2 bags a day) resumed — both on day 20, so the sequence is unclear.
@@ -138,14 +138,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 黄佳颖, 徐璐瑶, 贺燕娜, 马欣慧, 严豪, 林海平, 等. 荧光胸腔镜下修补腹膜透析左侧胸腹瘘1例. 中国临床案例成果数据库. 2026;8.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Batchelor TJP, Rasburn NJ, Abdelnour-Berchtold E, Brunelli A, Cerfolio RJ, Gonzalez M, et al. Guidelines for enhanced recovery after lung surgery: recommendations of the Enhanced Recovery After Surgery (ERAS) Society and the European Society of Thoracic Surgeons (ESTS). Eur J Cardiothorac Surg. 2019;55(1):91-115.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society/ESTS guidelines for enhanced recovery after lung surgery (2019).
 
 ## Run it
 

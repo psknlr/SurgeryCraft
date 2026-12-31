@@ -131,10 +131,11 @@ op({
     ],
     "cross-leg-fix": [
       { do: "flap", in: "apart", margin: "limb", turn: SWING, axis: [0, 0, 1], tool: "hand", first: (t) => { const q = t.pieceOf("limb"); const c = [...q.centre]; Object.defineProperty(q, "goal", { configurable: true, get: () => { const a = c[0] - KNEE[0], b = c[1] - KNEE[1], k = Math.cos(q.turnGoal), s = Math.sin(q.turnGoal); return [KNEE[0] + a * k - b * s - c[0], KNEE[1] + a * s + b * k - c[1], 0]; } }); }, say: n("Bend the left knee to about 90° and bring the foot down to the right leg", "屈左膝约90°，将足底创面移至右小腿皮瓣旁") },
-      pin(0, "the right shin bone, first pin", "右胫骨第1枚固定针"), pin(1, "the right shin bone, second pin", "右胫骨第2枚固定针"),
+      pin(0, "the right shin bone, first pin, clear of the growth plate", "右胫骨第1枚固定针，避开骺板"), pin(1, "the right shin bone, second pin", "右胫骨第2枚固定针"),
       { do: "place", in: "crossed", prop: "frame", tol: 8, tool: "hand", say: n("Two pins in the left heel as well, then the bar down one side. The legs cannot move apart", "左跟骨同样置针，安装单边外固定架，锁定双下肢") },
     ],
     "flap-cover": [
+      { do: "press", label: n("Cut the sole wound back to clean, bleeding tissue and wash it with saline", "足底创面清创至新鲜出血组织，生理盐水冲洗"), cue: "click" },
       { do: "flap", margin: "lay", turn: -TILT, axis: [1, 0, 0], tool: "soft-holder", first: (t) => { const q = t.pieceOf("lay"); for (let i = 0; i < 3; i++) q.centre[i] = H0[i]; q.goal = [0, 0, 0]; }, say: n("Lay the flap into the sole, over the bare joint and tendon", "将皮瓣铺入足底创面，覆盖外露关节囊与肌腱") },
       { do: "hold", at: "root", tool: "soft-finger", s: 1.4, of: n("the bridge of skin: loose, with no twist", "皮蒂：松弛、无扭转") },
     ],
@@ -147,7 +148,7 @@ op({
   },
   hazards: { "inset-before-fixation": { notes: ["forced"] }, "transfer-under-tourniquet": { hurts: ["perf", "pta"] } },
   synthetic: [
-    "the pressure in the tourniquet (180 to 230 mmHg taken)", "the exact outline of the flap and of the wound within the recorded sizes", "the depth of the plane and a side branch", "where the pins of the fixator go: two in the right shin bone, two in the left heel", "how the legs lie in the picture: the right one seen from behind, the left sole above it", "four stitches in the nerve, twelve in the skin", "the patient's leg drawn at three quarters of a grown one",
+    "the pressure in the tourniquet (180 to 230 mmHg taken)", "the exact outline of the flap and of the wound within the recorded sizes", "the depth of the plane and a side branch", "where the pins of the fixator go: two in the right shin bone, two in the left heel", "how the legs lie in the picture: the right one seen from behind, the left sole above it", "the cleaning of the wound before the flap goes on: the record does not describe it", "four stitches in the nerve, twelve in the skin", "the patient's leg drawn at three quarters of a grown one",
   ],
 });
 void show;

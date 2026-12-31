@@ -121,7 +121,8 @@ op({
     ],
     closure: [
       { do: "place", prop: "drain", tool: "grasper", tol: 6, say: n("Lead the chest drain up to the apex", "将胸腔引流管引至胸顶") },
-      ...portsOut({ ports: PORTS }).map((g, i): Goal => (i ? g : { ...g, first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } })),
+      { do: "hold", in: "skin", at: "port0", tool: "needle", s: 1.8, of: n("the drain, out through the camera port: tie it in and connect the water seal", "引流管（经观察孔引出）：缝扎固定并接水封瓶"), first: (t) => { t.field.show("trocar0", false); lay(t, "drain-out"); } },
+      ...portsOut({ ports: PORTS }),
     ],
   },
   hazards: { "strip-off-vessels": { hurts: ["between"] }, "needle-biopsy-svc": {} },
@@ -134,7 +135,7 @@ op({
     "thickness of the rim left on the vessels, about 3 mm",
     "leak test at 15 to 25 cmH2O, drain, number of stitches",
     "shape of the mass, adhesions, great vessels and lung",
-    "that the mass feels hard",
+    "that the mass feels hard", "fixing the drain and connecting its water seal",
   ],
 });
 void mad;

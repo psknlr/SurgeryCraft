@@ -108,12 +108,12 @@
       "dose": {"zh": "头孢唑林 2 g 静脉输注（体重≥120 kg 用 3 g；原报告未记录体重，先称重），切皮前60分钟内输完；手术超过4小时或失血超过1500 ml时追加", "en": "Cefazolin 2 g IV (3 g if 120 kg or more; his weight is not recorded, so he is weighed first), finished within 60 minutes before the incision; redosed after 4 hours or with more than 1500 ml blood loss"},
       "amount": 2, "unit": "g", "route": "IV",
       "text": {"zh": "脊柱手术：头孢唑林2 g于切皮前60分钟内静脉输完（原报告未记录预防用药，教学设定）。", "en": "Spinal surgery: cefazolin 2 g IV within the 60 minutes before the incision (prophylaxis is not recorded in the report — teaching design)."}},
-    "specimen": {"after": "remove-cyst", "text": {"zh": "右侧L5/S1椎管内囊泡组织（病理检查）", "en": "the cystic tissue from the right L5/S1 canal (histology)"}},
+    "specimen": {"after": "remove-cyst", "text": {"zh": "右侧L5/S1椎管内囊泡组织（病理检查；另送细菌培养，教学设定）", "en": "the cystic tissue from the right L5/S1 canal (histology; also a piece for culture, as teaching design)"}},
     "signIn": {"zh": "本例：UBE内镜系统、灌洗泵与生理盐水、射频刀头、髓核钳、枪钳与神经根探钩到位；C形臂可用。", "en": "This case: the UBE endoscope system, irrigation pump and saline, radiofrequency probe, pituitary rongeur, Kerrison punches and a nerve hook on site; the C-arm is available."},
     "timeOut": {"zh": "本例：右侧L5/S1，切皮前C形臂定位；以右侧L5椎板与棘突根部相交处作水平线、上下椎弓根内侧缘作竖线，交点上下各1.5 cm标记两个横切口；灌洗保持低压力。", "en": "This case: the right side of L5/S1, localised on the C-arm before incision; a horizontal line where the right L5 lamina meets the base of the spinous process and vertical lines on the medial borders of the pedicles, with two transverse incisions marked 1.5 cm above and below the intersections; irrigation kept at low pressure."},
     "requires": ["surgery"]
   },
-  "vte": {"zh": "已按NICE NG89评估：择期短时手术，术后第1天即可下地，VTE风险较低；术中机械预防，术后早期活动（教学设定：原报告未记录血栓预防；不涉及具体剂量）。", "en": "Assessed per NICE NG89: a short elective operation with walking from day 1 gives a low VTE risk; mechanical prophylaxis during the operation and early mobilisation afterwards (teaching design: VTE prophylaxis is not recorded in the report; no dose is modelled)."},
+  "vte": {"zh": "【原报告】血栓预防原报告未记录（以下为教学设定，不涉及具体剂量）。【指南要点】NICE NG89：择期脊柱手术入院即用机械预防（弹力袜或间歇充气加压），至能活动或出院；低分子肝素只在血栓风险超过出血风险时考虑，术后24～48小时开始。【临床解读】手术短、第1天即可下地，机械预防加早期活动通常足够；硬膜外血肿是内镜减压后的重要并发症，不常规加抗凝药。", "en": "[Report] VTE prophylaxis is not recorded in the report (what follows is teaching design; no dose is modelled). [Guideline] NICE NG89: mechanical prophylaxis (stockings or intermittent pneumatic compression) from admission for elective spinal surgery until he is mobile or goes home; low-molecular-weight heparin is considered only where the clotting risk outweighs the bleeding risk, starting 24 to 48 hours after surgery. [Interpretation] The operation is short and he walks on day 1, so mechanical prophylaxis and mobilisation are usually enough; epidural haematoma is an important complication of endoscopic decompression, so no routine anticoagulant is added."},
   "steps": [
     {"id": "mark", "name": {"zh": "C形臂定位，标记两个横切口", "en": "Localise on the C-arm and mark the two transverse incisions"},
      "aliases": {"zh": ["透视定位", "标记切口", "定位"], "en": ["localise", "mark the incisions", "fluoroscopy"]},
@@ -139,7 +139,7 @@
      "response": {"zh": "清除囊泡组织，送病理检查。", "en": "The cystic tissue is removed and sent for histology."}},
     {"id": "haemostasis", "name": {"zh": "射频止血，确认S1神经根松弛", "en": "Radiofrequency haemostasis and check the S1 root is slack"},
      "aliases": {"zh": ["止血", "射频止血", "检查神经根"], "en": ["haemostasis", "radiofrequency haemostasis", "check the root"]},
-     "response": {"zh": "射频止血，检查见S1神经根松弛。", "en": "Bleeding is controlled with radiofrequency, and the S1 root is now slack."}},
+     "response": {"zh": "【原报告】射频止血，检查见S1神经根松弛。【临床解读】降低灌洗压力后再看一遍：水压会掩盖出血点；同时检查硬膜是否完整（教学设定）。", "en": "[Report] Bleeding is controlled with radiofrequency, and the S1 root is now slack. [Interpretation] Lower the irrigation pressure and look again, because water pressure hides a bleeding point; check too that the dura is whole (teaching design)."}},
     {"id": "closure", "closure": true, "name": {"zh": "撤出内镜与器械，缝合两个切口", "en": "Withdraw the endoscope and instruments and close both portals"},
      "aliases": {"zh": ["缝合", "关闭切口", "缝合切口"], "en": ["close", "closure", "close the portals"]},
      "response": {"zh": "排净灌洗液，撤出内镜与器械，缝合两个小切口（关闭方式原报告未记录，教学设定）。", "en": "The irrigation fluid is let out, the endoscope and instruments withdrawn, and both small incisions closed (closure is not recorded — teaching design)."}}
@@ -148,12 +148,12 @@
     {"id": "raise-pressure", "name": {"zh": "出血时调高灌洗泵压力来压住出血", "en": "Turn the irrigation pump pressure up to stop the bleeding"},
      "aliases": {"zh": ["调高水压", "加大灌洗压力", "提高泵压"], "en": ["raise the pump pressure", "increase irrigation pressure", "turn the pressure up"]},
      "kind": "procedure", "risk": "high", "scope": "operation",
-     "harm": {"zh": "高压灌洗会传到硬膜外腔和脑脊液，使颅内压升高，可致术后头痛、颈痛甚至癫痫发作。应保持低压力、出水通畅，用射频止血。", "en": "High irrigation pressure is transmitted to the epidural space and the CSF, raising intracranial pressure, with headache, neck pain and even seizures. Keep the pressure low with a free outflow, and use radiofrequency for the bleeding."},
+     "harm": {"zh": "【临床解读】高压灌洗会传到硬膜外腔和脑脊液，使颅内压升高，可致头痛、颈痛甚至癫痫发作；高压还会把出血点压住，看似不出血，撤水后才形成血肿。应保持低压力、出水通畅，用射频止血，关闭前降低水压再看一遍。", "en": "[Interpretation] High irrigation pressure is transmitted to the epidural space and the CSF, raising intracranial pressure, with headache, neck pain and even seizures; it also hides bleeding, which then becomes a haematoma once the water stops. Keep the pressure low with a free outflow, use radiofrequency for the bleeding, and look again with the pressure down before closing."},
      "response": {"zh": "巡回护士说：“压力已经调回去了——出血点用射频处理，出水口我看着。”", "en": "The circulating nurse says: 'Pressure's back down — use the radiofrequency on the bleeder; I'm watching the outflow.'"}},
     {"id": "hard-retraction", "name": {"zh": "为看清囊肿，把S1神经根用力牵开", "en": "Retract the S1 root hard to get at the cyst"},
      "aliases": {"zh": ["用力牵拉神经根", "强行牵开", "拉开神经根"], "en": ["retract the root hard", "pull the root aside", "force the root"]},
      "kind": "procedure", "risk": "high", "scope": "operation",
-     "harm": {"zh": "S1神经根已受压、受炎症刺激，周围有增生组织粘连，强行牵拉可造成神经根损伤。应以神经根探钩轻柔分离。", "en": "The S1 root is already compressed and inflamed, with hyperplastic tissue stuck to it; forced retraction can injure it. Separate it gently with a nerve hook."},
+     "harm": {"zh": "【原报告】S1神经根受压，周围有增生组织；手术组用探钩轻柔分离。【临床解读】受压发炎、有粘连的神经根，强行牵拉可造成损伤，也可撕破硬膜。", "en": "[Report] The S1 root was compressed with hyperplastic tissue around it, and the team separated it gently with a hook. [Interpretation] A compressed, inflamed and adherent root can be injured by forced retraction, and the dura can tear."},
      "response": {"zh": "主刀停下：“别硬拉——用探钩一点点分开。”", "en": "The surgeon stops: 'Don't haul on it — tease it free with the hook.'"}}
   ],
   "decisions": [
@@ -163,7 +163,7 @@
      "need": {"zh": "先问清疼痛及其分布，做直腿抬高、感觉、肌力与反射检查，并阅读CT和MRI。", "en": "Take the history of the pain and where it goes, test straight leg raise, sensation, power and reflexes, and read the CT and MRI first."},
      "options": [
        {"id": "gas-cyst", "correct": true, "text": {"zh": "右侧侧隐窝气性囊肿压迫S1神经根", "en": "A gas cyst in the right lateral recess pressing on S1"},
-        "feedback": {"zh": "正确：疼痛与感觉减退沿S1分布，踇趾跖屈无力、跟腱反射减弱；CT示椎间盘真空征及椎管内气体影，MRI各序列均为低信号、周围环形强化，位于右侧侧隐窝。", "en": "Correct: pain and sensory loss follow S1, with weak great-toe plantar flexion and a reduced ankle reflex; the CT shows a vacuum disc and gas in the canal, and the MRI lesion is low on every sequence with ring enhancement, in the right lateral recess."}},
+        "feedback": {"zh": "正确。【原报告】疼痛与感觉减退沿S1分布，踇趾跖屈无力、跟腱反射减弱；CT示椎间盘真空征及椎管内气体影，MRI各序列均为低信号、周围环形强化，位于右侧侧隐窝；同节段还有椎间盘右后方突出。【临床解读】突出的椎间盘也可能参与压迫，不能全归于囊肿。椎管内气体加环形强化还要想到产气性感染：应问发热，查血常规和C反应蛋白，术中标本送培养（原报告未记录这些）。", "en": "Correct. [Report] Pain and sensory loss follow S1, with weak great-toe plantar flexion and a reduced ankle reflex; the CT shows a vacuum disc and gas in the canal, and the MRI lesion is low on every sequence with ring enhancement, in the right lateral recess; the disc also protrudes to the right at this level. [Interpretation] The disc may share in the compression, so not everything can be put down to the cyst. Gas in the canal with ring enhancement should also raise a gas-forming infection: ask about fever, check the blood count and C-reactive protein, and send tissue for culture (none of this is recorded in the report)."}},
        {"id": "synovial-cyst", "correct": false, "text": {"zh": "来自L5/S1小关节的滑膜囊肿压迫神经根", "en": "A synovial cyst from the L5/S1 facet joint pressing on the root"},
         "feedback": {"zh": "不对：滑膜囊肿起源于关节突关节，多在硬膜囊背侧，内含液体；本例病灶在腹侧，CT为气体密度，MRI各序列均低信号。", "en": "No: synovial cysts arise from the facet joint, usually behind the dural sac, and contain fluid; this lesion is ventral, gas-dense on CT and low on every MRI sequence."}},
        {"id": "schwannoma", "correct": false, "text": {"zh": "S1神经根神经鞘瘤", "en": "A schwannoma of the right S1 nerve root"},
@@ -173,17 +173,17 @@
      ]},
     {"id": "plan", "phase": "assessment",
      "requires": ["decided:diagnosis", "asked:impact", "asked:treatment"],
-     "prompt": {"zh": "保守治疗一年无效，近来加重，严重影响生活，他强烈要求手术。怎么处理？", "en": "A year of conservative care has failed, it is getting worse and ruining his life, and he wants surgery. What do you offer?"},
+     "prompt": {"zh": "他在家卧床、贴膏药一年，反复发作，近来加重并有神经体征，严重影响生活，他强烈要求手术。怎么处理？", "en": "He has rested at home and used plasters for a year with relapse after relapse; it is now worse, with neurological signs, is ruining his life, and he wants surgery. What do you offer?"},
      "need": {"zh": "先作出诊断，并了解既往治疗与他的想法。", "en": "Make the diagnosis and ask about past treatment and his wishes first."},
      "options": [
        {"id": "ube", "correct": true, "text": {"zh": "单侧双通道内镜下减压并切除囊肿", "en": "UBE decompression and removal of the cyst"},
-        "feedback": {"zh": "符合本例：保守治疗失败、症状重且有神经体征，内镜下减压切除囊肿；UBE视野大、可用常规器械，便于在薄壁囊肿破裂前找到它。", "en": "As in this case: with failed conservative care, severe symptoms and neurological signs, endoscopic decompression and cyst removal; UBE gives a wide view and takes standard instruments, making it easier to find a thin-walled cyst before it bursts."}},
+        "feedback": {"zh": "符合本例。【原报告】长期保守治疗无效、症状重，手术意愿强烈，行UBE减压并切除囊肿。【临床解读】他试过的只是卧床和膏药，正规的镇痛、锻炼和神经根阻滞报告都没有写；这些应先谈到。症状与影像相符，又有肌力和反射改变，手术是合理选择。术前必须问大小便和会阴部感觉：若有障碍，就是马尾综合征，要按急诊处理。", "en": "As in this case. [Report] With long conservative care that had failed, severe symptoms and a strong wish for surgery, he had UBE decompression and removal of the cyst. [Interpretation] All he had tried was rest and plasters; proper pain relief, exercise and a root injection are not mentioned and should be discussed first. With symptoms that match the imaging, and loss of power and reflex, surgery is a sound choice. Always ask about bladder, bowel and feeling in the saddle area: if they are affected this is cauda equina syndrome, and an emergency."}},
        {"id": "aspiration", "correct": false, "text": {"zh": "CT引导下穿刺抽出囊内气体", "en": "CT-guided needle aspiration of the gas"},
         "feedback": {"zh": "不对：原报告引用的文献认为穿刺抽吸症状缓解率差，且有复发风险。", "en": "No: the literature the report cites found aspiration gives poor relief and risks recurrence."}},
        {"id": "wait", "correct": false, "text": {"zh": "继续保守治疗半年，等待囊肿自行吸收", "en": "Six more months of conservative care for it to resorb"},
-        "feedback": {"zh": "不对：保守治疗适合初诊时；他已保守一年无效并有神经功能损害。", "en": "No: conservative care comes first, but he has already had a year of it without success and has neurological deficits."}},
+        "feedback": {"zh": "对他不合适：囊肿确有自行吸收的报道，也应先保守治疗；但他反复一年、近来加重，并已有肌力和反射改变。如果他愿意再试，应是规范的保守治疗加密切随访，而不是单纯等待。", "en": "Not for him: gas cysts have been reported to resorb and conservative care does come first, but he has had a year of relapses, is getting worse and has lost power and reflex. If he did want to try longer, it would be proper conservative treatment with close review, not simply waiting."}},
        {"id": "fusion", "correct": false, "text": {"zh": "L5/S1经椎间孔椎间融合内固定", "en": "An instrumented L5/S1 transforaminal fusion"},
-        "feedback": {"zh": "不对：没有不稳定的证据，融合创伤过大。", "en": "No: there is no evidence of instability, and a fusion is far more surgery than needed."}}
+        "feedback": {"zh": "不对：报告没有写不稳定，融合超出了他的需要。", "en": "No: the report describes no instability, and a fusion is far more surgery than he needs."}}
      ]},
     {"id": "risk", "phase": "preop",
      "requires": ["decided:plan"],
@@ -191,7 +191,7 @@
      "need": {"zh": "先定下手术方案。", "en": "Settle the operation first."},
      "options": [
        {"id": "low-pressure", "correct": true, "text": {"zh": "灌洗保持低压力，并确保出水通畅", "en": "Low irrigation pressure with a free outflow throughout"},
-        "feedback": {"zh": "正确：灌洗压力会传到硬膜外腔和脑脊液；保持低压、出水通畅，并记录灌洗时间与液体量（教学设定）。", "en": "Correct: irrigation pressure reaches the epidural space and the CSF; keep it low with a free outflow, and record the irrigation time and volume (teaching design)."}},
+        "feedback": {"zh": "正确。【临床解读】灌洗压力会传到硬膜外腔和脑脊液：保持低压、出水通畅，记录灌洗时间与液体量；麻醉医生留意术中血压骤升，术后留意头痛、颈痛和抽搐。若撕破硬膜，更要立即降压。【原报告】灌洗压力原报告未记录；教学设定。", "en": "Correct. [Interpretation] Irrigation pressure reaches the epidural space and the CSF: keep it low with a free outflow and record the irrigation time and volume; the anaesthetist watches for a sudden rise in blood pressure, and afterwards for headache, neck pain or a fit. If the dura tears, the pressure comes down at once. [Report] The irrigation pressure is not recorded in the report; teaching design."}},
        {"id": "high-pressure", "correct": false, "text": {"zh": "全程调高灌洗泵压力，保证视野清晰无血", "en": "High pump pressure throughout for a clear, bloodless view"},
         "feedback": {"zh": "危险：高压灌洗可使颅内压升高，引起头痛、颈痛甚至癫痫。", "en": "Dangerous: high-pressure irrigation can raise intracranial pressure, with headache, neck pain and even seizures."}},
        {"id": "no-fluoro", "correct": false, "text": {"zh": "不用透视，凭内镜下所见确定节段", "en": "No fluoroscopy; find the level by the endoscopic view"},
@@ -205,7 +205,7 @@
      "need": {"zh": "先咬除黄韧带，显露S1神经根。", "en": "Remove the ligamentum flavum and expose the S1 root first."},
      "options": [
        {"id": "nerve-hook", "correct": true, "text": {"zh": "用神经根探钩轻柔分离神经根与囊肿", "en": "Separate root and cyst gently with a nerve hook"},
-        "feedback": {"zh": "正确：本例用探钩轻柔分离，水中见气泡自囊泡周围逸出，确认了气性囊肿，随后清除送检。", "en": "Correct: here the hook teased them apart, bubbles rose from around the cyst in the saline — confirming a gas cyst — and it was then removed and sent."}},
+        "feedback": {"zh": "正确。【原报告】用探钩轻柔分离，水中见气泡自囊泡周围逸出，随后清除送检。【临床解读】气泡支持气性囊肿的判断，但病变性质仍以病理和培养为准；分离时随时留意硬膜有无破口。", "en": "Correct. [Report] The hook teased them apart, bubbles rose from around the cyst in the saline, and it was then removed and sent. [Interpretation] The bubbles support a gas cyst, but histology and culture settle what the lesion is; keep looking for a tear in the dura as you go."}},
        {"id": "retract", "correct": false, "text": {"zh": "用拉钩把S1神经根用力牵向内侧", "en": "Retract the S1 root hard medially to reach the cyst"},
         "feedback": {"zh": "危险：受压发炎、有粘连的神经根经不起强力牵拉。", "en": "Dangerous: a compressed, inflamed, adherent root will not tolerate forceful retraction."}},
        {"id": "grab", "correct": false, "text": {"zh": "立即用髓核钳夹住囊肿，直接整块拽出", "en": "Grasp the cyst with the rongeur at once and pull"},
@@ -218,11 +218,11 @@
      "need": {"zh": "先完成离室前核查与交接。", "en": "Finish the Sign Out and the handover first."},
      "options": [
        {"id": "neuro-vas", "correct": true, "text": {"zh": "检查右下肢感觉、肌力并评估疼痛", "en": "Check right leg sensation, power and pain scores"},
-        "feedback": {"zh": "正确：本例术后当天右下肢麻痛明显改善（VAS 2分）。", "en": "Correct: on the day of surgery his right leg pain and numbness were much better (VAS 2)."}},
+        "feedback": {"zh": "正确。【原报告】术后当天右下肢麻痛明显改善（VAS 2分）。【临床解读】还要问排尿和会阴部感觉：硬膜外血肿可在数小时内压迫马尾。腿痛再次剧烈、肌力下降、会阴麻木或排不出尿，立即急查MRI并准备返回手术室。", "en": "Correct. [Report] On the day of surgery his right leg pain and numbness were much better (VAS 2). [Interpretation] Also ask about passing urine and feeling in the saddle area: an epidural haematoma can compress the cauda equina within hours. Severe leg pain that returns, falling power, a numb saddle or no urine means an urgent MRI and a theatre made ready."}},
        {"id": "early-walk", "correct": true, "text": {"zh": "术后第1天佩戴腰围下地活动", "en": "Up and walking in a lumbar brace on day 1"},
-        "feedback": {"zh": "正确：本例术后第1天佩戴腰围下地，下肢无不适。", "en": "Correct: he was up in a brace on day 1 with no leg symptoms."}},
-       {"id": "ct-check", "correct": true, "text": {"zh": "复查CT确认气性囊肿消失", "en": "A repeat CT to confirm the gas cyst is gone"},
-        "feedback": {"zh": "正确：本例术后2天CT示病损处气性囊泡消失。", "en": "Correct: the CT on day 2 showed the gas cyst gone."}},
+        "feedback": {"zh": "正确。【原报告】术后第1天佩戴腰围下地，下肢无不适，第7天出院。【临床解读】早期活动可降低血栓风险；腰围是原报告的做法，并非人人必需。", "en": "Correct. [Report] He was up in a brace on day 1 with no leg symptoms, and went home on day 7. [Interpretation] Early walking lowers the risk of clots; the brace is what this team used, not something everyone needs."}},
+       {"id": "ct-check", "correct": true, "text": {"zh": "腿痛或无力再现时，及时复查影像", "en": "Image again promptly if pain or weakness returns"},
+        "feedback": {"zh": "正确。【原报告】术后2天常规复查CT，病损处气性囊泡消失。【临床解读】症状好转的患者不必人人复查CT（有辐射，也不改变处理）；症状复发、加重或出现新的神经体征时才要尽快做影像，怀疑血肿首选MRI。", "en": "Correct. [Report] A CT was done on day 2 and showed the gas cyst gone. [Interpretation] A patient who is better does not need a routine CT (it means radiation and changes nothing); imaging is urgent when pain returns, gets worse or new signs appear, and MRI comes first if a haematoma is suspected."}},
        {"id": "bed-rest", "correct": false, "text": {"zh": "严格卧床两周，不许下床", "en": "Strict bed rest for two weeks"},
         "feedback": {"zh": "不对：内镜手术后应早期活动，长期卧床增加血栓风险。", "en": "No: after endoscopic surgery early mobilisation is the rule, and long bed rest adds thrombosis risk."}},
        {"id": "later-fusion", "correct": false, "text": {"zh": "因椎间盘真空征，择期补做融合", "en": "Book a fusion later because of the vacuum disc"},
@@ -283,7 +283,8 @@
   },
   "unknowns": [
     {"zh": "既往史、手术史、用药、过敏史、禁食时间、家族史与烟酒史原报告均未记录。", "en": "Past medical and surgical history, medicines, allergies, fasting time, family history and smoking or alcohol are not recorded in the report."},
-    {"zh": "体位、预防性抗菌药、灌洗压力、手术时间、出血量与血栓预防原报告未记录。", "en": "The position, antibiotic prophylaxis, irrigation pressure, operating time, blood loss and VTE prophylaxis are not recorded."}
+    {"zh": "体位、预防性抗菌药、灌洗压力、手术时间、出血量与血栓预防原报告未记录。", "en": "The position, antibiotic prophylaxis, irrigation pressure, operating time, blood loss and VTE prophylaxis are not recorded."},
+    {"zh": "排尿、排便与会阴部感觉、体温与炎症指标、规范镇痛或神经根阻滞，以及术中硬膜是否完整，原报告未记录。", "en": "Bladder, bowel and saddle sensation, temperature and inflammatory markers, any formal pain treatment or root injection, and whether the dura stayed whole are not recorded in the report."}
   ],
   "npc": {
     "nurse": {"zh": "俯卧在可透视体位架上，腹部悬空，眼睛不受压。UBE内镜、灌洗泵、射频刀头、髓核钳、枪钳和探钩都备好了；灌洗压力调在低档，出水我盯着。囊泡组织送病理。", "en": "Prone on the radiolucent frame, abdomen free, eyes clear. UBE scope, irrigation pump, radiofrequency probe, pituitary rongeur, Kerrisons and the nerve hook are ready; the pump is on a low setting and I'm watching the outflow. The cystic tissue goes for histology."},
@@ -312,5 +313,7 @@
     "contradictions": [
       {"zh": "图3题注写病灶位于“L5/S1椎管前部”，正文与图4为“右前部”；模拟按正文。", "en": "The Figure 3 caption places the lesion in the 'anterior' L5/S1 canal, the text and Figure 4 in the 'right anterior' canal; the simulation follows the text."}
     ]
-  }
+  },
+  "version": "1.1.0",
+  "reviewedAt": "2026-12-31"
 }

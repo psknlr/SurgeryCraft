@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 094 (`dataset/094_1655339_双层技术修复牙龈瘤切除后软组织缺损1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned slightly to the left | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-harvest` Cut the palatal graft deep and back near the greater palatine foramen — The greater palatine artery runs forward from its foramen deep under the palatal mucosa; a deep or far-posterior harvest can cut it and cause brisk arterial bleeding. Only about 1 mm of connective tissue is needed here: harvest superficially in the premolar-to-first-molar region, clear of the foramen and the midline, with pressure and a gelatin sponge ready.
-- `discard-specimen` Throw the excised tissue away because it looks like a benign epulis — The pre-operative diagnosis is only 'epulis, to be confirmed'; a gingival growth needs histology, and a few malignant tumours present as gum lumps. The excised tissue must be labelled and sent (here it confirmed epulis).
+- `deep-harvest` Cut the palatal graft deep and back near the greater palatine foramen — [Report] The graft was 1 mm thick, and a gelatin sponge was sutured over the donor site. [Interpretation] The greater palatine artery runs forward from its foramen deep under the palatal mucosa; a deep or far-posterior harvest can cut it and cause brisk arterial bleeding. Harvest superficially in the premolar-to-first-molar region, clear of the foramen and the midline, with pressure and a gelatin sponge ready.
+- `discard-specimen` Throw the excised tissue away because it looks like a benign epulis — [Report] The pre-operative diagnosis was 'epulis, to be confirmed', and histology afterwards was consistent with epulis. [Interpretation] A gingival growth needs histology, and a few malignant tumours present as gum lumps. The excised tissue must be labelled and sent.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan? **Key:** Excise for histology and repair the defect at once
 - **`risk`** — This operation has two sites. Which risk most needs planning beforehand? **Key:** Donor site: harvest shallow, clear of the greater palatine artery
 - **`cover-plan`** — After excision there is no keratinised gingiva apical to 46, and more than 2 mm of healthy keratinised gingiva mesially. How do you cover the defect? **Key:** A graft under a laterally moved, coronally advanced flap
-- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** Sutures out at about 2 weeks; check both sites at 3 weeks / Follow up the histology, then enter periodontal maintenance
+- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** Sutures out at about 2 weeks; check both sites at 3 weeks / Follow up the histology, then enter periodontal maintenance / Warn her about palatal bleeding: press firmly, come in if it goes on
 - **`evidence`** — What does this one case show? **Key:** Good coverage and keratinised tissue at 6 months — one case
 
 ## The reported course (opened in the review phase)
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 094 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report treats her in a periodontology department; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). 4% articaine infiltration is recorded and is the first operative step; routine antisepsis and draping are recorded. The initial periodontal therapy appears as history. Recipient and donor sites are both marked and checked under the Universal Protocol; the excised tissue is the specimen (the report gives its histology). Position, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 094 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report treats her in a periodontology department; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). 4% articaine infiltration is recorded and is the first operative step; routine antisepsis and draping are recorded. The initial periodontal therapy appears as history. Recipient and donor sites are both marked and checked under the Universal Protocol; the excised tissue is the specimen (the report gives its histology). Position, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Scanned PDF: the OCR-read numbers (age 38, about 2 years, 12 × 9 mm, probing 2–3 mm, 13% bleeding sites, 4% articaine, 14–17 and 43–47, 17% EDTA for 2 min, 15 × 5 × 1 mm graft, 5-0 and 4-0 sutures, sutures out at 2 weeks, reviews at 3 weeks and 6 months, post-operative probing 1–3 mm, CEJ to margin 0–1 mm) were checked against the page images.
 - To verify: The discussion calls the lesion a 'papillary epulis' on pre-operative analysis; the term is not explained and the histology gives no subtype, so the simulation does not use it.
 - Source inconsistency: The results record reviews at 3 weeks and 6 months, while the discussion speaks of reviews at 3 and 6 months.
@@ -136,14 +136,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 任雪峰, 张明珠. 双层技术修复牙龈瘤切除后软组织缺损1例. 口腔医学研究. 2024;40(4):368-370. doi:10.13701/j.cnki.kqyxyj.2024.04.017
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Scheyer ET, Sanz M, Dibart S, Greenwell H, John V, Kim DM, et al. Periodontal soft tissue non-root coverage procedures: a consensus report from the AAP Regeneration Workshop. J Periodontol. 2015;86(2 Suppl):S73-S76.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

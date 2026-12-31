@@ -58,7 +58,7 @@ op({
     ],
     lesion: [
       go("scope", n("Draw back to the fork, then into the left main bronchus", "退回隆突，再进入左主支气管"), { in: "left", to: 0.3 }),
-      { do: "look", spots: ["head", "stalk"], tool: "sc-eye", say: n("A round, smooth growth on a stalk sits in the mouth of the left upper lobe and half blocks it", "左肺上叶开口处可见圆形、带蒂、表面光滑的新生物，部分阻塞管腔") },
+      { do: "look", spots: ["head", "stalk"], tool: "sc-eye", say: n("A round, smooth growth on a stalk sits in the mouth of the left upper lobe and partly blocks it", "左肺上叶开口处可见圆形、带蒂、表面光滑的新生物，部分阻塞管腔") },
       { do: "hold", at: "head", tool: "probe", s: 1.4, of: n("the growth: rather firm, and it swings on its stalk", "肿物：质地偏硬，可随蒂摆动") },
     ],
     snare: [go("scope", n("Close in on it, and bring its stalk into view", "靠近肿物，显露瘤蒂"), { from: 0.3 , to: 0.5 }), { do: "place", prop: "loop", tool: "holder", tol: 3.4, say: n("Open the snare, pass it over the growth and let it lie just above the root of the stalk", "张开圈套器套过肿物，落于蒂根部稍上方") }],

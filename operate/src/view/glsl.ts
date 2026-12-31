@@ -236,16 +236,31 @@ T tissue(int k, vec3 p, vec3 n, float raw, vec4 lo, vec4 mid, vec4 hi, vec4 fine
     g = (b1.xyz * 0.8 + b2.xyz * 0.6) * re.z * (0.4 + strut) + fine.xyz * 0.02; film = g * 0.6 + hi.xyz * 0.06;
     t.wet *= 1.0 - 0.35 * strut;
   } else if (pat == 4) {
-    vec4 b1 = N(p / s), b2 = N(p * 1.7 / s + 5.1);
-    float cr = min(smoothstep(0.0, 0.16, abs(b1.a)), 0.35 + 0.65 * smoothstep(0.0, 0.14, abs(b2.a)));
-    float red = smoothstep(-0.1, 0.7, N(p * 0.09 + 3.0).a + 0.4 * mid.a);
-    col = mix(a.rgb, b.rgb, m); col = mix(col, col * vec3(1.06, 0.80, 0.76), 0.55 * red); col *= 0.90 + 0.10 * cr;
-    float pore = smoothstep(0.62, 0.78, N(p * 1.15 / s + 9.0).a); col *= 1.0 - 0.22 * pore;
-    float fr = smoothstep(0.66, 0.8, N(p * 0.42 + 21.0).a); col = mix(col, vec3(0.30, 0.13, 0.07), 0.22 * fr);
-    g = lo.xyz * re.x + sign(b1.a) * b1.xyz * re.y * (1.0 - smoothstep(0.0, 0.22, abs(b1.a))) + sign(b2.a) * b2.xyz * re.z * 0.7 * (1.0 - smoothstep(0.0, 0.2, abs(b2.a))) + fine.xyz * 0.02;
-    film = g;
-    /* the antiseptic paint */
-    if (uPrep > 0.0) { float pp = uPrep * (0.8 + 0.25 * mid.a); col = mix(col, col * vec3(0.94, 0.63, 0.34), pp); t.wet = max(t.wet, 0.28 * uPrep); }
+    /* skin: small plateaus parted by a net of furrows drawn out along its lines of tension, a pore where furrows meet, blood and veins showing through from under it */
+    vec3 q = p / s; q -= uFibre * dot(q, uFibre) * 0.42;
+    vec4 slow = N(p * 0.09 + 3.0), mott = N(p * 0.34 + 13.0);
+    vec4 ce = lobule(q * 1.75 + mott.xyz * 0.35 + 7.0), b2 = N(p * 1.7 / s + 5.1);
+    float seen = clamp(1.5 - gPix / (s * 0.30), 0.0, 1.0), furrow = (1.0 - smoothstep(0.0, 0.20, ce.w)) * seen, cross2 = (1.0 - smoothstep(0.0, 0.10, abs(b2.a))) * seen;
+    col = mix(a.rgb, b.rgb, 0.5 + 0.32 * (m - 0.5) + 0.22 * mott.a);
+    float red = smoothstep(-0.15, 0.75, slow.a * 0.7 + 0.5 * mott.a); col = mix(col, col * vec3(1.05, 0.80, 0.77), 0.36 * red);
+    float vein = smoothstep(0.35, 0.9, vessel(p + mid.xyz * 1.5, n, 0.0045)); col = mix(col, col * vec3(0.76, 0.90, 0.95), 0.30 * vein * smoothstep(-0.2, 0.5, lo.a + 0.2));
+    col *= 1.0 - 0.10 * furrow - 0.05 * cross2; col *= 1.0 + 0.05 * fine.a + 0.05 * hi.a;
+    float pore = smoothstep(0.58, 0.76, N(p * 1.15 / s + 9.0).a) * seen; col *= 1.0 - 0.26 * pore;
+    float fr = smoothstep(0.74, 0.84, N(p * 0.42 + 21.0).a); col = mix(col, vec3(0.26, 0.11, 0.06), 0.34 * fr);
+    g = lo.xyz * re.x + mott.xyz * 0.035 + ce.xyz * re.y * 2.6 * seen * smoothstep(0.55, 0.0, ce.w) + sign(b2.a) * b2.xyz * re.z * 0.6 * cross2 + fine.xyz * 0.035 * seen;
+    film = g * 0.8;
+    t.rough = mix(t.rough + 0.05, t.rough - 0.05, smoothstep(-0.4, 0.4, mott.a)) + 0.10 * furrow;
+    /* the antiseptic paint: put on in strokes, thicker where one ran over another, standing in the furrows */
+    if (uPrep > 0.0) {
+      vec3 sw = p + lo.xyz * 3.5; float stroke = N(vec3(sw.x * 0.030 + sw.y * 0.014, sw.y * 0.16 - sw.x * 0.06, sw.z * 0.05) + 31.0).a + 0.45 * N(vec3(sw.x * 0.035 + sw.y * 0.02, sw.y * 0.62 - sw.x * 0.25, sw.z * 0.1) + 17.0).a;
+      float pp = clamp(uPrep * (1.0 + 0.26 * stroke + 0.18 * furrow + 0.12 * mid.a), 0.0, 1.0);
+      col = mix(col, col * vec3(0.90, 0.56, 0.26), pp); t.wet = max(t.wet, uPrep * (0.44 + 0.10 * stroke));
+    }
+    /* cut through: a line of epidermis, then pale dermis with the mouths of its small vessels */
+    if (raw > 0.04) {
+      vec3 derm = vec3(0.70, 0.55, 0.48) * (0.94 + 0.12 * hi.a); float dot1 = smoothstep(0.50, 0.68, N(p * 1.05 + 41.0).a);
+      derm = mix(derm, vec3(0.42, 0.03, 0.025), 0.8 * dot1); col = mix(col, derm, 0.85 * raw); g = mix(g, hi.xyz * 0.12 + fine.xyz * 0.08, raw); film = mix(film, hi.xyz * 0.08, raw);
+    }
   } else if (pat == 5) {
     vec4 b1 = N(p / s + mid.xyz * 0.1), b2 = N(p * 2.3 / s + 4.4);
     float line = 1.0 - smoothstep(0.0, 0.10, abs(b1.a)), line2 = 1.0 - smoothstep(0.0, 0.08, abs(b2.a));
@@ -335,6 +350,9 @@ void main() {
   s.rough = t.rough; s.wet = t.wet * (0.45 + 0.55 * smoothstep(-0.35, 0.35, mid.a + 0.4 * lo.a)); s.metal = 0.0; s.under = t.under; s.thin = t.thin;
   s.ao = clamp(vInfo.y, 0.0, 1.0); s.ao = mix(s.ao * s.ao * 0.75 + 0.05, 1.0, s.ao);
   vec3 v = normalize(uEye - vWorld);
+  /* relief on a face seen along its length may not turn away from the eye that sees it: that is what draws black clefts in the wall of a wound */
+  float away = 0.30 - dot(s.n, v); if (away > 0.0) s.n = normalize(s.n + v * away * 1.1);
+  away = 0.22 - dot(s.film, v); if (away > 0.0) s.film = normalize(s.film + v * away * 1.1);
   s.glow = uGlow * vec3(0.05, 0.22, 0.18) * (0.35 + 0.65 * pow(1.0 - abs(dot(s.n, v)), 2.0));
   float hot = uHot.w * exp(-dot(vWorld - uHot.xyz, vWorld - uHot.xyz) / (uUnit * uUnit * 1.2)); s.glow += hot * vec3(1.6, 0.6, 0.18); s.col = mix(s.col, vec3(0.75, 0.62, 0.5), hot * 0.5);
   if (uFade < 1.0 && hash12(gl_FragCoord.xy) > uFade) discard;

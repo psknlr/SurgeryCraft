@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | general-surgery, oncology, plastic-surgery / zh-CN + en |
 | SOP module | `breast` — Breast and breast reconstruction surgery (乳腺与乳房重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 145 (`dataset/145_1649272_Luminal A型乳腺癌病理学完全缓解假体延迟重建1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -68,9 +68,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, right arm out on an arm board | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -105,8 +105,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `touch-expander` Put the expander in with the mastectomy gloves and instruments, without irrigating — After chemotherapy, infection around an expander often means taking it out and losing the reconstruction. Gloves are changed, the pocket irrigated and the expander handled as little as possible.
-- `burn-nipple` Burn the tissue under the nipple flat with diathermy to clear every duct — The nipple and areola live on the subdermal vessels; broad diathermy right under the nipple kills it and spoils the reconstruction. The tissue behind the nipple is cut sharply for frozen section, sparing those vessels.
+- `touch-expander` Put the expander in with the mastectomy gloves and instruments, without irrigating — [Interpretation] She has just finished chemotherapy; infection around an expander often means taking it out, losing the reconstruction and putting off the rest of her treatment. [Simulation] Gloves are changed, the pocket irrigated and the expander handled as little as possible.
+- `burn-nipple` Burn the tissue under the nipple flat with diathermy to clear every duct — [Interpretation] The nipple and areola live on the subdermal vessels; broad diathermy right under the nipple can kill it, and it also makes the tissue hard for the pathologist to read. [Simulation] The tissue behind the nipple is cut sharply for frozen section, sparing those vessels.
 
 ## Decisions and their keys
 
@@ -114,7 +114,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Neoadjuvant chemotherapy is done. What operation now? **Key:** Nipple-sparing mastectomy, sentinel biopsy, expander
 - **`risk`** — Can the nipple–areola complex be kept? **Key:** Keep it; frozen section behind it, removed if positive
 - **`expander-fill`** — The flaps are thin and the nipple is kept. How much do you fill the expander on the table? **Key:** Part-fill, as far as flaps and nipple stay pink
-- **`postop`** — What goes into the post-operative plan? (Select all that apply) **Key:** Endocrine therapy: exemestane with ovarian suppression / Watch the drains, flap and nipple colour, and for infection / Expand in clinic, then exchange for a permanent implant
+- **`postop`** — What goes into the post-operative plan? (Select all that apply) **Key:** Endocrine therapy: exemestane with ovarian suppression / Watch flap, nipple and drains; report fast swelling at once / Expand in clinic, settle radiotherapy, then a permanent implant
 - **`evidence`** — What does this one case show? **Key:** Here: complete response, and a good delayed reconstruction
 
 ## The reported course (opened in the review phase)
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 145 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the breast and breast reconstruction surgery module). The case is set at the surgical admission in February 2023; the history and records include the first visit (September 2022) and the neoadjuvant treatment. The report names only the parts of the operation and the frozen-section result, so the steps follow the standard operation, with the tracer, incision, planes, expander fill, anaesthetic, position and antibiotic prophylaxis labelled as teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 145 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the breast and breast reconstruction surgery module). The case is set at the surgical admission in February 2023; the history and records include the first visit (September 2022) and the neoadjuvant treatment. The report names only the parts of the operation and the frozen-section result, so the steps follow the standard operation, with the tracer, incision, planes, expander fill, anaesthetic, position and antibiotic prophylaxis labelled as teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source has a text layer; the chemotherapy doses (epirubicin 130 mg, docetaxel 125 mg) and the receptor values were checked. 'The intra-operative frozen section was negative' does not say which specimen; the simulation applies it to the tissue behind the nipple.
 - Source inconsistency: The post-chemotherapy MRI compares with 'the February 2022 films', though the first MRI was in September 2022; the discussion's 'diagnosed two years ago' roughly fits a September 2022 diagnosis and 19 months' follow-up.
 - Source inconsistency: The report classes the tumour as Luminal A (Ki-67 about 15%, PR 30%); guidelines differ on the Ki-67 cut-off between Luminal A and B, so the simulation copies the report's label.
@@ -141,15 +141,19 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 秦炜颜, 蒋高慧, 史小青, 成希, 陈锦鹏. Luminal A型乳腺癌病理学完全缓解假体延迟重建1例. 中国临床案例成果数据库. 2025;7.
 2. 中国抗癌协会乳腺癌专业委员会, 中华医学会肿瘤学分会乳腺肿瘤学组. 中国抗癌协会乳腺癌诊治指南与规范（2024年版）. 中国癌症杂志. 2023;33(12):1092-1187.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e.
+3. Shao ZM, Wu J, Zhang J. 中国抗癌协会乳腺癌诊治指南与规范（2026年版）. 中国癌症杂志. 2025;35(12):1157-1255.
+4. Su HI, Lacchetti C, Letourneau J, Partridge AH, Qamar R, Quinn GP, et al. Fertility preservation in people with cancer: ASCO guideline update. J Clin Oncol. 2025;43(12):1488-1515.
+5. Jimenez RB, Abdou Y, Anderson P, Barry P, Bradfield L, Bradley JA, et al. Postmastectomy radiation therapy: an ASTRO-ASCO-SSO clinical practice guideline. J Clin Oncol. 2025.
+6. Bedrosian I, Somerfield MR, Achatz MI, et al. Germline testing in patients with breast cancer: ASCO-SSO guideline. J Clin Oncol. 2024.
+7. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+8. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+9. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+10. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+11. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+12. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+13. Temple-Oberle C, Shea-Budgell MA, Tan M, Semple JL, Schrag C, Barreto M, et al. Consensus review of optimal perioperative care in breast reconstruction: Enhanced Recovery after Surgery (ERAS) Society recommendations. Plast Reconstr Surg. 2017;139(5):1056e-1071e.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in breast reconstruction (2017); CSCO Breast Cancer Guidelines (2022); China Anti-Cancer Association Guidelines and Specifications for the Diagnosis and Treatment of Breast Cancer (2024 edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in breast reconstruction (2017); CSCO Breast Cancer Guidelines (2022; the edition the report followed); China Anti-Cancer Association Guidelines and Specifications for the Diagnosis and Treatment of Breast Cancer (2024 edition, as the report cites; a 2026 edition has since been published); ASCO-SSO: germline testing in patients with breast cancer (2024); ASCO: fertility preservation in people with cancer (2025 update); ASTRO-ASCO-SSO: postmastectomy radiation therapy (2025).
 
 ## Run it
 

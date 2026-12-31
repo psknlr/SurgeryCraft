@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 146 (`dataset/146_1646483_经Dolenc入路切除鞍区实质性血管母细胞瘤1例并文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned about 30° to the left and slightly extended, in three-pin fixation | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -102,8 +102,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `dry-drilling` Drill the optic canal roof at speed without irrigation — The heat of the drill can cook the optic nerve, and her right optic nerve is already badly compressed. A diamond burr, constant irrigation and light intermittent strokes are used, and the last eggshell of bone is lifted off with a dissector.
-- `piecemeal` Cut into the tumour and debulk it piecemeal to shrink it first — A haemangioblastoma is a ball of vessels; cutting into it brings torrential bleeding next to the chiasm and carotid. The feeders are cut first, the tumour freed around its surface, and the draining vein dealt with last before removing it whole.
+- `dry-drilling` Drill the optic canal roof at speed without irrigation — [Interpretation] The heat of the drill can burn the optic nerve. A diamond burr, constant irrigation and light intermittent strokes are used, and the last eggshell of bone is lifted off with a dissector. [Report] The right optic nerve was badly deformed from long compression; whether the drilling was irrigated is not described.
+- `piecemeal` Cut into the tumour and debulk it piecemeal to shrink it first — [Interpretation] A haemangioblastoma is a ball of vessels; cutting into it brings torrential bleeding next to the chiasm and carotid. The feeders are cut first, the tumour freed around its surface, and the draining vein dealt with last before removing it whole. [Report] The large draining vein was coagulated only once the supply was fully blocked and the tumour completely free, and it came out whole.
 
 ## Decisions and their keys
 
@@ -112,7 +112,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — The right carotid balloon test occlusion is negative. What does that mean for the operation? **Key:** Collaterals are good; still plan proximal and distal control
 - **`vessel-order`** — The feeding arteries are blocked one by one; the tumour still hangs on a large draining vein. What next? **Key:** Confirm it is fully free, then coagulate the vein last
 - **`postop`** — What does the post-operative plan watch for and do? (Select all that apply) **Key:** Timed checks of acuity, fields, pupils and eye movements / Watch consciousness, urine output and sodium; image early / Screen for VHL disease: retina, abdominal imaging, genes
-- **`evidence`** — What does this one case show? **Key:** Here the Dolenc route gave en bloc removal, no new deficit
+- **`evidence`** — What does this one case show? **Key:** Here it came out whole, but the right eye ended with light only
 
 ## The reported course (opened in the review phase)
 
@@ -128,22 +128,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 146 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, cross-matching, the pituitary work-up and steroid cover, the diabetes insipidus watch and VHL screening are teaching design on the guidance; the operative steps follow the report's order and description. The report does not describe the incision or the closure, so the first and last steps say so. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 146 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). Antibiotic prophylaxis, the operative position, cross-matching, the pituitary work-up and steroid cover, the diabetes insipidus watch and VHL screening are teaching design on the guidance; the operative steps follow the report's order and description. The report does not describe the incision or the closure, so the first and last steps say so. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The PDF's text layer is garbled (font encoding), so the content was read from rendered page images (130–200 dpi); the numbers (2.0 mm, 20 cm, 50 cm, 0.6, 2.0 × 1.6 × 1.8 cm, 30 min, KPS 100) were checked. No English title appears on the pages; the one given is a faithful translation.
 - Source inconsistency: The right-eye vision is recorded inconsistently: 'counting fingers at 20 cm' on admission, 'counting fingers at 50 cm with glasses' on testing, and 'right eye blind' under 'fundus examination'; 'as before' after surgery and 'light perception only' at three months. The visual-field result is printed under 'fundus examination'.
+- Source inconsistency: The abstract says there was no new deficit, yet the text ends with light perception only in the right eye at three months, below the counting fingers before surgery; the simulation gives both.
 - DOI: `10.3760/cma.j.cn112050-20240403-00125` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 冯驰, 牟磊, 陈志明, 魏德胜, 雷军荣, 秦军. 经Dolenc入路切除鞍区实质性血管母细胞瘤1例并文献复习. 中华神经外科杂志. 2025;41(11):1163-1165. doi:10.3760/cma.j.cn112050-20240403-00125
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Binderup MLM, et al. von Hippel-Lindau disease: Updated guideline for diagnosis and surveillance. Eur J Med Genet. 2022;65:104538.
+3. Bamps S, Van Calenbergh F, De Vleeschouwer S, Van Loon J, Sciot R, Legius E, et al. What the neurosurgeon should know about hemangioblastoma, both sporadic and in Von Hippel-Lindau disease: A literature review. Surg Neurol Int. 2013;4:145.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); von Hippel-Lindau disease: updated guideline for diagnosis and surveillance (2022).
 
 ## Run it
 

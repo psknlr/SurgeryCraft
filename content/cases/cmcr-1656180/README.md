@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: regional |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 082 (`dataset/082_1656180_骨形态发生蛋白及自体骨移植联合钉脚固定器手术治疗腕舟骨骨不连1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Ultrasound-guided regional nerve block | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, right arm abducted on a hand table, upper-arm tourniquet | Ultrasound-guided regional nerve block | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `wide-stripping` Strip the soft tissue widely off the dorsal ridge of the scaphoid to see the fracture — The scaphoid's main blood supply enters through the dorsal ridge and flows back to the proximal pole; stripping widely leaves the proximal fragment avascular and the nonunion even less likely to heal. Lift only a little tissue at each end, as was done here.
-- `staple-in-joint` Drive the staple legs into the scaphoid's articular surface — Legs in the articular surface damage cartilage, block wrist movement and lead to post-traumatic arthritis. The holes go as nearly perpendicular to the fracture line as possible and clear of the joint surfaces, checked on fluoroscopy from several angles.
+- `wide-stripping` Strip the soft tissue widely off the dorsal ridge of the scaphoid to see the fracture — [Interpretation] The scaphoid's main blood supply enters through the dorsal ridge and flows back to the proximal pole; stripping widely can leave the proximal fragment avascular and the nonunion even less likely to heal. [Report] Only a little soft tissue was lifted at each end of the fracture.
+- `staple-in-joint` Drive the staple legs into the scaphoid's articular surface — [Interpretation] Legs in the articular surface damage cartilage, block wrist movement and can lead to post-traumatic arthritis. [Report] The authors warn that the staple goes as nearly perpendicular to the fracture line as possible and never on a joint surface, with repeated fluoroscopy from several angles for first-time users.
 
 ## Decisions and their keys
 
@@ -126,24 +126,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 082 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the fracture and bone reconstruction surgery module). The position, tourniquet records, antibiotic prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps and figures come from the report's operative method and its technical notes. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 082 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the fracture and bone reconstruction surgery module). The position, tourniquet records, antibiotic prophylaxis and the VTE assessment are teaching design on the guidance; the operative steps and figures come from the report's operative method and its technical notes. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF with mixed two-column extraction; 1.5 mm, 0.25 mg, about 45 °C, 40 minutes, 10 mL, grip 10–15 and 45–50 kg and the angles were checked against the text.
 - Source inconsistency: The method says the sclerotic bone was curetted 'until it bled', then that 'after the sclerotic bone was removed the fracture surface did not bleed, confirming the nonunion'; the simulation debrides to bleeding bone and states that the fracture surfaces confirmed the nonunion.
 - Source inconsistency: The method activates the staple with water at about 45 °C 'as a compress or irrigation', while the technical notes say that in principle nothing is irrigated after grafting, so that the rhBMP-2 is not washed out; the simulation uses a warm compress only.
+- Source inconsistency: The report says BMP-2 is approved only for lumbar fusion and tibial nailing; it also has approved uses in the jaw, so the simulation speaks only of its approved orthopaedic uses.
 - DOI: `10.3969/j.issn.1672-5972.2024.06.016` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 姜荣先, 冯吉鸿, 于海宽, 高国梁, 娄事城, 杨艺星. 骨形态发生蛋白及自体骨移植联合钉脚固定器手术治疗腕舟骨骨不连1例. 生物骨科材料与临床研究. 2024;21(6):91-93. doi:10.3969/j.issn.1672-5972.2024.06.016
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+2. Brannan PS, Gaston RG, Loeffler BJ, Lewis DR. Complications with the use of BMP-2 in scaphoid nonunion surgery. J Hand Surg Am. 2016;41(5):602-608.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); British Orthopaedic Association Standards for Trauma (BOAST): The Safe Use of Intraoperative Tourniquets (2021).
 
 ## Run it
 

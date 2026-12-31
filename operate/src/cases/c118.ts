@@ -193,14 +193,15 @@ op({
     ],
     extraction: [
       { do: "cut", in: "skin", slit: "mini", first: (t) => t.field.show("trocar1", false) }, { do: "open", slit: "mini" },
+      { do: "hold", at: "mini", tool: "grasper", s: 1.6, of: n("the soft tumour inside the closed bag: break it up so that it fits the 2 cm cut, and keep the bag whole", "密闭标本袋内的柔软瘤体：分碎以便通过2 cm切口，保持袋子完整") },
       { do: "place", prop: "sack", from: [26, 26, 60], tool: "grasper", tol: 5, say: n("Draw the bag out through the widened cut", "经扩大的切口取出标本袋"), then: (t) => { t.field.show("sack", false); t.field.slit("mini").want = 0; } },
     ],
     drain: [
       { do: "place", in: "main", prop: "drain", tool: "grasper", tol: 4 },
       { do: "hold", in: "skin", at: "fascia2", tool: "needle", s: 1.4, first: (t) => { t.field.show("trocar2", false); lay(t, "tail"); }, of: n("the drain at the right-sided port: tie it in", "右侧戳孔处引流管：缝线固定"), then: (t) => t.field.show("tie") },
     ],
-    closure: [...closeUp([PORTS[0]]), { do: "stitch", slit: "mini", n: 3 }, { do: "stitch", slit: "port3", n: 1, first: (t) => t.field.show("trocar3", false) }],
+    closure: [...closeUp([PORTS[0]]), { do: "hold", in: "skin", at: "mini", tool: "needle", s: 1.4, of: n("the fascia under the 2 cm cut: close it with a deep stitch", "2 cm切口深面筋膜：深部缝合关闭") }, { do: "stitch", slit: "mini", n: 3 }, { do: "stitch", slit: "port3", n: 1, first: (t) => t.field.show("trocar3", false) }],
   },
   hazards: { "high-pressure-tamponade": { notes: ["overpressure"] }, "untimed-pringle": { notes: ["setting"] } },
-  synthetic: ["open first port, four ports, gas pressure 11 to 13 mmHg", "how the tumours sit in the liver and which vessels feed them: two pedicles and a vein for the left section, one artery and one short vein for the caudate tumour, two vessels for the larger and one for the smaller right-lobe tumour", "that the one clamping of 20 minutes was used for the left lateral section", "caudate lobe parted with ultrasonic shears; two ties or two clips on each vessel and a cut between them", "sucker used as a blunt dissector along the capsule of the right-lobe tumours", "powder, then a white swab pressed on the raw liver and read for bile", "left upper 12 mm port widened to 2 cm for the bags", "drain out at the right flank port, tied to the skin"],
+  synthetic: ["open first port, four ports, gas pressure 11 to 13 mmHg", "how the tumours sit in the liver and which vessels feed them: two pedicles and a vein for the left section, one artery and one short vein for the caudate tumour, two vessels for the larger and one for the smaller right-lobe tumour", "that the one clamping of 20 minutes was used for the left lateral section", "caudate lobe parted with ultrasonic shears; two ties or two clips on each vessel and a cut between them", "sucker used as a blunt dissector along the capsule of the right-lobe tumours", "powder, then a white swab pressed on the raw liver and read for bile", "left upper 12 mm port widened to 2 cm for the bag, the tumour broken up inside the closed bag, and the fascia of that cut closed", "drain out at the right flank port, tied to the skin"],
 });

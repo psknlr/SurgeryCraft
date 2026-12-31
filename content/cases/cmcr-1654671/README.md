@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | general-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 120 (`dataset/120_1654671_基层医院行完全腹腔镜下腹膜后浆液-黏液囊肿切除1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine (table tilted to her right during the operation) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -77,10 +77,10 @@ These are authoring objectives, not validated competency measures.
 | 16 | The operation | Separate the cyst wall from the descending colon and its mesentery along the loose plane | WHO Time Out before incision (valid) and Tilt the table about 20° to the right and open the left paracolic peritoneum with the hook (valid) | checklist procedure |
 | 17 | The operation | Draw the colon to the right and separate the cyst from the perirenal fat | WHO Time Out before incision (valid) and Separate the cyst wall from the descending colon and its mesentery along the loose plane (valid) and decision `deep-plane` answered | checklist procedure |
 | 18 | The operation | Draw the cyst up and to the right, free it from the left flank wall and complete the excision | WHO Time Out before incision (valid) and Draw the colon to the right and separate the cyst from the perirenal fat (valid) | checklist procedure |
-| 19 | The operation | Deliver the cyst whole through the 10 mm left lower port incision | WHO Time Out before incision (valid) and Draw the cyst up and to the right, free it from the left flank wall and complete the excision (valid) and decision `retrieval` answered | checklist procedure |
-| 20 | The operation | Label and send the specimen (read back aloud) | Deliver the cyst whole through the 10 mm left lower port incision (valid) | checklist other |
-| 21 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Deliver the cyst whole through the 10 mm left lower port incision (valid) | checklist other |
-| 22 | The operation | Check the bed, no drain, release the gas and close the incisions | WHO Time Out before incision (valid) and Deliver the cyst whole through the 10 mm left lower port incision (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
+| 19 | The operation | Bag the cyst and deliver it whole through the 10 mm left lower port incision | WHO Time Out before incision (valid) and Draw the cyst up and to the right, free it from the left flank wall and complete the excision (valid) and decision `retrieval` answered | checklist procedure |
+| 20 | The operation | Label and send the specimen (read back aloud) | Bag the cyst and deliver it whole through the 10 mm left lower port incision (valid) | checklist other |
+| 21 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Bag the cyst and deliver it whole through the 10 mm left lower port incision (valid) | checklist other |
+| 22 | The operation | Check the bed, no drain, release the gas and close the incisions | WHO Time Out before incision (valid) and Bag the cyst and deliver it whole through the 10 mm left lower port incision (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
 | 23 | The operation | WHO Sign Out before the patient leaves theatre | Check the bed, no drain, release the gas and close the incisions (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
 | 24 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
 | 25 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
@@ -96,13 +96,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `aspirate-cyst` Needle and aspirate the cyst first to shrink it for the dissection — A retroperitoneal cyst of unknown nature is handled by oncological principles: puncture or rupture spills mucinous contents into the abdomen, with dissemination, recurrence or even pseudomyxoma. Keep the wall intact, excise it whole and send it intact.
-- `blind-deep-diathermy` Hook through the tissue behind the cyst without finding the left ureter — The deep surface of the cyst lies on the perirenal fat, where the left ureter and gonadal vessels run; burning through it unseen can cut or heat-injure the ureter or tear the gonadal vessels, often unnoticed at the time. Find, sweep away and protect the ureter, then dissect along the loose plane.
+- `aspirate-cyst` Needle and aspirate the cyst first to shrink it for the dissection — [Interpretation] A retroperitoneal cyst of unknown nature is handled as if it could be a tumour: puncture or rupture spills its contents into the abdomen, and if it is a mucinous tumour it can spread and come back. [Report] The authors also warn that needling can leak and spread the contents. Keep the wall intact, take it out whole and send it whole.
+- `blind-deep-diathermy` Hook through the tissue behind the cyst without finding the left ureter — [Interpretation] The deep surface of the cyst lies on the perirenal fat, where the left ureter and gonadal vessels run; burning through it unseen can cut or heat-injure the ureter or tear the gonadal vessels, often unnoticed at the time. Find, sweep away and protect the ureter, then dissect along the loose plane.
 
 ## Decisions and their keys
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — How do you manage it? **Key:** Laparoscopic excision with the wall intact
 - **`risk`** — Beyond the routine, what in her care most needs its own plan? **Key:** Emphysema: protective ventilation, modest gas pressure, CO₂ watched
 - **`deep-plane`** — The cyst is off the colon; next comes its deep surface on the perirenal fat. What do you do before you start? **Key:** Find and protect the left ureter and gonadal vessels
-- **`retrieval`** — The cyst, about 8 × 6 cm, is free and intact. How do you get it out? **Key:** Whole and unpunctured, through the 10 mm left lower incision
+- **`retrieval`** — The cyst, about 8 × 6 cm, is free and intact. How do you get it out? **Key:** Unpunctured, in a retrieval bag, through the left lower cut
 - **`postop`** — In the first two days after the operation, what are the priorities? (Select all that apply) **Key:** Eating and walking early / Breathing exercises and coughing, with oxygen saturation watched / Watch the abdomen and wounds, and ask about shoulder-tip pain
 - **`evidence`** — What does this one case show? **Key:** With laparoscopic skill, a county hospital managed it safely
 
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 120 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The airway and ventilation, the anaesthetic care for emphysema, identification of the left ureter, the retrieval bag and the antibiotic decision are teaching design based on the guidance; the left-sided retroperitoneal lesion is marked for side. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 120 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The airway and ventilation, the anaesthetic care for emphysema, identification of the left ureter, the retrieval bag and the antibiotic decision are teaching design based on the guidance; the left-sided retroperitoneal lesion is marked for side. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The port positions ('medial to where the midclavicular line meets the anterior superior iliac spine line') are translated literally; check them against the report's Figure 2.
 - Source inconsistency: The first page prints the DOI as '10.13499/j.cnki.fqjwkzz.2024.03.395' although the article is in issue 5 of 2024 (the next article in the issue has '2024.05.397'); it is copied as printed for the maintainer to verify.
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.03.395` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -137,14 +137,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 毛益虎, 蒲琦. 基层医院行完全腹腔镜下腹膜后浆液-黏液囊肿切除1例报告. 腹腔镜外科杂志. 2024;29(5):395-397. doi:10.13499/j.cnki.fqjwkzz.2024.03.395
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002).
 
 ## Run it
 

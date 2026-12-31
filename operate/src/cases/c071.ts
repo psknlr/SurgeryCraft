@@ -23,7 +23,7 @@ op({
     ],
     canal: [
       { do: "cut", slit: "roof", say: n("Open the external oblique along its fibres. It is stuck to what lies beneath", "顺纤维方向切开腹外斜肌腱膜，其与深面组织粘连") }, { do: "open", slit: "roof" },
-      { do: "eat", region: "scar", tool: "scissors", share: 0.55, say: n("Dense scar with the old mesh in it. Take it down over the cord, a little at a time", "致密瘢痕内可见旧补片，沿精索表面逐步锐性分离"), then: (t) => { t.field.show("meshmid", false); t.body.lose(25); } },
+      { do: "eat", region: "scar", tool: "scissors", share: 0.55, say: n("Dense scar with the old mesh in it. Cut through scar and mesh wide of the cord. Mesh that sticks to the cord stays on it and comes out with it", "致密瘢痕内可见旧补片。离开精索一段距离切断瘢痕与补片，粘在精索上的补片不剥离，随标本一并切除"), then: (t) => { t.field.show("meshmid", false); t.body.lose(25); } },
       { do: "look", spots: ["cord", "ring"], say: n("There is the cord: swollen, with fatty tissue in it, between scar and mesh", "辨认精索：位于瘢痕与补片之间，增粗，内有脂肪样组织") },
     ],
     "cord-control": [
@@ -48,6 +48,7 @@ op({
       { do: "take", margin: "whole", tool: "hand", first: (t) => { for (const i of ["d0", "d1", "d2"]) t.field.show(i, false); }, say: n("Bring the testis, cord and mass out through the scrotum in one piece, 13 × 9 × 5.5 cm", "将睾丸、精索及肿物经阴囊切口整块取出，约13 cm × 9 cm × 5.5 cm"), then: (t) => { t.field.show("film", false); t.body.lose(50); } },
     ],
     "left-orchiectomy": [
+      { do: "press", label: n("Stop before the second testis. It cannot be told from the mass by eye or hand, the scans say it is involved, and his consent covers it", "切除第二个睾丸前暂停核对：肉眼与触诊无法将其与肿块分开，影像提示受累，知情同意已包括此项"), cue: "tick", say: n("If the left testis had come away clean, a frozen section would come first, to keep it if possible. In the report the left side proved free of tumour", "如左侧睾丸能与肿块分开，应先送冰冻，争取保留。原报告中左侧术后证实无肿瘤") },
       { do: "cut", in: "left", slit: "wound" }, { do: "open", slit: "wound" }, { do: "cut", slit: "roof" }, { do: "open", slit: "roof" },
       { do: "clear", region: "loose", tool: "nk-finger", share: 0.45, say: n("Free the left cord. No scar here", "游离左侧精索，此侧无瘢痕") }, { do: "place", prop: "tape", tool: "holder", tol: 4 }, { do: "clear", region: "bare", tool: "dissector", share: 0.45 },
       { do: "clip", tube: "vessels", at: [0.215, 0.33], kind: "tie", tool: "tie" }, { do: "divide", tube: "vessels", at: 0.275 }, { do: "clip", tube: "vas", at: [0.215, 0.33], kind: "tie", tool: "tie" }, { do: "divide", tube: "vas", at: 0.275 },
@@ -55,7 +56,7 @@ op({
     ],
     haemostasis: [
       { do: "look", spots: ["stumpV"], say: n("The left stump: dry", "左侧精索残端：无出血") }, { do: "seal" },
-      { do: "look", in: "main", spots: ["stumpV"], first: (t) => { tied(t); for (const i of ["cord", "tape", "filler"]) t.field.show(i, false); }, say: n("The right stump at the internal ring, under the edge of the mesh: dry", "右侧内环口残端（位于补片边缘深面）：无出血") }, { do: "seal" },
+      { do: "look", in: "main", spots: ["stumpV"], first: (t) => { tied(t); for (const i of ["cord", "tape", "filler"]) t.field.show(i, false); }, say: n("The right stump at the internal ring, beside what is left of the mesh: dry. Nothing hard is felt here", "右侧内环口残端（位于剩余补片旁）：无出血，触诊无硬结") }, { do: "seal" },
       { do: "wash", in: "scrotum", at: "bed", ml: 500 }, { do: "seal" }, { do: "thread", prop: "drain", route: "drain", to: 1, tool: "catheter", say: n("Leave a drain in the scrotum, out through its own stab", "阴囊内留置引流管，另戳孔引出") },
     ],
     closure: [
@@ -66,8 +67,9 @@ op({
   },
   hazards: { piecemeal: { hurts: ["mass"] } },
   synthetic: [
+    "the pause before the second testis, and that it could not be told from the mass: the record gives the scans only",
     "length and line of both groin cuts (9 cm, the right one in the old scar) and of the scrotal cut (9 cm)",
-    "that the mesh lay in the scar over the front of the cord, and how much of it was left",
+    "that the mesh lay in the scar over the front of the cord, that what stuck to the cord came out with it, and how much was left",
     "the tape and the soft clamps on the cord at the internal ring",
     "vessels and vas tied and cut separately, two ties on each side of the cut",
     "how the 13 × 9 × 5.5 cm of the mass, the testis and the cord lie in the scrotum, and which parts are fatty and which solid",

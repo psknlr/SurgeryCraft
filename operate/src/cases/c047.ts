@@ -47,7 +47,7 @@ op({
     ],
     resection: [
       { do: "staple", tube: "jejunum", at: 0.235 }, { do: "staple", tube: "jejunum", at: 0.735 },
-      { do: "take", margin: "jejunum", part: [0.245, 0.725], tool: "hand", say: n("Lift the segment out with its mesentery and coils", "连同系膜和弹簧圈一并取出病变肠段"), then: (t) => { t.toss("wedge"); t.field.show("coils", false); for (const i of [0, 1, 2]) t.field.trim(`vessel${i}`, 0.43, 1); } },
+      { do: "take", margin: "jejunum", part: [0.245, 0.725], tool: "hand", say: n("Lift the segment out with its mesentery, and check that the coils are in it", "连同系膜一并取出病变肠段，确认弹簧圈在标本内"), then: (t) => { t.toss("wedge"); t.field.show("coils", false); for (const i of [0, 1, 2]) t.field.trim(`vessel${i}`, 0.43, 1); } },
       { do: "look", spots: ["end1", "end2"], say: n("Check both ends: pink, and bleeding a little at the edge", "检查两断端：色泽红润，切缘渗血良好") },
     ],
     anastomosis: [{ do: "stitch", slit: "suture", n: 7, first: (t) => { t.field.show("jejunum", false); t.field.show("joined"); }, say: n("Cut the staple lines off and sew the two ends together with single stitches, small even bites", "剪除钉线，间断缝合两断端，针距边距均匀") }],

@@ -131,7 +131,8 @@ op({
       { do: "eat", region: "cleft", tool: "cusa", share: 0.5, first: free, then: (t) => { t.body.lose(200); const m = t.field.margins.get("block")!, v = t.field.vols.get("liver")!.vol; m.points.forEach((q, k) => { if (v.at(...q) > -1) m.mark(k); }); } },
       ...(["v5", "v8", "anterior", "six"] as const).flatMap((id) => tieCut(id, 0.3, 0.64, { kind: id[0] === "v" ? "clip" : "tie" })),
       { do: "sep", margin: "block", tool: "harmonic", share: 0.55, say: n("Go on to the back of the liver until the block is free", "继续向深面离断，直至标本完全游离") },
-      { do: "take", margin: "block", tool: "hand", then: out, say: n("Lift out segments V, VI and VIII with the tumour whole", "完整取出V、VI、VIII段肝及肿瘤") }, { do: "seal" },
+      { do: "take", margin: "block", tool: "hand", then: out, say: n("Lift out segments V, VI and VIII with the tumour whole", "完整取出V、VI、VIII段肝及肿瘤") },
+      { do: "press", label: n("Tape off: let the blood back in and note the total clamp time", "松开阻断带，恢复入肝血流，记录阻断总时间"), cue: "ratchet", then: (t) => t.field.show("tape", false) }, { do: "seal" },
     ],
     lymphadenectomy: [{ do: "eat", in: "nodes", region: "twelve", tool: "harmonic", share: 0.6 }, { do: "eat", region: "thirteen", tool: "harmonic", share: 0.6 }, { do: "eat", region: "sixteen", tool: "harmonic", share: 0.58, then: (t) => t.body.lose(50) }, { do: "seal" }],
     closure: [
@@ -148,6 +149,7 @@ op({
     "the line of division, the dissector used, and inflow stopped 15 minutes at a time with 5 between",
     "which branches in the liver are tied or clipped, and where",
     "the nodes as modelled; only that four came from stations 12, 13 and 16 is recorded",
+    "the duodenum and head of the pancreas already turned to the left to reach stations 13 and 16",
     "dry pack test for bile and blood, one drain, layered closure",
     "about 400 mL of blood lost: not recorded",
   ],

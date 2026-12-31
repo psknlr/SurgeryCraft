@@ -37,6 +37,7 @@ op({
     ],
     cup: [
       { do: "dial", label: n("tilt of the shell handle", "臼杯把持器外展角"), unit: "°", min: 25, max: 65, step: 1, start: 52, ok: [38, 45] },
+      { do: "dial", label: n("forward tilt of the shell handle", "臼杯把持器前倾角"), unit: "°", min: 0, max: 40, step: 1, start: 5, ok: [15, 25], say: n("Tilt the shell forward as well. From behind, too little forward tilt lets the head slip out at the back", "同时调整前倾角。后外侧入路时，前倾不足，股骨头易向后脱位") },
       { do: "place", prop: "shell", hits: 5, tol: 4 },
       ...[0, 1].map((i): Goal => ({ do: "drill", ...track(S, `screw${i}`), r: 1.7, vol: "pelvis", prop: `screw${i}`, tool: "driver", of: n(`screw ${i + 1}, up and back into the ilium`, `第${i + 1}枚螺钉（髋臼后上象限）`) })),
       { do: "hold", at: "rimP", tool: "clamp-forceps", s: 1.4, of: n("the rim of the shell: it must not rock", "臼杯边缘：确认无松动") },
@@ -67,5 +68,5 @@ op({
     closure: [{ do: "seal" }, { do: "stitch", slit: "wound", n: 9 }],
   },
   hazards: { suxamethonium: {}, "hammer-stem": { notes: ["forced"] } },
-  synthetic: ["sizes of the shell (50 mm), liner, ceramic head (32 mm) and stem", "tilt of the shell (38 to 45° accepted)", "position of the two screws and of the raised rim (upper back quarter)", "blood loss (about 230 mL)", "shape of the fracture and size of the clot", "head taken out with a corkscrew", "wash volumes", "range of movement shown at trial (small, for the view)", "reamers of 47 and 49 mm, so that the 50 mm shell is a press fit", "three broaches, and a stem put in without cement: the record does not say"],
+  synthetic: ["sizes of the shell (50 mm), liner, ceramic head (32 mm) and stem", "tilt of the shell (38 to 45° accepted) and its forward tilt (15 to 25° accepted)", "position of the two screws and of the raised rim (upper back quarter)", "blood loss (about 230 mL)", "shape of the fracture and size of the clot", "head taken out with a corkscrew", "wash volumes", "range of movement shown at trial (small, for the view)", "reamers of 47 and 49 mm, so that the 50 mm shell is a press fit", "three broaches, and a stem put in without cement: the record does not say"],
 });

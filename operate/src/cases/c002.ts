@@ -176,7 +176,7 @@ op({
       { do: "eat", region: "bodyL", tool: "bone-nibbler", share: 0.5, say: n("Then the left half, under the temporary rod, until T11 is gone", "再切除左半（临时棒下方），直至T11全部切除"), then: (t) => { t.clear("bodyM"); t.body.lose(145); t.body.give(500); } },
       { do: "seal" },
     ],
-    streptomycin: [{ do: "place", prop: "strepA", tool: "holder", tol: 4, first: (t) => { t.field.show("packR", false); t.field.show("packL", false); } }, { do: "place", prop: "strepB", tool: "holder", tol: 4 }],
+    streptomycin: [{ do: "place", prop: "strepA", tool: "holder", tol: 4, say: n("The cottonoids are off the pleura and counted. Lay the first streptomycin sponge behind the anterior ligament", "胸膜表面的棉片已取出并清点。将第一块链霉素明胶海绵放在前纵韧带后方"), first: (t) => { t.field.show("packR", false); t.field.show("packL", false); } }, { do: "place", prop: "strepB", tool: "holder", tol: 4 }],
     cage: [
       { do: "eat", in: "table", region: "strips", tool: "rongeur", share: 0.7 }, { do: "pack", region: "fill", layer: 0 },
       { do: "dial", label: n("length of the cage, by the gap measured between T10 and T12", "钛笼长度（按T10与T12间实测间隙）"), unit: "mm", min: 20, max: 50, step: 1, start: 26, ok: [Math.round(CAGE) - 1, Math.round(CAGE) + 1] },
@@ -188,7 +188,7 @@ op({
       { do: "place", prop: "rodL", tool: "holder", tol: 4, first: (t) => t.field.show("temp", false) },
       { do: "hold", at: "press", tool: "clamp-forceps", s: 2, of: n("the compressor, gently closing T10 and T12 on to the cage", "加压钳：轻度加压，使T10、T12抱紧钛笼"), reads: { label: n("Compression", "加压距离"), from: 0, to: 3, unit: "mm", digits: 1 } },
       { do: "hold", at: "t1", tool: "torque", s: 2, of: n("all the set screws, both sides, one after another", "双侧所有螺丝，逐一最终锁紧"), reads: { label: n("Torque", "扭矩"), from: 0, to: 10, unit: "N·m" } },
-      { do: "place", prop: "cover", tool: "holder", tol: 4 },
+      { do: "place", prop: "cover", tool: "holder", tol: 4, say: n("One thin layer of gelatin sponge over the dura, no more: it swells as it takes up fluid", "硬脊膜表面只盖薄薄一层明胶海绵：它吸液后会膨胀") },
       { do: "look", in: "film", spots: ["cage", "top", "low"], say: n("Side view: T11 is gone, the cage stands between T10 and T12, all eight screws lie in bone", "侧位透视：T11已切除，钛笼位于T10与T12之间，八枚螺钉均在骨内") },
     ],
     closure: [
@@ -199,5 +199,5 @@ op({
     ],
   },
   hazards: { "sharp-pleura": { hurts: ["pleura", "segR", "segL"] }, "resect-unstabilised": { notes: ["forced"] } },
-  synthetic: ["length of the incision and the level check with a marker needle", "screw sizes (5.5 mm wide, 40 mm at T9 and T10, 45 mm at T12 and L1) and entry points", "sizes of the vertebrae and of the abscess", "length of the cage, set to the modelled gap", "volume of pus sent (10 mL) and of the final wash", "torque of 10 N·m and 3 mm of compression", "motor evoked potential values", "the right rod is tightened before the temporary rod comes off", "a layer of muscle and fascia, then fat and skin, for the closure", "blood loss is not recorded: about 395 mL is added in steps, to come near a published mean of 435 mL, and 1000 mL of fluid is given"],
+  synthetic: ["length of the incision and the level check with a marker needle", "screw sizes (5.5 mm wide, 40 mm at T9 and T10, 45 mm at T12 and L1) and entry points", "sizes of the vertebrae and of the abscess", "length of the cage, set to the modelled gap", "volume of pus sent (10 mL) and of the final wash", "torque of 10 N·m and 3 mm of compression", "motor evoked potential values", "the right rod is tightened before the temporary rod comes off", "the cottonoids are taken off the pleura and counted before the streptomycin sponge goes in", "a layer of muscle and fascia, then fat and skin, for the closure", "blood loss is not recorded: about 395 mL is added in steps, to come near a published mean of 435 mL, and 1000 mL of fluid is given"],
 });

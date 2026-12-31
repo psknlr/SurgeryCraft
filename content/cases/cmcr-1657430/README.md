@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroplasty` — Joint arthroplasty (关节置换术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 061 (`dataset/061_1657430_髋关节融合合并同侧重度膝关节骨关节炎全膝关节置换1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,17 +66,17 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Modified supine position: mattresses raise the pelvis and trunk, leg pads removed, side post and sandbag hold the knee flexed | Induce general anaesthesia and secure the airway | checklist positioning |
 | 10 | Theatre: checks and anaesthesia | Skin preparation and draping | Modified supine position: mattresses raise the pelvis and trunk, leg pads removed, side post and sandbag hold the knee flexed (valid) | checklist procedure |
 | 11 | Theatre: checks and anaesthesia | Cefazolin (prophylaxis) | asked `allergies` | medication |
 | 12 | Theatre: checks and anaesthesia | WHO Time Out before incision | WHO Sign In before anaesthesia (valid) and Induce general anaesthesia and secure the airway and Skin preparation and draping (valid) and Cefazolin (prophylaxis) | checklist consult |
-| 13 | The operation | Inflate the right thigh tourniquet and announce the time | WHO Time Out before incision (valid) | checklist procedure |
-| 14 | The operation | Midline incision, medial parapatellar arthrotomy, lateral release and patellar eversion | WHO Time Out before incision (valid) and Inflate the right thigh tourniquet and announce the time (valid) | checklist procedure |
+| 13 | The operation | Set the right thigh tourniquet from the systolic pressure, inflate it and announce the time | WHO Time Out before incision (valid) | checklist procedure |
+| 14 | The operation | Midline incision, medial parapatellar arthrotomy, lateral release and patellar eversion | WHO Time Out before incision (valid) and Set the right thigh tourniquet from the systolic pressure, inflate it and announce the time (valid) | checklist procedure |
 | 15 | The operation | Excise menisci and cruciates, release the deep MCL and sublux the tibia forward | WHO Time Out before incision (valid) and Midline incision, medial parapatellar arthrotomy, lateral release and patellar eversion (valid) | checklist procedure |
 | 16 | The operation | Proximal tibial resection (extramedullary guide, 3° posterior slope) | WHO Time Out before incision (valid) and Excise menisci and cruciates, release the deep MCL and sublux the tibia forward (valid) | checklist procedure |
 | 17 | The operation | Distal femoral resection (intramedullary guide, 5° valgus) and extension gap check | WHO Time Out before incision (valid) and Proximal tibial resection (extramedullary guide, 3° posterior slope) (valid) | checklist procedure |
@@ -108,13 +108,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `force-hip-flexion` Force the fused right hip into flexion on a standard leg holder to flex the knee — A fused hip has no movement: forcing it into flexion on a leg holder levers the femur and the fusion mass and can fracture them and strain the lumbar spine and pelvis; knee flexion comes from raising the pelvis and removing the leg pads.
+- `force-hip-flexion` Force the fused right hip into flexion on a standard leg holder to flex the knee — [Report] The right hip is solidly ankylosed; raising the pelvis and removing the leg pads let the knee flex passively to about 85°, and beyond 90° when the thigh was lifted. [Interpretation] A fused hip has no movement: forcing it on a leg holder levers the femur and the fusion mass, and can fracture them and strain the lumbar spine and pelvis.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Severe right knee osteoarthritis with an ipsilateral fused hip
 - **`plan`** — Which operation do you plan for her? **Key:** Right TKA alone, positioned around the fused hip
-- **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** How to flex the knee for exposure when the hip cannot flex
+- **`risk`** — Beyond the routine, what in this operation needs its own plan? (Select all that apply) **Key:** How to flex the knee for exposure when the hip cannot flex / Past septic hip and a knee arthroscopy: rule out infection before implanting
 - **`cement-readiness`** — Before the cement is mixed, what must the team do first? **Key:** Tell the anaesthetist and confirm they are ready
 - **`postop`** — In the first hours after the operation, what are the priorities? (Select all that apply) **Key:** Check circulation, sensation and movement of the right foot / Start VTE prophylaxis as planned / Analgesia with early mobilisation and range-of-motion exercise
 - **`evidence`** — What does this one case show? **Key:** TKA alone with special positioning was feasible short term
@@ -132,23 +132,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 061 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic technique, antibiotic prophylaxis, tourniquet pressure and timing, the VTE prophylaxis plan and tranexamic acid are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 061 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the joint arthroplasty module). The anaesthetic technique, antibiotic prophylaxis, tourniquet pressure and timing, the VTE prophylaxis plan and tranexamic acid are teaching design based on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Numbers checked against the page images: OCR read the pre-operative WOMAC score of 52 (after the superscript reference [2]) as 252 and missed the posterior condylar resection of 9 mm; the simulation follows the page (52 and 9 mm). The 9 mm lateral tibial and 10 mm distal femoral resections and sizes 4 and 3 match the page.
+- Source inconsistency: The printed English title says 'equal degree knee osteoarthritis'; the Chinese says severe osteoarthritis of the knee on the same side, which is followed.
+- Source inconsistency: Position of the fusion: 20° of flexion and 15° of external rotation on examination; the ideal quoted in the discussion is 20–30° of flexion, 5° of adduction and 5–10° of external rotation, so the rotation is slightly beyond it and the adduction is not recorded.
 - DOI: `10.12200/j.issn.1003-0034.20221338` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 刘恒志, 胡爱心, 梁杰. 髋关节融合合并同侧重度膝关节骨关节炎全膝关节置换1例. 中国骨伤. 2024;37(5):515-518. doi:10.12200/j.issn.1003-0034.20221338
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Griffiths R, White SM, Moppett IK, Parker MJ, Chesser TJS, Costa ML, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623-626.
 9. Fillingham YA, Ramkumar DB, Jevsevar DS, Yates AJ, Bini SA, Clarke HD, et al. Tranexamic acid use in total joint arthroplasty: the clinical practice guidelines endorsed by the American Association of Hip and Knee Surgeons, American Society of Regional Anesthesia and Pain Medicine, American Academy of Orthopaedic Surgeons, Hip Society, and Knee Society. J Arthroplasty. 2018;33(10):3065-3069.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015; since archived by the Association, cited for the warning before cement); British Orthopaedic Association Standard for Trauma and Orthopaedics (BOAST): The Safe Use of Intraoperative Tourniquets (2021); SHEA/IDSA/APIC/AHA/The Joint Commission: Strategies to prevent surgical site infections in acute-care hospitals (2022 update).
 
 ## Run it
 

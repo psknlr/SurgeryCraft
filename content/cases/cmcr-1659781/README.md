@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | dentistry, oral-maxillofacial-surgery, otolaryngology / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 018 (`dataset/018_1659781_内镜下经拔牙创入路上颌窦囊肿切除术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head slightly extended | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -99,16 +99,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `push-25` Elevate 25 whole with apical pressure instead of sectioning it — The root of 25 already projects into the sinus through missing bone: pushing on it to lever it out whole can drive the tooth or a broken root into the sinus as a foreign body needing a bigger operation. Section it and take it out piece by piece, with no apical force.
-- `drill-blind` Drill widely palatal to 22 and 23 without locating their roots on the CBCT — 25 lies palatal to the roots of 22–24: drilling widely without locating those roots can cut into them, killing the pulp or loosening the teeth. Locate the roots on the CBCT and remove only the little thin bone over 25.
+- `push-25` Elevate 25 whole with apical pressure instead of sectioning it — [Report] The root of 25 already projects into the sinus through missing bone, and the tooth was sectioned before removal. [Interpretation] Pushing on it to lever it out whole can drive the tooth or a broken root into the sinus as a foreign body needing a bigger operation. Section it and take it out piece by piece, with no apical force.
+- `drill-blind` Drill widely palatal to 22 and 23 without locating their roots on the CBCT — [Report] 25 lies palatal to the roots of 22–24, and only a little thin bone palatal and apical to 22 and 23 was removed. [Interpretation] Drilling widely without locating those roots can cut into them, killing the pulp or loosening the teeth. Locate the roots on the CBCT and remove only the little thin bone over 25.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What do the imaging and findings in the left maxilla most likely show? **Key:** Impacted 25 touching a separate cyst on the sinus floor
-- **`plan`** — After joint review, oral and maxillofacial surgery and ENT decide to operate. Which approach? **Key:** Palatal removal of 25, then the cyst through its socket
+- **`plan`** — After joint review by oral and maxillofacial surgery and ENT, and discussion with him, the decision is to treat both lesions in one operation. Which approach? **Key:** Palatal removal of 25, then the cyst through its socket
 - **`risk`** — Beyond the routine, what most needs its own explanation and plan before this operation? **Key:** An oroantral opening and damage to the roots of 22–24
 - **`route`** — 25 is out and the socket opens into the sinus with the cyst just above. What next? **Key:** Widen the defect and pass the endoscope through it
-- **`postop`** — Early after the operation and at follow-up, what matters? (Select all that apply) **Key:** Sinus precautions: no nose-blowing, sneeze open-mouthed, no straws / Sutures out at day 10; check the palatal wound for an oroantral fistula / A CBCT at about 4 months for recurrence and bone in the socket
+- **`postop`** — Early after the operation and at follow-up, what matters? (Select all that apply) **Key:** Sinus precautions: no nose-blowing, sneeze open-mouthed, no straws / Sutures out at day 10; check the palatal wound for an oroantral fistula / A CBCT at about 4 months for recurrence and bone in the socket / Watch for bleeding from palate and nose, and breathing; call if heavy
 - **`evidence`** — What does this one case show? **Key:** For a suitable case, the route through the socket can work
 
 ## The reported course (opened in the review phase)
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 018 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report records general anaesthesia with a nasal tube and articaine-with-adrenaline infiltration; the throat pack, position, oral antisepsis, pre-operative prophylaxis (cefazolin with metronidazole, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery; the report says only that antibiotics were given in suitable amounts afterwards) and the sinus precautions are teaching design. 'No apical force' and 'locate the roots on the CBCT' are teaching glosses on the report's 'sectioned and removed' and 'a little thin bone removed'. The dental module is used: the core safety issues are the tooth check and the nearby structures (sinus, neighbouring roots); ENT's part is written into the checklist talk. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 018 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report records general anaesthesia with a nasal tube and articaine-with-adrenaline infiltration; the throat pack, position, oral antisepsis, pre-operative prophylaxis (cefazolin with metronidazole, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery; the report says only that antibiotics were given in suitable amounts afterwards) and the sinus precautions are teaching design. 'No apical force' and 'locate the roots on the CBCT' are teaching glosses on the report's 'sectioned and removed' and 'a little thin bone removed'. The dental module is used: the core safety issues are the tooth check and the nearby structures (sinus, neighbouring roots); ENT's part is written into the checklist talk. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Text-layer PDF; the numbers were checked against the page images (31 years, one month, 21–24, 22–24, 22, 23, 25, day 10, 4 months).
 - To verify: The diagnosis 'ectopic impacted 25' and the imaging 'a palatally impacted premolar palatal to the roots of 22–24' agree: the missing tooth is 25, displaced palatal to 22–24.
 - Source inconsistency: The examination says routine nasal examination was unremarkable, while the nasal endoscopy in the same paragraph records congested mucosa on both sides (the abstract says slightly congested); the simulation uses the endoscopic findings.
@@ -134,14 +134,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 孙超, 许玲, 隋鹏飞, 王婵媛, 刘青沂, 张庆泉. 内镜下经拔牙创入路上颌窦囊肿切除术1例. 中国临床案例成果数据库. 2026;08.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Giotakis EI, Weber RK. Cysts of the maxillary sinus: a literature review. Int Forum Allergy Rhinol. 2013;3(9):766-771.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | urology, oncology / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 074 (`dataset/074_1656715_BRCA2突变的转移性去势抵抗前列腺癌侵犯膀胱行奥拉帕利联合局灶手术治疗的1例多学科讨论.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -69,9 +69,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Lithotomy position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -107,8 +107,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-resection` Start resecting while clot still hides the bladder wall — Cutting without seeing the bladder wall and the ureteric orifices risks perforating an irradiated bladder and injuring an orifice, and misses the real bleeding point; all the clot comes out and the view is clear before any resection.
-- `overdistend` Hang the irrigant high and keep the bladder over-distended — After radiotherapy the bladder is stiff (poorly filled on MR); over-distension thins the wall so the loop perforates more easily and more irrigant is absorbed; keep the pressure low and empty the bladder often.
+- `blind-resection` Start resecting while clot still hides the bladder wall — [Interpretation] Cutting without seeing the bladder wall and the ureteric orifices risks perforating an irradiated bladder and injuring an orifice, and misses the real bleeding point; all the clot comes out and the view is clear before any resection.
+- `overdistend` Hang the irrigant high and keep the bladder over-distended — [Interpretation] After radiotherapy the bladder is stiff; over-distension thins the wall so the loop perforates more easily and more irrigant is absorbed; keep the pressure low and empty the bladder often. [Report] The July 2022 MR shows a poorly filled bladder.
 
 ## Decisions and their keys
 
@@ -135,7 +135,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 074 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the urological surgery module). A multidisciplinary-discussion case: the simulation is the local operation of September 2022 (transurethral clot evacuation and resection of the secondary bladder tumour); the systemic treatment (hormones, chemotherapy, olaparib, radiotherapy) is in the history, the decisions and the reported course. The report gives only the procedure and 'under general anaesthesia', so the steps follow standard transurethral technique, each saying what is unrecorded; the position, bipolar resection in saline, antibiotic, preparation and VTE plan are teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 074 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the urological surgery module). A multidisciplinary-discussion case: the simulation is the local operation of September 2022 (transurethral clot evacuation and resection of the secondary bladder tumour); the systemic treatment (hormones, chemotherapy, olaparib, radiotherapy) is in the history, the decisions and the reported course. The report gives only the procedure and 'under general anaesthesia', so the steps follow standard transurethral technique, each saying what is unrecorded; the position, bipolar resection in saline, antibiotic, preparation and VTE plan are teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The tPSA values are read from Figure 1 (6.89, 0.178, 0.088, 0.022, 0.036, 0.109, 0.28, 0.313, 0.194, 0.204, 0.638, 1.39, 0.776, 0.663, 0.535 ng/mL); re-check the month of each point against the figure.
 - To verify: Figure 1's treatment bar shows goserelin continued with olaparib; the medication history follows it.
 - Source inconsistency: The initial tPSA is 7.820 ng/mL in the text but 6.89 ng/mL in Figure 1; the nadir on hormones is < 0.003 ng/mL in the text but 0.022 ng/mL in Figure 1. The simulation gives both.
@@ -145,16 +145,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 郑新宇, 蒋凡, 贺大林, 陈兴发, 李磊, 王蓉, 等. BRCA2突变的转移性去势抵抗前列腺癌侵犯膀胱行奥拉帕利联合局灶手术治疗的1例多学科讨论. 现代泌尿外科杂志. 2024;29(1):69-72,82. doi:10.3969/j.issn.1009-8291.2024.01.014
-2. Mosele F, Remon J, Mateo J, Westphalen CB, Barlesi F, Lolkema MP, et al. Recommendations for the use of next-generation sequencing (NGS) for patients with metastatic cancers: a report from the ESMO Precision Medicine Working Group. Ann Oncol. 2020;31(11):1491-1505.
+2. Mosele MF, Westphalen CB, Stenzinger A, Barlesi F, Bayle A, Bièche I, et al. Recommendations for the use of next-generation sequencing (NGS) for patients with advanced cancer in 2024: a report from the ESMO Precision Medicine Working Group. Ann Oncol. 2024;35(7):588-606.
 3. 朱耀. 中国前列腺癌患者基因检测专家共识（2020年版）. 中国癌症杂志. 2020;30(7):551-560.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESMO Precision Medicine Working Group recommendations for next-generation sequencing in metastatic cancers (2020); 中国前列腺癌患者基因检测专家共识（2020年版）.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESMO Precision Medicine Working Group recommendations for next-generation sequencing in advanced cancer (2024); 中国前列腺癌患者基因检测专家共识（2020年版）; EAU Guidelines on Urological Infections (2026); US FDA prescribing information: olaparib (Lynparza).
 
 ## Run it
 

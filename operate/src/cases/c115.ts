@@ -153,6 +153,7 @@ op({
     sac: [
       { do: "eat", region: "stuck", tool: "harmonic", share: 0.6 },
       { do: "hold", at: "loopGrip", tool: "grasper", s: 1.4, of: n("the freed bowel: draw it gently out of the sac", "已松解肠管：轻柔牵出疝囊"), then: (t) => { t.field.vols.get("loop")!.poseGoal = [34, -40, 34]; } },
+      { do: "look", spots: ["loopGrip"], s: 1.4, say: n("Look along the freed bowel: no hole, no burn. If it were open, this mesh would not go in", "逐段查看松解后的肠壁：无破口、无热损伤。若有破损，则不放此补片") },
       { do: "hold", at: "rim", tool: "probe", s: 1.6, first: (t) => t.field.show("loop", false), of: n("the edge of the hole: measure it", "缺损边缘：测量"), reads: { label: n("Longest measure of the hole", "缺损长径"), from: 0, to: 6, unit: "cm", digits: 1 } },
     ],
     "defect-closure": [
@@ -169,5 +170,5 @@ op({
     ],
   },
   hazards: { "hook-on-bowel": { hurts: ["loop", "colon"] }, "strangle-stoma": { hurts: ["aside"], notes: ["setting"] } },
-  synthetic: ["how the bladder, pubis, epigastric vessels, nerves and semilunar line lie in the space", "size and place of the two 5 mm ports, given in the record as teaching design", "the sheath and the transversus cut in two passes along the same line", "how the bowel and the stoma colon sit in the sac, and how far each moves when drawn", "a gap of 8 to 14 mm kept beside the colon", "six bites for the hole and eight for the peritoneum", "where the fifteen tacks go, three at a time", "drain laid over the mesh and brought out low on the right"],
+  synthetic: ["how the bladder, pubis, epigastric vessels, nerves and semilunar line lie in the space", "size and place of the two 5 mm ports, given in the record as teaching design", "the sheath and the transversus cut in two passes along the same line", "how the bowel and the stoma colon sit in the sac, and how far each moves when drawn", "the freed bowel looked over and found whole", "a gap of 8 to 14 mm kept beside the colon", "six bites for the hole and eight for the peritoneum", "where the fifteen tacks go, three at a time", "drain laid over the mesh and brought out low on the right"],
 });

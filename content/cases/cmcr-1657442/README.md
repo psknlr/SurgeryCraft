@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | plastic-surgery, pediatrics, orthopedics / zh-CN + en |
 | SOP module | `plastic` — Plastic and microsurgical reconstruction (整形与显微重建手术); anaesthesia: neuraxial |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 060 (`dataset/060_1657442_吻合隐神经的内踝上皮瓣带蒂移植修复对侧足跖内侧软组织缺损1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -57,9 +57,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | spinal anaesthesia | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine with both legs prepared; the left knee flexed about 90° to cross the legs | spinal anaesthesia | checklist positioning |
@@ -96,8 +96,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `inset-before-fixation` Suture the flap in before the legs are fixed — Any movement of unfixed legs pulls and twists the pedicle and can tear the flap away; the authors stress holding both legs with the fixator to prevent avulsion. Flex the knee, bring the legs together and lock the fixator first, then suture the flap.
-- `transfer-under-tourniquet` Transfer the flap without releasing the tourniquet to check perfusion — Under a tourniquet there is no telling whether the perforator is patent or the flap perfused; here the tourniquet was released and good perfusion seen before the vein was tied and the flap moved. Cross and fix the legs without knowing, and a problem shows only after the operation.
+- `inset-before-fixation` Suture the flap in before the legs are fixed — [Report] The authors stress holding both legs with the fixator, because poor fixation can tear the flap away. [Interpretation] Any movement of unfixed legs pulls and twists the pedicle. Flex the knee, bring the legs together and lock the fixator first, then suture the flap.
+- `transfer-under-tourniquet` Transfer the flap without releasing the tourniquet to check perfusion — [Report] The tourniquet was released and good perfusion seen before the great saphenous vein was tied and the flap moved. [Interpretation] Under a tourniquet there is no telling whether the perforator is patent or the flap perfused; cross and fix the legs without knowing, and a problem shows only after the operation.
 
 ## Decisions and their keys
 
@@ -105,7 +105,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — The defect is too large for a local flap. How will you close it? **Key:** A cross-leg supramalleolar flap from the other leg, nerve joined
 - **`risk`** — Talking with the parents and the child before surgery, which explanation is accurate? **Key:** Two operations; both legs in a fixator for about 3 weeks
 - **`nerve-prep`** — The perforator is protected and the saphenous nerve is to go with the flap. How do you take it? **Key:** Free about 5 cm more proximally before dividing it
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Check flap colour, warmth and refill, and the pedicle for twist / Check the fixator is secure so the flap cannot tear away / Pedicle training from about 2 weeks, division at about 3
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Check flap colour, warmth and refill, and the pedicle for twist / Check the fixator is secure so the flap cannot tear away / Pedicle training from about 2 weeks, division at about 3 / Check both feet, pain and pressure points; prevent a stiff knee
 - **`evidence`** — What does this one case show? **Key:** In this one girl the sensate flap gave good feeling and no breakdown
 
 ## The reported course (opened in the review phase)
@@ -117,11 +117,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Weight, allergies, medicines, fasting time, past and family history are not recorded in the report.
 - Vital signs, the date of injury, the details of the graft elsewhere, the date of surgery, tourniquet and operating time, blood loss and any perioperative antibiotic are not recorded.
+- Whether the recipient wound was debrided, cultured or X-rayed, and her tetanus immunisation, are not recorded in the report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 060 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the plastic and microsurgical reconstruction module). The child comes with a parent, who answers the history. The anaesthetic, tourniquet, flap design and raising, the saphenous nerve, crossing and fixing the legs, the nerve repair, division and donor-site graft follow the text; the position, tourniquet site and time, sedation, suturing and donor dressing, cefazolin, the VTE judgement and the child's vital signs are teaching design. Her weight is not recorded, so the antibiotic is 30 mg/kg after weighing. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 060 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the plastic and microsurgical reconstruction module). The child comes with a parent, who answers the history. The anaesthetic, tourniquet, flap design and raising, the saphenous nerve, crossing and fixing the legs, the nerve repair, division and donor-site graft follow the text; the position, tourniquet site and time, sedation, suturing and donor dressing, cefazolin, the VTE judgement and the child's vital signs are teaching design. Her weight is not recorded, so the antibiotic is 30 mg/kg after weighing. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a scan with OCR errors, checked against the page images: the title ('medial supramalleolar flap … contralateral medial plantar'), 'part of the first MTP joint capsule and tendon exposed', 'posterior tibial artery', 'soleus and flexor digitorum longus', 'a skin pedicle of about 2 cm posteriorly', 'left knee flexed about 90°' and 'two-point discrimination 6–8 mm' match the page (OCR gave garbled forms).
 - To verify: The perforator is printed as 'at the right medial malleolus 10 cm' (the word 'above' missing), while the flap is designed 'about 7 cm above the tip'; how the two relate is not explained.
 - To verify: Whether 'six weeks after surgery' counts from the first operation or the division is unclear; the split skin 'from the same-side thigh' is read as the donor (right) side.
@@ -135,12 +136,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 2. Liang W, Tan BK. Use of the cross-leg distally based sural artery flap for the reconstruction of complex lower extremity defects. Arch Plast Surg. 2019;46(3):255-261.
 3. Liu X, Sun Y, Jia Y, Hong SM, Xu J, Wang C, et al. Free extended posterior tibial artery perforator flap with the neurovascular plexus of a saphenous nerve branch for large soft tissue and sensory reconstruction: anatomic study and clinical application. Microsurgery. 2021;41(2):133-139.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
 8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

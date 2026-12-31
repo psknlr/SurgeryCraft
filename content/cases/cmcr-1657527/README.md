@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 45 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `endovascular` — Endovascular intervention (血管腔内介入); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 053 (`dataset/053_1657527_危重肺动脉高压右心衰竭患者D-shant心房分流器植入1例报道及文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 8 | Theatre: checks and anaesthesia | Supine | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -72,8 +72,8 @@ These are authoring objectives, not validated competency measures.
 | 12 | The operation | Local infiltration over the right groin | WHO Time Out before incision (valid) | checklist procedure |
 | 13 | The operation | Pass a 6F MPA2 catheter from the right femoral vein to the pulmonary artery and measure right-heart pressures and saturations | WHO Time Out before incision (valid) and Local infiltration over the right groin (valid) | checklist procedure |
 | 14 | The operation | Puncture the atrial septum once echo confirms the fossa ovalis | WHO Time Out before incision (valid) and Pass a 6F MPA2 catheter from the right femoral vein to the pulmonary artery and measure right-heart pressures and saturations (valid) | checklist procedure |
-| 15 | The operation | Place a 260 cm stiff wire in the left atrium, pass the 10F delivery sheath across and pull it back to the right atrium to watch | WHO Time Out before incision (valid) and Puncture the atrial septum once echo confirms the fossa ovalis (valid) | checklist procedure |
-| 16 | The operation | Dilate the septum with a 6 mm × 4 cm high-pressure peripheral balloon for 30 seconds | WHO Time Out before incision (valid) and Place a 260 cm stiff wire in the left atrium, pass the 10F delivery sheath across and pull it back to the right atrium to watch (valid) | checklist procedure |
+| 15 | The operation | Give heparin, place a 260 cm stiff wire in the left atrium, pass the 10F delivery sheath across and pull it back to the right atrium to watch | WHO Time Out before incision (valid) and Puncture the atrial septum once echo confirms the fossa ovalis (valid) | checklist procedure |
+| 16 | The operation | Dilate the septum with a 6 mm × 4 cm high-pressure peripheral balloon for 30 seconds | WHO Time Out before incision (valid) and Give heparin, place a 260 cm stiff wire in the left atrium, pass the 10F delivery sheath across and pull it back to the right atrium to watch (valid) | checklist procedure |
 | 17 | The operation | Implant and release the D-Shant atrial shunt | WHO Time Out before incision (valid) and Dilate the septum with a 6 mm × 4 cm high-pressure peripheral balloon for 30 seconds (valid) and decision `shunt-size` answered | checklist procedure |
 | 18 | The operation | Repeat the haemodynamics and confirm the shunt on echo after release | WHO Time Out before incision (valid) and Implant and release the D-Shant atrial shunt (valid) | checklist procedure |
 | 19 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Repeat the haemodynamics and confirm the shunt on echo after release (valid) | checklist other |
@@ -97,8 +97,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-sedation` Give a large sedative bolus to keep her still — In severe PAH with right heart failure, sedation-induced hypotension and hypoventilation (CO₂ retention raising pulmonary resistance) can tip the right ventricle into sudden failure and collapse; and she needs to stay awake to report tightness or dizziness.
-- `blind-puncture` Puncture the septum without echo confirming the fossa ovalis — With a hugely dilated right atrium (76 mm) the septum's position and angle change, and a blind puncture can enter the aortic root or the back wall of the atrium, causing tamponade — potentially fatal in right heart failure.
+- `deep-sedation` Give a large sedative bolus to keep her still — [Interpretation] In severe PAH with right heart failure, sedation-induced hypotension and hypoventilation (CO₂ retention raising pulmonary resistance) can tip the right ventricle into sudden failure and collapse; and she needs to stay awake to report tightness or dizziness. [Report] The procedure was done under local anaesthesia, and her symptoms helped to set the size of the shunt.
+- `blind-puncture` Puncture the septum without echo confirming the fossa ovalis — [Report] The authors warn that in these patients the huge right atrium and rotated heart make tamponade a risk of septal puncture, and that ECMO and surgical back-up should be ready; here the right atrium measured 76 mm, and transthoracic echo confirmed the fossa ovalis before the puncture. [Interpretation] A blind needle can enter the aortic root or the back wall of the atrium, which can be fatal in right heart failure; see the tip tent the fossa before advancing, and look at the pericardium straight after.
 
 ## Decisions and their keys
 
@@ -122,26 +122,28 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 053 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the endovascular intervention module). The module was changed from the suggested structural-heart to endovascular: that module's valve sizing, rapid-pacing test, paravalvular leak check and valve-disease guidelines apply only to transcatheter valve procedures, whereas this is a transseptal shunt under local; the endovascular module's contrast and renal checks, access and device sizes, heparin, fluoroscopy dose and access haemostasis fit. Antibiotic prophylaxis, position, sedation strategy, the anticoagulation check and VTE prophylaxis are teaching design based on the guidance; access, puncture, balloon, device and the sizing process are as reported. The baseline vital signs are Table 1's pre-implant values. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 053 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the endovascular intervention module). The module was changed from the suggested structural-heart to endovascular: that module's valve sizing, rapid-pacing test, paravalvular leak check and valve-disease guidelines apply only to transcatheter valve procedures, whereas this is a transseptal shunt under local; the endovascular module's contrast and renal checks, access and device sizes, heparin, fluoroscopy dose and access haemostasis fit. Antibiotic prophylaxis, position, sedation strategy, the anticoagulation check and VTE prophylaxis are teaching design based on the guidance; access, puncture, balloon, device and the sizing process are as reported. The baseline vital signs are Table 1's pre-implant values. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The drug is printed as '他达那非'; treated as tadalafil (他达拉非).
 - To verify: OCR checks: admission and procedure dates read 28 and 30 November 2021 on the page image; author names checked against the image.
 - To verify: Table 3 gives an LV transverse diameter of 68 mm, larger than the RV's; kept as printed.
 - Source inconsistency: The 2014 wedge pressure '16/17/11 mmHg' lists its values in an odd order.
 - Source inconsistency: The discussion suggests the shunt may prolong survival, yet at 22 months the six-minute walk was 10 m, the estimated PA systolic pressure 140 mmHg and the pericardial effusion had grown to moderate.
+- Source inconsistency: The discussion first gives the limit for septostomy as a mean right atrial pressure above 20 mmHg with SpO₂ below 80 %, then as above 20 mmHg with SpO₂ below 85 %; the authors also suggest the device may 'break this contraindication'.
 - DOI: `10.3969/j.issn.1004-8812.2024.08.010` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 肖书娜, 高文洁, 尚小珂, 张长东, 钟禹成, 智莹, 等. 危重肺动脉高压右心衰竭患者D-shant心房分流器植入1例报道及文献复习. 中国介入心脏病学杂志. 2024;32(8):472-477. doi:10.3969/j.issn.1004-8812.2024.08.010
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+2. Humbert M, Kovacs G, Hoeper MM, Badagliacca R, Berger RMF, Brida M, et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J. 2022;43(38):3618-3731.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ACR Manual on Contrast Media (2023).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ACR Manual on Contrast Media (2025 edition or later; online manual, updated continuously); 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (the recommendation tables were read, not the whole document).
 
 ## Run it
 

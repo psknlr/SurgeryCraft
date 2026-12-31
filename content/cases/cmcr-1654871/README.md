@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 111 (`dataset/111_1654871_福尼尔坏疽负压清创治疗并阴囊重建一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 8 | Theatre: checks and anaesthesia | Supine with the hips abducted (frog-leg) | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -77,9 +77,9 @@ These are authoring objectives, not validated competency measures.
 | 15 | The operation | Let out the pus and send the fluid for culture | WHO Time Out before incision (valid) and Transverse incisions on both sides, multiple incisions through the dartos with counter-drainage (valid) | checklist procedure |
 | 16 | The operation | Label and send the specimen (read back aloud) | Let out the pus and send the fluid for culture (valid) | checklist other |
 | 17 | The operation | Debride thoroughly, opening every space and leaving no dead space | WHO Time Out before incision (valid) and Let out the pus and send the fluid for culture (valid) | checklist procedure |
-| 18 | The operation | Irrigate thoroughly with hydrogen peroxide, chloramphenicol solution and saline | WHO Time Out before incision (valid) and Debride thoroughly, opening every space and leaving no dead space (valid) | checklist procedure |
-| 19 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Irrigate thoroughly with hydrogen peroxide, chloramphenicol solution and saline (valid) | checklist other |
-| 20 | The operation | Apply the VSD foam and sealing film and connect the suction | WHO Time Out before incision (valid) and Irrigate thoroughly with hydrogen peroxide, chloramphenicol solution and saline (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
+| 18 | The operation | Irrigate with plenty of warm saline | WHO Time Out before incision (valid) and Debride thoroughly, opening every space and leaving no dead space (valid) | checklist procedure |
+| 19 | The operation | Closing count (scrub and circulating nurses count aloud and record) | WHO Time Out before incision (valid) and Irrigate with plenty of warm saline (valid) | checklist other |
+| 20 | The operation | Apply the VSD foam and sealing film and connect the suction | WHO Time Out before incision (valid) and Irrigate with plenty of warm saline (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) | checklist procedure |
 | 21 | The operation | WHO Sign Out before the patient leaves theatre | Apply the VSD foam and sealing film and connect the suction (valid) and Closing count (scrub and circulating nurses count aloud and record) (valid) and Label and send the specimen (read back aloud) (valid) | checklist consult |
 | 22 | Recovery | Hand over in the recovery room (ISBAR) | in phase `recovery` | consult |
 | 23 | Recovery | End the simulation and open the reported operation, pathology and follow-up | decision `postop` answered | checklist consult |
@@ -97,18 +97,19 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Counted items:** swabs, needles, sharps and instruments
 - **Teaching point:** Urology SOP: the organ and side first; in kidney surgery the other kidney's function, a short and recorded warm ischaemia time (nephron-sparing surgery), the collecting system repaired and haemostasis checked before closing; before elective endoscopic surgery a sterile urine or a treated infection, an irrigant matched to the energy and a recorded fluid balance.
 
-### Hazards (tempting unsafe acts; each is a safety-critical gate)
+### Hazards (tempting unsafe acts; each is a safety-critical gate unless marked as a complication)
 
-- `antibiotics-and-wait` Change to a stronger antibiotic and watch for a day or two before deciding on surgery — Necrotising fasciitis spreads along the fascial planes by the hour and antibiotics cannot reach dead tissue; he has already failed seven days of antibiotics, the skin is black and CT shows gas and fluid levels, so further delay adds spread and death. Drain and debride today, alongside broad-spectrum antibiotics.
-- `seal-undrained` Seal the negative-pressure dressing on before every pocket is opened and drained — Negative pressure does not replace debridement: sealed over undrained pus and dead tissue, the infection keeps spreading under the film. Open every space, remove dead tissue and irrigate first, then seal (the first VSD precaution in the discussion: debride thoroughly and leave no dead space).
+- `antibiotics-and-wait` Change to a stronger antibiotic and watch for a day or two before deciding on surgery — [Interpretation] Necrotising fasciitis spreads along the fascial planes by the hour and antibiotics cannot reach dead tissue; he has already failed seven days of antibiotics, the skin is black and CT shows gas and fluid levels, so further delay adds spread and death. [Guideline] EAU urological infections guideline (2026): debridement within 24 hours and complete, with immediate intravenous antibiotics covering all the probable organisms.
+- `seal-undrained` Seal the negative-pressure dressing on before every pocket is opened and drained — [Interpretation] Negative pressure does not replace debridement: sealed over undrained pus and dead tissue, the infection keeps spreading under the film, out of sight. Open every space, remove dead tissue and irrigate first, then seal. [Report] The first VSD precaution in the discussion: debride thoroughly and leave no dead space.
+- `peroxide-washout` (recorded as a complication, unrewarded, no cap) Wash the deep wound out with hydrogen peroxide — [Report] Hydrogen peroxide, then chloramphenicol solution, then saline were used, with no complication recorded; this stays in the historical record for retrospective analysis only and earns no credit. [Guideline] UK MHRA (2014): hydrogen peroxide is contraindicated in closed body cavities and on deep or large wounds and is not used during surgery, because of gas embolism. [Interpretation] His wound is deep with several connected pockets, and peroxide gives off a great deal of oxygen when it meets blood, which can enter a vein; plenty of warm saline is enough.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Fournier's gangrene of the scrotum
 - **`plan`** — What is your plan? **Key:** Drain, debride and VSD today, with broad antibiotics
-- **`risk`** — Beyond the routine, what most needs its own plan around this emergency operation? **Key:** Uncontrolled diabetes: insulin for glucose
+- **`risk`** — Beyond the routine, what most needs its own plan around this emergency operation? **Key:** Treat as sepsis: lactate, fluids, insulin by glucose
 - **`extent`** — Both sides of the scrotum are swollen with a patch of black skin. How do you open it up? **Key:** Multiple incisions through the dartos with counter-drainage
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Adjust the antibiotics to the culture / Insulin for his glucose / Keep the VSD on, inspect at dressings, close once clean
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Adjust the antibiotics to the culture / Glucose at 7.8 to 10 mmol/L, no hypoglycaemia / Second look within 12 to 24 hours; close once clean
 - **`evidence`** — What does this one case show? **Key:** A small wound healed with drainage, VSD and a delayed local flap
 
 ## The reported course (opened in the review phase)
@@ -124,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 111 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the urological surgery module). The report describes two operations; the simulation follows the emergency incision, drainage, debridement and VSD under local anaesthesia on the day of admission, with the day-11 scrotal advancement-flap reconstruction in the post-operative decision and the review. Meropenem's drug and dose are the report's (started immediately after the operation); giving the first dose before the incision is teaching design on the guidance, as are the position and the local anaesthetic safety details. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 111 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the urological surgery module). The report describes two operations; the simulation follows the emergency incision, drainage, debridement and VSD under local anaesthesia on the day of admission, with the day-11 scrotal advancement-flap reconstruction in the post-operative decision and the review. Meropenem's drug and dose are the report's (started immediately after the operation); giving the first dose before the incision is teaching design on the guidance, as are the position and the local anaesthetic safety details. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF; its numbers (38 °C; 7 days; day 9; white cells 3.8, neutrophils 6.67 and lymphocytes 0.33 × 10⁹/L; Hb 80 g/L; procalcitonin 0.15 ng/mL; CRP 55.55 mg/L; urine white cells 15/μL; fasting glucose 7.2 mmol/L; meropenem 1 g every 8 h; levofloxacin 0.5 g daily; flurbiprofen axetil 100 mg daily; cefoxitin 2 g twice daily; days 3, 7 and 11; defect under 50 %) are entered as printed.
 - To verify: The English title is printed 'Threatment of Fournier's gangrene…'; the spelling is corrected to 'Treatment'.
 - Source inconsistency: The neutrophil count (6.67 × 10⁹/L) is higher than the total white count (3.8 × 10⁹/L), as printed; the simulation lists both without inferring which is right.
@@ -136,15 +137,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 辜祖玄, 姚海军, 潘惟昕, 郑大超, 谢敏凯, 万祥, 等. 福尼尔坏疽负压清创治疗并阴囊重建一例. 海南医学. 2024;35(11):1654-1657. doi:10.3969/j.issn.1003-6350.2024.11.026
 2. Hagedorn JC, Wessells H. A contemporary update on Fournier's gangrene. Nat Rev Urol. 2017;14(4):205-214.
 3. Karian LS, Chung SY, Lee ES. Reconstruction of defects after Fournier gangrene: a systematic review. Eplasty. 2015;15:e18.
-4. European Association of Urology. EAU Guidelines on Urological Infections. Arnhem: EAU Guidelines Office; 2024.
-5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-6. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+4. European Association of Urology. EAU Guidelines on Urological Infections. Arnhem: EAU Guidelines Office; 2026.
+5. Sartelli M, Guirao X, Hardcastle TC, et al. 2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections. World J Emerg Surg. 2018;13:58.
+6. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+7. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+8. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+9. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+10. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+11. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections (2014 update); EAU Guidelines on Urological Infections (2024).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); IDSA Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections (2014 update); EAU Guidelines on Urological Infections (2026); UK MHRA Drug Safety Update: hydrogen peroxide in surgery (December 2014); UK MHRA Drug Safety Update: SGLT2 inhibitors and Fournier's gangrene (February 2019); WSES/SIS-E consensus conference: management of skin and soft-tissue infections (2018).
 
 ## Run it
 

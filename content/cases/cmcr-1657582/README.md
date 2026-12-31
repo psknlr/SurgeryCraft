@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 051 (`dataset/051_1657582_3D Slicer三维重建技术辅助手术治疗枕骨大孔区硬脑膜动静脉瘘_附1例报道并文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone, head in pins | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -101,9 +101,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `steroid-pulse` Give a high-dose steroid pulse for 'acute myelitis' — The 'myelitis' on MRI is venous congestive oedema from the fistula draining into the perimedullary veins; steroids do not treat the cause, may worsen congestive myelopathy, and delay closing the fistula.
-- `coag-veins` Coagulate the dilated vessels over the cerebellum first — These are arterialised draining veins; occluding them downstream while the fistula still flows raises venous pressure further, causing haemorrhage or venous infarction, and the fistula persists. Disconnect at the fistula and the start of the draining vein.
-- `sacrifice-pica` Coagulate the tortuous artery beside the fistula before identifying it — The left PICA is tortuous and right beside the fistula; occluding it by mistake can infarct the lateral medulla and cerebellum. Identify and protect it against the reconstruction (PICA in green) before dealing with the feeders.
+- `steroid-pulse` Give a high-dose steroid pulse for 'acute myelitis' — [Interpretation] The 'myelitis' on MRI is venous congestive oedema from the fistula draining into the veins of the cord; steroids do not treat the cause and delay closing the fistula. In a 2026 systematic review of spinal dural fistulas, about 55 % of the patients in case series got worse neurologically after steroids; the data are retrospective and come mainly from spinal fistulas, not from the foramen magnum. [Report] The scan was read as consistent with acute myelitis; whether he had steroids before admission is not stated.
+- `coag-veins` Coagulate the dilated vessels over the cerebellum first — [Interpretation] These are arterialised draining veins; occluding them downstream while the fistula still flows raises venous pressure further and can cause haemorrhage or venous infarction, and the fistula persists. Disconnect at the fistula and the start of the draining vein. [Report] Many tortuous, dilated vessels lay over the cerebellum; the team dealt with the fistula and the start of the draining vein.
+- `sacrifice-pica` Coagulate the tortuous artery beside the fistula before identifying it — [Interpretation] Occluding the left PICA by mistake can infarct the lateral medulla and cerebellum. Identify and protect it against the reconstruction (PICA in green) before dealing with the feeders. [Report] The left PICA was tortuous and ran close to the fistula, and was identified and protected first.
 
 ## Decisions and their keys
 
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — The fistula drains into cortical and perimedullary veins (Borden III, Cognard V); its feeders are fine and tortuous, and the left PICA runs close by. How do you treat it? **Key:** Microsurgical disconnection of the fistula and draining-vein origin
 - **`risk`** — The fistula is deep, its feeders fine and tortuous, and the 2D DSA cannot place it accurately against the scalp and bone. What most needs its own plan before surgery? **Key:** Fuse thin CT, CTA and DSA into a 3D model to place the fistula
 - **`disconnect`** — The left PICA is identified and protected and the fine feeders divided; tortuous, dilated vessels still cover the cerebellum. Where do you disconnect next? **Key:** Coagulate and excise the fistula and the draining vein's origin
-- **`postop`** — From the operation to follow-up, what matters? (Select all that apply) **Key:** Check leg sensation, power and swallowing at set times / Watch the wound for a CSF leak / Repeat MRI and DSA at follow-up to confirm closure
+- **`postop`** — From the operation to follow-up, what matters? (Select all that apply) **Key:** Timed checks of alertness, breathing, swallowing and limbs / Watch the wound for a CSF leak / Repeat MRI and DSA at follow-up to confirm closure
 - **`evidence`** — What does this one case show? **Key:** One patient: fistula occluded and symptoms eased at 3 months
 
 ## The reported course (opened in the review phase)
@@ -128,9 +128,9 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 051 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). General anaesthesia, the prone position in pins, antibiotic prophylaxis, the dural and wound closure and VTE prophylaxis are teaching design on the guidance; the 3D Slicer reconstruction, the posterior midline occipitocervical approach, opening the dura right then left, protecting the left PICA, coagulating and excising the fistula and the draining-vein origin, the ICG check and the follow-up are as reported. The anaesthetic, position and closure are not recorded. The cranial module is kept: the operation is intradural at the foramen magnum, a suboccipital (craniocervical) craniotomy. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 051 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). General anaesthesia, the prone position in pins, antibiotic prophylaxis, the dural and wound closure and VTE prophylaxis are teaching design on the guidance; the 3D Slicer reconstruction, the posterior midline occipitocervical approach, opening the dura right then left, protecting the left PICA, coagulating and excising the fistula and the draining-vein origin, the ICG check and the follow-up are as reported. The anaesthetic, position and closure are not recorded. The cranial module is kept: the operation is intradural at the foramen magnum, a suboccipital (craniocervical) craniotomy. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: 'Entered on the right dura, then extended to the top (顶部)' is read as extending upwards (cranially).
-- To verify: The reference and guideline entry come from the article's reference [10] (Lee SK et al., 2017); the issuing society is not named in the article, so it is cited by its printed title only.
+- To verify: The reference and guideline entry come from the article's reference [10] (Lee SK et al., 2017); PubMed lists the Standard and Guidelines Committee of the Society of NeuroInterventional Surgery as its group author; only the record was checked, not the full text.
 - Source inconsistency: The operative text prints the feeder as the 'posterior dural artery', everywhere else the 'posterior meningeal artery'; the simulation uses posterior meningeal artery.
 - Source inconsistency: The ethics statement gives an approval date of 7 April 2024, after the article was received (4 June 2023) and revised (20 October 2023).
 - DOI: `10.13798/j.issn.1009-153X.2024.02.005` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -139,14 +139,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 崔昊, 王奎重, 王小刚, 徐广振, 王伯栋, 朱伟杰. 3D Slicer三维重建技术辅助手术治疗枕骨大孔区硬脑膜动静脉瘘：附1例报道并文献复习. 中国临床神经外科杂志. 2024;29(2):84-87. doi:10.13798/j.issn.1009-153X.2024.02.005
 2. Lee SK, Hetts SW, Halbach V, terBrugge K, Ansari SA, Albani B, et al. Standard and guidelines: intracranial dural arteriovenous shunts. J Neurointerv Surg. 2017;9(5):516-523.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Qedair J, Sankarappan K, Mirahmadi Eraghi M, Gersey ZC, Agarwal P, Anand SK, et al. Dural arteriovenous fistulas at the craniocervical junction: a systematic review and meta-analysis. Neurosurg Rev. 2024;47(1):812.
+4. Palermo M, Trevisi G, Olivi A, Doglietto F, Albanese A, Sturiale CL. Effects of corticosteroid pretreatment in patients with spinal dural arteriovenous fistula. Eur Spine J. 2026 (published online July 2026).
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Standard and guidelines: intracranial dural arteriovenous shunts (J Neurointerv Surg, 2017).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); Standard and guidelines: intracranial dural arteriovenous shunts (J Neurointerv Surg, 2017).
 
 ## Run it
 

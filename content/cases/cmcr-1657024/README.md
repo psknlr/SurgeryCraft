@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 55 minutes |
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `soft-tissue` — Soft-tissue tumour and superficial surgery (软组织肿瘤与体表手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 071 (`dataset/071_1657024_1例高分化精索脂肪肉瘤1年内3次手术治疗报告并文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `piecemeal` Cut the scrotal mass into pieces to get it out through a small incision — Piecemeal removal cuts into the tumour, spills it and leaves positive margins — the first operation removed only part of the fatty tissue and within two weeks the scrotal disease had progressed. Lengthen the incision (here a longitudinal scrotal incision was added) and take testis, cord and mass in one piece.
-- `mass-tie` Put a single tie round the whole cord at the internal ring, cut and let go — A single tie round a thick, swollen cord slips easily, and the testicular vessels retract into the retroperitoneum and bleed there. Transfix and tie the vessels and the vas separately and check them before letting go.
+- `piecemeal` Cut the scrotal mass into pieces to get it out through a small incision — [Interpretation] Piecemeal removal cuts into the tumour, spills it and leaves positive margins; lengthen the incision and take testis, cord and mass in one piece. [Report] The first operation removed only part of the fatty tissue, and within two weeks there was obvious disease in the scrotum; at the second a longitudinal scrotal incision was added.
+- `mass-tie` Put a single tie round the whole cord at the internal ring, cut and let go — [Interpretation] A single tie round a thick, swollen cord slips easily, and the testicular vessels retract into the retroperitoneum and bleed there. Transfix and tie the vessels and the vas separately and check them before letting go.
 
 ## Decisions and their keys
 
@@ -126,9 +126,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 071 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The report describes three operations in a year: the simulation models the second (bilateral radical orchiectomy), with the first (partial excision at a hernia repair) as history and records and the third (open retroperitoneal resection) with the follow-up in the review. Only the incisions and the operation are recorded for the second; the other steps, the anaesthetic, position and prophylaxis are teaching design on the guidance; the intra-operative decision is built on the authors' inference that the mesh prevented clearance at the internal ring. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 071 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the soft-tissue tumour and superficial surgery module). The report describes three operations in a year: the simulation models the second (bilateral radical orchiectomy), with the first (partial excision at a hernia repair) as history and records and the third (open retroperitoneal resection) with the follow-up in the review. Only the incisions and the operation are recorded for the second; the other steps, the anaesthetic, position and prophylaxis are teaching design on the guidance; the intra-operative decision is built on the authors' inference that the mesh prevented clearance at the internal ring. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked against the page images (10 × 8 cm; 4 × 2 cm; 8 × 5 cm; Ki-67 about 5%–10%; 10 × 9 cm; 9.2 × 8.7 cm; SUVmax 4.6; 13 × 9 × 5.5 cm; 4 months; 13.6 × 6.5 cm; 25 × 20 cm; 22 × 15 × 4 cm; 10 months); the DOI is read from the page image as 10.3969/j.issn.1009-8291.2024.05.015 (the OCR had '10.3969Vj. issn'), pending registration check.
 - To verify: The figure images show the patient's name and scan dates; neither is used in the simulation.
+- To verify: A 13.6 × 6.5 cm retroperitoneal mass was present 4 months after the second operation, which the authors put down to tumour left at the internal ring; well-differentiated liposarcoma usually grows slowly, and whether retroperitoneal disease was already there cannot be told from the report (its PET/CT account does not mention the retroperitoneum).
 - Source inconsistency: MRI and PET/CT both suggest both testes are involved with no normal testis seen, yet the pathology found no tumour in the left testicular mass; both are listed and used in the consent and review discussion.
 - DOI: `10.3969/j.issn.1009-8291.2024.05.015` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
@@ -140,13 +141,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 4. Coleman J, Brennan MF, Alektiar K, Russo P. Adult spermatic cord sarcomas: management and results. Ann Surg Oncol. 2003;10(6):669-675.
 5. Montgomery E, Buras R. Incidental liposarcomas identified during hernia repair operations. J Surg Oncol. 1999;71(1):50-53.
 6. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-7. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+7. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 8. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-9. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-10. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+9. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+10. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 11. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on soft tissue and visceral sarcomas (2021).
 
 ## Run it
 

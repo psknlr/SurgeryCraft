@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 50 minutes |
 | Specialty / languages | general-surgery, colorectal-surgery / zh-CN + en |
 | SOP module | `laparoscopic` — Laparoscopic abdominal surgery (腹腔镜腹部手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 115 (`dataset/115_1654686_腹腔镜辅助下完全腹膜外结肠造口旁疝Sugarbaker修补1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -57,9 +57,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, arms tucked | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -92,13 +92,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, insufflation pressure limit, critical steps and when the team would convert to open.
 - **Sign Out:** pneumoperitoneum released, port sites checked and fascia closed, specimen retrieved and labelled, counts; for a liver resection the total inflow occlusion (Pringle) time recorded; watch for bleeding, bowel function and shoulder-tip pain.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Laparoscopy SOP: after access, every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
+- **Teaching point:** Laparoscopy SOP: the first entry is made by the technique the team knows and the abdomen is inspected for injury straight away; every further port goes in under direct vision; the lowest insufflation pressure that allows the operation; when the anatomy is unclear the team stops, calls for help or converts — conversion is not failure.
 - **Colleagues correct:** Secondary ports can be inserted without looking.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `hook-on-bowel` Take the adhesions in the sac off the bowel wall with the hook diathermy — A diathermy burn may only perforate days later, contaminating the field beside the mesh and causing mesh infection or a fistula. Divide adhesions under vision with scissors or ultrasonic shears kept off the bowel wall — ultrasonic shears were used here.
-- `strangle-stoma` Close the defect tight round the stoma colon — Closing too tightly compresses the stoma colon and its mesenteric vessels, causing stoma ischaemia, necrosis or obstruction. The closure must leave a channel for the colon, as it did here.
+- `hook-on-bowel` Take the adhesions in the sac off the bowel wall with the hook diathermy — [Interpretation] A diathermy burn may perforate only days later, contaminating the field beside the mesh and causing mesh infection or a fistula. Divide adhesions under vision with scissors or ultrasonic shears kept off the bowel wall, then inspect the wall all along; if bowel is opened and the field soiled, no permanent synthetic mesh goes in and the plan changes. [Report] The bowel in the sac was freed with ultrasonic shears.
+- `strangle-stoma` Close the defect tight round the stoma colon — [Interpretation] Closing too tightly compresses the stoma colon and its mesenteric vessels, causing stoma ischaemia, necrosis or obstruction. The closure must leave a channel for the colon. [Report] Room was left for the stoma colon when the defect and sac base were closed.
 
 ## Decisions and their keys
 
@@ -106,7 +106,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — How would you repair this parastomal hernia? **Key:** Laparoscopic mesh repair (totally extraperitoneal Sugarbaker)
 - **`risk`** — Beyond the routine, what does this mesh operation most need prepared? **Key:** Seal off the stoma, catheterise, give prophylaxis before the mesh
 - **`mesh-plan`** — The 6 × 4 cm defect is closed and the stoma colon lies against the wall. How does the mesh go in? **Key:** A large mesh over both the defect and the lateralised colon
-- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch the stoma's colour and output for obstruction from a kinked colon / Early catheter removal, mobilisation and fluids / Watch the drain and wounds for seroma and mesh infection
+- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Watch the stoma's colour and output for obstruction from a kinked colon / Early catheter removal, mobilisation and fluids / Watch drain, wounds and abdomen for a missed bowel injury or mesh infection
 - **`evidence`** — What does this one case show? **Key:** In one patient TES-Sugarbaker worked, with no recurrence at 5 months
 
 ## The reported course (opened in the review phase)
@@ -122,7 +122,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 115 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the laparoscopic abdominal surgery module). The laparoscopic module is used (a totally endoscopic extraperitoneal repair). The stoma isolation, general anaesthetic, ports, retrorectus dissection, transversus abdominis release, defect and mesh sizes, tack count, drain, operating time and blood loss are the report's; the position, antibiotic prophylaxis and anaesthetic technique are teaching design based on the guidance. The site is marked as beside the left-sided stoma (all the dissection is on the left, though the stoma's side is not stated outright). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 115 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the laparoscopic abdominal surgery module). The laparoscopic module is used (a totally endoscopic extraperitoneal repair). The stoma isolation, general anaesthetic, ports, retrorectus dissection, transversus abdominis release, defect and mesh sizes, tack count, drain, operating time and blood loss are the report's; the position, antibiotic prophylaxis and anaesthetic technique are teaching design based on the guidance. The site is marked as beside the left-sided stoma (all the dissection is on the left, though the stoma's side is not stated outright). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is the PDF text layer (not OCR), with the two columns re-read in layout order; numbers as printed: mass 6 × 7 cm, defect 6 × 4 cm, mesh 15 × 20 cm, 15 absorbable tacks, 12 mmHg, 200 minutes, 10 mL. The drain suction is printed as 'about 30 kp', probably a unit error, quoted as printed.
 - Source inconsistency: The title says 'laparoscopy-assisted totally extraperitoneal' while the text says 'totally endoscopic (TES)'; the whole operation was endoscopic and the text is followed.
 - DOI: `10.13499/j.cnki.fqjwkzz.2024.08.637` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -130,15 +130,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 刘杰, 张军, 李洪涛, 沈攀. 腹腔镜辅助下完全腹膜外结肠造口旁疝Sugarbaker修补1例报告. 腹腔镜外科杂志. 2024;29(8):637-640. doi:10.13499/j.cnki.fqjwkzz.2024.08.637
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
+2. Antoniou SA, Agresta F, Garcia Alamino JM, Berger D, Berrevoet F, Brandsma HT, et al. European Hernia Society guidelines on prevention and treatment of parastomal hernias. Hernia. 2018;22(1):183-198.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Neudecker J, Sauerland S, Neugebauer E, Bergamaschi R, Bonjer HJ, Cuschieri A, et al. The European Association for Endoscopic Surgery clinical practice guideline on the pneumoperitoneum for laparoscopic surgery. Surg Endosc. 2002;16(7):1121-1143.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); European Hernia Society guidelines on prevention and treatment of parastomal hernias (2018).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAES clinical practice guideline on the pneumoperitoneum for laparoscopic surgery (2002); European Hernia Society guidelines on prevention and treatment of parastomal hernias (2018).
 
 ## Run it
 

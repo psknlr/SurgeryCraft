@@ -168,7 +168,7 @@ op({
     ],
     "pelvic-irrigation": [
       { do: "wash", in: "main", at: "bed", ml: 1500, first: (t) => { t.field.show("wet", false); mop(t); }, of: n("the pelvis with 1500 mL of sterile water", "以1500 mL灭菌注射用水冲洗盆腔") }, { do: "dry" },
-      { do: "look", spots: ["bleeding", "bed"], say: n("No bleeding from the bed", "创面无活动性出血") },
+      { do: "look", spots: ["bleeding", "bed", "rectumAt"], say: n("No bleeding from the bed, and the wall of the rectum is whole", "创面无活动性出血，直肠壁完整") },
       { do: "stitch", slit: "floor", n: 7, first: (t) => { t.field.show("closed"); t.field.show("leaf", false); pull(t, [14, 0, 6]); }, say: n("Close the peritoneum over the pelvis", "缝合关闭盆底腹膜") },
     ],
     "perineal-closure": [
@@ -179,5 +179,5 @@ op({
     closure: [...goOut(10).slice(0, 2), { do: "hold", at: "wound", tool: "needle", s: 1.8, of: n("three tension sutures of No. 10 nylon", "10号尼龙线减张缝合3针"), then: (t) => { lay(t, "tension"); t.field.slit("wound").want *= 0.3; } }, goOut(10)[2]],
   },
   hazards: { "blind-presacral-diathermy": { notes: ["stray"] }, "preop-needle-biopsy": { hurts: ["cyst"] } },
-  synthetic: ["shape of the cyst, in several lobes, and where it is stuck", "that the bleeding came as the adhesions on the right and behind were cut (the record does not say when)", "how the 600 mL of loss is spread over the operation, and 500 mL of fluid given", "two litres of saline for the first washout", "the hole in the cyst about 18 mm across", "how much of the anorectal ring is taken", "seven stitches in the pelvic peritoneum, eight in the perineum, staples in the belly", "the wound protector is named but not drawn", "the running small-bite stitch in the fascia of the belly, and the pack that guards the perineal wound"],
+  synthetic: ["shape of the cyst, in several lobes, and where it is stuck", "that the bleeding came as the adhesions on the right and behind were cut (the record does not say when)", "how the 600 mL of loss is spread over the operation, and 500 mL of fluid given", "two litres of saline for the first washout", "the hole in the cyst about 18 mm across", "how much of the anorectal ring is taken", "seven stitches in the pelvic peritoneum, eight in the perineum, staples in the belly", "the wound protector is named but not drawn", "the running small-bite stitch in the fascia of the belly, and the pack that guards the perineal wound", "the look at the wall of the rectum before the pelvis is closed"],
 });

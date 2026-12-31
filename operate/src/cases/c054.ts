@@ -108,14 +108,17 @@ op({
       { do: "sep", margin: "cystcut", tool: "microscissors", share: 0.35, say: n("Cut the cyst free at its base", "沿基底部游离囊肿") }, { do: "take", margin: "cystcut", tool: "grasper", say: n("Take the cyst out for histology", "取出囊肿，送病理") },
     ],
     haemostasis: [
-      { do: "seal", tool: "rf-seal" }, { do: "hold", at: "root", tool: "nerve-hook", s: 1.8, of: n("the S1 root: is it slack?", "S1神经根：是否松弛"), reads: { label: n("Root moves", "神经根活动度"), from: 1, to: 6, unit: "mm" } },
+      { do: "seal", tool: "rf-seal" },
+      { do: "dial", label: n("irrigation pressure turned down, to look for hidden bleeding", "降低灌注压力，检查隐匿出血"), unit: "mmHg", min: 0, max: 60, step: 5, start: 30, ok: [0, 10] },
+      { do: "look", spots: ["root", "shoulder"], say: n("With the pressure down nothing bleeds, and the dura is whole", "降压后无活动性出血，硬膜完整") },
+      { do: "hold", at: "root", tool: "nerve-hook", s: 1.8, of: n("the S1 root: is it slack?", "S1神经根：是否松弛"), reads: { label: n("Root moves", "神经根活动度"), from: 1, to: 6, unit: "mm" } },
     ],
     closure: [
-      { do: "dial", in: "main", label: n("irrigation pressure turned down to", "灌注压力降至"), unit: "mmHg", min: 0, max: 60, step: 5, start: 30, ok: [0, 0] },
+      { do: "dial", in: "main", label: n("irrigation turned off", "关闭灌注，压力降至"), unit: "mmHg", min: 0, max: 60, step: 5, start: 10, ok: [0, 0] },
       { do: "hold", at: "lowS", tool: "swab", s: 2, of: n("the back, to press the irrigation fluid out", "背部，挤出残留灌注液"), first: (t) => { t.field.show("scope", false); t.field.show("work", false); t.field.show("inkH", false); t.field.show("inkV", false); } },
       { do: "stitch", slit: "low", n: 1 }, { do: "stitch", slit: "up", n: 2 },
     ],
   },
   hazards: { "raise-pressure": { notes: ["setting"] }, "hard-retraction": { hurts: ["root"] } },
-  synthetic: ["irrigation pressure (20 to 40 mmHg accepted)", "depth and lean of the two portals", "how much of the L5 and S1 laminae is removed", "that the cyst was cut free at its base with micro scissors before removal", "pressing the back to let the irrigation fluid out", "how far the slack root moves (6 mm)", "sizes of the vertebrae and the course of the root", "closure of the portals with nylon"],
+  synthetic: ["irrigation pressure (20 to 40 mmHg accepted)", "depth and lean of the two portals", "how much of the L5 and S1 laminae is removed", "that the cyst was cut free at its base with micro scissors before removal", "a second look for bleeding with the irrigation pressure turned down", "pressing the back to let the irrigation fluid out", "how far the slack root moves (6 mm)", "sizes of the vertebrae and the course of the root", "closure of the portals with nylon"],
 });

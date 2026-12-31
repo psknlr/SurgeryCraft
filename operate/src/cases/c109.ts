@@ -205,11 +205,11 @@ op({
       { do: "look", in: "last", spots: ["top", "cage", "low"], say: n("From the side: plate flat on C4 and C6, screws within the bodies", "侧位：钛板贴合C4、C6，螺钉均在椎体内") }, { do: "look", in: "front", spots: ["top", "low"], say: n("From in front: the plate lies in the midline", "正位：钛板居中") },
     ],
     closure: [
-      { do: "wash", in: "spine", ml: 1000, at: "cage" }, { do: "seal", tool: "bipolar" },
+      { do: "wash", in: "spine", ml: 1000, at: "cage" }, { do: "seal", tool: "bipolar", say: n("Before the blades come out: no hole in the gullet, no oozing from the long neck muscles", "取出拉钩前检查：食管无破口，颈长肌无渗血") },
       { do: "thread", in: "main", prop: "drain", route: "drain", to: 1, tool: "catheter", first: (t) => t.field.show("blades", false), say: n("Lay one drain in front of the spine, out through a separate stab", "于椎前放置引流管一根，另戳孔引出") },
       { do: "stitch", slit: "split", n: 5, say: n("Close platysma", "缝合颈阔肌") }, { do: "stitch", slit: "wound", n: 8, say: n("Then the skin", "再缝合皮肤") },
     ],
   },
   hazards: { "peel-opll": { hurts: ["dura", "freed"] } },
-  synthetic: ["which structures are met on the way down, and the order of the layers", "width of the trough in C5 (16 mm)", "height of the cage (as measured in the model) and its width (12 mm)", "3 mm of distraction through pins in C4 and C6", "length and place of the four screws (14 mm)", "that the bone for the cage came from C5 itself", "that all of the ossified ligament behind C5 and the two discs was thinned and removed, first with a cutting and then a diamond burr", "monitoring values", "C7 end of the ossification is left, as the record names only these levels", "place of the drain and volume of the wash"],
+  synthetic: ["which structures are met on the way down, and the order of the layers", "width of the trough in C5 (16 mm)", "height of the cage (as measured in the model) and its width (12 mm)", "3 mm of distraction through pins in C4 and C6", "length and place of the four screws (14 mm)", "that the bone for the cage came from C5 itself", "that all of the ossified ligament behind C5 and the two discs was thinned and removed, first with a cutting and then a diamond burr", "monitoring values", "the gelatin sponge is taken out again, and the gullet is checked before the blades come out", "C7 end of the ossification is left, as the record names only these levels", "place of the drain and volume of the wash"],
 });

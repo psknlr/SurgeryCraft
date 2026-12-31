@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | dentistry, oral-maxillofacial-surgery / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 012 (`dataset/012_1663994_内镜辅助下同期手术切除含牙囊肿及异位牙1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, shoulder roll, head slightly extended and turned to the right | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -98,8 +98,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `lever-35` Lever 35 out with an elevator braced on the thinned jaw — The cyst runs from distal to 37 into the ramus, the lingual plate is resorbed and the walls are thin, and the ectopic 35 lies against the inferior alveolar canal: prying it out with the elevator braced on thin bone can fracture the mandible or crush the nerve. Expose the crown fully under the endoscope, remove bone or section the tooth if needed, and deliver it in a controlled direction.
-- `blind-scrape` Scrape the cavity floor hard over the nerve canal without looking at the endoscope — The CBCT shows the lesion involving the inferior alveolar canal: hard blind scraping can injure the inferior alveolar nerve and leave the lower lip and chin numb. Lift the lining off the bone with a periosteal elevator under direct endoscopic vision, and go gently over the canal.
+- `lever-35` Lever 35 out with an elevator braced on the thinned jaw — [Report] The cyst runs from distal to 37 into the ramus, and the CBCT shows the lingual plate resorbed and the inferior alveolar canal involved. [Interpretation] The walls are thin and the ectopic 35 lies near the canal: prying it out with the elevator braced on thin bone can fracture the mandible or crush the nerve. Expose the crown fully under the endoscope, remove bone or section the tooth if needed, and deliver it in a controlled direction.
+- `blind-scrape` Scrape the cavity floor hard over the nerve canal without looking at the endoscope — [Report] The CBCT shows the lesion involving the inferior alveolar canal. [Interpretation] Hard blind scraping can injure the inferior alveolar nerve and leave the lower lip and chin numb. Lift the lining off the bone with a periosteal elevator under direct endoscopic vision, and go gently over the canal.
 
 ## Decisions and their keys
 
@@ -108,7 +108,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, what most needs its own explanation and plan before this operation? **Key:** Consent and plan for lower-lip numbness and fracture of the jaw
 - **`tooth-35`** — The lining is out, and the crown of 35 sits deep in the cavity against the canal. How do you remove 35? **Key:** Expose it under the endoscope; remove bone or section it, then deliver
 - **`cavity-check`** — Before closing, how do you deal with the cavity? **Key:** Look round every wall with the endoscope for any lining left
-- **`postop`** — Early after the operation and at follow-up, what matters? (Select all that apply) **Key:** Test left lower-lip and chin sensation and record the nerve's function / Swelling care, fluids and analgesia; soft food, no hard chewing on that side / Sutures out at a week; panoramic films from 3 months for healing and recurrence
+- **`postop`** — Early after the operation and at follow-up, what matters? (Select all that apply) **Key:** Test left lower-lip and chin sensation and record the nerve's function / Swelling care, fluids and analgesia; soft food, no hard chewing on that side / Sutures out at a week; panoramic films from 3 months for healing and recurrence / Watch for bleeding, a swelling floor of mouth and hard breathing; call at once
 - **`evidence`** — What does this one case show? **Key:** One case at 8 months shows the method can work, no more
 
 ## The reported course (opened in the review phase)
@@ -121,11 +121,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Allergies, medicines, fasting time, smoking and alcohol, weight and vital signs are not recorded in the report.
 - Laboratory tests, the intubation route, the incision, how the teeth were extracted, antibiotics, operating time and blood loss are not recorded.
+- Whether the lesion was aspirated or biopsied before the operation is not recorded in the report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 012 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report records surgery under general anaesthesia; the nasal intubation, throat pack, position, oral antisepsis, prophylaxis (cefazolin with metronidazole, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery), incision, order of extractions, the endoscopic check before closure and the diet advice are teaching design. The text describes only the cyst curettage and removal of 35; extraction of 34, 37 and 38 comes from the abstract's treatment. The dental module is used: the safety issues at the centre of this case are checking several teeth by FDI number against the CBCT and the inferior alveolar canal, not flap reconstruction. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 012 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report records surgery under general anaesthesia; the nasal intubation, throat pack, position, oral antisepsis, prophylaxis (cefazolin with metronidazole, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery), incision, order of extractions, the endoscopic check before closure and the diet advice are teaching design. The text describes only the cyst curettage and removal of 35; extraction of 34, 37 and 38 comes from the abstract's treatment. The dental module is used: the safety issues at the centre of this case are checking several teeth by FDI number against the CBCT and the inferior alveolar canal, not flap reconstruction. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Text-layer PDF; the numbers were checked against the page images (48 years, 2 weeks, 35 and 36 missing, the 34–37 bridge, 37 and 38, day 2, one week, 3 and 8 months).
 - To verify: The text's '刮除部分肿物，标本送病理检查' can be read as curetting the lesion and sending part of it, or curetting only part of it; with the discussion (the cyst lifted out completely under the endoscope), the simulation treats it as complete removal.
 - To verify: 34 and 37 are abutments of the 34–37 bridge, and how the bridge was removed is not described; 38 appears in the abstract (buccal expansion at 37 and 38) but not in the text.
@@ -138,13 +139,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 刘青沂, 孙超, 徐大朋, 王婵媛, 张庆泉. 内镜辅助下同期手术切除含牙囊肿及异位牙1例. 中国临床案例成果数据库. 2026;08.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); SHEA/IDSA/APIC Strategies to prevent surgical site infections in acute-care hospitals: 2022 Update.
 
 ## Run it
 

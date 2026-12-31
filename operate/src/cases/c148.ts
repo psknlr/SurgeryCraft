@@ -63,7 +63,7 @@ function field(): FieldSpec {
       { id: "spray", name: n("thrombin over the raw surface", "创面凝血酶"), model: "thorax-cover", at: [0, 0, 0], dir: [0, 0, 1], up: [0, 1, 0], size: 0.7, args: { mat: "thorax-glue", cols: 9, along: Array.from({ length: 72 }, (_, i): V3 => { const x = T[0] - 8 + (i % 9) * 2, y = T[1] - 7 + Math.floor(i / 9) * 2; let z = T[2] + 6; while (z > -80 && MID.solid(x, y, z) > 0.3) z -= 0.3; return [x, y, z]; }) } },
       laid("drain", ["the 26 F chest drain", "26F胸腔引流管"], "thorax-drain", 4.3, [[6, 84, -16], [2, 60, -20], [-2, 34, -18], [10, 6, -2], [30, -22, 14], [52, -46, 30]]),
     ],
-    spots: { mass: add(T, [0, 0, 8.4]), top: add(TOP, [0, 2, 2]), foot: add(FOOT, [0, -2, 2]), hilum: on([-3, 18, -38], true), arch: on([-24, 57, -36], true), heart: on([44, -14, -30], true), lung: [30, 0, -12], above: add(NERVE.at(U0 - 0.17), [0, 0, 1]), raw: add(T, [0, 0, -7]), bleed: add(T, [4, 6, -7]) },
+    spots: { below: add(NERVE.at(U0 + 0.17), [0, 0, 1]), mass: add(T, [0, 0, 8.4]), top: add(TOP, [0, 2, 2]), foot: add(FOOT, [0, -2, 2]), hilum: on([-3, 18, -38], true), arch: on([-24, 57, -36], true), heart: on([44, -14, -30], true), lung: [30, 0, -12], above: add(NERVE.at(U0 - 0.17), [0, 0, 1]), raw: add(T, [0, 0, -7]), bleed: add(T, [4, 6, -7]) },
     lo: [-84, -62, -78], hi: [80, 92, 20], breathes: [0.2, -0.5, 0.5],
   };
 }
@@ -129,12 +129,12 @@ op({
       { do: "look", spots: ["nerve"], s: 1, say: n("The bundles meet and nothing pulls", "神经束对合良好，无张力") },
     ],
     stimulation: [
-      { do: "hold", in: "main", at: "above", tool: "thorax-stim", s: 2, of: n("the nerve above the repair, with the tip of the hook", "吻合口上方神经：以电钩尖端刺激"), first: (t) => { for (const id of ["nerveUp", "nerveDown"]) t.field.show(id, false); lay(t, "join"); t.field.show("mended"); }, then: (t) => { const s = t.field.vols.get("lower")!; s.poseGoal = [0, 7, 1]; } },
-      { do: "look", spots: ["lung"], s: 0.9, say: n("The diaphragm jumps, and the lung on it moves", "膈肌收缩，其上方的左肺随之移动"), then: (t) => { t.field.vols.get("lower")!.poseGoal = [0, 0, 0]; } },
+      { do: "hold", in: "main", at: "below", tool: "thorax-stim", s: 2, of: n("the nerve below the repair, with the tip of the hook at its lowest setting", "吻合口下方（远端）神经：电钩尖端以最低强度刺激"), first: (t) => { for (const id of ["nerveUp", "nerveDown"]) t.field.show(id, false); lay(t, "join"); t.field.show("mended"); }, then: (t) => { const s = t.field.vols.get("lower")!; s.poseGoal = [0, 7, 1]; } },
+      { do: "look", spots: ["lung"], s: 0.9, say: n("The diaphragm twitches and the lung on it moves: the far nerve still responds. The join itself will take months", "膈肌收缩，其上方左肺随之移动：说明远端神经仍可兴奋，吻合口恢复传导需数月"), then: (t) => { t.field.vols.get("lower")!.poseGoal = [0, 0, 0]; } },
     ],
     drain: [
       { do: "place", prop: "drain", tool: "grasper", tol: 6, say: n("Lead the 26 F drain up to the apex", "将26F引流管引至胸顶") },
-      { do: "hold", in: "skin", at: "drain", tool: "needle", s: 1.8, of: n("the drain, brought out through the same cut: tie it in", "引流管（经原切口引出）：缝扎固定"), first: (t) => lay(t, "drain-out") },
+      { do: "hold", in: "skin", at: "drain", tool: "needle", s: 1.8, of: n("the drain, brought out through the same cut: tie it in and connect the water seal", "引流管（经原切口引出）：缝扎固定并接水封瓶"), first: (t) => lay(t, "drain-out") },
     ],
     haemostasis: [
       { do: "seal", in: "main", tool: "bipolar", first: keepOff, say: n("Find the last oozing points where the mass lay and seal them", "找到瘤床残余渗血点并止血") },
@@ -152,6 +152,8 @@ op({
     "one small artery and one small vein to the mass",
     "how the nerve is freed above and below before it is sewn",
     "seven stitches set on one line across the nerve, for the recorded three on the proximal and four on the distal side",
+    "stimulating below the repair (from the team's later report, 2026), at the lowest setting",
+    "fixing the drain and connecting its water seal",
     "the diaphragm's twitch shown by the movement of the lung above it",
     "path of the drain, airway pressure of 15 to 25 cmH2O for bringing up the lung, number of closing stitches",
     "shape of the mass, mediastinum and hilum",

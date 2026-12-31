@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | neurosurgery, oncology / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 090 (`dataset/090_1655653_手术治疗复发性原发颅内黑色素瘤1例并文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine with a right shoulder roll, head turned left in a pin head holder | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,18 +100,18 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `leave-dura` Call the black staining mere pigment and close over the thickened dura — Here the recurrence stained exactly the native dura around the first operation's graft: involved dura is where recurrence comes from, and leaving it leaves tumour behind. Excise and coagulate as much involved dura as possible, replace it with artificial dura and coagulate the bone edges.
-- `ventricle-spill` Leave the opened ventricle unprotected so blood and tumour debris run into it — The tumour is full of old blood and black sludge; in the ventricle it can cause hydrocephalus or ventriculitis and may seed tumour through the CSF. Once the ventricle is open, block it with a cottonoid, suction promptly and secure haemostasis (teaching design).
+- `leave-dura` Call the black staining mere pigment and close over the thickened dura — [Report] The recurrent staining lay on the native dura around the first operation's graft, from which the authors argue for removing as much involved dura as possible. [Interpretation] Calling thick, black dura mere pigment and keeping it very probably leaves tumour behind. Excise what can be excised and send it for histology, replace it with artificial dura and coagulate the bone edges; close to a venous sinus, do not force it.
+- `ventricle-spill` Leave the opened ventricle unprotected so blood and tumour debris run into it — [Interpretation] Blood and tumour debris in the ventricle can cause hydrocephalus or ventriculitis and may seed tumour through the CSF. Once the ventricle is open, block it with a cottonoid, suction promptly, secure haemostasis and take the cottonoid out again (teaching design). [Report] The tumour held old blood and black sludge and had entered the right lateral ventricle; how the ventricle was protected is not described.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Primary intracranial melanoma recurring in place on the right, with mass effect
 - **`plan`** — What treatment comes first? **Key:** Redo craniotomy for total resection, ventricle and involved dura included, then discuss adjuvant therapy
-- **`risk`** — What does this operation specifically need prepared? (Select all that apply) **Key:** An intracranial pressure plan: smooth induction, mannitol and hyperventilation ready / Group and crossmatch, blood available
+- **`risk`** — What does this operation specifically need prepared? (Select all that apply) **Key:** A pressure plan: smooth induction, mannitol, brief hyperventilation / Group and crossmatch, blood available
 - **`ventricle-part`** — The tumour has entered the right lateral ventricle and is stuck to its wall and the choroid plexus. What do you do? **Key:** Remove the ventricular part too under the microscope, aiming for total resection
 - **`dura`** — The tumour is out. The surrounding dura is thick and black, and the diploë stained. What next? **Key:** Excise the involved dura, replace it with artificial dura and coagulate the bone edges
 - **`postop`** — What matters early after the operation? (Select all that apply) **Key:** Timed neurological checks (consciousness, pupils, limb power), urgent CT if she worsens / Post-operative MRI to confirm the extent of resection / Discuss radio-chemotherapy, targeted and immunotherapy with oncology
-- **`evidence`** — What does this one case show? **Key:** A repeat total resection of a recurrence can restore function
+- **`evidence`** — What does this one case show? **Key:** In this patient, function improved after a second total resection
 
 ## The reported course (opened in the review phase)
 
@@ -127,22 +127,24 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 090 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). General anaesthesia and the operative findings and actions are recorded; the position, head clamp, opening and scalp closure, pressure and blood-pressure management, blood and cefazolin prophylaxis are teaching design. The 2015 first operation is in her surgical history and the previous pathology record (its artificial dural repair is mentioned in the discussion). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 090 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). General anaesthesia and the operative findings and actions are recorded; the position, head clamp, opening and scalp closure, pressure and blood-pressure management, blood and cefazolin prophylaxis are teaching design. The 2015 first operation is in her surgical history and the previous pathology record (its artificial dural repair is mentioned in the discussion). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The examination records grade IV power on the right as well as grade II on the left, while the complaint mentions only left-sided weakness; copied as reported.
 - Source inconsistency: The first lesion is called 'right temporal' and the recurrence 'right temporo-occipital', while the discussion calls it an in-situ recurrence of the right temporal tumour; the source does not reconcile the two.
+- Source inconsistency: In the discussion the authors argue for removing invaded bone and repairing with titanium, yet the operation section says the bone edges were coagulated and the flap was put back; the simulation follows the operation as recorded and says so.
 - DOI: the source prints `10.3969/j.issn.1672-7770.2024.01.022`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 李剑, 杨柳, 张曙, 顾志恺, 严耀华, 沈剑虹. 手术治疗复发性原发颅内黑色素瘤1例并文献复习. 临床神经外科杂志. 2024;21(1):110-113.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Arai N, Kagami H, Mine Y, Ishii T, Inaba M. Primary Solitary Intracranial Malignant Melanoma: A Systematic Review of Literature. World Neurosurg. 2018;117:386-393.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

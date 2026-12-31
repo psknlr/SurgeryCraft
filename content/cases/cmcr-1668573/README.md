@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 55 minutes |
 | Specialty / languages | colorectal-surgery, oncology / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 003 (`dataset/003_1668573_新辅助治疗联合手术治疗直肠恶性肿瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Modified lithotomy (Lloyd-Davies), arms tucked, secured before head-down tilt | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,8 +104,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `hook-on-bowel` Burn through the dense post-radiotherapy adhesions with the hook right on the bowel — Irradiated bowel is fragile and poorly perfused; a diathermy burn may not show at the time and perforate days later, infecting the pelvis and perineal wound or forming a fistula. Divide adhesions sharply under vision with scissors or ultrasonic shears kept off the bowel, and inspect the bowel afterwards.
-- `clip-blind` Clip the inferior mesenteric vessels before seeing the left ureter — The left ureter and gonadal vessels lie just behind the sigmoid mesentery, and after radiotherapy and adhesions the planes are less clear; clipping without seeing them can injure or divide the ureter and the hypogastric nerves. Enter Toldt's plane, sweep the ureter away and see it, then divide the vessels.
+- `hook-on-bowel` Burn through the dense post-radiotherapy adhesions with the hook right on the bowel — [Interpretation] Irradiated bowel is fragile and poorly perfused; a diathermy burn may not show at the time and perforate days later, infecting the pelvis and perineal wound or forming a fistula. Divide adhesions sharply under vision with scissors or ultrasonic shears kept off the bowel, and inspect the bowel afterwards.
+- `clip-blind` Clip the inferior mesenteric vessels before seeing the left ureter — [Interpretation] The left ureter and gonadal vessels lie just behind the sigmoid mesentery, and after radiotherapy and adhesions the planes are less clear; clipping without seeing them can injure or divide the ureter and the hypogastric nerves. Enter Toldt's plane, sweep the ureter away and see it, then divide the vessels.
 
 ## Decisions and their keys
 
@@ -129,7 +129,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 003 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the colorectal and pelvic floor surgery module). The simulation is set at the pre-operative admission of July 2022: the patient recounts his three-year course, and the examination is the one recorded at his first admission in 2019 (no examination is recorded for 2022). The report gives only his age at diagnosis, 55, with treatment from early 2019; his age in 2022 is taken as 58 from that. The report records no operative steps, so the simulated steps follow the usual sequence of a laparoscopic abdominoperineal resection; the position, prophylaxis (cefazolin with metronidazole), stoma siting, VTE prophylaxis and the fruquintinib stop check are teaching design. The diagnosis and plan decisions go back to the judgements at first presentation in 2019. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 003 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the colorectal and pelvic floor surgery module). The simulation is set at the pre-operative admission of July 2022: the patient recounts his three-year course, and the examination is the one recorded at his first admission in 2019 (no examination is recorded for 2022). The report gives only his age at diagnosis, 55, with treatment from early 2019; his age in 2022 is taken as 58 from that. The report records no operative steps, so the simulated steps follow the usual sequence of a laparoscopic abdominoperineal resection; the position, prophylaxis (cefazolin with metronidazole), stoma siting, VTE prophylaxis and the fruquintinib stop check are teaching design. The diagnosis and plan decisions go back to the judgements at first presentation in 2019. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: His age at the 2022 operation (55 at diagnosis in early 2019 gives 58 or 59; the simulation uses 58).
 - To verify: The targeted drug is spelt three ways in the source (氟奎替尼, 呋奎替尼, 呋喹替尼); the simulation uses the generic name fruquintinib (呋喹替尼).
 - To verify: The discussion's claim that the CSCO 2024 guideline recommends bevacizumab in neoadjuvant treatment of locally advanced rectal cancer could not be verified and is not used; nor could its citation of a 'Van Cutsem et al. ESMO rectal cancer guideline (Ann Oncol 2020)'.
@@ -137,20 +137,22 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Source inconsistency: The biopsy says well-differentiated adenocarcinoma; the staging MRI queries a mucinous adenocarcinoma.
 - Source inconsistency: The course says three cycles of CapeOX 'after surgery' in July–October 2019, though the radical operation was in July 2022; what 'after surgery' refers to is unclear (perhaps the abscess drainage).
 - Source inconsistency: 'Survival 31 months' has no stated starting point: counted from diagnosis in early 2019 it would end before the July 2022 operation, so it more likely means after surgery.
+- Source inconsistency: The staging MRI says T3, but the staging CT says the tumour breached the serosa (which would be T4a); the report keeps cT3.
 - DOI: the source prints `10.3760/cma.cmcr20251231-06110`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 唐茂财. 新辅助治疗联合手术治疗直肠恶性肿瘤1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
+2. Hofheinz RD, Fokas E, Benhaim L, Price TJ, Arnold D, Beets-Tan R, et al. Localised rectal cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol. 2025;36(9):1007-1024.
+3. Gustafsson UO, Rockall TA, Wexner S, How KY, Emile S, Marchuk A, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2025. Surgery. 2025;184:109397.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ESMO Clinical Practice Guidelines: Rectal cancer (2017).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2025); ESMO Clinical Practice Guideline: Localised rectal cancer (2025); ASA Practice Advisory for the Prevention of Perioperative Peripheral Neuropathies (2018); US FDA prescribing information: fruquintinib (Fruzaqla).
 
 ## Run it
 

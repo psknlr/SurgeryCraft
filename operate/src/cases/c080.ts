@@ -56,7 +56,7 @@ op({
     "graft-harvest": [...crestCut({ bench: "bench" }), ...C.close({ in: "main" })],
     tourniquet: [
       { do: "hold", in: "ports", at: "calf", tool: "swab", s: 1.8, of: n("the raised leg: wrap the rubber bandage from the foot up to drive the blood out", "抬高的右下肢：自足部向近端缠绕驱血带") },
-      { do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 150, ok: [250, 300], on: (t, v) => void (t.body.tourniquet = v) },
+      { do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 150, ok: [200, 260], on: (t, v) => void (t.body.tourniquet = v), say: n("Set it from his systolic pressure: add 70 to 130 mmHg", "按收缩压设定：加70~130 mmHg") },
       { do: "press", label: n("Say the time aloud: tourniquet up", "大声报时：止血带已充气"), cue: "click" },
     ],
     portals: [
@@ -88,7 +88,7 @@ op({
       { do: "dry", say: n("Suck the joint empty", "吸净关节腔液体") },
     ],
     closure: [
-      { do: "dial", in: "ports", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 300, step: 10, start: 280, ok: [0, 0], first: (t) => { for (const k of ["am", "al", "an"]) t.field.show(`tube-${k}`, false); }, on: (t, v) => void (t.body.tourniquet = v) },
+      { do: "dial", in: "ports", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 300, step: 10, start: 230, ok: [0, 0], first: (t) => { for (const k of ["am", "al", "an"]) t.field.show(`tube-${k}`, false); }, on: (t, v) => void (t.body.tourniquet = v) },
       { do: "hold", at: "foot", tool: "hand", s: 1.6, of: n("the foot: warm, pink, and the pulse is there", "足部：皮温、颜色与足背动脉搏动"), reads: { label: n("Colour returns in", "毛细血管充盈"), from: 6, to: 2, unit: "s" } },
       { do: "thread", prop: "drain", route: "drain", to: 1 },
       ...["am", "an", "al"].map((k): Goal => ({ do: "stitch", slit: k, n: 1, then: k === "al" ? undefined : P.sewn(k) })),
@@ -96,6 +96,6 @@ op({
     ],
   },
   hazards: { "harvest-at-asis": { hurts: ["lfcn"], notes: ["outside", "stray"] }, "high-pump-pressure": { notes: ["setting"] } },
-  synthetic: ["size of the bone column (22 mm along the crest, 15 mm deep), 4 cm behind the front spine", "tourniquet pressure (250 to 300 mmHg accepted) and water pressure", "shaving the loose gristle before the holes, and five holes", "place of the cyst: upper inner talus, up to 15 mm deep, after the scan", "a separate look at each portal and the line of the nerve", "a stitch in each portal: the report does not say how they were closed", "drain through the anterolateral portal", "the ankle is drawn slightly opened by the water", "a thigh tourniquet: the report says only that it was on the right leg", "fragments of 3 to 5 mm", "four holes in the hard wall of the cyst"],
+  synthetic: ["size of the bone column (22 mm along the crest, 15 mm deep), 4 cm behind the front spine", "tourniquet pressure (200 to 260 mmHg accepted: systolic pressure, about 128 mmHg, plus 70 to 130 after BOAST 2021) and water pressure", "shaving the loose gristle before the holes, and five holes", "place of the cyst: upper inner talus, up to 15 mm deep, after the scan", "a separate look at each portal and the line of the nerve", "a stitch in each portal: the report does not say how they were closed", "drain through the anterolateral portal", "the ankle is drawn slightly opened by the water", "a thigh tourniquet: the report says only that it was on the right leg", "fragments of 3 to 5 mm", "four holes in the hard wall of the cyst"],
 });
 void bled; void grow; void rind; void way;

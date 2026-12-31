@@ -49,7 +49,7 @@ function side(q: Side) {
     brain: [{ kind: q.kind, in: G.solid }, { kind: "tight-gyrus", in: grey }, { kind: "whitematter" }],
     tubes: [...V.tubes!, ...vessels],
     regions: { door: { in: "brain", region: thin((x, y) => G.plan(x, y) + 3.2), lo: [-22, -18, -28], hi: [24, 18, 0], name: n("the softened cortex over the tumour", "肿瘤表面的皮层") } },
-    slits: [{ id: "furrow", name: n("the furrow along the edge of the tumour", "沿增强边界的脑沟"), path: C.lay(line), out: line.map((p) => D.up(...p)), depth: 5, max: 2.6, in: ["brain"], spring: 0.7 }, seam("hang", D, [...round(W - 2.5, H - 2.5, 25, 0), round(W - 2.5, H - 2.5, 25, 0)[0]], n("the dura, up to the bone edge all round", "硬膜与骨窗缘（环周）"), "silk")],
+    slits: [{ id: "furrow", name: n("the furrow along the edge of the tumour", "沿肿瘤边界的脑沟"), path: C.lay(line), out: line.map((p) => D.up(...p)), depth: 5, max: 2.6, in: ["brain"], spring: 0.7 }, seam("hang", D, [...round(W - 2.5, H - 2.5, 25, 0), round(W - 2.5, H - 2.5, 25, 0)[0]], n("the dura, up to the bone edge all round", "硬膜与骨窗缘（环周）"), "silk")],
     spots: { tense: D.at(6, -10, BONE), speech: C.lay([[W / 2 - 9, -16]])[0] },
   };
   top.regions!.door.region = (x, y, z) => Math.max(G.plan(x, y) + 3.2, D.d(x, y, z) - PIA - 5.6);
@@ -95,7 +95,7 @@ function side(q: Side) {
   ];
   const resection: Goal[] = [
     ...(q.id === "L" ? [{ do: "hold" as const, at: "speech", tool: "probe", s: 1.6, of: n("the speech area behind the tumour, placed from the MRI: keep clear of it", "肿瘤后方语言功能区（按MRI定位）：注意避开") }] : []),
-    { do: "cut", slit: "furrow", tool: "bovie", say: n("Coagulate and open the cortex in the furrow, along the border seen on the MRI", "沿MRI所示增强边界，在脑沟处电凝并切开皮层") },
+    { do: "cut", slit: "furrow", tool: "bipolar-cut", say: n("Coagulate and open the cortex in the furrow, along the border seen on the MRI", q.id === "R" ? "沿MRI所示增强边界，在脑沟处电凝并切开皮层" : "沿MRI所示肿瘤边界，在脑沟处电凝并切开皮层") },
     { do: "eat", region: "door", tool: "cusa", share: 0.55, say: n("Widen the opening until the tumour shows", "扩大皮层切口，显露肿瘤"), then: spill(20) },
     { do: "eat", in: `deep${q.id}`, region: "heart", tool: "cusa", share: 0.6, say: n(q.id === "R" ? "Grey-white, like fish flesh. Take out the middle first" : "Grey, with a moderate blood supply. Take out the middle first", q.id === "R" ? "肿瘤灰白色、鱼肉样，先行瘤内切除" : "肿瘤灰色，血供中等，先行瘤内切除") }, { do: "seal", tool: "fine-bipolar" },
     { do: "eat", region: "front", tool: "cusa", share: 0.62, then: spill(q.id === "R" ? 45 : 30) },
@@ -138,6 +138,7 @@ op({
     "how the 300 mL of blood loss is spread over the steps",
     "eight hitch stitches, twelve stitches for each patch, the place where each drain leaves",
     "the edge of the speech area pointed out from the MRI: the record does not say how it was found",
+    "scalp clips, bone wax and the ultrasonic aspirator as the tools used",
     "the muscle and deep layer of the scalp stitched and the skin stapled",
   ],
 });

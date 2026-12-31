@@ -65,7 +65,7 @@ const puncture = (view: string, en: string, zh: string, m: number, out: string):
 ];
 const leave = (view: string): Goal[] => [{ do: "thread", in: view, prop: "out", tool: "hand", route: "vein", to: 1, first: (t) => gone(t, "in"), then: (t) => gone(t, "out"), say: n("Draw the sheath out of the groin", "拔出股静脉鞘管") }, { do: "hold", at: "enter", tool: "swab", s: 3, of: n("the groin: press until it is dry", "穿刺点：压迫至不出血") }, { do: "place", prop: "pad" }];
 op({
-  num: 35, field: pocket35, also: { screen, left: site("left", 6), right: site("right", 14), view: () => echo({ ...FOUR, spots: { s1: [-46, 0, 0], s2: [2, 64, 0], s3: [48, 0, 0], s4: [0, -72, 0] } }) },
+  num: 35, field: pocket35, also: { screen, left: site("left", 6), right: site("right", 16), view: () => echo({ ...FOUR, spots: { s1: [-46, 0, 0], s2: [2, 64, 0], s3: [48, 0, 0], s4: [0, -72, 0] } }) },
   start: watch,
   steps: {
     "temp-pacing": [
@@ -92,7 +92,7 @@ op({
       { do: "thread", prop: "st3", route: "lead", to: 1, say: n("The dual-coil lead: a standard stylet has not freed it. Try the locking stylet. It stops short of the tip", "双线圈导线：普通钢丝未能拔除，再试锁定钢丝，仍未到达头端") },
       reads("grip", n("the lead: steady traction from above. It does not come", "导线：自上方持续牵引，导线未动"), n("Moved", "移动"), 0, 0, "mm", 0, { s: 2.2, then: (t) => gone(t, "st3") }),
       { do: "hold", in: "main", at: "header", tool: "scissors", s: 1.6, of: n("the end of the old lead in the pocket: cut it short, so that it can be drawn down from below", "囊袋内旧导线近端：剪断，以便自下方拉出") },
-      ...puncture("right", "right", "右侧", 1, "the long 14F sheath for the snare|圈套器用14F长鞘"),
+      ...puncture("right", "right", "右侧", 1, "the long 16F sheath for the snare|圈套器用16F长鞘"),
       { do: "thread", in: "screen", prop: "work", tool: "catheter", route: "ivc", to: 1, say: n("Bring the big sheath up to the mouth of the atrium", "将长鞘送至右心房入口") }, { do: "thread", prop: "snarecath", tool: "catheter", route: "ivc", to: 1, say: n("Bring the LR-NES002 snare up beside the lead in the atrium", "将LR-NES002圈套器送至右心房内导线旁") },
       { do: "deploy", prop: "snare", tool: "catheter", s: 2, say: n("Work the loop over the lead, then hold to close it", "将圈套环套过导线，按住收紧") },
       { do: "thread", prop: "limb", tool: "handle", route: "ivc", to: 1, first: (t) => { gone(t, "dual", "snare"); shownAt(t, ["limb", "inner"], 0); }, then: (t) => { gone(t, "limb"); shownAt(t, ["loose"], 0); }, say: n("Sustained traction from below. The coil in the cava is stuck fast and starts to unravel", "自下方持续牵引。上腔静脉段线圈粘连紧密，开始解旋") },
@@ -101,7 +101,7 @@ op({
     ],
     debride: [
       { do: "eat", in: "main", region: "rot", tool: "debrider", share: 0.6, first: (t) => gone(t, "leads"), say: n("Scrape away all the dead and slimy tissue until the pocket is clean and pink", "刮除全部坏死与肉芽组织，至囊袋创面新鲜") },
-      { do: "wash", at: "deep", ml: 100, of: n("the pocket with hydrogen peroxide", "囊袋：过氧化氢溶液") }, { do: "wash", at: "deep", ml: 200, of: n("the pocket with dilute povidone-iodine", "囊袋：稀释聚维酮碘") }, { do: "wash", at: "deep", ml: 500, of: n("the pocket with saline", "囊袋：生理盐水") }, { do: "seal" },
+      { do: "wash", at: "deep", ml: 200, of: n("the pocket with dilute povidone-iodine", "囊袋：稀释聚维酮碘") }, { do: "wash", at: "deep", ml: 500, of: n("the pocket with saline", "囊袋：生理盐水") }, { do: "seal" },
     ],
     closure: [
       { do: "stitch", slit: "wound", n: 7 }, ...leave("right"),
@@ -110,5 +110,5 @@ op({
     ],
   },
   hazards: { "force-traction": { notes: ["forced"] } },
-  synthetic: ["temporary pacing through the left groin with a 6F sheath, capture at 0.8 V", "snare through the right groin with a 14F sheath", "local anaesthetic and dye volumes", "look and spread of the infected tissue", "volumes of the three washes", "how the wound was closed and the groins pressed", "the single-coil lead unscrewed before traction", "that the locking stylet stops short of the tip of the dual-coil lead, and that the lead is cut in the pocket before it is snared"],
+  synthetic: ["temporary pacing through the left groin with a 6F sheath, capture at 0.8 V", "snare through the right groin with a 16F sheath, the size supplied with this snare set", "local anaesthetic and dye volumes", "look and spread of the infected tissue", "volumes of the two washes, and that no hydrogen peroxide is used: the record names it, but it can cause gas embolism", "how the wound was closed and the groins pressed", "the single-coil lead unscrewed before traction", "that the locking stylet stops short of the tip of the dual-coil lead, and that the lead is cut in the pocket before it is snared"],
 });

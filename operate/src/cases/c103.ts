@@ -121,7 +121,7 @@ function field(): FieldSpec {
     },
     margins: ([["whole", "tumour", C, "the tumour in its cuff of gland", "肿瘤及周围腺体"], ["rimmed", "cuff", [8, 2, -6], "the cuff of gland", "腺体袖"], ["nodeout", "node", [-6, -36, -8], "the lymph node", "淋巴结"]] as [string, string, V3, string, string][]).map(([id, vol, p, en, zh]) => ({ id, in: vol, region: () => -9, lo: [0, 0, 0] as V3, hi: [1, 1, 1] as V3, along: [p], name: n(en, zh) })),
     props: [{ id: "blade", name: n("the retractor blade under the flap", "皮瓣下拉钩叶片"), model: "flap-lift", at: [40, 26, 22], dir: norm([-0.5, -0.45, -0.75]), up: norm([0.6, 0.55, -0.5]), size: 34, args: { length: 90 }, shown: true }, { id: "sackA", name: n("the small specimen bag", "标本袋"), model: "sack", at: [2, -8, 16], dir: [0, 0, 1], up: [0, 1, 0], size: 26 }],
-    spots: { nerveAt: mad(GAN[2], [0, 0, 1], 1.4), midAt: MIDB[2], postAt: POST[2], tumourAt: land(TUM, [2, -14, 40], [0, 0, -1]), nodeAt: [-6, -36, -7], stim: mad(MARG[3], [0, 0, 1], 0.9), cross: mad(MARG[2], [0, 0, 1], 1), bed: [6, -12, -26] },
+    spots: { nerveAt: mad(GAN[2], [0, 0, 1], 1.4), midAt: MIDB[2], postAt: POST[2], tumourAt: land(TUM, [2, -14, 40], [0, 0, -1]), nodeAt: [-6, -36, -7], stim: mad(MARG[3], [0, 0, 1], 0.9), cross: mad(MARG[2], [0, 0, 1], 1), bed: [6, -12, -26], line: land(seam, [4, 12, 40], [0, 0, -1]) },
     lo: [-74, -68, -42], hi: [78, 60, 48], breathes: [0, 0.1, 0.2],
   };
 }
@@ -157,7 +157,9 @@ op({
       { do: "clear", region: "groove", tool: "maryland", share: 0.42, first: ripe("groove") },
       { do: "hold", at: "tumourAt", tool: "maryland-hold", s: 1.3, of: n("the tumour, closed tips, do not grip it: smooth, whole, it moves. 3.0 by 3.5 cm", "肿瘤（钳尖闭合轻推，勿钳夹）：包膜光滑完整，活动度好，约3.0 cm×3.5 cm") }, { do: "look", spots: ["nodeAt"], s: 0.8, say: n("A lymph node of the lower pole lies beside it", "旁见腮腺下极淋巴结") },
     ],
-    "superficial-lobe": [{ do: "eat", region: "seam", tool: "harmonic", share: 0.45, first: ripe("seam"), say: n("Divide the lobe slowly, through normal gland, a few millimetres off the tumour", "以超声刀距肿瘤数毫米于正常腺体内缓慢离断浅叶"), then: (t) => { t.field.vols.get("seam")!.spec.still = true; lift(t, [5, 3, 4]); } }],
+    "superficial-lobe": [
+      { do: "hold", at: "line", tool: "stimulator", s: 1.4, of: n("the gland along the line you mean to cut: touch it with the stimulating forceps first", "拟切开线上的腺体：先用神经监测钳轻触"), reads: { label: n("Orbicularis oris", "口轮匝肌"), from: 0, to: 0, unit: "µV", digits: 0 } },
+      { do: "eat", region: "seam", tool: "harmonic", share: 0.45, first: ripe("seam"), say: n("No answer from the face, so no nerve is seen or heard on this line. Divide the lobe slowly, through normal gland, a few millimetres off the tumour, and stop at any pale cord", "面部无反应，此线上未发现神经。以超声刀距肿瘤数毫米于正常腺体内缓慢离断浅叶，遇白色条索即停"), then: (t) => { t.field.vols.get("seam")!.spec.still = true; lift(t, [5, 3, 4]); } }],
     "facial-nerve": [
       { do: "hold", at: "tumourAt", tool: "maryland-hold", s: 1.2, of: n("the cuff of gland, not the tumour: draw it forwards and up", "腺体袖（勿钳夹肿瘤）：向前上方牵引"), then: (t) => { lift(t, UP); t.field.show("seam", false); } },
       { do: "clear", region: "deep", tool: "maryland", share: 0.36, first: ripe("deep"), say: n("Spread gently in the line of the nerve. No shears here", "沿神经走行方向以马里兰钳轻柔分离，此处禁用超声刀") },
@@ -165,13 +167,14 @@ op({
       { do: "look", spots: ["cross", "stim"], s: 1, say: n("The mouth answers. It is the marginal mandibular branch: keep it", "口轮匝肌有反应，确认为面神经下颌缘支，予以保护") },
     ],
     excision: [
-      { do: "eat", region: "last", tool: "harmonic", share: 0.4, first: ripe("last"), say: n("Last bridge of gland in front, well away from the nerve", "离断前方残余腺体，远离神经") },
+      { do: "eat", region: "last", tool: "harmonic", share: 0.36, first: ripe("last"), say: n("Last bridge of gland in front, well away from the nerve", "离断前方残余腺体，远离神经") },
       { do: "take", margin: "whole", tool: "forceps", first: (t) => { free(t, "tumour", "cuff", "node"); for (const id of ["whole", "rimmed", "nodeout"]) hold(id, t); }, say: n("Out whole, with its cuff of gland", "完整取出肿瘤及部分浅叶"), then: (t) => { t.toss("rimmed"); t.toss("nodeout"); t.field.show("last", false); } },
       { do: "press", label: n("Frozen section: Warthin tumour", "术中冰冻：腮腺Warthin瘤") },
     ],
     undock: [
       { do: "seal", tool: "maryland-seal" }, { do: "wash", at: "bed", ml: 200, of: n("the space with saline", "以生理盐水冲洗术腔") }, { do: "dry" },
       { do: "look", spots: ["bed", "stim", "nerveAt"], say: n("Dry. Both nerves whole", "无活动性出血，两神经完整") },
+      { do: "hold", at: "stim", tool: "stimulator", s: 1.2, of: n("the marginal mandibular branch once more, before the arms leave: the mouth still answers", "撤机前再次轻触下颌缘支：口轮匝肌仍有反应"), reads: { label: n("Orbicularis oris", "口轮匝肌"), from: 0, to: 310, unit: "µV", digits: 0 } },
       { do: "press", in: "side", label: n("Instruments out first, then the arms, then the retractor", "先退出器械，再撤离机械臂，最后取出拉钩"), then: (t) => { for (const id of [...ARMS, "lift"]) t.field.show(id, false); } },
     ],
     closure: [
@@ -181,5 +184,5 @@ op({
     ],
   },
   hazards: { "shears-on-nerve": { hurts: ["marginal", "trunk", "middle", "posterior"] } },
-  synthetic: ["electrodes in two muscles only; the reading of 310 microvolts", "length and exact line of the cut", "how the great auricular nerve and its branches cross the muscle, and where the external jugular vein lies", "the cuff of gland, about 5 mm", "that the lymph node beside the tumour comes out with it", "the course of the nerve over the vein is drawn from anatomy", "200 mL of saline; where the drain lies; twelve skin stitches", "moving the docked patient cannot be acted out here: it is said when the robot is docked"],
+  synthetic: ["electrodes in two muscles only; the reading of 310 microvolts", "the gland tested with the stimulator before the lobe is divided, and the nerve tested again before undocking", "length and exact line of the cut", "how the great auricular nerve and its branches cross the muscle, and where the external jugular vein lies", "the cuff of gland, about 5 mm", "that the lymph node beside the tumour comes out with it", "the course of the nerve over the vein is drawn from anatomy", "200 mL of saline; where the drain lies; twelve skin stitches", "moving the docked patient cannot be acted out here: it is said when the robot is docked"],
 });

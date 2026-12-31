@@ -83,7 +83,7 @@ function field(): FieldSpec {
 op({
   num: 61, field,
   steps: {
-    tourniquet: [{ do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 180, ok: [240, 300], on: (t, v) => void (t.body.tourniquet = v) }],
+    tourniquet: [{ do: "dial", label: n("thigh tourniquet pressure", "大腿止血带压力"), unit: "mmHg", min: 100, max: 400, step: 10, start: 100, ok: [200, 260], on: (t, v) => void (t.body.tourniquet = v), say: n("Set it from her systolic pressure: add 70 to 130 mmHg. For about 128 mmHg that is 200 to 260 mmHg", "按收缩压设定：加70～130 mmHg。收缩压约128 mmHg时为200～260 mmHg") }],
     exposure: [
       { do: "cut", slit: "wound", to: 8.5, say: n("Cut skin and fat along the midline mark. A slow stroke cuts deeper", "沿正中标线切开皮肤和皮下脂肪。刀走得越慢，切得越深") },
       { do: "cut", slit: "wound", tool: "bovie", say: n("Go through the capsule along the inner border of the patella", "沿髌骨内缘切开关节囊") },
@@ -145,12 +145,12 @@ op({
     ],
     closure: [
       { do: "wash", ml: 1000, at: [0, -20, 0] },
-      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 300, step: 10, start: 260, ok: [0, 0], on: (t, v) => void (t.body.tourniquet = v) },
+      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 300, step: 10, start: 230, ok: [0, 0], say: n("Tell the anaesthetist first: the pressure may fall as the leg fills", "先告知麻醉医生：下肢恢复灌注时血压可能下降"), on: (t, v) => void (t.body.tourniquet = v) },
       { do: "seal" },
       { do: "stitch", slit: "wound", n: 9, say: n("Sew the capsule, then the layers over it up to the skin, with separate stitches", "缝合关节囊，再逐层间断缝合至皮肤"), first: (t) => { for (const k of ["patella", "patellar-tendon", "h1", "h2"]) t.field.show(k, false); } },
       { do: "hold", at: [2, 10, 20], tool: "hand", s: 2, of: n("the compression bandage", "绷带加压包扎") },
     ],
   },
   hazards: { "force-hip-flexion": {} },
-  synthetic: ["tourniquet pressure (240 to 300 mmHg accepted)", "general anaesthetic", "bone sizes and shapes", "volumes of lavage and of the pain-relief mixture", "cement setting time shortened for play"],
+  synthetic: ["tourniquet pressure (200 to 260 mmHg accepted, from a supplied systolic pressure of about 128 mmHg)", "general anaesthetic", "bone sizes and shapes", "volumes of lavage and of the pain-relief mixture", "cement setting time shortened for play"],
 });

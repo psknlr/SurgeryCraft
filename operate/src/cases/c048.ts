@@ -182,7 +182,7 @@ op({
     ],
     subdural: [
       { do: "hold", in: "open", at: "tense", tool: "finger", s: 1.1, of: n("the dura: still tense and blue", "硬膜：仍张力高、发蓝") },
-      ...openStar(B, n("Open the dura from the middle out, like a star", "自中央向周边放射状剪开硬膜")).map((g, i): Goal => (i ? g : { ...g, first: (t) => { show(t, true, "sdh"); } })),
+      ...openStar(B, n("Open the dura in cuts that spread out from the middle", "自中央向周边放射状剪开硬膜")).map((g, i): Goal => (i ? g : { ...g, first: (t) => { show(t, true, "sdh"); } })),
       { do: "clear", region: "thin", tool: "suction", share: 0.6, say: n("Lift the clot off the brain with gentle suction and washing", "轻柔吸引、冲洗，清除脑表面血肿"), then: (t) => { show(t, false, "sdh"); spill(20)(t); } },
       { do: "wash", at: "b1", ml: 200 }, { do: "seal", tool: "fine-bipolar" }, { do: "look", spots: ["b1", "b2", "b3"], say: n("Look over the surface of the brain: it is bruised, and nothing bleeds", "检查脑表面：散在挫伤，无活动性出血") },
     ],
@@ -200,7 +200,8 @@ op({
     "the amount of Onyx, given as a share of what the branch holds",
     "how the 270 mL is split between the punctures follows the report; the time between them is not kept",
     "the shape of the horseshoe cut, six burr holes and the course of the fracture between its recorded ends",
-    "the dura cut into five leaves, and bruises on the brain under the clot",
+    "the dura cut into five leaves, its tense blue look before that, and bruises on the brain under the clot",
+    "that the close angiogram shows no branch to the eye or the facial nerve",
     "that the dura is left open under the scalp: the report does not say how it was managed, nor whether a drain was left",
     "staples in the skin of the scalp, and that the bone flap is kept",
     "about 160 mL of blood lost at the craniotomy: not recorded",

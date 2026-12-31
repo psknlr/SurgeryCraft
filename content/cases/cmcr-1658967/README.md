@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 026 (`dataset/026_1658967_改良_膜袋_技术用于上颌窦膜穿孔修补1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -31,7 +31,6 @@ These are authoring objectives, not validated competency measures.
 
 **History (as the patient gives it).**
 - `hpi` — Several teeth in a row at the back on the upper right have been gone for five years. I'd like implants — the fixed kind.
-- `consent` — Yes, it's been explained, and I've signed the consent form.
 - `pmh` — I'm in good health — no general illnesses.
 - `psh` — Whether I've had other operations — I can't say for certain. *(unrecorded: the patient cannot say)*
 - `medications` — I couldn't tell you what I take — I don't remember the names. *(unrecorded: the patient cannot say)*
@@ -57,9 +56,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, head slightly extended and turned to the left | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -95,8 +94,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `graft-through-hole` Pack graft straight into the sinus through the large perforation without repairing it — With a perforation over 20 mm nothing holds the graft: granules scatter into the sinus, can block its ostium and cause sinusitis or graft infection, and the augmentation fails. Repair first to make a contained space (here a collagen pouch), or abandon the graft.
-- `tension-closure` Pull the flap closed under tension without releasing it — With layered membranes and graft under it, a flap closed under tension tends to break down, exposing membrane and graft to infection and losing the augmentation. Release the flap and close primarily without tension.
+- `graft-through-hole` Pack graft straight into the sinus through the large perforation without repairing it — [Report] The perforation was over 20 mm; the authors point out that with a large one nothing holds the graft, which can enter the sinus and lead to a blocked ostium or infection. [Interpretation] Repair first to make a contained space (here a collagen pouch), or abandon the graft.
+- `tension-closure` Pull the flap closed under tension without releasing it — [Report] Several layers of membrane covered the window and the wound was closed primarily without tension. [Interpretation] A flap closed under tension tends to break down, exposing membrane and graft to infection and risking the augmentation. Release the flap and close without tension.
 
 ## Decisions and their keys
 
@@ -116,28 +115,32 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Allergies, medicines, fasting time, smoking and alcohol, weight and vital signs are not recorded in the report.
 - The local anaesthetic and dose, the incision, the suture, operating time and blood loss are not recorded.
+- Consent to the operation is not recorded: the report's 'the patient of this case report has signed informed consent' stands in the same sentence as the ethics approval and refers to the case report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 026 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report records local infiltration anaesthesia; the position, oral antisepsis, pre-operative prophylaxis (ampicillin–sulbactam, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery; the report records routine anti-infective treatment afterwards), the sinus precautions and the repair materials prepared beforehand are teaching design. Only the first operation (the lateral window lift and the repair) is simulated; the implant surgery, uncovering and restoration are shown in the review. The perforation, a complication during the operation, is revealed by the membrane-elevation step, and the decision that follows takes the report's repair. The Loma Linda pouch reference (Proussaefs and Lozada 2003) is taken from the report's own reference list. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 026 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report records local infiltration anaesthesia; the position, oral antisepsis, pre-operative prophylaxis (ampicillin–sulbactam, per ASHP/IDSA/SIS/SHEA 2013 for clean-contaminated head and neck surgery; the report records routine anti-infective treatment afterwards), the sinus precautions and the repair materials prepared beforehand are teaching design. Only the first operation (the lateral window lift and the repair) is simulated; the implant surgery, uncovering and restoration are shown in the review. The perforation, a complication during the operation, is revealed by the membrane-elevation step, and the decision that follows takes the report's repair. The Loma Linda pouch reference (Proussaefs and Lozada 2003) is taken from the report's own reference list. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Scanned PDF read by OCR; the key numbers were checked against the page images (42 years, 5 years, 13–17, 1 mm, over 20 mm, 2.5 g, 23 months, implant sizes, 0.5 g, 75.31/9.51/15.18 %, 5 months, 2 weeks, five units, 6 months). The author 许鼎炜 differs from the OCR's 许易炜; the page image was followed.
 - To verify: The insertion torque is printed '35 N/cm'; the unit should be N·cm. The implant maker is printed as 'Ti SLA® company, Switzerland', which is the surface name of the Straumann product.
 - To verify: The Loma Linda pouch reference's authors, title, journal, year, volume and pages are taken from the report's reference [9]; no DOI was checked.
+- Source inconsistency: The report's sentence on consent concerns the case report and the ethics review; it does not record that the sinus lift and its risks were explained or signed for. The answer in which she said she had signed has been removed, and the learner takes consent before the operation (teaching design).
+- Source inconsistency: The abstract reads as if the pouch was used after the sinus lift, while the text says the tear happened during it and was repaired then; the simulation follows the text.
 - DOI: `10.12056/j.issn.1006-2785.2024.46.5.2023-2319` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 蓝斯群, 汪婷, 俞岚, 刘秋阳, 许鼎炜, 林海燕. 改良“膜袋”技术用于上颌窦膜穿孔修补1例. 浙江医学. 2024;46(5):527, 532. doi:10.12056/j.issn.1006-2785.2024.46.5.2023-2319
 2. Proussaefs P, Lozada J. The "Loma Linda pouch": a technique for repairing the perforated sinus membrane. Int J Periodontics Restorative Dent. 2003;23(6):593-597.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Díaz-Olivares LA, Cortés-Bretón Brinkmann J, Martínez-Rodríguez N, Martínez-González JM, López-Quiles J, Leco-Berrocal I, et al. Management of Schneiderian membrane perforations during maxillary sinus floor augmentation with lateral approach in relation to subsequent implant survival rates: a systematic review and meta-analysis. Int J Implant Dent. 2021;7(1):91.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013).
 
 ## Run it
 

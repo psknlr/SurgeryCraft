@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | respiratory-medicine, thoracic-surgery / zh-CN + en |
 | SOP module | `airway-endoscopy` — Interventional airway endoscopy (气道内镜介入); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 011 (`dataset/011_1664003_经支气管镜切除左上肺错构瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, head and neck neutral | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,13 +100,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** lesion site (tracheal or bronchial segment), ventilation mode, inspired oxygen and energy-device rules (fire prevention), bleeding and airway-obstruction plans confirmed.
 - **Sign Out:** airway patency and bleeding checked, specimens, ventilation; airway watch and oximetry afterwards.
 - **Counted items:** bronchoscope accessories (snare, foreign-body basket, APC probe), syringes, swabs and instruments
-- **Teaching point:** Airway intervention SOP: the shared airway is planned beforehand; with diathermy, laser or argon the inspired oxygen is reduced to the lowest tolerated (usually ≤ 30 %) to prevent airway fire; bleeding has a plan (suction, cold saline, haemostasis, isolation).
+- **Teaching point:** Airway intervention SOP: the shared airway is planned beforehand; with diathermy, laser or argon the inspired oxygen is reduced to the lowest tolerated (usually ≤ 30 %) to lower the risk of airway fire, and the anaesthetist and operator agree before each use; if there is a fire, the tube comes out, all airway gases stop and saline goes in at once; bleeding has a plan (suction, cold saline, haemostasis, isolation).
 - **Colleagues correct:** High inspired oxygen is safer during airway diathermy.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `deep-base-burn` Burn the base deeply until no trace of tissue is left — The hamartoma's base sits on the bronchial wall: deep burning can necrose the full thickness and cause perforation, a fistula (as the authors warn) and late haemorrhage, and can scar it narrow. Treat the base superficially, follow any residue and re-treat through the scope if needed.
-- `energise-high-oxygen` Fire the diathermy or APC with the inspired oxygen still high — Oxygen-rich gas, an energy device and fuel (the airway device, the scope, the tissue) together can set the airway on fire. Ask the anaesthetist to bring the inspired oxygen to the lowest tolerated (usually ≤ 30 %) before activating.
+- `deep-base-burn` Burn the base deeply until no trace of tissue is left — [Report] The authors warn against going deep, because of the risk of a tracheo-oesophageal fistula. [Interpretation] The hamartoma's base sits on the bronchial wall: deep burning can necrose the full thickness and cause perforation, a fistula and late haemorrhage, and can scar it narrow. Treat the base superficially, follow any residue and re-treat through the scope if needed.
+- `energise-high-oxygen` Fire the diathermy or APC with the inspired oxygen still high — [Interpretation] Oxygen-rich gas, an energy device and fuel (the airway device, the scope, the tissue) together can set the airway on fire. [Guideline] ASA fire advisory (2013): bring the delivered oxygen down to the minimum that avoids hypoxia and wait a few minutes before using an ignition source. [Simulation] This case uses 30 % as the ceiling; it is a common figure, and the advisory itself gives no number.
 
 ## Decisions and their keys
 
@@ -131,7 +131,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 011 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the interventional airway endoscopy module). The airway device, anaesthetic drugs, lowering the inspired oxygen before activation, the position and VTE prophylaxis are teaching design based on the guidance; no antibiotic prophylaxis (an airway endoscopic procedure). The lavage NGS and culture results are given in the post-operative decision (they were sent after the procedure). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 011 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the interventional airway endoscopy module). The airway device, anaesthetic drugs, lowering the inspired oxygen before activation, the position and VTE prophylaxis are teaching design based on the guidance; no antibiotic prophylaxis (an airway endoscopic procedure). The lavage NGS and culture results are given in the post-operative decision (they were sent after the procedure). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Before the procedure she coughs white phlegm; the discussion says 'cough with yellow sputum' when the infection is treated, so the simulation puts the yellow sputum after the procedure. The timing of the tumour markers and sputum tests is not stated; the simulation treats them as pre-operative.
 - To verify: 'Worse after a chill one day before', followed by a CT, a bronchoscopy elsewhere and transfer, is a tight timeline; kept as written.
 - Source inconsistency: The contrast CT (4 July 2025) text says 'a small nodular protrusion in the right upper lobe', whereas the Figure 2 caption, every other study and the procedure place it in the left upper lobe bronchus; size 3 × 4.5 mm in the text, 4.5 × 3.0 mm in the caption.
@@ -142,15 +142,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 周桂智, 唐甦, 杨艳丽, 刘奇, 刘学明, 王艳, 等. 经支气管镜切除左上肺错构瘤1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Apfelbaum JL, Caplan RA, Barker SJ, Connis RT, Cowles C, Ehrenwerth J, et al. Practice advisory for the prevention and management of operating room fires: an updated report by the American Society of Anesthesiologists Task Force on Operating Room Fires. Anesthesiology. 2013;118(2):271-290.
+2. Mahmood K, Frazer-Green L, Gonzalez AV, Shofer SL, Argento AC, Welsby I, et al. Management of central airway obstruction: an American College of Chest Physicians clinical practice guideline. Chest. 2025;167(1):283-295.
+3. Daley CL, Iaccarino JM, Lange C, Cambau E, Wallace RJ, Andrejak C, et al. Treatment of nontuberculous mycobacterial pulmonary disease: an official ATS/ERS/ESCMID/IDSA clinical practice guideline. Eur Respir J. 2020;56(1):2000535.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Apfelbaum JL, Caplan RA, Barker SJ, Connis RT, Cowles C, Ehrenwerth J, et al. Practice advisory for the prevention and management of operating room fires: an updated report by the American Society of Anesthesiologists Task Force on Operating Room Fires. Anesthesiology. 2013;118(2):271-290.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ASA Practice Advisory for the Prevention and Management of Operating Room Fires (2013); British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013); American College of Chest Physicians clinical practice guideline on the management of central airway obstruction (2025); ATS/ERS/ESCMID/IDSA clinical practice guideline on the treatment of nontuberculous mycobacterial pulmonary disease (2020).
 
 ## Run it
 

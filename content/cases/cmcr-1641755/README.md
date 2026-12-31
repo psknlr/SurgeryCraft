@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 147 (`dataset/147_1641755_骶管囊肿致马尾神经综合征手术治疗1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -19,7 +19,7 @@ monitor values are **simulated** and say so where they appear.
 ## Learning outcomes
 
 1. Recognise cauda equina syndrome from a sacral canal cyst from saddle sensation, sphincter symptoms and imaging
-2. Explain why cauda equina syndrome that worsens despite conservative care needs prompt decompression
+2. Explain why cauda equina syndrome confirmed on imaging is decompressed as an emergency, without a trial of conservative care first
 3. Take the operation through the WHO checklist and the spine SOP — level and side marked and confirmed on imaging, prone protection, counts and specimen
 4. Set the early watch-points after cauda equina decompression: sphincter and nerve function, the drain, chest and VTE prevention
 5. State what a single case report can and cannot show
@@ -68,9 +68,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone on a spinal frame or bolsters, abdomen free | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -107,21 +107,21 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `avulse-cyst` Grasp the cyst and tear it off the adherent nerve root by traction — The cyst is firmly stuck to the right nerve root: pulling it off injures the root and cauda equina and can make the saddle numbness and sphincter weakness permanent. Identify and protect the root and dural sac first, then excise it by sharp dissection under magnification.
-- `unconfirmed-level` Start the laminectomy at the level felt by hand, without image confirmation — The lumbosacral junction is where levels are most often miscounted (transitional vertebrae are common): decompressing by feel can open the wrong level and leave the cyst pressing on the cauda equina. Confirm the level on an intra-operative image after exposure and record it.
+- `avulse-cyst` Grasp the cyst and tear it off the adherent nerve root by traction — [Report] The cyst was firmly stuck to the nerve root. [Interpretation] Pulling it off injures the root and cauda equina, can make the saddle numbness and sphincter weakness permanent, and can tear the dura with a CSF leak. Identify and protect the root and dural sac first and dissect sharply under magnification; if nerve fibres run in the wall, remove only the free part and leave the wall that is stuck.
+- `unconfirmed-level` Start the laminectomy at the level felt by hand, without image confirmation — [Interpretation] The lumbosacral junction is where levels are most often miscounted (transitional vertebrae are common): decompressing by feel can open the wrong level and leave the cyst pressing on the cauda equina. Confirm the level on an intra-operative image after exposure and record it. [Report] How the level was confirmed is not recorded.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** Cauda equina syndrome from a compressing sacral canal cyst
-- **`plan`** — Conservative treatment (flat firm bed, nerve-support drugs, anti-swelling and pain relief) has not stopped the worsening. What next? **Key:** Operate promptly: decompress, excise the cyst, stabilise
+- **`plan`** — He has altered saddle sensation and weak voiding and defecation, and imaging confirms a compressing sacral cyst. He was first treated conservatively after admission and is getting worse. What should happen now? **Key:** Decompress as an emergency and deal with the cyst
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** How to confirm the lumbosacral level and the right-sided lesion
 - **`cyst-handling`** — With the canal open, the cystic mass in the right root canal is stuck firmly to the nerve root. How do you take it out? **Key:** Identify and protect the root and dural sac, then dissect sharply
 - **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Regular checks of saddle sensation, bladder, bowels and leg neurology / Chart the drain output, watch the wound, remove the drain as output falls / Deep breathing and coughing, and leg bending and straightening exercises
-- **`evidence`** — What does this one case show? **Key:** One patient recovered within two months of prompt decompression
+- **`evidence`** — What does this one case show? **Key:** One patient recovered within two months of decompression
 
 ## The reported course (opened in the review phase)
 
-- **Operation record (as reported).** Conservative treatment from day 2 (flat firm bed, nerve-support drugs, anti-swelling and pain relief) did not stop the worsening; on day 4 the indication for surgery was settled and on day 5, under general anaesthesia, he had an L5–S2 decompression with bone-graft fusion and internal fixation. Through a posterior midline incision of about 15 cm, L4–5 to S2 were exposed, 6.5 mm pedicle screws placed (L5 45 mm, S1 35 mm), the lower L5 lamina and the S1 and upper S2 laminae removed, and a 1.5 × 3 × 1.5 cm cystic mass found in the right L5–S1 root canal (firmly stuck to the root) and excised; both root canals were decompressed. After grafting the wound was closed over a drain. Blood loss 500 ml, no transfusion; the anaesthetic went well and he was stable afterwards.
+- **Operation record (as reported).** Conservative treatment from day 2 (flat firm bed, nerve-support drugs, anti-swelling and pain relief) did not stop the worsening; on day 4 the indication for surgery was settled and on day 5, under general anaesthesia, he had an L5–S2 decompression with bone-graft fusion and internal fixation. Through a posterior midline incision of about 15 cm, L4–5 to S2 were exposed, 6.5 mm pedicle screws placed (L5 45 mm, S1 35 mm), the lower L5 lamina and the S1 and upper S2 laminae removed, and a 1.5 × 3 × 1.5 cm cystic mass found in the right L5–S1 root canal (firmly stuck to the root) and excised; both root canals were decompressed. After grafting the wound was closed over a drain. Blood loss 500 ml, no transfusion; the anaesthetic went well and he was stable afterwards. [Interpretation] By current standards, cauda equina syndrome confirmed on imaging is decompressed as an emergency; the days between admission and surgery are what the report describes, not a recommendation.
 - **Pathology report (as reported).** (Spinal canal) small pieces of fibrofatty tissue; with the clinical history, consistent with a sacral canal cyst.
 - **Post-operative course and follow-up (as reported).** Afterwards he had infection prophylaxis, anti-swelling treatment and pain relief on a flat firm bed, with deep-breathing, coughing and leg exercises. Day 1: wound pain tolerable, saddle numbness less, legs normal, drain 255 ml, radiographs showing the fixation well placed; day 2: drain 120 ml; day 3: drain 55 ml, then removed (430 ml in all); day 6: up in a brace; day 8: back pain, saddle numbness and weak voiding and defecation much better, and he went home. He was told to wear the brace for 3 months (cutting it by 2 hours a week after the first month), to take anti-osteoporosis treatment and to attend clinic monthly. At 1 month the saddle numbness had gone and voiding and defecation were much better; at 2 months they were normal. Follow-up MRI showed the cyst much smaller — about 60–70% less volume on reconstruction.
 
@@ -129,31 +129,35 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Previous operations, regular medicines and fasting time are not recorded in the report.
 - The position, antibiotic prophylaxis, intra-operative imaging, drug VTE prophylaxis, bladder residual volume and catheterisation are not recorded.
+- Anal tone, what the cyst contained, whether it had an opening, and any dural repair are not recorded in the report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 147 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the spine surgery module). The position, antibiotic prophylaxis and the intra-operative level check are teaching design based on the guidance; the general anaesthetic is as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 147 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the spine surgery module). The position, antibiotic prophylaxis and the intra-operative level check are teaching design based on the guidance; the general anaesthetic is as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: '切除腰5椎板下部、骶1及骶2椎板上部' can be read as the whole S1 lamina with the upper S2 lamina, or the upper parts of both; the simulation keeps the source's wording — check against the figure.
 - To verify: Volume and issue come from the PDF header (2025, 7) and its metadata (issue 01 of 2025); the repository entry has no page numbers.
 - Source inconsistency: The abstract says preparation was completed 'the next day', while the text has conservative care from day 2, the decision on day 4 and surgery on day 5 (English abstract: admitted 22 February, operated 26 February 2022); the discussion says '48 h of conservative treatment'. The simulation follows the main text.
 - Source inconsistency: Imaging puts the cyst in the sacral canal at S1 (maximum diameter about 2.8 cm); at operation the mass was 1.5 × 3 × 1.5 cm in the right L5–S1 root canal, and the discussion equates the 4 ml with these dimensions. Both are given as the source states them.
 - Source inconsistency: The admission note 'has not passed urine or stool' gives no duration, and catheterisation or residual volume is not recorded.
+- Source inconsistency: The operation records excision of the cystic mass, yet the follow-up MRI says the cyst is 'markedly smaller', with about 60 to 70 % less volume, so part of it may remain; the histology describes only small pieces of fibrofatty tissue and no cyst wall.
+- Source inconsistency: He was given 'anti-osteoporosis treatment' after discharge, though he is 41 with normal bone on imaging and the report gives no evidence of osteoporosis.
 - DOI: the source prints `10.3760/cma.j.cmcr20251031-05055`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 刘亚龙. 骶管囊肿致马尾神经综合征手术治疗1例. 中国临床案例成果数据库. 2025;7(1).
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
-9. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
+2. Conte A, Jain R, Lingham A, Mueller M. Cauda equina syndrome: a 2025 narrative review. Br J Hosp Med (Lond). 2026;87(4):52970.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+10. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019); SBNS and BASS: Standards of care for investigation and management of cauda equina syndrome (2018); GIRFT: National suspected cauda equina syndrome pathway (NHS England, 2023).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019); SBNS and BASS: Standards of care for investigation and management of cauda equina syndrome (2018); GIRFT: National suspected cauda equina syndrome pathway (NHS England, 2023; interactive pathway updated 2025).
 
 ## Run it
 

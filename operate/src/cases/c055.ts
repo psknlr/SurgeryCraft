@@ -25,8 +25,8 @@ op({
   start: (t) => { watch(t); t.body.pressor(0.6, 1e4); },
   steps: {
     access: [
-      { do: "hold", at: "pulse", tool: "ultrasound", s: 1.4, of: n("the right groin: the weak beat of the artery", "右侧腹股沟：股动脉搏动微弱") }, { do: "drill", tool: "cannula", at: "enter", to: [-4, 6, -17.5], r: 1, vol: "skin", of: n("the right femoral artery, the main way in", "右股动脉（主入路）") }, { do: "place", prop: "s8" },
-      { do: "drill", in: "left", tool: "cannula", at: "enter", to: [4, 6, -17.5], r: 1, vol: "skin", of: n("the left femoral artery, for the pigtail", "左股动脉（猪尾导管入路）") }, { do: "place", prop: "s6" },
+      { do: "hold", at: "pulse", tool: "ultrasound", s: 1.4, of: n("the right groin: the weak beat of the artery", "右侧腹股沟：股动脉搏动微弱") }, { do: "drill", tool: "cannula", at: "enter", to: [-4, 6, -17.5], r: 1, vol: "skin", of: n("the right femoral artery, the main way in", "右股动脉（主入路）") }, { do: "place", prop: "s8", say: n("Set the closing sutures in the artery, then slip the first sheath in", "先在动脉上预置缝合线，再置入第一根鞘管") },
+      { do: "drill", in: "left", tool: "cannula", at: "enter", to: [4, 6, -17.5], r: 1, vol: "skin", of: n("the left femoral artery, for the pigtail", "左股动脉（猪尾导管入路）") }, { do: "place", prop: "s6", say: n("Set one closing suture, then the small sheath", "预置一道缝合线，再置入小号鞘管") }, { do: "inject", spots: ["enter"], ml: 5, swell: 0.02, tint: 0.01, of: n("heparin through the sheath", "经鞘管注入肝素") }, reads("enter", n("a blood sample for the clotting time: 250 to 300 seconds before the ventricle is entered", "取血测ACT：达到250～300 s后再进入左心室"), n("ACT", "ACT"), 128, 268, "s", 0),
       { do: "thread", in: "ap", prop: "pigtail", tool: "catheter", route: "aorta", to: 1, say: n("Pass the pigtail up and over the arch on to the floor of the root", "将猪尾导管经主动脉弓送至窦底") }, contrast("root", 15, n("the root and the two coronaries", "主动脉根部与双侧冠状动脉")), { do: "look", spots: ["sinus", "lm", "rca"], s: 0.6, of: n("the valve sinuses, the left main, the right coronary", "主动脉窦、左主干与右冠状动脉开口") },
     ],
     rail: [
@@ -36,12 +36,13 @@ op({
       { do: "look", in: "root", spots: ["valve", "crown"], s: 0.8, first: (t) => shownAt(t, ["pigtail", "rail"]), of: n("the working picture: calcium, wire and pigtail in line", "工作投照位：钙化瓣环、导丝与猪尾导管关系清晰") },
     ],
     bav: [
-      { do: "thread", prop: "bshaft", tool: "catheter", route: "aorta", to: 1, then: (t) => t.field.show("b24"), say: n("Bring the 24 by 40 mm balloon round to the calcium", "沿导丝送入24×40 mm球囊至钙化瓣环处") }, pace(),
+      { do: "place", in: "main", prop: "s18", first: (t) => gone(t, "s8"), say: n("Change to the big sheath in the right femoral artery, wide enough for the balloon and the valve", "右股动脉更换为大鞘，供球囊与瓣膜通过") },
+      { do: "thread", in: "root", prop: "bshaft", tool: "catheter", route: "aorta", to: 1, then: (t) => t.field.show("b24"), say: n("Bring the 24 by 40 mm balloon round to the calcium", "沿导丝送入24×40 mm球囊至钙化瓣环处") }, pace(),
       { do: "inflate", prop: "b24", label: n("Balloon", "球囊"), unit: "mm", ok: [23, 24], max: 30, s: 1.8, first: (t) => still(t, 190), say: n("Fill it fast. It opens with no clear waist", "快速充盈。球囊无明显“腰征”") },
       contrast("root", 10, n("the root with the balloon up: nothing runs back, both coronaries fill", "球囊充盈下根部造影：无反流，双侧冠状动脉显影正常"), { then: (t) => { gone(t, "b24", "bshaft"); beats(t); } }),
     ],
     deploy: [
-      { do: "place", in: "main", prop: "s18", first: (t) => gone(t, "s8"), say: n("Change to the big sheath in the right femoral artery", "右股动脉更换为大鞘") }, { do: "thread", in: "root", prop: "del", tool: "handle", route: "aorta", to: 1, say: n("Bring the valve over the arch and across the old valve", "将瓣膜经主动脉弓送过瓣口") }, contrast("root", 8, n("the root, to set the depth", "主动脉根部，以确定植入深度")),
+      { do: "thread", in: "root", prop: "del", tool: "handle", route: "aorta", to: 1, say: n("Bring the valve over the arch and across the old valve", "将瓣膜经主动脉弓送过瓣口") }, contrast("root", 8, n("the root, to set the depth", "主动脉根部，以确定植入深度")),
       { do: "deploy", prop: "v", tool: "handle", s: 3.6, first: (t) => { gone(t, "del"); shownAt(t, ["shaft"]); }, then: (t) => { gone(t, "shaft"); t.body.add({ id: "valve", co: 1.16, on: 5, last: Infinity, off: 10 }); }, say: n("Release it slowly, lower end first, holding the depth", "缓慢释放，下端先展开，保持植入深度") },
     ],
     "root-angio": [contrast("root", 15, n("the root: the valve opens, both coronaries fill, nothing obvious runs back", "主动脉根部：瓣膜开放良好，冠状动脉显影正常，无明显反流")), { do: "look", spots: ["lm", "rca", "valve"], s: 0.7, of: n("left main, right coronary, and the ventricle below the valve", "左主干、右冠状动脉开口及瓣下左心室") }],
@@ -58,5 +59,5 @@ op({
       ...leave("main", "s18", "右侧", "right"), ...leave("left", "s6", "左侧", "left"),
     ],
   },
-  synthetic: ["left femoral artery for the pigtail", "sheath sizes and puncture technique", "rapid pacing at 180 to 200 a minute, given through the wire in the ventricle: the report does not say how the heart was kept still", "contrast volumes", "working view 14° to the left", "how the femoral arteries were closed", "echo long-axis view drawn for the check"],
+  synthetic: ["left femoral artery for the pigtail", "sheath sizes and puncture technique", "rapid pacing at 180 to 200 a minute, given through the wire in the ventricle: the report does not say how the heart was kept still", "contrast volumes", "working view 14° to the left", "heparin and the ACT readings", "closing sutures set beforehand and drawn tight at the end", "echo long-axis view drawn for the check"],
 });

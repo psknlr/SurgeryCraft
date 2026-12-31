@@ -58,7 +58,8 @@ op({
       reads("apexRV", n("the pacing wire: every spike followed by a beat", "起搏导线：每个脉冲均夺获"), LABEL.v, 3, 0.7, "V", 1, { first: (t) => { t.body.rhythm = "paced"; t.body.pacedRate = 100; }, then: (t) => { t.body.rhythm = "sinus"; } }),
     ],
     cross: [
-      { do: "thread", prop: "guide", tool: "catheter", route: "aorta", to: 1, say: n("Bring the AL1.0 catheter over the arch to just above the leaves", "将AL1.0导管经主动脉弓送至瓣上") }, { do: "thread", prop: "cross", route: "valve", to: 1, say: n("Probe with the straight wire for the gap between the stiff leaves, and slip through as they open", "用直头导丝在钙化瓣叶间探寻瓣口，待瓣叶开放时通过") },
+      { do: "inject", in: "neck", spots: ["enter"], ml: 5, swell: 0.02, tint: 0.01, of: n("heparin through the neck sheath, before anything enters the left heart", "器械进入左心前，经颈静脉鞘注入肝素") }, reads("enter", n("a blood sample for the clotting time: 250 to 300 seconds before the valve is crossed", "取血测ACT：达到250～300 s后再跨瓣"), n("ACT", "ACT"), 128, 272, "s", 0),
+      { do: "thread", in: "root", prop: "guide", tool: "catheter", route: "aorta", to: 1, say: n("Bring the AL1.0 catheter over the arch to just above the leaflets", "将AL1.0导管经主动脉弓送至瓣上") }, { do: "thread", prop: "cross", route: "valve", to: 1, say: n("Probe with the straight wire for the gap between the stiff leaflets, and slip through as they open", "用直头导丝在钙化瓣叶间探寻瓣口，待瓣叶开放时通过") },
       { do: "thread", prop: "pigLV", tool: "catheter", route: "valve", to: 1, first: (t) => gone(t, "guide", "cross"), say: n("Change to a pigtail in the ventricle", "更换为左室内猪尾导管") }, reads("lv", n("the two pressures at once: ventricle against aorta", "同步测压：左心室与主动脉"), LABEL.mm, 0, 43, "mmHg", 0, { s: 2.2 }),
       { do: "thread", prop: "rail", route: "aorta", to: 1, first: (t) => gone(t, "pigLV"), say: n("Lay the Lunderquist wire: its soft curl in the ventricle, its stiff part through the valve", "置入Lunderquist加硬导丝：软头盘曲于左心室，硬段跨过瓣口") },
     ],
@@ -68,17 +69,17 @@ op({
       { do: "inflate", prop: "b20", label: n("Balloon", "球囊"), unit: "mm", ok: [19, 20], max: 25, s: 2, first: (t) => still(t), then: (t) => { gone(t, "b20", "bshaft"); beats(t); }, say: n("The heart is still. Fill it quickly until the waist gives, then empty it at once", "心脏静止。快速充盈至腰征消失，随即回抽") },
     ],
     deploy: [
-      { do: "thread", prop: "del", tool: "handle", route: "aorta", to: 1, say: n("Bring the first valve round the arch and across the leaves", "将第一枚瓣膜经主动脉弓送过瓣口") },
-      contrast("root", 12, n("the root: the lower end of the frame against the floor of the pockets", "主动脉根部：瓣架下缘与窦底的位置关系")),
+      { do: "thread", prop: "del", tool: "handle", route: "aorta", to: 1, say: n("Bring the first valve round the arch and across the leaflets", "将第一枚瓣膜经主动脉弓送过瓣口") },
+      contrast("root", 12, n("the root: the lower end of the frame against the floor of the valve sinuses", "主动脉根部：瓣架下缘与窦底的位置关系")),
       { do: "deploy", prop: "v1", tool: "handle", s: 3.4, first: (t) => { gone(t, "del"); shownAt(t, ["shaft"]); }, then: (t) => { gone(t, "v1"); shownAt(t, ["v1up"]); slipT = t.t; t.body.add({ id: "slip", co: 0.8, on: 2, last: 25, off: 10 }); }, say: n("Let it out slowly, lower end first, and watch it", "缓慢释放，下端先展开，密切观察") },
-      { do: "look", spots: [HIGH, "valve"], s: 0.9, of: n("the valve: it has jumped up above the leaves and cannot be taken back into its sheath", "瓣膜：已向上移位至瓣上，且无法回收入鞘") },
+      { do: "look", spots: [HIGH, "valve"], s: 0.9, of: n("the valve: it has moved up above the leaflets and cannot be taken back into its sheath", "瓣膜：已向上移位至瓣上，且无法回收入鞘") },
     ],
     "aortic-release": [
       { do: "thread", prop: "haul", tool: "handle", route: "aorta", to: 1, first: (t) => { gone(t, "v1up"); shownAt(t, ["haul"], 0); }, say: n("Draw the half-open valve up and round the arch, gently, clear of the neck vessels", "轻柔牵拉半释放的瓣膜，上行越过主动脉弓，避开头臂血管") },
       { do: "deploy", prop: "v1down", tool: "handle", s: 2.2, first: (t) => gone(t, "haul", "shaft"), say: n("Let it go in the straight part of the descending aorta", "在降主动脉平直段将其完全释放") },
     ],
     "second-valve": [
-      { do: "thread", prop: "del", tool: "handle", route: "aorta", to: 1, first: (t) => shownAt(t, ["del"], 0), say: n("A new valve, through the first one and round again to the leaves", "送入第二枚瓣膜，穿过第一枚并再次到达瓣口") }, contrast("root", 12, n("the root once more", "再次主动脉根部造影")),
+      { do: "thread", prop: "del", tool: "handle", route: "aorta", to: 1, first: (t) => shownAt(t, ["del"], 0), say: n("A new valve, through the first one and round again to the leaflets", "送入第二枚瓣膜，穿过第一枚并再次到达瓣口") }, contrast("root", 12, n("the root once more", "再次主动脉根部造影")),
       { do: "deploy", prop: "v2", tool: "handle", s: 3.6, first: (t) => { gone(t, "del"); shownAt(t, ["shaft"]); }, then: (t) => { gone(t, "shaft"); t.body.add({ id: "crash", co: 0.28, on: 3, last: Infinity, off: 20 }); t.cue("alarm"); }, say: n("Hold this one steady against the wire, and release it more slowly still", "以导丝稳住系统，更缓慢地释放") },
       { do: "look", spots: ["valve", "crown"], s: 0.8, of: n("the valve: well placed, but its waist is pinched, and the pressure is falling away", "瓣膜：位置良好，但腰部受压、膨胀不全，血压骤降") },
     ],
@@ -94,7 +95,7 @@ op({
     "post-dilation": [
       { do: "thread", in: "root", prop: "bshaft", tool: "catheter", route: "aorta", to: 1, first: (t) => shownAt(t, ["bshaft"], 0), then: (t) => t.field.show("b25"), say: n("Bring the 25 mm balloon into the pinched waist", "将25 mm球囊送入受压的瓣架腰部") },
       { do: "inflate", prop: "b25", label: n("Balloon", "球囊"), unit: "mm", ok: [24, 25], max: 31, s: 2, first: (t) => still(t), then: (t) => { gone(t, "b25", "bshaft", "v2"); shownAt(t, ["v2wide"]); beats(t); t.body.end("crash"); }, say: n("Pace, fill until the frame is round, empty at once", "快速起搏下充盈，至瓣架圆整后立即回抽") },
-      reads("valve", n("the probe in the gullet: peak gradient", "经食管超声：峰值跨瓣压差"), LABEL.mm, 43, 5.6, "mmHg", 1), reads("valve", n("the probe in the gullet: mean gradient", "经食管超声：平均跨瓣压差"), LABEL.mm, 30, 2.4, "mmHg", 1), reads("lv", n("the catheters: gradient", "导管测压：跨瓣压差"), LABEL.mm, 43, 3, "mmHg", 0),
+      reads("valve", n("echo from the oesophagus: peak gradient", "经食管超声：峰值跨瓣压差"), LABEL.mm, 43, 5.6, "mmHg", 1), reads("valve", n("echo from the oesophagus: mean gradient", "经食管超声：平均跨瓣压差"), LABEL.mm, 30, 2.4, "mmHg", 1), reads("lv", n("the catheters: gradient", "导管测压：跨瓣压差"), LABEL.mm, 43, 3, "mmHg", 0),
       contrast("root", 15, n("the root: both coronaries fill, and only a little leaks beside the frame", "主动脉根部：双侧冠状动脉显影，仅见轻度瓣周反流")), { do: "look", spots: ["lm", "rca", "leak"], s: 0.6, of: n("the left main, the right coronary, and the edge of the frame", "左主干、右冠状动脉开口及瓣架边缘") },
     ],
     closure: [
@@ -105,5 +106,5 @@ op({
       pull("neck", "out", "s6", "Take out the pacing wire and its sheath", "拔出起搏导线及鞘管"), press("neck", "the neck", "颈部", 2), pull("wrist", "out", "s6", "Take the sheath out of the wrist", "拔出桡动脉鞘"), press("wrist", "the wrist", "腕部", 2),
     ],
   },
-  synthetic: ["needle, wire and sheath technique and sheath sizes other than the recorded 19F", "18F sheath for the valve, put in before the balloon", "pacing threshold 0.7 V", "contrast volumes", "how far the waist of the second valve was pinched", "14 compressions standing for the resuscitation, adrenaline as the vasoactive drug", "the right side for the axillary cut-down", "how the axillary artery was reached, clamped and cannulated, and how it was repaired", "ECMO flow of 3 to 4 L/min drained from the left femoral vein", "starting values of the gradients read after the last balloon", "how each puncture was closed", "path by which the slipped valve travelled"],
+  synthetic: ["heparin and the ACT readings before the valve is crossed", "needle, wire and sheath technique and sheath sizes other than the recorded 19F", "18F sheath for the valve, put in before the balloon", "pacing threshold 0.7 V", "contrast volumes", "how far the waist of the second valve was pinched", "14 compressions standing for the resuscitation, adrenaline as the vasoactive drug", "the right side for the axillary cut-down", "how the axillary artery was reached, clamped and cannulated, and how it was repaired", "ECMO flow of 3 to 4 L/min drained from the left femoral vein", "starting values of the gradients read after the last balloon", "how each puncture was closed", "path by which the slipped valve travelled"],
 });

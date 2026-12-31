@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 067 (`dataset/067_1657107_显微根管联合手术治疗右上颌侧切牙Ⅲ型牙内陷1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Recognise recurrent periapical disease of a treated type III dens invaginatus of 12 from a returning sinus and CBCT defects labial to the invagination and at its apex
 2. Explain why apical microsurgery is chosen when a canal treatment without obvious flaws fails and the tooth is crowned
 3. Take the operation through the WHO checklist and the dental SOP: 12 checked by FDI number against the CBCT, the cut surface stained and inspected, both systems prepared and filled from the root end, small instruments and needles counted
-4. Plan the follow-up: sutures out within 10 days, review at 1, 3 and 12 months with CBCT to confirm bone healing
+4. Plan the follow-up: sutures out within 10 days, review at 1, 3 and 12 months with images to confirm bone healing, CBCT only when indicated
 
 These are authoring objectives, not validated competency measures.
 
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, head on the headrest, chin slightly raised | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `skip-inspection` Go straight to root-end preparation without staining and inspecting the cut surface — A failure two years after root canal treatment may come from a missed system, leakage or a crack; skipping the inspection misses cracks and odd openings like this invagination's, and the operation may be wasted. Stain and inspect the cut surface under the microscope first (here: no crack, but a large irregular invagination opening).
-- `steep-bevel` Resect the root with a steep bevel — A steep bevel opens more dentinal tubules, can leave palatal structures unresected (here there are two systems, main canal and invagination), and makes an along-the-axis root-end preparation hard; cut as near perpendicular to the long axis as possible. The expert commentary notes this resection was tilted steeply mesiodistally.
+- `skip-inspection` Go straight to root-end preparation without staining and inspecting the cut surface — [Report] Staining showed no obvious crack; during root-end preparation the invagination's opening proved large and irregular and its old seal sparse. [Interpretation] A failure two years after root canal treatment may come from a missed system, leakage or a crack; skipping the inspection can miss these and waste the operation. Stain and inspect the cut surface under the microscope before preparing the root end.
+- `steep-bevel` Resect the root with a steep bevel — [Report] The expert commentary notes that this resection was tilted steeply mesiodistally. [Interpretation] A steep bevel opens more dentinal tubules, can leave palatal structures unresected (here there are two systems, main canal and invagination), and makes a root-end preparation along the axis hard; cut as near perpendicular to the long axis as possible.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan? **Key:** Apical microsurgery on 12, sealing both systems from the root end
 - **`risk`** — Beyond the routine, what does this operation need planned? (Select all that apply) **Key:** Plan root-end preparation and filling of both the main canal and the invagination / She is under 18: consent from her and her guardian together
 - **`invagination-seal`** — During root-end preparation the invagination's opening on the root surface is large and irregular, and the iRoot BP placed in 2020 is sparse. What do you do? **Key:** Dry both and fill each with iRoot BP from the root end
-- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** Back to have the sutures out within 10 days / Review at 1, 3 and 12 months with films, and a CBCT at 12 months
+- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** Back to have the sutures out within 10 days / Review at 1, 3 and 12 months with films
 - **`evidence`** — What does this one case show? **Key:** After non-surgical failure, apical microsurgery can still save the tooth
 
 ## The reported course (opened in the review phase)
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 067 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report treats her in a hospital dental department; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). The simulation starts when the sinus returns 24 months after root canal treatment and apical microsurgery is planned; the 2020 non-surgical treatment appears as history and records. Articaine infiltration is recorded and is the first operative step. Her age at surgery is derived as 17 (15 at the first visit plus about two years), so guardian co-consent is added (teaching design). Position, antisepsis and draping, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Site marking follows the Universal Protocol's practice for teeth: marked on the dental chart and the films and checked by FDI number. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 067 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report treats her in a hospital dental department; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). The simulation starts when the sinus returns 24 months after root canal treatment and apical microsurgery is planned; the 2020 non-surgical treatment appears as history and records. Articaine infiltration is recorded and is the first operative step. Her age at surgery is derived as 17 (15 at the first visit plus about two years), so guardian co-consent is added (teaching design). Position, antisepsis and draping, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Site marking follows the Universal Protocol's practice for teeth: marked on the dental chart and the films and checked by FDI number. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Scanned PDF: the OCR-read numbers (age 15, August 2020, gum boil for 1 month, EPT reading 36, radiolucency about 10 × 4 mm, files 20/.02, 25/.04 and 30/.04, 1.25% hypochlorite, 24 months after root canal treatment, articaine over 11–13, 3 mm resection, sutures out within 10 days, reviews at 1, 3 and 12 months) were checked against the page images.
 - To verify: The page image reads '膜龈切口' (a 'mucogingival incision') from mesial of 11 to mesial of 13 with a rectangular flap; whether it was intrasulcular or near the mucogingival junction is not explained; the commentary mentions a mesial vertical incision beside the labial frenum.
 - Source inconsistency: The text finds the palatal plate largely healed at recurrence and the commentary says the palatal bone had regrown so GTR was weakly justified, while the authors justify GTR by the original through-and-through labio-palatal defect; the simulation presents both views.
@@ -136,14 +136,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 苏美旋, 黄振贤, 童泽榕. 显微根管联合手术治疗右上颌侧切牙Ⅲ型牙内陷1例. 牙体牙髓牙周病学杂志. 2024;29(1):48-52. doi:10.15956/j.cnki.chin.j.conserv.dent.2024.01.009
 2. Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Sousa Melo SL, Fayad MI, Gohel A, Johnson BR, Kalathingal S, Mahdian M, et al. AAE and AAOMR Joint Position Statement: Use of Cone-Beam Computed Tomography in Endodontics 2025 Update. J Endod. 2026;52(1):4-13.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition); AAE and AAOMR Joint Position Statement: Use of Cone-Beam Computed Tomography in Endodontics (2025 Update; citation and general principles confirmed, full text not read).
 
 ## Run it
 

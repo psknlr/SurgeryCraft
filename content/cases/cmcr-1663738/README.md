@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | hepatobiliary-surgery / zh-CN + en |
 | SOP module | `open-abdominal` — Open abdominal and hepatopancreatobiliary surgery (开放腹部与肝胆胰手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 013 (`dataset/013_1663738_外科手术治疗原发性肝淋巴瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -99,13 +99,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `aspirate-cyst` Needle-aspirate the cystic part of the tumour to shrink it — This is a malignant tumour: aspiration spills tumour cells into the peritoneum and may bleed. Keep it intact and remove it whole; if there is no room laparoscopically, convert.
-- `tear-capsule` Grasp and pull on the tumour where it bulges through the capsule — The exophytic tumour bulging through the capsule is fragile; rupture causes bleeding and seeding. Retract normal liver or lift with a pack, never grasp the tumour.
+- `aspirate-cyst` Needle-aspirate the cystic part of the tumour to shrink it — [Interpretation] The biopsy has shown malignancy: aspirating or puncturing it can spill tumour cells into the peritoneum and may bleed. Keep it intact and remove it whole; if there is no room laparoscopically, convert. [Report] Lowering the risk of rupture and seeding was the team's own reason for converting.
+- `tear-capsule` Grasp and pull on the tumour where it bulges through the capsule — [Report] The tumour is exophytic and bulges through the liver capsule in places. [Interpretation] A tumour like this tears easily, and rupture can cause heavy bleeding and seeding. Support normal liver or lift with a pack; never grasp or pull on the tumour.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — Before surgery, what is the fairest judgement of this liver mass? **Key:** A malignant right-lobe tumour of uncertain type
-- **`plan`** — For a single malignant tumour over 10 cm, without spread and of uncertain type, what treatment did the team choose? **Key:** Early resection, to diagnose and to treat
+- **`plan`** — A single malignant tumour over 10 cm with no spread on imaging, and a biopsy that shows malignancy without typing it. What is the safest way forward? **Key:** Add lymphoid stains, take it to the MDT, and resect if still untyped
 - **`risk`** — Before this major liver resection, what most needs its own check? **Key:** The liver remnant, from the 3D volumetry
 - **`conversion`** — Laparoscopy shows a huge exophytic tumour bulging through the capsule and stuck to the diaphragm. What next? **Key:** Convert to open to avoid rupture and seeding
 - **`postop`** — In the first few days after surgery, what are the priorities? (Select all that apply) **Key:** Liver tests, bilirubin and INR for liver failure / Watch the drain for blood or bile / Haematology review once histology is back
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 013 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported laparoscopic exploration converted to open resection of segments V, VI and VIII. The operative record is brief: the findings, the reason for conversion, the extent and the node stations are from the report; mobilisation, transection technique, inflow occlusion and closure are teaching design and labelled in the steps. The cholecystectomy appears in the abstract and the histology but not in the text's operation name. Position, antibiotic, VTE and anaesthetic monitoring are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 013 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the open abdominal and hepatopancreatobiliary surgery module). The simulated operation is the reported laparoscopic exploration converted to open resection of segments V, VI and VIII. The operative record is brief: the findings, the reason for conversion, the extent and the node stations are from the report; mobilisation, transection technique, inflow occlusion and closure are teaching design and labelled in the steps. The cholecystectomy appears in the abstract and the histology but not in the text's operation name. Position, antibiotic, VTE and anaesthetic monitoring are teaching design. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The MRI size '12.0 × 10.5 × 1.9 cm' has an implausibly small third dimension, possibly a typing error.
 - Source inconsistency: The IHC lists Bcl-6 negative; the discussion writes 'CD10−, Bcl-6+, MUM1+'.
 - Source inconsistency: The abstract gives 'laparoscopic exploration + resection of V, VI, VIII + cholecystectomy'; the text gives 'converted to open … + abdominal lymphadenectomy' without the cholecystectomy.
@@ -136,16 +136,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 段昌虎, 李守博, 赵李飞, 吴林, 杨帆, 何桥, 等. 外科手术治疗原发性肝淋巴瘤1例. 中国临床案例成果数据库. 2026;8.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
-9. Melloul E, Lassen K, Roulin D, Grass F, Perinel J, Adham M, et al. Guidelines for perioperative care for pancreatoduodenectomy: Enhanced Recovery After Surgery (ERAS) recommendations 2019. World J Surg. 2020;44(7):2056-2084.
+2. Primavesi F, Maglione M, Cipriani F, Denecke T, Oberkofler CE, Starlinger P, et al. E-AHPBA-ESSO-ESSR Innsbruck consensus guidelines for preoperative liver function assessment before hepatectomy. Br J Surg. 2023;110(10):1331-1347.
+3. Joliat GR, Kobayashi K, Hasegawa K, Thomson JE, Padbury R, Scott M, et al. Guidelines for perioperative care for liver surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2022. World J Surg. 2023;47(1):11-34.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ERAS Society guidelines for perioperative care for pancreatoduodenectomy (2019); ERAS Society guidelines for perioperative care in liver surgery (2022).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in liver surgery (2022); E-AHPBA–ESSO–ESSR Innsbruck consensus guidelines for preoperative liver function assessment before hepatectomy (2023).
 
 ## Run it
 

@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | otolaryngology / zh-CN + en |
 | SOP module | `otology` — Otological and lateral skull base surgery (耳科与侧颅底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 046 (`dataset/046_1657701_面神经鞘瘤切除同期耳大神经桥接1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned to the right (left ear up) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -98,8 +98,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `graft-before-margins` Place the graft without waiting for the frozen section — Tumour left at a stump stops axons growing into the graft and recurs, meaning another operation. The authors stress that frozen section of the stumps is essential: graft only once the margins are clear.
-- `cutting-burr-nerve` Keep the large cutting burr going right onto the facial canal — A cutting burr can catch and tear the facial nerve, and if the proximal nerve is damaged the graft loses a sound proximal stump; heat also harms regeneration. Change to a diamond burr with continuous irrigation near the facial canal.
+- `graft-before-margins` Place the graft without waiting for the frozen section — [Interpretation] Tumour left at a stump hinders axons growing into the graft and may go on growing, which would mean another operation and the loss of this graft. [Report] The authors regard complete removal as vital for regrowth across the joins and frozen section of the stumps as necessary: graft only once the margins are clear.
+- `cutting-burr-nerve` Keep the large cutting burr going right onto the facial canal — [Interpretation] A cutting burr can catch and tear the facial nerve, and if the proximal nerve is damaged the graft loses a sound proximal stump; heat also harms regeneration. Change to a diamond burr with continuous irrigation near the facial canal. [Report] It says only that the mastoid was skeletonised with a cutting burr, and does not record a change of burr near the nerve.
 
 ## Decisions and their keys
 
@@ -124,25 +124,29 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 046 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the otological and lateral skull base surgery module). The report records general anaesthesia with oral intubation; facial nerve monitoring without further relaxant, the position, eye protection during surgery, the change to a diamond burr near the facial canal, the ear and neck prep, giving no prophylaxis (per ASHP/IDSA/SIS/SHEA 2013 for clean head and neck surgery; the report records 'anti-inflammatory' treatment afterwards), the VTE measures and the eye care afterwards are teaching design. The great auricular nerve was taken 'on the left', written here as the left neck. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 046 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the otological and lateral skull base surgery module). The report records general anaesthesia with oral intubation; facial nerve monitoring without further relaxant, the position, eye protection during surgery, the change to a diamond burr near the facial canal, the ear and neck prep, giving no prophylaxis (per ASHP/IDSA/SIS/SHEA 2013 for clean head and neck surgery; the report records 'anti-inflammatory' treatment afterwards), the VTE measures and the eye care afterwards are teaching design. The great auricular nerve was taken 'on the left', written here as the left neck. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Scanned PDF read by OCR; the key numbers were checked against the page images (69 years, December 2017, 21 February, 5 April and 18 April 2018, 36.5 °C, 120/80 mmHg, grade V, 4 mm of sclera, 3.3/8.3 mV, 1.1/3.8 mV, 4.6 mm, 1.0 × 0.7 cm, 0.2 cm, 2.5 cm, day 7, 3/6/12/24/36 months, the thresholds). The OCR misread 鞘 and 颞 in several places; these were corrected from the page images.
 - To verify: The House–Brackmann II grade after surgery is not dated; function after a nerve graft usually takes months to begin returning, so a grade II at discharge would be unexpected — the simulation reproduces the report without inferring when it was graded.
 - To verify: '筛区径路' refers to entering the mastoid through its cribriform area (Macewen's triangle); kept as printed.
 - Source inconsistency: The case section says the graft was set between the stumps 'with end-to-end anastomosis', while the discussion says the original bony canal held the graft so that 'the ends needed no suturing'; the simulation presents both.
 - Source inconsistency: The post-operative left bone-conduction thresholds (25, 30, 15, 5 dB) are worse than the air-conduction thresholds (15, 20, 10, 0 dB), which is not physiologically plausible and may be a transcription error; reproduced as printed.
+- Source inconsistency: The House–Brackmann II grade is written before 'went home on day 7', yet the follow-up photograph (Fig 4b) is dated 30 October 2019, about 18 months after surgery; when it was graded is unknown, and the simulation says so.
 - DOI: `10.11798/j.issn.1007-1520.202423108` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 武舜钰, 程寅, 王天宇, 蔡博宇, 林柏键, 刘环海, 等. 面神经鞘瘤切除同期耳大神经桥接1例. 中国耳鼻咽喉颅底外科杂志. 2024;30(5):107-109. doi:10.11798/j.issn.1007-1520.202423108
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Baugh RF, Basura GJ, Ishii LE, Schwartz SR, Drumheller CM, Burkholder R, et al. Clinical practice guideline: Bell's palsy. Otolaryngol Head Neck Surg. 2013;149(3 Suppl):S1-S27.
+3. Dandinarasaiah M, Grinblat G, Keshavamurthy VB, Di Rubbo VM, Alessandra R, Lauda L, et al. Characteristics and Management of Facial Nerve Schwannomas and Hemangiomas. Otol Neurotol. 2024;45(1):83-91.
+4. Ramos DS, Bonnard D, Franco-Vidal V, Liguoro D, Darrouzet V. Stitchless fibrin glue-aided facial nerve grafting after cerebellopontine angle schwannoma removal: technique and results in 15 cases. Otol Neurotol. 2015;36(3):498-502.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); American Academy of Otolaryngology-Head and Neck Surgery Foundation Clinical Practice Guideline: Bell's Palsy (2013).
 
 ## Run it
 

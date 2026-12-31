@@ -31,13 +31,15 @@ op({
     ],
     excision: [
       { do: "take", margin: "sac", tool: "hand", say: n("Bring the cyst out whole", "完整取出囊肿"), then: (t) => { t.field.show("plane", false); for (const i of ["mouth", "mend"]) t.field.slit(i).stitches.length = 0; t.field.epoch++; t.body.lose(30); } },
-      { do: "look", spots: ["rectum", "rectum2", "bundle"], say: n("The right wall of the rectum and the right bundle of vessels and nerve lie bare and whole", "右侧直肠壁及右侧血管神经束显露清楚，完整无损") }, { do: "wash", at: "bed", ml: 1500 }, { do: "dry" }, { do: "seal", tool: "swab" },
+      { do: "look", spots: ["rectum", "rectum2", "bundle"], say: n("The right wall of the rectum and the right bundle of vessels and nerve lie bare and whole", "右侧直肠壁及右侧血管神经束显露清楚，完整无损") }, { do: "wash", at: "bed", ml: 1500 },
+      { do: "press", label: n("With the hollow full of saline, let air in through the anus: no bubbles, the rectum is whole", "创腔注满盐水后经肛门注气：无气泡逸出，直肠完整"), cue: "tick" }, { do: "dry" }, { do: "seal", tool: "swab" },
     ],
     drain: [{ do: "thread", prop: "drain", route: "drain", to: 1, tool: "catheter", say: n("Lay a suction drain in the hollow, out through a stab below and outside the wound", "腔内置负压引流管，自切口外下方另戳孔引出") }],
     closure: [{ do: "stitch", slit: "wound", n: 10, say: n("Close the wound in layers", "逐层缝合切口") }],
   },
   hazards: { "rectal-wall-diathermy": { hurts: ["rectum", "nerve", "artery", "vein"] } },
   synthetic: [
+    "The air test of the rectum and its result: the record says only that the rectal wall was seen after the cyst was out.",
     "The course of the cut: a gentle curve, its middle to the outer side. The record gives 10 cm, curved, outside the sphincter.",
     "How deep the swelling lies under the skin (about 2 cm here), the shape of the two lobes and how far they reach; the record gives 14.8 by 7.6 cm, a gourd shape, and the coccyx as the waist.",
     "The coccyx is shown at the inner edge of the wound, and the rectum and its curve are drawn behind the sac.",

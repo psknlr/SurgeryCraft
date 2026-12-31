@@ -128,6 +128,6 @@ op({
   },
   hazards: { "pack-graft-sinus": { hurts: ["sinus"] } },
   synthetic: [
-    "local anaesthetic: volume (1.7 mL) and places of injection", "design of the incision", "exact outline of the bone lost", "amount and place of the calculus", "the root conditioner, shown as a blue gel (the agent is not recorded)", "scoring of the periosteum so that the flap can be advanced (how it was released is not recorded)", "how the CGF gel is parted and pressed", "number and kind of stitches",
+    "local anaesthetic: volume (1.7 mL) and places of injection", "design of the incision", "exact outline of the bone lost", "amount and place of the calculus", "the root conditioner, shown as a blue gel (the agent is not recorded)", "scoring of the periosteum so that the flap can be advanced (how it was released is not recorded)", "how the CGF gel is parted and pressed", "number and kind of stitches", "saline for each wash (20 to 100 mL)",
   ],
 });

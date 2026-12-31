@@ -157,7 +157,7 @@ op({
       { do: "eat", in: "behind", region: "pec", tool: "bovie", share: 0.6, then: calm(), say: n("Divide what is left of the two chest muscles, layer by layer", "逐层切断残余胸大肌、胸小肌") }, { do: "eat", region: "ic", tool: "bovie", share: 0.55, then: calm(), say: n("Then the muscle between the ribs, above and below the third cartilage", "切断第三肋软骨上下的肋间内肌") },
     ],
     "recipient-vessels": [
-      { do: "eat", region: "rib", tool: "a137-nibbler", share: 0.6, then: calm(), say: n("Nibble away part of the third rib cartilage, down to the thin membrane behind it", "咬骨钳咬除部分第三肋软骨，达其后方软骨膜") },
+      { do: "eat", region: "rib", tool: "a137-nibbler", share: 0.6, then: calm(), say: n("Nibble away part of the third rib cartilage, down to the thin membrane behind it. The lining of the lung is just beyond", "咬骨钳咬除部分第三肋软骨，达其后方软骨膜；深面即为胸膜，勿穿破") },
       { do: "clear", region: "web", tool: "dissector", share: 0.6, say: n("Free the artery and the vein over 2 to 3 cm", "游离胸廓内动静脉2～3 cm") },
       { do: "hold", at: "ima", tool: "soft-doppler", s: 1.8, of: n("the internal mammary artery: strong pulse, fit to use. Only now may the vessels of the flap be cut", "胸廓内动脉：搏动良好，受区血管可用，方可处理供区血管蒂") },
     ],

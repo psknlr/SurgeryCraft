@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 052 (`dataset/052_1657547_床旁即时超声(PoCUS)实时引导颈椎管内外沟通性神经鞘瘤显微切除术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-tp-drill` Drill deep into the transverse processes without locating the vertebral artery — The vertebral artery runs in the transverse foramina and the tumour lies against the transverse processes; drilling deep without seeing it can tear the artery, with major bleeding or a posterior-circulation stroke. Find the artery on ultrasound (Doppler) first and take only the bone that blocks the beam.
-- `en-bloc-pull` Grasp the tumour and pull it out in one piece — The root runs along the ventral side of a tumour that straddles the foramen; pulling it out whole tears at the root and endangers the nearby vertebral artery and cord. Remove it piecemeal and confirm with PoCUS.
+- `blind-tp-drill` Drill deep into the transverse processes without locating the vertebral artery — [Interpretation] The vertebral artery runs in the transverse foramina and the tumour lies against the transverse processes; drilling deep without seeing it can tear the artery, with major bleeding or a posterior-circulation stroke. Find the artery on ultrasound (Doppler) first. [Report] Only the parts of the transverse processes that blocked the beam were drilled; how the artery was protected is not described.
+- `en-bloc-pull` Grasp the tumour and pull it out in one piece — [Report] The root runs along the ventral side of the tumour, which was removed piecemeal and the removal confirmed with PoCUS. [Interpretation] The tumour straddles the foramen, so pulling it out whole tears at the root and endangers the nearby vertebral artery and cord.
 
 ## Decisions and their keys
 
@@ -124,11 +124,12 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - Past medical history, medicines, allergies, fasting time, family history and smoking or alcohol are not recorded; nor is the reason for, or histology of, the partial thyroidectomy.
 - The anaesthetic, position, neuromonitoring, antibiotic prophylaxis, blood loss and VTE prophylaxis are not recorded.
 - The change in his symptoms after surgery and any follow-up are not recorded.
+- The histology of the thyroid operation four years ago, whether watching was discussed, and whether nerve monitoring was used are not recorded in the report.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 052 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the spine surgery module). General anaesthesia, the prone position and head holder, C-arm localisation, locating the vertebral artery on ultrasound before drilling, antibiotic prophylaxis, closure and VTE prophylaxis are teaching design on the guidance; the posterior midline approach, separating the left paraspinal muscles, drilling the parts of the transverse processes that blocked the beam, the PoCUS views, drilling part of the laminae, the ventral root, piecemeal removal confirmed on PoCUS, and the histology are as reported. The anaesthetic, position and follow-up are not recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 052 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the spine surgery module). General anaesthesia, the prone position and head holder, C-arm localisation, locating the vertebral artery on ultrasound before drilling, antibiotic prophylaxis, closure and VTE prophylaxis are teaching design on the guidance; the posterior midline approach, separating the left paraspinal muscles, drilling the parts of the transverse processes that blocked the beam, the PoCUS views, drilling part of the laminae, the ventral root, piecemeal removal confirmed on PoCUS, and the histology are as reported. The anaesthetic, position and follow-up are not recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The history records occasional numbness of the 'right' fingertips while the lesion is on the left at C5–C6; the article does not explain this. The simulation keeps the text and points out the mismatch in the diagnosis feedback.
 - To verify: The MRI places the lesion in the 'left anterior' nerve-root course, yet it was removed by a posterior midline approach; the article does not describe its exact relation to the vertebral artery.
 - Source inconsistency: The English title is printed 'ervical' (for cervical); this brief records it as cervical.
@@ -138,15 +139,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 杨优, 刘表虎, 狄广福, 练菲菲, 吴书甜, 钟玉心. 床旁即时超声（PoCUS）实时引导颈椎管内外沟通性神经鞘瘤显微切除术1例. 中国介入影像与治疗学. 2024;21(3):189-190. doi:10.13929/j.issn.1672-8475.2024.03.015
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 9. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
 
 ## Run it
 

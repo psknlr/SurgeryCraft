@@ -52,7 +52,7 @@ op({
       ...cutOpen("rightLow", n("A second cut lower down on the right, so that it drains through", "右侧低位再作切口，形成对口引流")), ...cutOpen("leftLow", n("And lower down on the left", "左侧低位同样作对口切口")),
     ],
     drainage: [
-      { do: "hold", at: "mouth", tool: "swab", s: 1.6, of: n("the dark, foul fluid: a sample for the laboratory", "暗褐色恶臭液体：取样送检") },
+      { do: "hold", at: "mouth", tool: "swab", s: 1.6, of: n("the dark, foul fluid: a sample for the laboratory, with a piece of deep tissue", "暗褐色恶臭液体：取样，连同深部组织一并送检") },
       { do: "clear", region: "foul", tool: "suction", share: 0.45, then: (t) => { t.field.show("runR", false); t.field.show("runL", false); t.body.add({ id: "eased", hr: 0.96, on: 30, last: Infinity, off: 30 }); } },
     ],
     debridement: [
@@ -62,10 +62,10 @@ op({
       { do: "look", spots: ["testisR", "testisL"], say: n("Both testes lie clean in their coats and look alive", "双侧睾丸鞘膜完整，血运良好") }, { do: "seal", tool: "bipolar" },
     ],
     irrigation: [
-      wash(200, n("Hydrogen peroxide first, poured on the open wound, never pushed into a closed space", "先以过氧化氢淋洗敞开的创面，切勿加压注入封闭腔隙"), (t) => t.field.show("fizz")), wash(250, n("Then chloramphenicol solution", "再以氯霉素溶液冲洗"), (t) => t.field.show("fizz", false)), wash(1000, n("Then plenty of saline, until it runs clear", "最后大量生理盐水冲洗至清亮")), { do: "dry" },
+      wash(1000, n("Warm saline, into every pocket. No hydrogen peroxide in a wound this deep: its gas can enter a vein", "以温生理盐水冲洗各腔隙；创腔较深，禁用过氧化氢，以免气体栓塞")), wash(1000, n("And again, until it runs clear", "再次冲洗，直至流出液清亮")), { do: "dry" },
     ],
     vsd: [
-      { do: "place", prop: "vac", tol: 6, say: n("Lay the foam in the wound, cut to fit, and seal the clear film on dry skin all round", "将修剪合适的海绵置入创腔，透明膜封闭四周干燥皮肤"), then: (t) => { const q = t.field.props.get("vac")!; q.phase = q.goalPhase = 0.05; } },
+      { do: "place", prop: "vac", tol: 6, say: n("Cover the testes with a non-stick layer. Lay the foam in the wound, cut to fit, and seal the clear film on dry skin all round", "先以不粘敷料覆盖睾丸，再将修剪合适的海绵置入创腔，透明膜封闭四周干燥皮肤"), then: (t) => { const q = t.field.props.get("vac")!; q.phase = q.goalPhase = 0.05; } },
       { do: "inflate", prop: "vac", tool: "a111-suction", label: n("suction under the film", "膜下负压"), unit: "mmHg", ok: [80, 125], max: 200, s: 3, say: n("Connect the tube and turn up the suction. The foam shrinks down hard", "连接负压源并逐步调高负压，海绵收缩变硬") },
       { do: "look", spots: ["edge", "middle"], s: 1, say: n("Run round the edge: no hiss, no leak, and the foam stays flat", "沿膜缘检查：无漏气声，海绵保持塌陷") },
     ],
@@ -77,7 +77,8 @@ op({
     "10 mL in the catheter's balloon",
     "1% lidocaine, 24 mL at eight places, with a ceiling of 30 mL (4.5 mg/kg for about 68 kg)",
     "both testes alive in their coats",
-    "200 mL of peroxide, 250 mL of chloramphenicol solution and 1 litre of saline",
+    "two litres of warm saline; the hydrogen peroxide and chloramphenicol solution of the record are not played, because peroxide is contraindicated in deep wounds",
+    "a piece of deep tissue sent with the fluid, and a non-stick layer over the testes under the foam",
     "suction of 80 to 125 mmHg",
     "blood loss of about 70 mL",
   ],

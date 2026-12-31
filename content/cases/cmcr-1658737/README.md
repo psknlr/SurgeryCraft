@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 60 minutes |
 | Specialty / languages | cardiac-surgery, cardiology / zh-CN + en |
 | SOP module | `cardiac-cpb` — Cardiac surgery on cardiopulmonary bypass (体外循环心脏手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 031 (`dataset/031_1658737_化疗后终末期心力衰竭接受左心室辅助装置植入术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -96,13 +96,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** procedure and prosthetic material (valve or patch), heparinisation and ACT target, cannulation and myocardial protection plan confirmed.
 - **Sign Out:** repair or valve checked by TOE, heparin reversed with protamine, drains and pacing wires, counts; handover to intensive care.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Bypass SOP: cannulation and bypass only after heparin with a confirmed ACT; myocardial protection confirmed before cross-clamping; thorough de-airing before release; TOE assessment after weaning, then protamine.
+- **Teaching point:** Bypass SOP: cannulation and bypass only after heparin with a confirmed ACT; myocardial protection confirmed before cross-clamping; thorough de-airing before release; TOE assessment after weaning, then protamine, with cardiotomy suction off as soon as it starts and the team watching for a reaction.
 - **Colleagues correct:** Once heparin is given you can cannulate without waiting for the ACT.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `fluid-load` Pour in fluid whenever the pump flow drops, to 'fill the pump' — A right ventricle with TAPSE 10–12 mm has little reserve: the LVAD raises venous return, and too much fluid dilates the right ventricle and shifts the septum left, lowering pump flow further and tipping into right heart failure. Find the cause on TOE first (right heart failure, suction or true low volume), then give small, targeted fluid and support the right heart.
-- `max-speed` Turn the LVAD straight to maximum speed for maximum unloading — Too high a speed empties the left ventricle and pulls the septum left, distorting the right ventricle and worsening tricuspid regurgitation; suction events, ventricular arrhythmias and acute right heart failure follow. Step the speed up under TOE, aiming for a central septum and a right ventricle that is not distending.
+- `fluid-load` Pour in fluid whenever the pump flow drops, to 'fill the pump' — [Report] The authors credit matched volume, vasoactive drugs and LVAD speed for the absence of significant right heart failure around surgery. [Interpretation] TAPSE 10–12 mm points to little right ventricular reserve: the LVAD raises venous return, and too much fluid dilates the right ventricle and shifts the septum left, lowering pump flow further and tipping into right heart failure. Find the cause on TOE first (right heart failure, tamponade, suction or true low volume), then give small, targeted fluid and support the right heart.
+- `max-speed` Turn the LVAD straight to maximum speed for maximum unloading — [Interpretation] Too high a speed empties the left ventricle and pulls the septum left, distorting the right ventricle and worsening tricuspid regurgitation; suction, ventricular arrhythmias and acute right heart failure can follow. Step the speed up under TOE, aiming for a central septum and a right ventricle that is not distending. [Simulation] The report gives neither the device nor its speed; this scene is teaching design.
 
 ## Decisions and their keys
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — He cannot tolerate the drugs, keeps relapsing, and the lymphoma is in partial response. What does the team choose? **Key:** A durable LVAD, with the tricuspid valve and appendage dealt with too
 - **`risk`** — Beyond the routine, what in this LVAD implant most needs its own plan? **Key:** Right heart failure: inotropes, inhaled NO and RV support ready
 - **`speed-plan`** — About to start the LVAD and come off bypass. How is the speed set? **Key:** Start low and step up on TOE, keeping the septum central
-- **`postop`** — After the LVAD, in intensive care and before discharge, what are the priorities? (Select all that apply) **Key:** Anticoagulate to the device protocol with regular clotting checks / Watch the right heart; restrict fluid, diurese with potassium, match speed and volume / Sterile driveline exit care and anchoring; teach him the signs of infection
+- **`postop`** — After the LVAD, in intensive care and before discharge, what are the priorities? (Select all that apply) **Key:** Once bleeding has settled, anticoagulate to the device protocol with checks / Watch the right heart; restrict fluid, diurese with potassium, match speed and volume / Sterile driveline exit care and anchoring; teach him the signs of infection
 - **`evidence`** — Looking back over his four years after the implant, what does this case best show? **Key:** A steady right heart around surgery does not rule out late failure
 
 ## The reported course (opened in the review phase)
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 031 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The case is set at the assessment before the March 2019 LVAD: history, tests and diagnosis come from the report. The report records nothing of the operation: anaesthesia, bypass, each step, prophylaxis and speed setting are teaching design from usual LVAD practice and the guidance, labelled at every step; tricuspid annuloplasty needs bypass, so the case uses the bypass module. Vital signs and examination are not recorded, and monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 031 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac surgery on cardiopulmonary bypass module). The case is set at the assessment before the March 2019 LVAD: history, tests and diagnosis come from the report. The report records nothing of the operation: anaesthesia, bypass, each step, prophylaxis and speed setting are teaching design from usual LVAD practice and the guidance, labelled at every step; tricuspid annuloplasty needs bypass, so the case uses the bypass module. Vital signs and examination are not recorded, and monitor values are simulated. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The beta-blocker is given only as '25 mg twice daily' without a name (possibly metoprolol); the case leaves it unnamed.
 - To verify: 'Seven months' in the chief complaint is this case's reckoning from onset in August 2018 to admission in March 2019.
 - Source inconsistency: NT-proBNP 10,712.8 pg/mL appears both in November 2018 and in January 2023 (1,464 → 10,712.8 pg/mL) with identical values, probably a duplicated entry. The report says he had no chest tightness, breathlessness or palpitations when chemotherapy stopped, with symptoms beginning in August — consistent, but the timing is worth noting.
@@ -135,17 +135,17 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 张晓倩, 王现强, 陈伊, 陈晨, 邹亮. 化疗后终末期心力衰竭接受左心室辅助装置植入术1例. 中国肿瘤临床与康复. 2024;31(1):59-63. doi:10.13455/j.cnki.cjcor.113494-20231110-0168
-2. Saeed D, Feldman D, Banayosy AE, Birks E, Blume E, Cowger J, et al. The 2023 International Society for Heart and Lung Transplantation Guidelines for Mechanical Circulatory Support: a 10-year update. J Heart Lung Transplant. 2023;42(7):e1-e222. doi:10.1016/j.healun.2022.12.004
+2. Saeed D, Feldman D, Banayosy AE, Birks E, Blume E, Cowger J, et al. The 2023 International Society for Heart and Lung Transplantation Guidelines for Mechanical Circulatory Support: a 10-year update. J Heart Lung Transplant. 2023;42(7):e1-e222.
 3. 中国心室辅助装置专家共识委员会. 中国左心室辅助装置候选者术前评估与管理专家共识（2023年）. 中国循环杂志. 2023;38(8):799-814.
 4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-5. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-10. Wahba A, Milojevic M, Boer C, De Somer FMJJ, Gudbjartsson T, van den Goor J, et al. 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery. Eur J Cardiothorac Surg. 2020;57(2):210-251.
+10. Wahba A, Kunst G, De Somer F, Kildahl HA, Milne B, Kjellberg G, et al. 2024 EACTS/EACTAIC/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery. Br J Anaesth. 2025;134(4):917-1008.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2019 EACTS/EACTA/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; The 2023 ISHLT Guidelines for Mechanical Circulatory Support; 中国左心室辅助装置候选者术前评估与管理专家共识（2023年）; Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2024 EACTS/EACTAIC/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; The 2023 ISHLT Guidelines for Mechanical Circulatory Support; 中国左心室辅助装置候选者术前评估与管理专家共识（2023年）; Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA 2013).
 
 ## Run it
 

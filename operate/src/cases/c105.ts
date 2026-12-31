@@ -34,7 +34,11 @@ const view = (): FieldSpec => {
 op({
   num: 105, field: veinSite(8), also: { view }, start: (t) => { begin(t); past = 0.32; t.body.add({ id: "pa", spo2: -4, co: 0.92, on: 1, last: Infinity, off: 20 }); },
   steps: {
-    "femoral-access": enterVein({ F: 8 }),
+    "femoral-access": [
+      ...enterVein({ F: 8 }),
+      { do: "inject", in: "main", spots: ["enter"], ml: 5, swell: 0.02, tint: 0.01, of: n("heparin through the sheath, now that the platelets and clotting are back and acceptable", "血小板与凝血结果可以接受后，经鞘管注入肝素") },
+      reads("enter", n("a blood sample for the clotting time: at the unit's target before anything goes to the lung artery", "取血测ACT：达到本单位目标值后再向肺动脉送器械"), n("ACT", "ACT"), 128, 250, "s", 0),
+    ],
     "pa-angio": [
       { do: "thread", in: "view", prop: "wire", route: "vein", to: 1, say: n("Steer the hydrophilic wire up the vein, through the right atrium and ventricle, to the trunk of the lung artery", "亲水导丝经下腔静脉、右心房、右心室送入肺动脉主干") }, { do: "thread", prop: "pig", tool: "catheter", route: "vein", to: 1, then: (t) => gone(t, "wire"), say: n("Follow with the 5F pigtail and let it curl in the trunk", "沿导丝送入5F猪尾导管，头端盘曲于肺动脉主干") },
       dye("pa", 20, n("both lung arteries, bone taken away", "双侧肺动脉（减影）"), { sub: true }), { do: "look", spots: ["tight", "left"], s: 0.8, of: n("the right main artery, narrowed by more than 95 per cent, and the mild narrowing where the left begins", "右肺动脉主干狭窄超过95%；左肺动脉起始部轻度狭窄") },
@@ -59,5 +63,5 @@ op({
     closure: leaveVein({ in: "main", pad: n("Gauze, folded thick, under an elastic bandage", "纱布加厚覆盖，弹力绷带加压包扎") }).map((g, i) => (i ? g : { ...g, say: n("Wires and catheters out first, then the sheath in one steady pull", "先撤出导丝与导管，再匀速拔出鞘管") })),
   },
   hazards: { "oversize-balloon": { notes: ["overpressure"] }, "blind-stent": { notes: ["malposition"] } },
-  synthetic: ["ultrasound, needle and wire technique at the groin", "contrast volumes", "a stiff exchange wire to the right lower-lobe artery", "how long the narrowing was and where along the artery it lay", "the depth the pigtail and Cobra were taken to", "fall in output while the balloon is up, and the rise in saturation after", "pressing by hand before the dressing"],
+  synthetic: ["ultrasound, needle and wire technique at the groin", "contrast volumes", "a stiff exchange wire to the right lower-lobe artery", "how long the narrowing was and where along the artery it lay", "the depth the pigtail and Cobra were taken to", "fall in output while the balloon is up, and the rise in saturation after", "pressing by hand before the dressing", "heparin through the sheath, the ACT readings and an acceptable urgent platelet count"],
 });

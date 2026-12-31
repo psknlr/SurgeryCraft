@@ -1,7 +1,7 @@
 /** 81 · A tumour of the right obturator nerve fills the side of the pelvis: opened from above, freed from its vessels, nerve and muscle, and taken out whole. */
 import type { FieldSpec } from "../core/field.ts";
 import { add, mad, mul, type V3 } from "../core/vec.ts";
-import { blend, both, cut, ellipsoid, grow, rind, rough, shell, sphere, tube, union, type Sdf } from "../core/sdf.ts";
+import { blend, both, cut, ellipsoid, grow, rind, rough, shell, tube, union, type Sdf } from "../core/sdf.ts";
 import { adnexa, bagOut, bowl, closeUp, cornua, fan, fringe, front, land, morePorts, openEntry, ovary, patches, scope, sigmoid, strands, wave, womb, type PortAt } from "../fields/lap.ts";
 import { colon } from "../fields/parts.ts";
 import { n, op } from "./book.ts";
@@ -34,7 +34,6 @@ function field(): FieldSpec {
   const loose = cut(strands([[72, 0, 18], [60, 0, 14], [46, 0, 8], [32, 0, 0]].map(([x, , z]): V3 => add(land(b.solid, [x, -10, z], [0, -1, 0]), [0, -1, 0])), [[64, -27, -4], [54, -31, -3], [44, -31, -6], [32, -27, -10]], 10, 9, { r: 1, foot: 1.5, sag: [0, 0, 3] }), union(lines, grow(body, 0.3)));
   const side = cut(strands([[9, -18, -30], [6, -2, -38], [8, 18, -42]], [[21, -20, -14], [16, 0, -16], [20, 24, -20]], 9, 4, { r: 1, foot: 1.5 }), union(tube(CORD, 3.6), grow(body, 0.3)));
   const slip = both(rough(ellipsoid([77, -3, -46], [16, 30, 38]), 1.4, 7, 2), (x, y, z) => -Math.min(body(x, y, z) + 1.4, 99));
-  const bite: V3 = land(body, [30, 26, 60], [0.08, -0.12, -1]);
   const RD: V3[] = wave([cr, [16, 34, -6], [38, 46, -2], [58, 50, -22], [70, 52, -50]], 1, 4);
   return {
     ...scope([-2, 42, 112], [24, -4, -26], 104, [0, -0.9, 0.3]),
@@ -67,14 +66,13 @@ function field(): FieldSpec {
       slip: { in: "slip", region: (x, y, z) => Math.max(slip(x, y, z) - 1, x - 83), lo: [56, -36, -88], hi: [84, 30, -4], name: n("the slip of obturator internus the tumour is stuck to", "肿瘤附着处的部分闭孔内肌") },
     },
     margins: [
-      { id: "sample", in: "tumour", region: sphere(bite, 9), lo: add(bite, [-10, -10, -10]), hi: add(bite, [10, 10, 10]), width: 2, name: n("a piece for frozen section", "送冰冻切片的组织块") },
       { id: "mass", in: "tumour", region: () => -9, lo: [0, 0, 0], hi: [1, 1, 1], along: [MASS], name: n("the tumour", "肿瘤") },
     ],
     props: [
       fringe("fimL", L.tubes[0].pts, 6.5), fringe("fimR", TR, 6.5),
       { id: "bag", name: n("the retrieval bag", "标本袋"), model: "bag", at: [18, -10, 22], dir: [0.1, 0.3, 0.9], size: 84 },
     ],
-    spots: { womb: add(W.fundus, [0, 2, 14]), ovaryL: [-46, -10, -10], ovaryR: [4, -22, -6], front: land(body, [40, 0, 60], [0, 0, -1]), nerve: NERVE[7], merge: NERVE[10], fossa: [74, -4, -36], feeder: ART[3], nerveEnd: NERVE[3], bite },
+    spots: { womb: add(W.fundus, [0, 2, 14]), ovaryL: [-46, -10, -10], ovaryR: [4, -22, -6], front: land(body, [40, 0, 60], [0, 0, -1]), nerve: NERVE[7], merge: NERVE[10], fossa: [74, -4, -36], feeder: ART[3], nerveEnd: NERVE[3] },
     lo: [-90, -76, -90], hi: [96, 76, 50], breathes: [0.2, 0.5, 0.8],
   };
 }
@@ -91,16 +89,10 @@ op({
     ],
     "nerve-relation": [
       { do: "hold", at: "nerve", tool: "probe", s: 2, of: n("the obturator nerve from above: how far it still looks normal", "自近端探查闭孔神经：外观正常的长度"), reads: { label: n("Normal nerve", "正常神经长度"), from: 0, to: 20, unit: "mm", digits: 0 } },
-      { do: "hold", at: "merge", tool: "probe", s: 1.4, of: n("where the nerve runs into the tumour", "神经与肿瘤融合处") },
-    ],
-    "frozen-section": [
-      { do: "sep", margin: "sample", tool: "scissors", share: 0.6, then: (t) => { t.field.blood.pool += 22; t.field.blood.touch(); } },
-      { do: "take", margin: "sample", tool: "grasper", say: n("Lift the piece out for the pathologist", "取出组织块送检") },
-      { do: "dry", say: n("The wall is open: suck up the clear fluid at once", "囊壁已开：立即吸净清亮囊液") },
-      { do: "press", label: n("Read back the frozen section: spindle cells, some atypical, low-grade malignancy favoured. Take it out whole", "复述冰冻结果：梭形细胞，部分异型，倾向低度恶性。应完整切除") , first: (t) => { const v = t.field.vols.get("tumour")!.spec; v.still = false; v.critical = true; } },
+      { do: "hold", at: "merge", tool: "probe", s: 1.4, of: n("where the nerve runs into the tumour: look for any bundle that can be parted from it", "神经与肿瘤融合处：寻找可分离的神经束") },
     ],
     "obturator-space": [
-      { do: "clear", region: "side", share: 0.7 },
+      { do: "clear", region: "side", share: 0.7, first: (t) => { const v = t.field.vols.get("tumour")!.spec; v.still = false; v.critical = true; } },
       { do: "look", spots: ["iliacVein", "ureter", "cord"], say: n("Name them before cutting: external iliac vein, ureter, obliterated umbilical artery", "离断前逐一辨认：髂外静脉、输尿管、脐动脉闭锁带") },
     ],
     "en-bloc": [
@@ -123,5 +115,5 @@ op({
     ],
   },
   hazards: { "uncontained-morcellation": { hurts: ["tumour"] }, "mass-clamp": { hurts: ["iliacVein", "ureter", "iliacArtery"] } },
-  synthetic: ["open first port, gas at 12 to 14 mmHg", "size and place of each port", "how the obturator vessels, ureter, obliterated umbilical artery and iliac vessels lie round the tumour", "three clips each on the obturator artery and vein, cut between them", "site and size of the piece for frozen section, with the clear fluid sucked up at once", "ultrasonic shears for the slip of muscle and bipolar for its raw bed", "bag drawn out through the left lower 12 mm port, widened", "second look at 6 to 8 mmHg, and fascia closed only at the 10 and 12 mm ports"],
+  synthetic: ["open first port, gas at 12 to 14 mmHg", "size and place of each port", "how the obturator vessels, ureter, obliterated umbilical artery and iliac vessels lie round the tumour", "three clips each on the obturator artery and vein, cut between them", "no bundle of normal nerve found where it runs into the tumour", "the tumour is kept closed: the record's team cut a piece from it for a frozen section, which is told and not done or scored here", "ultrasonic shears for the slip of muscle and bipolar for its raw bed", "bag drawn out through the left lower 12 mm port, widened", "second look at 6 to 8 mmHg, and fascia closed only at the 10 and 12 mm ports"],
 });

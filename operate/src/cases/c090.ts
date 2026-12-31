@@ -110,7 +110,7 @@ op({
     ],
     duraplasty: [{ do: "place", prop: "graft", tool: "forceps", tol: 4, say: n("Lay artificial dura over the whole gap", "用人工硬脑膜覆盖全部缺损") }, { do: "stitch", slit: "sew", n: 12, say: n("Sew it to the dura under the bone edge, all the way round", "环绕一周将其与骨缘下硬膜缝合") }],
     "bone-edges": [...bone4, ...["flapEdge1", "flapEdge2"].map((at, i) => ({ do: "hold" as const, ...(i ? {} : { in: "main" as const }), at, tool: "bipolar", s: 1.2, of: n(`the edge of the bone flap, side ${i + 1} of 2`, `骨瓣边缘（第${i + 1}处，共2处）`), ...(i ? {} : { first: (t: import("../core/theatre.ts").Theatre) => { show(t, true, "graft"); const q = t.pieceOf("bone-flap"); q.out = false; q.fade = 1; q.move = [32, -20, 15]; q.goal = [32, -20, 15]; q.vol.touchAll(); t.field.epoch++; } }) }))],
-    closure: [...boneBack(V, ["plate0", "plate1", "plate2", "plate3"], [32, -20, 15]), ...closeScalp(12)],
+    closure: [{ do: "press", label: n("The flap has black marrow. The report put it back. Many surgeons would leave such bone out", "骨瓣板障黑染：原报告将其复位，不少术者会弃用这样的骨瓣") }, ...boneBack(V, ["plate0", "plate1", "plate2", "plate3"], [32, -20, 15]), ...closeScalp(12)],
   },
   hazards: {},
   synthetic: [
@@ -122,6 +122,7 @@ op({
     "the brain retractor and the cottonoids, one of them in the opening of the ventricle",
     "a vein in the wall of the ventricle",
     "twelve stitches for the artificial dura, four plates for the bone",
+    "the remark that many surgeons would not put stained bone back",
     "about 200 mL of blood lost from the tumour: not recorded",
     "volume of the wash, and the galea sewn and the skin stapled",
   ],

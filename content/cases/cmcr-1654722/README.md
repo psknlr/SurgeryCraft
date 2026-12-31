@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | cardiac-surgery / zh-CN + en |
 | SOP module | `cardiac-cpb` — Cardiac surgery on cardiopulmonary bypass (体外循环心脏手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 112 (`dataset/112_1654722_胸腔镜辅助下右前外侧小切口主动脉瓣置换术1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine with the right chest and back raised about 30° | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -96,13 +96,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** procedure and prosthetic material (valve or patch), heparinisation and ACT target, cannulation and myocardial protection plan confirmed.
 - **Sign Out:** repair or valve checked by TOE, heparin reversed with protamine, drains and pacing wires, counts; handover to intensive care.
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Bypass SOP: cannulation and bypass only after heparin with a confirmed ACT; myocardial protection confirmed before cross-clamping; thorough de-airing before release; TOE assessment after weaning, then protamine.
+- **Teaching point:** Bypass SOP: cannulation and bypass only after heparin with a confirmed ACT; myocardial protection confirmed before cross-clamping; thorough de-airing before release; TOE assessment after weaning, then protamine, with cardiotomy suction off as soon as it starts and the team watching for a reaction.
 - **Colleagues correct:** Once heparin is given you can cannulate without waiting for the ACT.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `cannulate-before-act` Cannulate and go on bypass without waiting for the ACT — Going on bypass before the ACT reaches target risks clot in the circuit and oxygenator, which is life-threatening; measure the ACT and reach the unit's target before cannulating and starting bypass.
-- `release-without-deair` Release the cross-clamp before the heart and root are de-aired — Air left in the left heart and root goes to the coronary arteries and the brain — ischaemia, a heart that will not recover, or stroke; with the limited view of a minithoracotomy, root venting and TOE confirmation matter even more.
+- `cannulate-before-act` Cannulate and go on bypass without waiting for the ACT — [Interpretation] Going on bypass before the ACT reaches target risks clot in the circuit and oxygenator, which is life-threatening; measure the ACT and reach the unit's target before cannulating and starting bypass. [Simulation] The report says only 'systemic heparinisation'; the ACT check is teaching design.
+- `release-without-deair` Release the cross-clamp before the heart and root are de-aired — [Report] The clamp came off only after rewarming and root venting, with TOE guiding the de-airing. [Interpretation] Air left in the left heart and root goes to the coronary arteries and the brain: ischaemia, a heart that will not recover, or stroke. With the limited view of a minithoracotomy and no hand on the heart, root venting and TOE confirmation matter even more.
 
 ## Decisions and their keys
 
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, what does this minimally invasive operation most need planned in advance? **Key:** Femoral cannulation, lung isolation and a plan to convert
 - **`act-check`** — After heparin and before femoral cannulation and bypass, what must be confirmed? **Key:** The ACT has reached the unit's target
 - **`before-release`** — Before the cross-clamp comes off, what must be done? **Key:** Rewarm, vent the root and confirm with TOE
-- **`postop`** — In the first hours in intensive care, what are the priorities? (Select all that apply) **Key:** Chart the chest drain and watch for bleeding and tamponade / Continuous ECG with the temporary pacing wires ready / Start anticoagulation for the valve implanted and monitor it
+- **`postop`** — In the first hours in intensive care, what are the priorities? (Select all that apply) **Key:** Chart the chest drain and watch for bleeding and tamponade / Continuous ECG with the temporary pacing wires ready / Once bleeding is controlled, start and monitor anticoagulation for the valve implanted
 - **`evidence`** — What does this case show? **Key:** In selected patients the mini-incision AVR was safe with a quick recovery
 
 ## The reported course (opened in the review phase)
@@ -127,23 +127,25 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 112 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac surgery on cardiopulmonary bypass module). The anaesthetic drugs, antibiotic prophylaxis, the ACT check and target, and how the site is marked are teaching design based on the guidance. The report places the TOE probe and defibrillation pads after positioning; the simulation folds them into the anaesthetic step's text. 'No previous chest surgery' comes from the report's selection criteria for the operation, which he met; the history does not state it separately. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 112 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac surgery on cardiopulmonary bypass module). The anaesthetic drugs, antibiotic prophylaxis, the ACT check and target, and how the site is marked are teaching design based on the guidance. The report places the TOE probe and defibrillation pads after positioning; the simulation folds them into the anaesthetic step's text. 'No previous chest surgery' comes from the report's selection criteria for the operation, which he met; the history does not state it separately. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR values (annulus 28 mm, sinuses 40 mm, ascending aorta 38 mm, 75 %, 39.5 mm, LA 38 mm, LV 73 mm, EF 51 %, incision about 5.0 cm, clamp 86 min, bypass 126 min, 21 h, 180 mL, 38 h, day 3, day 6, EF 60 %) were checked against the page images; the second author's name reads 胡馗 on the image.
 - Source inconsistency: The source names neither the type nor the size of the prosthesis, yet the follow-up says anticoagulation was on target; the simulation does not infer the type. Figure 2D appears to show a mechanical bileaflet valve, which would fit, but the text never says so.
+- Source inconsistency: The text gives about 39.5 mm from the chest wall to the aorta; the measurement on Figure 1B reads 39.66 mm. The case follows the text.
 - DOI: none printed in the source.
 
 ## References
 
 1. 李正红, 胡馗, 向道康, 向龙, 徐自祥, 陈涛. 胸腔镜辅助下右前外侧小切口主动脉瓣置换术1例. 贵州医药. 2024;48(9):1443-1446.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Wahba A, Milojevic M, Boer C, De Somer FMJJ, Gudbjartsson T, van den Goor J, et al. 2019 EACTS/EACTA/EBCP guidelines on cardiopulmonary bypass in adult cardiac surgery. Eur J Cardiothorac Surg. 2020;57(2):210-251.
+2. Praz F, Borger MA, Lanz J, Marin-Cuartas M, Abreu A, Adamo M, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2025;46(44):4635-4736.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Wahba A, Kunst G, De Somer F, Kildahl HA, Milne B, Kjellberg G, et al. 2024 EACTS/EACTAIC/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery. Br J Anaesth. 2025;134(4):917-1008.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2019 EACTS/EACTA/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; 2021 ESC/EACTS Guidelines for the management of valvular heart disease; 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2024 EACTS/EACTAIC/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery; 2025 ESC/EACTS Guidelines for the management of valvular heart disease (recommendations read in part; replaces 2021); 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease.
 
 ## Run it
 

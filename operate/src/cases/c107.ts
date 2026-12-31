@@ -115,7 +115,7 @@ op({
       { do: "press", label: n("Hand off the specimen: contents and lining, labelled, for pathology", "交接标本：囊内容物与内膜，标注后送病理"), cue: "click" },
       { do: "wash", at: "bed", ml: 1500 }, { do: "hold", at: "wall", tool: "swab", s: 1.6, of: n("the cavity: pack it with gauze while the graft is taken", "骨腔：纱布填塞压迫，期间取髂骨") },
     ],
-    "iliac-graft": [...C.take({ in: "crest" }), ...crestCut({ bench: "bench", chips: true })],
+    "iliac-graft": [{ do: "press", label: n("Change gloves and take clean instruments before the hip bone is touched", "取髂骨前更换手套，改用干净器械"), cue: "click" }, ...C.take({ in: "crest" }), ...crestCut({ bench: "bench", chips: true })],
     impaction: [
       { do: "pack", in: "main", region: "deep", layer: 1, tool: "limb-impactor", of: n("bone from the bank, mixed with her own, into the depth", "同种异体骨混合自体骨，填入骨腔深部") },
       { do: "hold", at: "bed", tool: "mallet", s: 1.4, cue: "strike", of: n("the first layer: tamp it hard", "第一层植骨：逐层打压密实") },
@@ -138,6 +138,6 @@ op({
     ],
   },
   hazards: { "discard-curettings": {}, "tight-spica": {} },
-  synthetic: ["approach from the front of the hip, its 12 cm cut and the vessels tied in it: the report records none", "place and size of the window (front of the neck, 27 by 20 mm)", "a wire on the skin for the C-arm", "where the old scar lies", "size of the bone column from the crest, and the spongy bone under it", "her own bone on top, banked bone deep, in about equal parts", "capsule closed; no drain, since none is recorded", "washing with 1500 mL and then 1000 mL of saline", "blood loss", "spica from the ribs to above the right knee, the belly left open", "the C-arm pictures are drawn from the model"],
+  synthetic: ["fresh gloves and instruments before the hip bone is opened", "approach from the front of the hip, its 12 cm cut and the vessels tied in it: the report records none", "place and size of the window (front of the neck, 27 by 20 mm)", "a wire on the skin for the C-arm", "where the old scar lies", "size of the bone column from the crest, and the spongy bone under it", "her own bone on top, banked bone deep, in about equal parts", "capsule closed; no drain, since none is recorded", "washing with 1500 mL and then 1000 mL of saline", "blood loss", "spica from the ribs to above the right knee, the belly left open", "the C-arm pictures are drawn from the model"],
 });
 void capsule; void apart; void own;

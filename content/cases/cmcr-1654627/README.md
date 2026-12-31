@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 55 minutes |
 | Specialty / languages | hepatobiliary-surgery, oncology / zh-CN + en |
 | SOP module | `robotic` — Robot-assisted surgery (机器人辅助手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 125 (`dataset/125_1654627_Davinci机器人前入路原位右半肝切除术一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Supine, head up and tilted to her left | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -99,13 +99,13 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** site and side, imaging displayed, docking direction, bedside assistant's role and the emergency undock and conversion plan confirmed.
 - **Sign Out:** after undocking the port sites and positioning injuries (pressure areas, eyes) are checked; specimens, counts; docking and console times recorded (and for a liver resection the total inflow occlusion time).
 - **Counted items:** swabs, needles, sharps and instruments
-- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding or arrest is met with the rehearsed emergency undocking and conversion.
+- **Teaching point:** Robotic SOP: once docked the patient's position is not changed unless the robot is undocked first; instruments move under vision; bleeding that cannot be controlled quickly, or an arrest, is met with the rehearsed emergency undocking and conversion, pressure being kept on the bleeding point while the arms come off.
 - **Colleagues correct:** The table can be moved while the robot is docked.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `pedicle-unclamped` Staple the right pedicle without a trial clamp — At extrafascial hilar dissection the right pedicle can take in branches to the left liver or caudate lobe, and stapling too near the confluence can injure the left hepatic duct: clamp it first, check that the ischaemic line follows the right hemi-liver and the left liver keeps its colour, then divide it.
-- `hard-traction` Lever the liver over hard with the traction arm for exposure — The robot gives no tactile feedback, so force is judged only by eye; levering and squeezing an 11 cm tumour that reaches the capsule can rupture it, bleed and spread tumour cells, and twisting the hilum compresses the IVC. The whole point of the anterior approach is no rotation and no squeezing: gentle elastic hanging, with the ligaments freed last.
+- `pedicle-unclamped` Staple the right pedicle without a trial clamp — [Interpretation] At extrafascial hilar dissection the right pedicle can take in branches to the left liver or caudate lobe, and stapling too near the confluence can injure the left hepatic duct: clamp it first, check that the ischaemic line follows the right hemi-liver and the left liver keeps its colour, then divide it.
+- `hard-traction` Lever the liver over hard with the traction arm for exposure — [Interpretation] The robot gives no tactile feedback, so force is judged only by eye; levering and squeezing an 11 cm tumour that reaches the capsule can rupture it, bleed and spread tumour cells, and twisting the hilum compresses the IVC. The whole point of the anterior approach is no rotation and no squeezing: gentle elastic hanging, with the ligaments freed last.
 
 ## Decisions and their keys
 
@@ -130,27 +130,29 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 125 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the robot-assisted surgery module). The source is a scanned PDF; every number, date and dose was checked against the page images. The simulation opens at the reassessment before the second multidisciplinary meeting in October 2021, with the first meeting, TACE and lenvatinib given as history and records. The position, antibiotic prophylaxis, low CVP, trial clamp on the right pedicle and the emergency undocking plan are teaching design; the general anaesthetic is recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 125 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the robot-assisted surgery module). The source is a scanned PDF; every number, date and dose was checked against the page images. The simulation opens at the reassessment before the second multidisciplinary meeting in October 2021, with the first meeting, TACE and lenvatinib given as history and records. The position, antibiotic prophylaxis, low CVP, trial clamp on the right pedicle and the emergency undocking plan are teaching design; the general anaesthetic is recorded. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The first author's given name is unclear in the scan (OCR read 害/赛); read from the page image as 李骞 — please check.
 - To verify: 'Stage IIIa' is given without naming the staging system (presumably the Chinese CNLC).
 - Source inconsistency: The admission CT measured the mass at 84 × 66 mm and it shrank with treatment, yet the resected tumour measured 11.1 × 10.5 × 9.2 cm.
 - Source inconsistency: AFP and CEA are printed in ng/L (usually ng/mL or μg/L) and the post-treatment AFP as '>1210.00'; the text calls Figure 3 the 3D-CT volumetry, while Figure 3's caption is the day-3 post-operative CT.
 - Source inconsistency: The authors say the operation 'improved the prognosis', but there is only one month's follow-up, with an AFP still at 390.80 and microvascular tumour thrombus.
+- Source inconsistency: The discussion says randomised studies show better perioperative results and fewer recurrences with the anterior approach, but the JAMA Surgery 2021 trial it cites concluded that the approach was not superior to conventional hepatectomy.
 - DOI: `10.11952/j.issn.1007-1954.2024.01.009` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 李骞, 涂志坚, 李传富, 李江涛, 戴小明, 陈国栋. Davinci机器人前入路原位右半肝切除术一例. 肝胆胰外科杂志. 2024;36(1):44-47. doi:10.11952/j.issn.1007-1954.2024.01.009
 2. Lai EC, Fan ST, Lo CM, Chu KM, Liu CL. Anterior approach for difficult major right hepatectomy. World J Surg. 1996;20(3):314-318.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
+3. Rahbari NN, Birgin E, Bork U, et al. Anterior approach vs conventional hepatectomy for resection of colorectal liver metastasis: a randomized clinical trial. JAMA Surg. 2021;156(1):31-40.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+10. Herron DM, Marohn M; SAGES-MIRA Robotic Surgery Consensus Group. A consensus document on robotic surgery. Surg Endosc. 2008;22(2):313-325.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); 原发性肝癌诊疗指南（2022年版） / Chinese standard for the diagnosis and treatment of primary liver cancer (2022 edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); SAGES-MIRA consensus document on robotic surgery (2008); 原发性肝癌诊疗指南（2026年版） / Chinese guideline for the diagnosis and treatment of primary liver cancer (2026 edition); ERAS Society guidelines for perioperative care for liver surgery (2022); ISGLS definition and grading of posthepatectomy liver failure (2011).
 
 ## Run it
 

@@ -137,13 +137,13 @@ op({
     ],
     "lateral-channel": [
       { do: "cut", in: "main", slit: "lateral", first: (t) => t.field.show("inkL", false) },
-      { do: "place", prop: "dil", tool: "holder", tol: 4, say: n("Pass the dilators along the planned line, down to the tumour outside the canal", "沿术前规划路径置入逐级扩张管，直至椎管外肿瘤") },
+      { do: "place", prop: "dil", tool: "holder", tol: 4, say: n("Pass the dilators along the planned line, down to the tumour outside the canal. Check each one on the C-arm", "沿术前规划路径置入逐级扩张管，直至椎管外肿瘤，每一级均透视核对") },
       { do: "place", prop: "tube", tool: "holder", tol: 4, say: n("Slide the 1.4 cm working tube over them and fix it", "沿扩张管置入1.4 cm工作通道并固定"), then: (t) => t.field.show("dil", false) },
     ],
     extraspinal: [
-      { do: "hold", in: "lateral", at: "cap", tool: "bipolar", s: 1.4, of: n("the capsule at the bottom of the tube", "通道底部的肿瘤包膜") },
-      { do: "eat", region: "shell", tool: "cusa", share: 0.7 },
-      { do: "hold", at: "va", tool: "doppler", s: 2, of: n("the vertebral artery: find it before going further", "椎动脉：继续切除前先确认位置"), reads: { label: n("Artery flow signal", "动脉血流信号"), from: 0, to: 48, unit: "cm/s" } },
+      { do: "hold", in: "lateral", at: "va", tool: "doppler", s: 2, of: n("the vertebral artery inside the tumour: find it before any cutting", "肿瘤内的椎动脉：切除前先确认位置"), reads: { label: n("Artery flow signal", "动脉血流信号"), from: 0, to: 48, unit: "cm/s" } },
+      { do: "hold", at: "cap", tool: "bipolar", s: 1.4, of: n("the capsule at the bottom of the tube, away from the artery", "通道底部的肿瘤包膜，避开动脉") },
+      { do: "eat", region: "shell", tool: "cusa", share: 0.7, say: n("Take the outer tumour piece by piece. Stay off the artery you have just found", "分块切除外侧肿瘤，避开刚才确认的动脉") },
       { do: "clear", region: "cuff", tool: "micro-dissector", share: 0.45, say: n("Free the artery bit by bit. Never pull on the tumour", "逐块剥离包绕动脉的肿瘤，不可牵拉肿瘤") },
     ],
     meet: [
@@ -158,5 +158,5 @@ op({
     ],
   },
   hazards: { facetectomy: { hurts: ["facet"] }, "traction-va": { hurts: ["va", "root"] } },
-  synthetic: ["how the tumour was coagulated, broken up and freed from the artery", "that the dura was left closed and the tumour in the canal lay outside it", "sizes of the vertebrae and of each part of the tumour", "dilators under the working tube, and a slim retractor in the inner cut", "Doppler reading of the artery", "how each cut was closed"],
+  synthetic: ["how the tumour was coagulated, broken up and freed from the artery", "that the dura was left closed and the tumour in the canal lay outside it", "sizes of the vertebrae and of each part of the tumour", "dilators under the working tube, and a slim retractor in the inner cut", "Doppler reading of the artery, and finding the artery before the outer tumour is cut", "C-arm checks of the dilators", "how each cut was closed"],
 });

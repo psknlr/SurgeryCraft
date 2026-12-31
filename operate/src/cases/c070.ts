@@ -68,7 +68,7 @@ const SITE = land(HALF, KEYE, sub([-32, 6, -30], KEYE)), OUTN = slope(HALF, SITE
 /** 5 mm outside the tumour, and open towards the viewer. */
 const RIM5: Sdf = (() => { const e = ellipsoid(TC, [29.5, 26.5, 26]); return (x, y, z) => { const q: V3 = [x - TC[0], y - TC[1], z - TC[2]], t = Math.min(0, dot(q, TS)); return e(x - TS[0] * t, y - TS[1] * t, z - TS[2] * t); }; })();
 const MAINA: V3[] = wave([[-4, -52, -108], [0, -45, -94], [6, -36, -82], [8, -22, -72], [5, -8, -64]], 0.8, 3), LOWA: V3[] = wave([[30, -56, -110], [33, -46, -96], [38, -36, -85], [45, -24, -80], [50, -8, -78]], 0.8, 7);
-const MAIN_AT = new Curve(MAINA, 8).at(0.62);
+const MAIN_AT = new Curve(MAINA, 8).at(0.62), LOW_AT = new Curve(LOWA, 8).at(0.62);
 const around3 = (c: V3, r: number): { lo: V3; hi: V3 } => ({ lo: add(c, [-r, -r, -r]), hi: add(c, [r, r, r]) });
 const wallK = (): ReturnType<typeof dome> => dome({ c: [0, 4, 8], r: [136, 88, 118], lo: [-128, -86, -114], hi: [128, 94, 66], h: 3.3, thick: 8, still: true });
 const PSO = rough(blend(10, capsule([-126, -66, -74], [126, -60, -70], 25), capsule([-126, -74, -30], [126, -72, -26], 24)), 1, 20, 9), CAVA = rough(tube([[-126, -30, -104], [-60, -31, -101], [0, -30, -100], [60, -33, -102], [126, -40, -110]], 12.5), 0.5, 16, 3);
@@ -108,6 +108,7 @@ function kidney(): FieldSpec {
       { id: "wrist2", name: n("the forceps lifting the kidney", "抬起肾脏的抓钳"), model: "wrist", at: [-64, 30, -30], dir: norm([-0.4, 0.42, 1]), up: [0, 1, 0], size: 8, args: { way: [-0.4, 0.3, 0.9], jaws: "grasper", open: 0.24 } },
       laid("sewn", ["the barbed suture with its clips", "倒刺缝线及锁扣夹"], "running", 9, LAID, { out: mul(OUTN, 1), n: 9, gauge: 0.62 }), ...[0, 6].map((i): PropSpec => ({ id: `lk${i}`, name: n("a locking clip", "Hem-o-lok夹"), model: "lock-clip", at: LAID[i], dir: slope(HALF, LAID[i], 3), up: [0, 1, 0], size: 7 })),
       { id: "dog", name: n("the bulldog clamp", "哈巴狗钳"), model: "bulldog", at: mad(MAIN_AT, [0, 0, 1], 0.4), dir: [0.1, -0.25, 1], up: [0.25, 1, 0.2], size: 24 },
+      { id: "dog2", name: n("the bulldog clamp on the second artery", "第二支动脉上的哈巴狗钳"), model: "bulldog", at: mad(LOW_AT, [0, 0, 1], 0.4), dir: [0.1, -0.25, 1], up: [0.25, 1, 0.2], size: 22 },
       { id: "bagIn", name: n("the retrieval bag", "标本袋"), model: "sack", at: add(TC, [6, 4, 40]), dir: [0.35, 0.3, 1], up: [0, 1, 0], size: 50 },
     ],
     spots: { artery: MAINA[4], artery2: LOWA[4], cavaAt: [22, -28, -88], tumour: mad(TC, TS, -21), fused: [84, -2, -72], base: mad(TC, TS, 22) },
@@ -194,8 +195,9 @@ op({
     clamp: [
       { do: "clear", region: "cap", tool: "robot-bipolar", share: 0.62, say: n("Clear the fat off the upper back of the kidney until the whole tumour shows", "清除肾背侧上中部脂肪，完整显露肿瘤") },
       { do: "look", spots: ["tumour", "fused"], say: n("The tumour stands out, 5 × 5 cm. Below, the kidney runs across to join the other one", "肿瘤外生，约5.0×5.0 cm；肾下极向对侧延续融合") },
-      { do: "hold", at: "artery2", tool: "robot-bipolar", s: 1.4, of: n("the second right renal artery: free it and keep it in sight", "第二支右肾动脉：游离并保持可见") },
+      { do: "hold", at: "artery2", tool: "robot-bipolar", s: 1.4, of: n("the second right renal artery: free it, so that both can be clamped", "第二支右肾动脉：游离，以便两支都能阻断") },
       { do: "clip", tube: "main", at: [0.62], kind: "clamp", tool: "vessel-clamp", then: (t) => lay(t, "dog"), say: n("Bulldog on the main artery. The clock starts", "哈巴狗钳夹闭右肾动脉主干，开始计算热缺血时间") },
+      { do: "clip", tube: "lower", at: [0.62], kind: "clamp", tool: "vessel-clamp", then: (t) => lay(t, "dog2"), say: n("And one on the second artery. No artery to this half is left open before the kidney is cut", "再夹闭第二支动脉：切开肾实质前，供应右肾的动脉均已阻断") },
     ],
     excision: [
       { do: "eat", region: "moat", tool: "cold-scissors", share: 0.6, first: (t) => { const v = t.field.vols.get("kidney")!.spec; v.still = v.critical = false; }, then: lost(90), say: n("Cut the kidney with cold scissors, 5 mm outside the tumour, all the way round", "冷剪刀距瘤体5 mm环形剪开肾实质") },
@@ -210,15 +212,17 @@ op({
       { do: "hold", at: "thread", tool: "robot-grasper", s: 1.5, of: n("the end of the barbed suture: draw it tight, and the edges come together", "倒刺线尾端：逐步收紧，使创缘靠拢"), then: (t) => { for (const id of ["kidney"]) t.field.show(id, false); for (let i = 0; i < 4; i++) t.field.show(`stump${i}`, false); for (const id of ["pelvis", "floor"]) { const q = t.field.slit(id); q.stitches.length = 0; q.sealed = true; } t.field.show("drawn"); mop(t); } },
       { do: "stitch", slit: "groove", n: 7, tool: "robot-needle", say: n("Go on from edge to edge, 5 mm from the cut and 5 mm between bites", "继续连续缝合创缘：边距约5 mm，针距约5 mm"), then: runOn("groove", "runner") },
       { do: "place", prop: "lock0", tool: "clip", tol: 4 }, { do: "place", prop: "lock1", tool: "clip", tol: 4 }, { do: "place", prop: "lock2", tool: "clip", tol: 4 },
-      { do: "unclamp", in: "kidney", tube: "main", first: (t) => { t.field.show("kidney", false); t.field.show("mended"); lay(t, "sewn", "lk0", "lk6"); mop(t); }, then: (t) => { t.field.show("dog", false); lost(15)(t); }, say: n("Bulldog off at about 30 minutes. Watch the bed: no fresh bleeding", "约30分钟松开哈巴狗钳，观察创面无活动性出血") },
+      { do: "unclamp", in: "kidney", tube: "main", first: (t) => { t.field.show("kidney", false); t.field.show("mended"); lay(t, "sewn", "lk0", "lk6"); mop(t); }, then: (t) => { t.field.show("dog", false); }, say: n("Bulldog off the main artery first, at about 30 minutes", "约30分钟，先松开主干上的哈巴狗钳") },
+      { do: "unclamp", tube: "lower", then: (t) => { t.field.show("dog2", false); lost(15)(t); }, say: n("Then the second one. Watch the bed: no fresh bleeding", "再松开第二支，观察创面无活动性出血") },
     ],
-    "drain-retrieval": [{ do: "place", in: "bed", prop: "drain", tool: "grasper", tol: 5 }, 
+    "drain-retrieval": [{ do: "place", in: "bed", prop: "drain", tool: "grasper", tol: 5 },
+      closeUp([], "bed")[0],
       { do: "hold", in: "skin", at: "fascia1", tool: "hand", s: 1.4, of: n("the arms: instruments out, unlock them, and roll the cart away", "机械臂：撤出器械、解除锁定并移开机械臂车"), then: (t) => { for (const id of ["armC", "armD", "armV"]) t.field.show(id, false); } },
       { do: "open", slit: "port0", first: (t) => { t.field.show("trocar0", false); const q = t.field.slit("port0"); q.stitches.length = 0; q.sealed = false; }, say: n("Take the camera port out and stretch its cut again", "拔除观察孔套管，重新撑开切口") },
       { do: "place", prop: "sack", tool: "grasper", tol: 5, say: n("Bring the tumour out in its bag, for the pathologist", "经切口取出装有肿瘤的标本袋，送病理检查"), then: (t) => { t.field.show("sack", false); t.field.slit("port0").want = 0; lay(t, "tail"); } },
     ],
-    closure: [...closeUp(PORTS, "bed")],
+    closure: closeUp(PORTS, "bed").slice(1),
   },
   hazards: { "cut-before-control": { hurts: ["main", "lower", "cava"] }, "move-table-docked": { notes: ["setting"] } },
-  synthetic: ["port sizes and where the three later ports lie on the skin", "balloon used to open the space, gas pressure 12 to 15 mmHg", "how the liver, colon, peritoneum and perirenal fat lie, and how much loose tissue is stroked away", "order in which the two working arms are docked", "where the two arteries cross the vena cava and where they enter the kidney", "the second artery freed and kept in sight, the clamp on the main one, as the recorded text says; the record's figure legend has both clamped", "tumour drawn half outside the kidney on the upper back of it", "how the 300 mL of blood loss is shared between the steps", "four stitches for the pelvis, six along the base, seven for the edges, three locking clips", "extraction through the widened camera port"],
+  synthetic: ["port sizes and where the three later ports lie on the skin", "balloon used to open the space, gas pressure 12 to 15 mmHg", "how the liver, colon, peritoneum and perirenal fat lie, and how much loose tissue is stroked away", "order in which the two working arms are docked", "where the two arteries cross the vena cava and where they enter the kidney", "a clamp on each of the two arteries, as the record's figure legend has it; the recorded text names the main one only", "gas let out before the camera port is taken out and its cut stretched", "tumour drawn half outside the kidney on the upper back of it", "how the 300 mL of blood loss is shared between the steps", "four stitches for the pelvis, six along the base, seven for the edges, three locking clips", "extraction through the widened camera port"],
 });

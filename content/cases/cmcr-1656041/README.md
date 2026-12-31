@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 40 minutes |
 | Specialty / languages | ophthalmology / zh-CN + en |
 | SOP module | `ophthalmic` — Ophthalmic surgery (眼科手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 084 (`dataset/084_1656041_双眼先天性眼球震颤及葡萄膜缺损合并白内障手术治疗1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head steadied on a ring | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -94,21 +94,21 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **Time Out:** the eye, the procedure, the lens model and power against the biometry sheet, special risks (nystagmus, coloboma, shallow chamber) confirmed.
 - **Sign Out:** the implanted lens matches the record, intraocular pressure and wound seal; post-operative drops and next-day review.
 - **Counted items:** needles, sharps, cotton pellets or swabs and instruments
-- **Teaching point:** Cataract SOP: the wrong lens is ophthalmology's commonest preventable error — the model and power are checked against the biometry sheet at the Time Out and read back again before insertion; the operative eye's mark stays visible after draping.
+- **Teaching point:** Cataract SOP: the wrong lens is a well-known preventable error in cataract surgery — the model and power are checked against the biometry sheet at the Time Out and read back again before insertion; the operative eye's mark stays visible after draping.
 - **Colleagues correct:** The lens power can be estimated without the biometry sheet.
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `wrong-eye-lens` Implant the right eye's lens from the left eye's sheet or power — The eyes differ (axial length right 27.91 mm, left 27.49 mm), and in a high myope small differences give large refractive errors; the other eye's data is a preventable lens error. The model and power come from the right eye's own sheet, read back at the Time Out and again before insertion.
-- `high-energy` Turn up the phaco power and chop fast to get it over with — Small cornea, shallow chamber, hard nucleus: high energy and rough handling burn the wound and damage the endothelium (the left cornea was already badly swollen), and force on lax zonules can dislocate the lens into the vitreous. Keep energy and time down and handle gently.
+- `wrong-eye-lens` Implant the right eye's lens from the left eye's sheet or power — [Interpretation] Using the other eye's data is a preventable lens error, and in a high myope small differences can give large refractive errors. The model and power come from the right eye's own sheet, read back at the Time Out and again before insertion. [Report] The eyes differ in axial length (right 27.91 mm, left 27.49 mm); the lens model and power are not recorded.
+- `high-energy` Turn up the phaco power and chop fast to get it over with — [Interpretation] Small cornea, shallow chamber, hard nucleus: high energy and rough handling can burn the wound and damage the endothelium, and force on lax zonules can dislocate the lens into the vitreous. [Report] The left cornea swelled badly after its operation; the authors advise keeping phaco time and energy down and handling gently, and warn that the lens may dislocate completely or drop into the vitreous.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — How do you sum up the right eye? **Key:** Nuclear cataract with nystagmus, coloboma, microcornea, a shallow chamber and high myopia
 - **`plan`** — How will you operate on the right eye? **Key:** Phacoemulsification with primary lens implantation under general anaesthesia
-- **`risk`** — What else must be ready for the right eye? (Select all that apply) **Key:** Choose the lens from the right eye's own biometry (27.91 mm) and check it / Prepare for lax zonules: capsular tension ring and anterior vitrectomy available / Intravenous mannitol beforehand to shrink the vitreous and deepen the chamber
+- **`risk`** — What else must be ready for the right eye? (Select all that apply) **Key:** Choose the lens from the right eye's own biometry (27.91 mm) and check it / Prepare for lax zonules: capsular tension ring and anterior vitrectomy available / Intravenous mannitol beforehand to shrink the vitreous and deepen the chamber / The fundus is hidden: an ocular B-scan to rule out a detachment
 - **`zonules`** — The right zonules are lax, the lens partly dislocated forwards, and the nucleus hard. How do you go on? **Key:** Low energy, gentle moves sparing the zonules; a capsular tension ring if one is available
-- **`postop`** — What matters most after surgery and at follow-up? (Select all that apply) **Key:** Watch the corneal oedema, pressure and chamber / Check the lens position, given the lax zonules / More frequent visits with dilated fundus checks for retinal detachment
+- **`postop`** — What matters most after surgery and at follow-up? (Select all that apply) **Key:** Watch the corneal oedema, pressure and chamber / Check the lens position, given the lax zonules / Extra visits with dilated checks for detachment / Pain, redness or a drop in sight: seen at once
 - **`evidence`** — What does this one case show? **Key:** In his two eyes, general anaesthesia stopped the nystagmus and the cornea swelled less
 
 ## The reported course (opened in the review phase)
@@ -124,22 +124,23 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 084 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the ophthalmic surgery module). The report describes the two eyes operated on separately. The simulated operation is the right eye (December 2023, general anaesthesia), because the choice of general anaesthesia and the lessons of the first eye are the report's point; the left-eye operation under local is in his surgical history and the left-eye record. The examination and biometry come from the November 2023 clinic visit (the right eye not yet operated on). The report does not describe the operative steps; the standard phaco steps, intracameral antibiotic, preparation, position and airway in the simulation are teaching design; mannitol and a tension ring are the authors' advice, and whether either was used is not recorded. The operative eye is the right, and marking applies. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 084 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the ophthalmic surgery module). The report describes the two eyes operated on separately. The simulated operation is the right eye (December 2023, general anaesthesia), because the choice of general anaesthesia and the lessons of the first eye are the report's point; the left-eye operation under local is in his surgical history and the left-eye record. The examination and biometry come from the November 2023 clinic visit (the right eye not yet operated on). The report does not describe the operative steps; the standard phaco steps, intracameral antibiotic, preparation, position and airway in the simulation are teaching design; mannitol and a tension ring are the authors' advice, and whether either was used is not recorded. The operative eye is the right, and marking applies. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Which operation the two-week review (vision 0.15 right, 0.2 left) follows is not stated.
 - DOI: `10.13621/j.1001-5949.2024.03.0214` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 惠开荣, 马雅玲. 双眼先天性眼球震颤及葡萄膜缺损合并白内障手术治疗1例. 宁夏医学杂志. 2024;46(3):214. doi:10.13621/j.1001-5949.2024.03.0214
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Miller KM, Oetting TA, Tweeten JP, Carter K, Lee BS, Lin S, et al. Cataract in the Adult Eye Preferred Practice Pattern. Ophthalmology. 2022;129(1):P1-P126.
+2. Wanten JC, Till V, Findl O, Cochener-Lamard B, Kohnen T, Nuijts RMMA; ESCRS Cataract Surgery Recommendations Working Group. European Society of Cataract and Refractive Surgeons Recommendations for Cataract Surgery 2024: Executive Summary. ESCRS; 2024.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Miller KM, Oetting TA, Tweeten JP, Carter K, Lee BS, Lin S, et al. Cataract in the Adult Eye Preferred Practice Pattern. Ophthalmology. 2022;129(1):P1-P126.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAO Cataract in the Adult Eye Preferred Practice Pattern (2021); WHO Surgical Safety Checklist adapted for cataract surgery (NPSA, 2010).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAO Cataract in the Adult Eye Preferred Practice Pattern (2021); WHO Surgical Safety Checklist adapted for cataract surgery (NPSA, 2010); European Society of Cataract and Refractive Surgeons Recommendations for Cataract Surgery (2024).
 
 ## Run it
 

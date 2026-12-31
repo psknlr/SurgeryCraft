@@ -240,10 +240,10 @@ op({
     ],
     "fibula-shaping": [
       { do: "place", in: "leg", prop: "guide", tol: 5, tool: "hand", say: n("The vessels still feed it. Set the shaping guide on the fibula", "血管蒂未断，腓骨血供仍在：安放截骨塑形导板") },
-      { do: "saw", margin: "cD", tool: "nk-fine-saw", share: 0.72, then: (t) => t.toss("cD"), say: n("Cut through the guide: the lower end", "经导板远端截骨") }, { do: "saw", margin: "cP", tool: "nk-fine-saw", share: 0.72, then: (t) => t.toss("cP"), say: n("The upper end", "近端截骨") },
+      { do: "saw", margin: "cD", tool: "nk-fine-saw", share: 0.72, then: (t) => t.toss("cD"), say: n("Cut through the guide: the lower end. Leave the rest of the lower fibula in place for the ankle", "经导板远端截骨，其远侧腓骨予以保留，以稳定踝关节") }, { do: "saw", margin: "cP", tool: "nk-fine-saw", share: 0.72, then: (t) => t.toss("cP"), say: n("The upper end, well below the nerve at the neck of the fibula", "近端截骨，远离腓骨颈处的腓总神经") },
       { do: "saw", margin: "w1", tool: "nk-fine-saw", share: 0.7, then: (t) => t.toss("w1"), say: n("And a wedge where the angle of the jaw will be", "于拟成下颌角处楔形截骨") }, { do: "saw", margin: "w2", tool: "nk-fine-saw", share: 0.7, then: (t) => { t.toss("w2"); go(t, ["guide", "fibula", "cuffL", "strip"], ["ends", "endCuff", "shaped", "cuffS"]); } },
       { do: "place", prop: "hold", tol: 4, tool: "forceps", say: n("Fold it to the planned angle and hold it with a small plate", "按设计角度对合成形并以小钛板固定") },
-      { do: "clip", tube: "pa", at: [0.20], kind: "tie", say: n("Only now: tie the artery, then the vein, high up", "塑形完成后再断蒂：高位结扎腓动脉、腓静脉") }, { do: "clip", tube: "pv", at: [0.20], kind: "tie" }, { do: "divide", tube: "pa", at: 0.25 },
+      { do: "press", label: n("Hold the peroneal artery shut for a trial: the foot stays pink and its pulses are felt", "暂时夹闭腓动脉：足部红润，足背及胫后动脉搏动可触及"), cue: "click" }, { do: "clip", tube: "pa", at: [0.20], kind: "tie", say: n("Only now: tie the artery, then the vein, high up", "塑形完成后再断蒂：高位结扎腓动脉、腓静脉") }, { do: "clip", tube: "pv", at: [0.20], kind: "tie" }, { do: "divide", tube: "pa", at: 0.25 },
       { do: "divide", tube: "pv", at: 0.25, say: n("The time without blood starts now", "记录缺血开始时间"), then: (t) => { for (const v of ["pa", "pv"]) t.field.trim(v, 0.25, 1); go(t, ["shaped", "cuffS", "hold"], []); } },
     ],
     inset: [
@@ -251,7 +251,7 @@ op({
       { do: "place", in: "main", prop: "neojaw", tol: 6, tool: "hand", say: n("Set the shaped flap in the gap, its vessels below and to the inner side", "将塑形腓骨瓣置入缺损区，血管蒂位于其内下方"), then: flapIn }, { do: "place", prop: "seat", tol: 5, tool: "hand", say: n("Check it with the repositioning guide", "以复位导板核对腓骨位置") },
       { do: "look", spots: ["ped", "ped2"], s: 0.9, say: n("The vessels lie straight: no twist, nothing pressing", "血管蒂走行顺直，无扭转、无受压"), then: (t) => t.field.show("seat", false) },
     ],
-    fixation: plateGoals,
+    fixation: [...plateGoals, { do: "press", label: n("Take the wires off the teeth and close the jaw: the bite is the same", "拆除颌间结扎，闭合检查：咬合关系保持不变"), cue: "click" }],
     anastomosis: [
       { do: "stitch", in: "vessels", slit: "ja", n: 8, say: n("Under the microscope: the artery first, eight stitches round", "显微镜下先行动脉端端吻合") }, { do: "stitch", slit: "jv", n: 8, say: n("Then the vein", "再行静脉吻合") },
       { do: "press", label: n("Clamps off: vein, then artery", "松开血管夹：先静脉后动脉"), cue: "click", then: undone("ja", "jv") }, { do: "look", spots: ["ja-out", "jv-out"], s: 1, say: n("Both fill at once and do not leak", "吻合口通畅、无漏血") },
@@ -271,7 +271,8 @@ op({
     "The order of the saw cuts, a fine saw for all of them, and the look of the printed guides.",
     "The facial artery and vein as the vessels that take the flap, each tied on the side of the jaw: the record does not say which vessels were used.",
     "One wedge in the fibula at the angle of the jaw, about 26 degrees in the leg picture, and the small plate that holds it.",
-    "Ties high on the peroneal artery and vein, the artery first.",
+    "Ties high on the peroneal artery and vein, the artery first; before them, the trial of holding the artery shut while the foot is checked.",
+    "How much of the fibula is left at each end, and taking the wires off the teeth once the plate is on: the record does not say when the bite was released.",
     "Arch bars and four wire loops for holding the bite, drawn on the right side, since the left lower teeth behind 32 leave with the piece.",
     "Seven screws in the plate: two in each stump, three in the fibula, and their order.",
     "End-to-end joins, artery first, eight stitches each; the record gives no order, number or kind of join.",

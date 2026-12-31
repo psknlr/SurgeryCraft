@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | orthopedics, neurosurgery / zh-CN + en |
 | SOP module | `spine` — Spine surgery (脊柱手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 063 (`dataset/063_1657419_介入栓塞联合后路椎体骨水泥填充椎板切除减压治疗Cobb综合征一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -20,7 +20,7 @@ monitor values are **simulated** and say so where they appear.
 
 1. Localise a thoracic cord lesion from a sensory level, upper motor neurone signs and sphincter loss
 2. Recognise vertebral, epidural and paravertebral malformation of one segment (Cobb syndrome) from CT, MRI, CTA and angiography
-3. Explain embolisation first and stage 2 within the 3–7-day window, and prepare for major bleeding
+3. Explain embolisation first and decompression second, weigh the timing after embolisation against the urgency of the cord compression, and prepare for major bleeding
 4. Take the operation through the spine SOP — fluoroscopic level checks, safe cement injection, protecting the cord during decompression, counts and the specimen
 5. State what a single case with six months' follow-up can and cannot show
 
@@ -71,9 +71,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Prone on chest and pelvic supports, abdomen free | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -109,16 +109,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `fast-cement` Push the cement fast to fill the whole vertebral body at once — A haemangioma vertebra is full of veins: pushing cement fast and in volume drives it into the basivertebral and paravertebral veins — pulmonary cement embolism — or into the canal onto an already compressed cord. Inject slowly, in small amounts, under fluoroscopy, and stop at the first sign of a leak (3.5 ml from both sides here).
-- `punch-under-lamina` Slip a Kerrison punch under the laminae into the compressed canal to bite them away — The dural sac is severely compressed by a lesion stuck to the underside of the laminae and there is no room in the canal: any instrument slipped under a lamina presses directly on the thoracic cord (poorly supplied and intolerant), and can tear malformed vessels and start heavy bleeding. Thin the laminae with a burr and lift them, or work in from the sides, without putting instruments into the compressed canal.
+- `fast-cement` Push the cement fast to fill the whole vertebral body at once — [Interpretation] A haemangioma vertebra is full of veins: pushing cement fast and in volume drives it into the basivertebral and paravertebral veins, with cement embolism to the lungs, or into the canal onto an already compressed cord. Inject slowly, in small amounts, under fluoroscopy, and stop at the first sign of a leak. [Report] Cement went in slowly from both sides, 3.5 ml in all.
+- `punch-under-lamina` Slip a Kerrison punch under the laminae into the compressed canal to bite them away — [Report] The lesion was firmly attached to the underside of the laminae and the dural sac severely compressed; which instruments took the laminae off is not described. [Interpretation] There is no room left in the canal: any instrument slipped under a lamina presses directly on the thoracic cord, and can tear malformed vessels and start heavy bleeding. Thin the laminae with a burr and lift them, or work in from the sides, without putting instruments into the compressed canal.
 
 ## Decisions and their keys
 
-- **`diagnosis`** — What is the most likely diagnosis? **Key:** Cobb syndrome: vertebral, epidural and paravertebral malformation compressing the cord
+- **`diagnosis`** — What is the most likely diagnosis? **Key:** Cobb syndrome: segmental angiomatosis on the cord
 - **`plan`** — The feeding arteries are coiled. What should stage 2 be? **Key:** Cement the T7 body, then a T5–T8 laminectomy
 - **`risk`** — The staging and the timing of stage 2 are chiefly there to control which risk? **Key:** Catastrophic bleeding when the malformation is cut into
 - **`cement-technique`** — How is cement best injected into the T7 haemangioma? **Key:** Both needles, slow small amounts on screening, stop at any leak
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check leg power, sensation and sphincters on waking and regularly, against the pre-op baseline / Watch for breathlessness and falling saturation from cement embolism / Recheck haemoglobin; neurotrophic care, rehabilitation and bladder care
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check leg power, feeling and sphincters against the baseline / Watch for breathlessness and falling saturation from cement embolism / Recheck haemoglobin; neurotrophic care, rehabilitation and bladder care
 - **`evidence`** — What does this one case show? **Key:** Clear neurological gains at 6 months; sphincter recovery incomplete
 
 ## The reported course (opened in the review phase)
@@ -130,28 +130,31 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Past medical history, medicines, allergies, fasting time, family history and smoking or alcohol are not recorded in the report.
 - Vital signs, height and weight, laboratory tests, the position, antibiotics, neuromonitoring, the cement type, the closure and operating time are not recorded.
+- Whether the artery of Adamkiewicz was identified before the embolisation, and how often the neurology was checked between the two stages, is not described.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 063 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the spine surgery module). The simulated operation is stage 2 (2023-09-12); the stage 1 intercostal angiography and embolisation is provided as an existing procedure record. The position and pressure care, the antibiotic, neuromonitoring, the pre-incision fluoroscopic mark and sending the specimen are teaching design on the guidance and the SOP. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 063 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the spine surgery module). The simulated operation is stage 2 (2023-09-12); the stage 1 intercostal angiography and embolisation is provided as an existing procedure record. The position and pressure care, the antibiotic, neuromonitoring, the pre-incision fluoroscopic mark and sending the specimen are teaching design on the guidance and the SOP. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a text PDF with mixed two-column extraction; T5–8, T6–8, T7, 3.5 ml, 3.5 cm, 600 ml and 200 ml were checked against the text and the figure legends.
+- To verify: The report supports its 3 to 7 day window with reference [21], which is a vascular imaging study and does not directly support it; the simulation presents the window as the authors' practice.
 - Source inconsistency: The case section says 'bladder and bowel dysfunction', the discussion 'urinary retention'; in the simulation she says she cannot pass water and her bowels are not right.
 - DOI: `10.3969/j.issn.2095-252X.2024.12.012` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 任杭岭, 宋娜, 李国望. 介入栓塞联合后路椎体骨水泥填充椎板切除减压治疗Cobb综合征一例. 中国骨与关节杂志. 2024;13(12):1025-1029. doi:10.3969/j.issn.2095-252X.2024.12.012
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
-9. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
+2. Berkefeld J, Scale D, Kirchner J, Heinrich T, Kollath J. Hypervascular spinal tumors: influence of the embolization technique on perioperative hemorrhage. AJNR Am J Neuroradiol. 1999;20(5):757-763.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
+10. American Society of Anesthesiologists Task Force on Perioperative Visual Loss, North American Neuro-Ophthalmology Society, Society for Neuroscience in Anesthesiology and Critical Care. Practice advisory for perioperative visual loss associated with spine surgery 2019. Anesthesiology. 2019;130(1):12-30.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); NASS 'Sign, Mark & X-ray' (SMaX) checklist for wrong-site spine surgery prevention; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); ASA Practice Advisory for Perioperative Visual Loss Associated with Spine Surgery (2019).
 
 ## Run it
 

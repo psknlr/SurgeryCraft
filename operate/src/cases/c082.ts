@@ -115,7 +115,7 @@ op({
   steps: {
     tourniquet: [
       { do: "hold", at: "arm", tool: "swab", s: 1.6, of: n("the arm: wrap the rubber bandage from the hand up to drive the blood out", "上肢：自手部向近端缠绕驱血带") },
-      { do: "dial", label: n("upper-arm tourniquet pressure", "上臂止血带压力"), unit: "mmHg", min: 100, max: 350, step: 10, start: 150, ok: [220, 270], on: (th, v) => void (th.body.tourniquet = v) },
+      { do: "dial", label: n("upper-arm tourniquet pressure", "上臂止血带压力"), unit: "mmHg", min: 100, max: 350, step: 10, start: 150, ok: [180, 230], on: (th, v) => void (th.body.tourniquet = v), say: n("Set it from his systolic pressure: add 50 to 100 mmHg", "按收缩压设定：加50~100 mmHg") },
       { do: "press", label: n("Say the time aloud: tourniquet up", "大声报时：止血带已充气"), cue: "click" },
     ],
     exposure: [
@@ -165,10 +165,10 @@ op({
       { do: "stitch", in: "main", slit: "cap", n: 4 },
       { do: "stitch", slit: "donor", n: 3, first: (th) => { shut(th, ["r1", "r2", "warm", "staple", "ecrl2", "epb2", "srn"]); const s = th.field.slit("cap"); s.stitches.length = 0; th.field.show("capsule", false); }, then: sewn(limb, "donor") },
       { do: "stitch", slit: "wound", n: 5, then: sewn(limb) },
-      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 260, step: 10, start: 250, ok: [0, 0], on: (th, v) => { th.body.tourniquet = v; bled(th, 5); } },
+      { do: "dial", label: n("tourniquet let down to", "止血带放气至"), unit: "mmHg", min: 0, max: 260, step: 10, start: 210, ok: [0, 0], on: (th, v) => { th.body.tourniquet = v; bled(th, 5); } },
     ],
   },
   hazards: { "wide-stripping": { hurts: ["feeder"], notes: ["outside"] }, "staple-in-joint": { notes: ["malposition", "off-axis", "too-deep", "plunge"] } },
-  synthetic: ["tourniquet pressure (220 to 270 mmHg accepted)", "shape of the nonunion and of the collapse, and a gap of about 5 mm at full length", "a separate short cut over the back of the radius for the graft: the report gives only the window in the bone", "staple size (legs about 13 mm apart, 10 mm long)", "place of the radial artery, the nerve branch and the vessels of the ridge", "wash volume", "stitches of the capsule", "the C-arm picture is drawn from the model", "width of the staple holes (1.5 mm)"],
+  synthetic: ["tourniquet pressure (180 to 230 mmHg accepted: systolic pressure, about 128 mmHg, plus 50 to 100 after BOAST 2021)", "shape of the nonunion and of the collapse, and a gap of about 5 mm at full length", "a separate short cut over the back of the radius for the graft: the report gives only the window in the bone", "staple size (legs about 13 mm apart, 10 mm long)", "place of the radial artery, the nerve branch and the vessels of the ridge", "wash volume", "stitches of the capsule", "the C-arm picture is drawn from the model", "width of the staple holes (1.5 mm)"],
 });
 void sphere;

@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroscopy` — Arthroscopic surgery (关节镜手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 102 (`dataset/102_1655220_肩关节镜手术治疗痛风性肱二头肌长头肌腱炎1例报告.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -21,7 +21,7 @@ monitor values are **simulated** and say so where they appear.
 1. Combine the history, shoulder special tests, CT and MRI into an honest working diagnosis ('to be excluded') for an unexplained painful shoulder
 2. Explain why arthroscopic exploration is chosen, and consent and prepare specimens for an exploratory operation
 3. Take the operation through the WHO checklist and the arthroscopy SOP — side marking, irrigation pressure, probe before repairing, counts and specimen
-4. State that a normal serum urate does not exclude gout, and set up histology follow-up and urate-lowering review
+4. State that a serum urate within range does not exclude gout, and set up histology follow-up, the safety test before allopurinol and long-term urate-lowering review
 
 These are authoring objectives, not validated competency measures.
 
@@ -67,9 +67,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Beach-chair position, head neutral and secured, blood pressure referenced to head level | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,8 +104,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `anchor-repair-on-mri` Repair the superior labrum with suture anchors on the MRI's word — MRI has a false-positive rate for SLAP lesions, and the superior labrum has normal variants. Anchoring a labrum nobody has probed may put an implant into a normal structure for nothing, with stiffness and complications to follow. Probe first; repair only what is unstable.
-- `pump-pressure-up` Turn the pump pressure right up and leave it there to clear a bloody view — The widely hyperaemic synovium bleeds easily; prolonged high-pressure irrigation drives fluid into the soft tissues of the shoulder and neck and can compress the airway. Stop bleeding with the radiofrequency wand, raise the pressure only briefly and moderately, keep a safe blood pressure with the anaesthetist, and watch the shoulder and neck for swelling.
+- `anchor-repair-on-mri` Repair the superior labrum with suture anchors on the MRI's word — [Report] The authors note that MRI has a false-positive rate for SLAP lesions and that the superior labrum has normal variants; here the labrum was stable at arthroscopy and was not repaired. [Interpretation] Anchoring a labrum nobody has probed may put an implant into a normal structure for nothing, with stiffness and complications to follow. Probe first; repair only what is unstable.
+- `pump-pressure-up` Turn the pump pressure right up and leave it there to clear a bloody view — [Interpretation] The widely hyperaemic synovium bleeds easily; prolonged high-pressure irrigation drives fluid into the soft tissues of the shoulder and neck and can compress the airway. Stop bleeding with the radiofrequency wand, raise the pressure only briefly and moderately, keep a safe blood pressure with the anaesthetist, and watch the shoulder and neck for swelling; if the neck swells, stop the water and assess the airway before the tube comes out. [Report] Neither the pump pressure nor the fluid balance is recorded.
 
 ## Decisions and their keys
 
@@ -113,7 +113,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — What do you plan for her? **Key:** Arthroscopic exploration, treating what it finds
 - **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Consent covering exploration and its possible treatments, specimens ready
 - **`labrum`** — The chalky material is gone. The MRI suggested a SLAP lesion — what now? **Key:** Probe the anchor's stability; repair only if it is unstable
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check for shoulder and neck swelling and the hand's neurovascular state / Chase the histology of the white material to confirm the diagnosis / Pain relief and guided early shoulder exercises
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check for shoulder and neck swelling and the hand's neurovascular state / Chase histology and cultures; if gout, test HLA-B*5801 before allopurinol / Pain relief and guided early shoulder exercises
 - **`evidence`** — What is the main lesson of this case? **Key:** A normal serum urate does not exclude gout; arthroscopy and histology decide
 
 ## The reported course (opened in the review phase)
@@ -130,22 +130,23 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 102 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the arthroscopic surgery module). The anaesthetic, the beach-chair position, the portals and the irrigation pressure are teaching design on the guidance; no routine prophylaxis for a clean arthroscopy without implants (the report records none). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 102 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the arthroscopic surgery module). The anaesthetic, the beach-chair position, the portals and the irrigation pressure are teaching design on the guidance; no routine prophylaxis for a clean arthroscopy without implants (the report records none). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR text was checked against the page images item by item (0.5 × 1.5 cm, 0.5 × 1.0 cm, 0.5 × 0.5 cm, 0.3 cm, WBC 10.14 × 10⁹/L, neutrophils 88.21 %, lymphocytes 7.90 %, urate 397 μmol/L, allopurinol 50 mg twice daily, sodium bicarbonate 0.5 g three times daily).
 - Source inconsistency: The density measures 0.5 × 1.5 cm on the CT report and 0.5 × 1.0 cm on the radiograph, and the deposit 0.5 × 0.5 cm at arthroscopy; the simulation gives each as reported.
+- Source inconsistency: The report's normal range for serum urate, 120 to 420 μmol/L, is not split by sex, and the authors call her result negative on it. The simulation keeps the range and notes that the upper limit for women is often taken as about 360.
 - DOI: the source prints `10.11675/j.issn.0253-4304.2024.09.22`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 黄兴锐, 蒋元斌, 谢国明, 赵金忠, 田波, 董启榕, 等. 肩关节镜手术治疗痛风性肱二头肌长头肌腱炎1例报告. 广西医学. 2024;46(9):1432-1434.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS 'Sign Your Site' initiative and Advisory Statement on wrong-site surgery.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAOS 'Sign Your Site' initiative and Advisory Statement on wrong-site surgery; 2020 American College of Rheumatology Guideline for the Management of Gout; NICE NG219: Gout: diagnosis and management (2022).
 
 ## Run it
 

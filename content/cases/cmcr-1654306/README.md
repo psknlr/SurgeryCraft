@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | urology / zh-CN + en |
 | SOP module | `urology` — Urological surgery (泌尿外科手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 131 (`dataset/131_1654306_肾血管平滑肌脂肪瘤合并肾静脉瘤栓行保肾手术治疗1例并文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine with the left flank raised on a wedge | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `venotomy-uncontrolled` Clamp and open the renal vein without locating and milking back the thrombus — The friable thrombus tip is about 1 cm from the cava; a clamp placed blind can cut through it and send fragments into the IVC and the lungs. Locate it with ultrasound, milk it back, then clamp on its caval side.
-- `warm-ischaemia` Keep the renal artery and vein clamped for a long time without cooling — Enucleation, thrombectomy, venoscopy and repair need a long clamp (41 min here); that long without cooling risks irreversible kidney damage, in a woman with disease in both kidneys. Cool with ice slush before clamping and record the clamp time.
+- `venotomy-uncontrolled` Clamp and open the renal vein without locating and milking back the thrombus — [Report] The tip is only about 1 cm from the opening into the cava, and the thrombus is fatty and friable; the authors stress keeping it from breaking off. [Interpretation] A clamp placed blind can cut through it and send fragments into the cava and the lungs, which can kill on the table. Locate it with ultrasound, milk it back, then clamp on its caval side; the left adrenal and gonadal veins empty into the left renal vein, so control them too before opening it, or it will keep bleeding back.
+- `warm-ischaemia` Keep the renal artery and vein clamped for a long time without cooling — [Report] The clamps stayed on for 41 min, with ice slush to lengthen the ischaemia the kidney would tolerate. [Interpretation] Enucleation, thrombectomy, venoscopy and repair all happen under the clamps; the longer the kidney is warm without blood, the more function is lost for good, in a woman with disease in both kidneys. Cool it before a long clamp and record the time.
 
 ## Decisions and their keys
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan? **Key:** Left partial nephrectomy with renal vein thrombectomy
 - **`risk`** — In the consent discussion, what does this operation most need explained and agreed? **Key:** Conversion to radical nephrectomy if the vein wall is invaded
 - **`thrombus-control`** — Ultrasound puts the thrombus tip about 1 cm from the cava. What do you do before clamping the renal vein? **Key:** Milk it back under ultrasound, clamp on its caval side
-- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Recheck creatinine and urine output / Watch the perirenal drain for bleeding or urine leak / Eat once flatus passes; up early with a binder
+- **`postop`** — In the first days after the operation, what are the priorities? (Select all that apply) **Key:** Recheck creatinine and urine output / Watch the perirenal drain for bleeding or urine leak / Drink and eat early as tolerated; up early with a binder
 - **`evidence`** — What does this one case show? **Key:** Kidney kept when the wall is spared; long follow-up still needed
 
 ## The reported course (opened in the review phase)
@@ -127,24 +127,27 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 131 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the urological surgery module). Modelled as open transperitoneal surgery (the report describes a transperitoneal approach, ice-slush cooling and layered closure, and no laparoscope). The position, incision detail, prophylactic antibiotic and VTE prophylaxis are teaching design on the guidance; the steps, clamp time and values are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 131 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the urological surgery module). Modelled as open transperitoneal surgery (the report describes a transperitoneal approach, ice-slush cooling and layered closure, and no laparoscope). The position, incision detail, prophylactic antibiotic and VTE prophylaxis are teaching design on the guidance; the steps, clamp time and values are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The ultrasound finding (thrombus about 1 cm from the caval opening), 41 min clamp time, 189 min operating time and creatinine 48/113/69 μmol/L were checked against PDF page 2.
 - Source inconsistency: The text says the thrombus is confined to the renal vein and short of the caval opening; the Figure 1B legend says it has reached the opening; intra-operative ultrasound put it about 1 cm away. The simulation follows the text and the operative finding and notes the legend in the imaging report.
 - Source inconsistency: The largest left lesion was 68 × 56 mm on the May MRI and 51 × 36 × 55 mm in September (on everolimus in between); the report does not say whether the change is due to the drug.
+- Source inconsistency: The source says renal function showed no obvious damage, yet creatinine rose from 48 to 113 μmol/L on day 1 and was 69 at 3 months, still above the starting value; the simulation keeps the numbers and says so in the feedback.
 - DOI: `10.3969/j.issn.1009-6469.2024.02.037` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 闻竹, 张贤生, 李清华, 张超. 肾血管平滑肌脂肪瘤合并肾静脉瘤栓行保肾手术治疗1例并文献复习. 安徽医药. 2024;28(2):380-382. doi:10.3969/j.issn.1009-6469.2024.02.037
-2. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2024.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. European Association of Urology. EAU Guidelines on Renal Cell Carcinoma. Arnhem: EAU Guidelines Office; 2026.
+3. Bex A, Ghanem YA, Albiges L, Bonn S, Campi R, Capitanio U, et al. European Association of Urology guidelines on renal cell carcinoma: the 2025 update. Eur Urol. 2025;87(6):683-696.
+4. Northrup H, Aronow ME, Bebin EM, Bissler J, Darling TN, de Vries PJ, et al. Updated international tuberous sclerosis complex diagnostic criteria and surveillance and management recommendations. Pediatr Neurol. 2021;123:50-66.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2024).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); EAU Guidelines on Renal Cell Carcinoma (2026); SHEA/IDSA/APIC strategies to prevent surgical site infections (2022 update); US prescribing information for everolimus (Afinitor), revised June 2026.
 
 ## Run it
 

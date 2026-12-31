@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | cardiology / zh-CN + en |
 | SOP module | `cardiac-device` — Cardiac implantable electronic device procedures (心脏植入型电子器械手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 135 (`dataset/135_1652531_无症状Brugada综合征患者植入心律转复除颤器1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -66,9 +66,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, left arm abducted, left chest exposed | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -103,8 +103,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `sodium-blocker-challenge` Give him an ajmaline or flecainide challenge to 'confirm' the diagnosis — He already has a spontaneous type 1 Brugada ECG, so the diagnosis stands; a sodium-channel blocker challenge adds nothing and can provoke ventricular arrhythmia — guidance advises against it in a patient with a type 1 pattern.
-- `induce-vf-unprepared` Induce VF to test the ICD without anaesthetic sedation or an external defibrillator ready — Inducing VF can kill: an awake patient would feel the shock, and if the ICD fails an external shock is needed at once. Defibrillation testing is no longer routine for a left-sided transvenous ICD; if it is done, the anaesthetist sedates and an external defibrillator is connected and charged.
+- `sodium-blocker-challenge` Give him an ajmaline or flecainide challenge to 'confirm' the diagnosis — [Report] The resting and ambulatory ECGs both show a spontaneous type 1 pattern. [Guideline] ESC 2022 does not recommend a sodium-channel blocker test in a patient who already has a type 1 pattern. [Interpretation] The diagnosis stands; the test adds nothing and can provoke ventricular arrhythmia.
+- `induce-vf-unprepared` Induce VF to test the ICD without anaesthetic sedation or an external defibrillator ready — [Interpretation] Inducing VF can kill: an awake patient would feel the shock, and if the ICD fails an external shock is needed at once. Defibrillation testing is no longer routine for a left-sided transvenous ICD; if it is done, the anaesthetist sedates and an external defibrillator is connected and charged.
 
 ## Decisions and their keys
 
@@ -112,7 +112,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — For this asymptomatic man, what does the team agree with him? **Key:** An ICD for primary prevention after shared decision-making, plus trigger avoidance
 - **`risk`** — Beyond the routine, what matters most around the procedure for this Brugada patient? **Key:** Defibrillation pads on throughout, no provoking drugs, fever treated promptly
 - **`lead-check`** — Before the lead is connected to the generator, what must be confirmed? **Key:** Sensing, threshold and impedance satisfactory and the lead stable
-- **`postop`** — In the first days after the implant, what are the priorities? (Select all that apply) **Key:** Watch the pocket for haematoma, oozing and infection / Chest film for pneumothorax and lead position, and a device check before discharge / Teach him to avoid triggers and offer screening to first-degree relatives such as his son
+- **`postop`** — In the first days after the implant, what are the priorities? (Select all that apply) **Key:** Watch the pocket for haematoma, oozing and infection / Chest film, a device check, and a heart scan if the pressure falls / Teach him to avoid triggers and offer screening to first-degree relatives such as his son
 - **`evidence`** — Two years without events — what does that show? **Key:** The device works and has caused no harm, but it does not prove the ICD saved him
 
 ## The reported course (opened in the review phase)
@@ -129,23 +129,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 135 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cardiac implantable electronic device procedures module). The report says only that an ICD was implanted uneventfully, with no operative detail: the anaesthetic, the side (the usual left), the steps, lead testing and programming and the prophylaxis are written from standard transvenous ICD technique as teaching design (the brief's 'the report's own steps' cannot be met; each step says so). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 135 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cardiac implantable electronic device procedures module). The report says only that an ICD was implanted uneventfully, with no operative detail: the anaesthetic, the side (the usual left), the steps, lead testing and programming and the prophylaxis are written from standard transvenous ICD technique as teaching design (the brief's 'the report's own steps' cannot be met; each step says so). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The device type (single- or dual-chamber or subcutaneous) is not recorded; the simulation assumes a transvenous single defibrillation lead — check against the original operation note if available.
+- To verify: The report says the implant follows guideline recommendations; ESC 2022 only says it may be considered without symptoms when programmed stimulation induces VF (checked through a review, not the full guideline), and none is recorded here. A clinical expert should confirm that the feedback words the alternatives fairly.
+- To verify: The local anaesthetic is not recorded; the Brugada drug list names bupivacaine and procaine as drugs to avoid. An anaesthetist should confirm the local alternative and its total dose.
 - Source inconsistency: The abstract says coronary angiography showed no stenosis while the text says coronary CT angiography did, and figure 3's caption says angiography; the 'symptoms and signs' section says the ECG was found at a check-up while the history says family screening; the red cell count is printed in ×10⁹/L (presumably ×10¹²/L); the English affiliation says Department of Endocrinology while the Chinese says cardiology; the discussion calls the 32-year-old 'middle-aged'.
 - DOI: the source prints `10.3760/cma.cmcr20251029-05016`; tools/case-gen/sop/verify_dois.py has not found it registered at doi.org, so it is not cited.
 
 ## References
 
 1. 左钰虹, 丁家望. 无症状Brugada综合征患者植入心律转复除颤器1例. 中国临床案例成果数据库. 2026;8(1).
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
+2. Nademanee K, Wilde AA, Ackerman MJ, et al. Contemporary Perspectives on J-Wave Syndromes: An Expert Consensus Statement. J Arrhythm. 2026;42:e70284.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+9. Glikson M, Nielsen JC, Kronborg MB, Michowitz Y, Auricchio A, Barbash IM, et al. 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2021;42(35):3427-3520.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death; 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death.
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy; ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010); 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death; 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death; APHRS expert consensus statement on J-wave syndromes (2026).
 
 ## Run it
 

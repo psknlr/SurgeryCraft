@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `arthroplasty` — Joint arthroplasty (关节置换术); anaesthesia: regional |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 133 (`dataset/133_1654201_全髋关节置换术治疗股骨颈骨折合并肌萎缩侧索硬化症1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Ultrasound-guided fascia iliaca, pericapsular nerve group (PENG) and sacral plexus blocks | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Lateral decubitus, the unaffected (right) side down | Ultrasound-guided fascia iliaca, pericapsular nerve group (PENG) and sacral plexus blocks | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `suxamethonium` She chokes on water — convert to GA with a suxamethonium rapid-sequence intubation — In ALS the muscles are denervated and suxamethonium can cause severe hyperkalaemia and cardiac arrest; intubation under GA may also leave her unable to come off the ventilator because her breathing muscles are weak. This operation was done under combined ultrasound-guided nerve blocks with her own breathing kept.
-- `hammer-stem` When the stem sticks, drive it home with heavy hammer blows — Patients with neurodegenerative disease are often osteoporotic, and forcing the stem can split the femur or fracture around the implant. Control the force, stop and check when the stem stops advancing, and change size if needed.
+- `suxamethonium` She chokes on water — convert to GA with a suxamethonium rapid-sequence intubation — [Interpretation] In ALS the muscles are denervated and suxamethonium can cause severe hyperkalaemia and cardiac arrest; after a general anaesthetic with intubation she may also be hard to wean because her breathing muscles are weak. If the airway has to be secured, the anaesthetist uses a reduced, monitored dose of a non-depolarising blocker, not suxamethonium. [Report] The operation was done under combined ultrasound-guided nerve blocks with her own breathing kept.
+- `hammer-stem` When the stem sticks, drive it home with heavy hammer blows — [Report] The authors note that patients with neurodegenerative disease are often osteoporotic, and that the force on the implant has to be controlled to avoid splitting the femur. [Interpretation] When the stem stops advancing, stop and look at the calcar, and change size if needed; a crack is wired before anything else.
 
 ## Decisions and their keys
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — What treatment do you choose? **Key:** Total hip arthroplasty with an elevated-rim liner
 - **`risk`** — How do you plan the anaesthetic for this patient with ALS? **Key:** Ultrasound-guided fascia iliaca, PENG and sacral plexus blocks
 - **`stem-insertion`** — The trial fits well and the femoral component is ready. How do you put it in? **Key:** Tap it in with control; stop if it stops, check the calcar
-- **`postop`** — Which belong in her early post-operative care? (Select all that apply) **Key:** LMWH and ankle pumps; a venous scan before she gets up / Keep the leg abducted and neutral against dislocation / Breathing-sparing analgesia and early rehabilitation
+- **`postop`** — Which belong in her early post-operative care? (Select all that apply) **Key:** LMWH at the right interval, ankle pumps, and up the next day if she is fit / Keep the leg abducted and neutral against dislocation / Paracetamol and nerve blocks for pain, with breathing and swallowing watched
 - **`evidence`** — What does this one case show? **Key:** THA under blocks: up on day 3, implant well placed at 6 weeks
 
 ## The reported course (opened in the review phase)
@@ -122,28 +122,32 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 - Vital signs, laboratory tests, allergies, previous operations, fasting time, family history and smoking or alcohol are not recorded in the report.
 - The consultants' specific advice and measures, intra-operative sedation, any tranexamic acid and blood loss are not recorded.
+- Lung function and blood gases, any LMWH before surgery, the timing and duration of LMWH afterwards, the time and doses of the blocks, and how the stem was fixed are not recorded.
 - Whatever the source does not record — history, examination, tests — is not thereby normal or absent.
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 133 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the joint arthroplasty module). The anaesthetic (ultrasound-guided fascia iliaca, PENG and sacral plexus blocks), lateral position on the unaffected side, posterolateral approach and operative steps follow the report; pre-incision antibiotic prophylaxis (the report records only routine post-operative antibiotics), the details of the lateral position and airway readiness during the blocks are teaching design on the guidance. 'Independent before the fracture' comes from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 133 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the joint arthroplasty module). The anaesthetic (ultrasound-guided fascia iliaca, PENG and sacral plexus blocks), lateral position on the unaffected side, posterolateral approach and operative steps follow the report; pre-incision antibiotic prophylaxis (the report records only routine post-operative antibiotics), the details of the lateral position and airway readiness during the blocks are teaching design on the guidance. 'Independent before the fracture' comes from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: No DOI is printed; the pages are 73–76 by the layout (page 76 carries the end of the references).
 - To verify: The report abbreviates the pericapsular nerve group block as 'PNGB'; the simulation uses the usual abbreviation, PENG. The report says the hip was extended and externally rotated to expose the proximal femur through the posterolateral approach, unlike the usual flexion, adduction and internal rotation for that approach; the simulation gives it as written.
+- To verify: For the ASRA 5th edition (2025) only the PubMed record was checked, as the full text could not be opened; what it says on deep blocks such as the sacral plexus was not checked, so using the neuraxial intervals is marked as interpretation. The relevant parts of NICE CG124 and NG89 were read.
+- Source inconsistency: The discussion suggests flurbiprofen for pain while LMWH is being given; this differs from NICE CG124 (no NSAIDs in hip fracture), so it is kept as the report's opinion and not recommended.
+- Source inconsistency: Surgery came 5 days after admission; beyond the consultations, no reason for the delay is given.
 - DOI: none printed in the source.
 
 ## References
 
 1. 邝孝坤, 刘英科, 严嘉祥, 范克杰, 田燃, 陈柯. 全髋关节置换术治疗股骨颈骨折合并肌萎缩侧索硬化症1例. 中医正骨. 2024;36(1):73-76.
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. Griffiths R, White SM, Moppett IK, Parker MJ, Chesser TJS, Costa ML, et al. Safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture 2015. Anaesthesia. 2015;70(5):623-626.
 9. Fillingham YA, Ramkumar DB, Jevsevar DS, Yates AJ, Bini SA, Clarke HD, et al. Tranexamic acid use in total joint arthroplasty: the clinical practice guidelines endorsed by the American Association of Hip and Knee Surgeons, American Society of Regional Anesthesia and Pain Medicine, American Academy of Orthopaedic Surgeons, Hip Society, and Knee Society. J Arthroplasty. 2018;33(10):3065-3069.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); AAOS Clinical Practice Guideline: Surgical Management of Osteoarthritis of the Knee (2022); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); AAHKS/AAOS/ASRA/Hip Society/Knee Society clinical practice guidelines on tranexamic acid in total joint arthroplasty (2018); Association of Anaesthetists/BOA/BGS safety guideline: reducing the risk from cemented hemiarthroplasty for hip fracture (2015; since archived by the Association, cited for the warning before cement); NICE CG124: Hip fracture: management (2011, updated 2023); ASRA Pain Medicine evidence-based guidelines: regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (5th edition, 2025; citation confirmed, full text not read).
 
 ## Run it
 

@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | dermatology, plastic-surgery, oncology / zh-CN + en |
 | SOP module | `soft-tissue` — Soft-tissue tumour and superficial surgery (软组织肿瘤与体表手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 030 (`dataset/030_1658747_化脓性汗腺炎继发皮肤鳞状细胞癌新辅助治疗后完整切除1例报告及文献复习.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine first (both groins), then prone (right buttock and graft donor site) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -103,7 +103,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-groin-clamp` Clamp and cut deep in the femoral triangle before the femoral vessels are seen — The groin nodal tissue lies on the femoral artery, vein and nerve; clamping and cutting before they are seen can tear the vein, occlude the artery or injure the nerve — major bleeding, limb ischaemia or quadriceps weakness. Show the vessels and nerve first and dissect along them under direct vision.
+- `blind-groin-clamp` Clamp and cut deep in the femoral triangle before the femoral vessels are seen — [Interpretation] The groin nodal tissue lies on the femoral artery, vein and nerve; clamping and cutting before they are seen can tear the vein, occlude the artery or injure the nerve — major bleeding, limb ischaemia or quadriceps weakness. Show the vessels and nerve first and dissect along them under direct vision.
 
 ## Decisions and their keys
 
@@ -112,7 +112,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — For this operation, what most needs checking before he goes to theatre? **Key:** His blood count, renal function and magnesium, and thyroid and adrenal function
 - **`excision-extent`** — He is prone and the buttock lesion with its communicating sinuses is in view. How do you set the extent of the excision? **Key:** At least 2 cm beyond the lesion and its sinuses, as deep as it goes, oriented
 - **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Protect the graft: prone or on his side, no pressure or shear on the buttock, dressing checks on time / Watch the groin drain and wound for haematoma, lymph leak and infection / Let the multidisciplinary team set adjuvant treatment and surveillance by the final histology
-- **`evidence`** — What does this one case show? **Key:** In this one patient, excision after neoadjuvant therapy gave clear margins and 17 months without recurrence
+- **`evidence`** — What does this one case show? **Key:** In this one patient, excision after neoadjuvant therapy: clear margins, 17 months clear
 
 ## The reported course (opened in the review phase)
 
@@ -128,7 +128,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 030 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the soft-tissue tumour and superficial surgery module). The report lists the operation's name only: the anaesthetic, the supine-then-prone order, the extent of the groin dissection, the 2 cm margin, the graft harvest and inset, the glove and instrument change and the turn are teaching design based on the discussion and usual practice; 'right groin dissection, left groin biopsy' is inferred from the node counts (23 right, 1 left). Cefazolin, the VTE assessment and the pre-operative checks after neoadjuvant therapy are teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 030 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the soft-tissue tumour and superficial surgery module). The report lists the operation's name only: the anaesthetic, the supine-then-prone order, the extent of the groin dissection, the 2 cm margin, the graft harvest and inset, the glove and instrument change and the turn are teaching design based on the discussion and usual practice; 'right groin dissection, left groin biopsy' is inferred from the node counts (23 right, 1 left). Cefazolin, the VTE assessment and the pre-operative checks after neoadjuvant therapy are teaching design on the guidance. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Which groin had a dissection and which a biopsy is inferred from the node counts; the text says only 'groin lymph node dissection + biopsy'.
 - To verify: The ten years of smoking come from the discussion, with no daily amount; the side of the 29 January 2023 node biopsy is not recorded.
 - Source inconsistency: After the first cycle the case section says the lesion 'shrank slightly' and the assessment was 'stable disease', while the discussion says 'no obvious change'; the simulation gives both as written and does not choose between them.
@@ -137,14 +137,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 张王玲, 赵莲君, 任宇, 王焱, 邹征云. 化脓性汗腺炎继发皮肤鳞状细胞癌新辅助治疗后完整切除1例报告及文献复习. 中国肿瘤生物治疗杂志. 2024;31(10):1035-1039.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Stratigos AJ, Dessinioti C, Garbe C, Lebbe C, Amaral T, Bataille V, et al. European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma: Part 2. Treatment - update 2026. Eur J Cancer. 2026;243:116764.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma: Part 2, treatment (EADO, EDF, ESTRO, UEMS and EORTC, update 2026; abstract read).
 
 ## Run it
 

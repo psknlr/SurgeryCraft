@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | orthopedics / zh-CN + en |
 | SOP module | `ortho-trauma` — Fracture and bone reconstruction surgery (骨折与骨重建手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 099 (`dataset/099_1655266_手术治疗高龄肩关节多发骨折合并肩锁关节脱位1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -58,9 +58,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Beach-chair position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -96,8 +96,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `hard-retraction` Haul the conjoint tendon hard downward and inward to see the glenoid — The musculocutaneous nerve enters coracobrachialis below the coracoid, with the brachial plexus just medial; hauling on the conjoint tendon can stretch the nerve or the plexus. Retract gently and in intervals, and reposition the arm to improve the view.
-- `blind-glenoid-screw` Drive the glenoid screw home without checking the joint surface — A screw through or proud of the articular surface wears away the humeral head cartilage. Before and after it goes in, confirm it is extra-articular with the head buried, and check on fluoroscopy.
+- `hard-retraction` Haul the conjoint tendon hard downward and inward to see the glenoid — [Interpretation] The musculocutaneous nerve enters coracobrachialis below the coracoid, with the brachial plexus just medial; hauling on the conjoint tendon can stretch the nerve or the plexus. Retract gently and in intervals, and reposition the arm to improve the view. [Report] The conjoint tendon was retracted to show the anterior glenoid rim; nerve protection is not mentioned.
+- `blind-glenoid-screw` Drive the glenoid screw home without checking the joint surface — [Interpretation] A screw through or proud of the articular surface wears away the humeral head cartilage. Before and after it goes in, confirm it is extra-articular with the head buried, and check on fluoroscopy. [Report] C-arm fluoroscopy after fixation showed the implants accurately placed.
 
 ## Decisions and their keys
 
@@ -105,7 +105,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Once contraindications to surgery are excluded, which treatment do you choose? **Key:** One operation, fixing each of the four injuries
 - **`risk`** — The operation is under general anaesthesia in the beach chair. What must be guarded against most in an 80-year-old? **Key:** Low brain perfusion: BP referenced to brain level, no hypotension
 - **`glenoid-fragment`** — What do you do with the bony Bankart fragment on the anterior glenoid rim? **Key:** Reduce the fragment; fix it with an anchor and a screw
-- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check the left arm's circulation and nerves (musculocutaneous, axillary and others) / Radiographs to confirm the reduction and implant positions / A sling, with supervised protected movement (teaching design)
+- **`postop`** — In the early post-operative period, what are the priorities? (Select all that apply) **Key:** Check the left arm's circulation and nerves (musculocutaneous, axillary and others) / Radiographs to confirm the reduction and implant positions / A sling, early walking, and a watch for delirium, falls and clots (teaching design)
 - **`evidence`** — What does this one case show? **Key:** Good reduction on day 2, home at day 14; function not reported
 
 ## The reported course (opened in the review phase)
@@ -121,7 +121,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 099 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the fracture and bone reconstruction surgery module). The source is a one-page report recording only the injury, the CT and the operation; the patient says he cannot tell about anything unrecorded, and there are no examination items. Blood-pressure management in the beach chair, antibiotic prophylaxis, the VTE assessment and rehabilitation are teaching design on the guidance; the operative steps and figures come from the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 099 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the fracture and bone reconstruction surgery module). The source is a one-page report recording only the injury, the CT and the operation; the patient says he cannot tell about anything unrecorded, and there are no examination items. Blood-pressure management in the beach chair, antibiotic prophylaxis, the VTE assessment and rehabilitation are teaching design on the guidance; the operative steps and figures come from the report. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is OCR of a scanned page, checked against the page image: age 80, half an hour, 12 August 2022, an arch-shaped incision of about 10 cm, one plate each, one cannulated screw (coracoid), one suture anchor plus one cannulated screw (glenoid), day-2 radiographs, sutures out and home on day 14.
 - Source inconsistency: The operation's title says the bony Bankart was fixed with a suture anchor, while the account says one suture anchor and one cannulated screw; the simulation follows the account.
 - DOI: `10.3969/j.issn.1008-0287.2024.03.035` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -130,14 +130,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 何伟涛, 黄磊, 王海丰. 手术治疗高龄肩关节多发骨折合并肩锁关节脱位1例. 临床骨科杂志. 2024;27(3):413. doi:10.3969/j.issn.1008-0287.2024.03.035
 2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+3. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 8. International Commission on Radiological Protection. Radiological protection in fluoroscopically guided procedures performed outside the imaging department. ICRP Publication 117. Ann ICRP. 2010;40(6).
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ICRP Publication 117: Radiological protection in fluoroscopically guided procedures outside the imaging department (2010).
 
 ## Run it
 

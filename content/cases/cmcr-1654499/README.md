@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | colorectal-surgery / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 129 (`dataset/129_1654499_经腹会阴联合入路手术治疗骶前囊肿1例及文献回顾.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -18,7 +18,7 @@ monitor values are **simulated** and say so where they appear.
 
 ## Learning outcomes
 
-1. Recognise a giant presacral cyst from the history, palpation, rectal examination and pelvic MRI, and explain why it is not needled beforehand
+1. Recognise a giant presacral cyst from the history, palpation, rectal examination and pelvic MRI, and explain why it is not needled as a routine
 2. Choose the approach from where the cyst's upper and lower poles lie on MRI
 3. Prepare for major presacral bleeding and handle it in theatre by pressure first, then exposure, then suture
 4. Take a two-team combined operation through the WHO checklist and colorectal SOP — ureter protection, specimen, count before closure
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Lithotomy, with a sterile urinary catheter | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -104,16 +104,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `blind-presacral-diathermy` Clamp and diathermise blindly in a pool of presacral bleeding — Presacral veins are thin, fragile and valveless, and some retract into the sacral foramina; blind clamping or diathermy tears the hole wider and the bleeding becomes harder to control. Press with a finger first, get blood running, free the adhesions to make room and suture under vision (or pack if a stitch is impossible).
-- `preop-needle-biopsy` Needle-biopsy the cyst through the rectum or perineum before the operation to find out what it is — Pre-operative puncture of a presacral cyst is not recommended: it can rupture and infect the cyst (especially through the rectum) and may seed the track; MRI characterises it and the pathology of the complete specimen makes the diagnosis.
+- `blind-presacral-diathermy` Clamp and diathermise blindly in a pool of presacral bleeding — [Report] The presacral veins are thin, fragile and valveless and tear easily during dissection. [Interpretation] Some retract into the sacral foramina, and blind clamping or repeated diathermy tears the hole wider and makes the bleeding harder to control. Press with a finger first, get blood running, free the adhesions to make room and suture under vision; if a stitch will not hold, pack it and stop trying.
+- `preop-needle-biopsy` Needle every such cyst before the operation, through the rectum or perineum — [Guideline] Chinese expert consensus on presacral cysts (English version 2023): routine needle biopsy is not recommended; where malignancy is suspected it can be done. [Interpretation] A needle can rupture and infect the cyst, above all through the rectum; and if the sac is really an anterior sacral meningocele, puncturing or opening it leaks spinal fluid and causes meningitis, so confirm on MRI first that it does not join the spinal canal.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely diagnosis? **Key:** A giant presacral (retrorectal) developmental cyst
 - **`plan`** — Which surgical approach do you choose? **Key:** Complete excision through a combined abdominoperineal approach
-- **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Major presacral bleeding: blood, central access and a haemostasis plan
+- **`risk`** — Beyond the routine, what in this operation most needs its own plan? **Key:** Major presacral bleeding: blood, large-bore access and a haemostasis plan
 - **`presacral-bleed`** — Dark blood wells up from the presacral veins as you free the back of the cyst. What is your first move? **Key:** Finger pressure, free the adhesions round it, then suture it
-- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Watch the sacrococcygeal drain and remove it once output is low / Control glucose and blood pressure and recheck haemoglobin after the bleed / Keep the catheter, then watch voiding and continence once it is out
+- **`postop`** — Early after the operation, what are the priorities? (Select all that apply) **Key:** Watch the sacrococcygeal drain and remove it once output is low / Control glucose and blood pressure and recheck haemoglobin after the bleed / Watch voiding and continence once the catheter is out
 - **`evidence`** — What does this one case show? **Key:** Combined-route excision worked; no recurrence at six months
 
 ## The reported course (opened in the review phase)
@@ -130,23 +130,27 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 129 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the colorectal and pelvic floor surgery module). The lithotomy details and antibiotic prophylaxis are teaching design on the guidance; the presacral venous bleeding and its control come from the report's discussion and are placed as a step after the retrorectal dissection (the report does not say exactly when it happened). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 129 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the colorectal and pelvic floor surgery module). The lithotomy details and antibiotic prophylaxis are teaching design on the guidance; the presacral venous bleeding and its control come from the report's discussion and are placed as a step after the retrorectal dissection (the report does not say exactly when it happened). Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The OCR numbers were checked against the page images (6 × 4 cm; 55 × 86 × 64 mm; 75 mm; CEA 7.98, CA125 58.13, CA19-9 84.28; BP 168/86 mmHg; 2 cm above the umbilicus; 2 cm from the right anal margin; 1500 mL; three No. 10 nylon sutures; about 600 mL; days 7, 9 and 10); re-check against the PDF.
 - Source inconsistency: The source prints CA125 and CA19-9 in ng/mL (they are usually given in U/mL); the simulation keeps the printed units and says so. The specimen's 'little hair' and the pathological diagnosis of a monodermal teratoma are both reported as written.
+- Source inconsistency: The source calls the excision complete, yet the cyst was opened at its lowest point and a large amount of its contents let out; the simulation records both, and 'complete' means the whole wall was removed.
+- Source inconsistency: The pathology describes squamous and pseudostratified ciliated columnar epithelium and names a monodermal teratoma; the same mix is also seen in a tailgut cyst, which the source does not discuss. The simulation keeps the diagnosis as printed.
 - DOI: `10.19668/j.cnki.issn1674-0491.2024.01.019` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 汤艳, 王小峰, 马好, 薛雅红, 樊志敏. 经腹会阴联合入路手术治疗骶前囊肿1例及文献回顾. 结直肠肛门外科. 2024;30(1):98-102. doi:10.19668/j.cnki.issn1674-0491.2024.01.019
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-8. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
+2. Wang G, Miao C. Chinese expert consensus on standardized treatment for presacral cysts. Gastroenterol Rep (Oxf). 2023;11:goac079.
+3. Gustafsson UO, Rockall TA, Wexner S, How KY, Emile S, Marchuk A, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2025. Surgery. 2025;184:109397.
+4. Sahin N, Genc M, Kasap E, Solak A, Korkut B, Yilmaz E. Anterior sacral meningocele masquerading as an ovarian cyst: a rare clinical presentation associated with Marfan syndrome. Clin Pract. 2015;5(2):752.
+5. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+6. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+7. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+8. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+9. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+10. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2025); Chinese expert consensus on standardized treatment for presacral cysts (English version 2023); SHEA/IDSA/APIC strategies to prevent surgical site infections (2022 update).
 
 ## Run it
 

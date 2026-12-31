@@ -91,6 +91,7 @@ op({
     "diagnostic-survey": [
       { do: "hold", at: "corner", tool: "probe", s: 1, of: n("the back corner of the acromion: the way in lies about 2 cm below it and a little inwards", "肩峰后外侧角：后方入路位于其下约2 cm、稍内侧") },
       { do: "cut", slit: "post", say: n("Posterior portal: a stab through the skin only", "后方入路：仅切开皮肤") }, { do: "hold", at: "post", tool: "limb-spreader", s: 0.9, of: n("the posterior portal: spread the muscle down to the capsule", "后方入路：钝性分开肌肉至关节囊") }, { do: "place", prop: "scope", tool: "holder", tol: 4 },
+      { do: "hold", at: "post", tool: "syringe", s: 1.6, of: n("the joint: draw off its fluid before any water runs in, for crystals, Gram stain and culture", "关节腔：注水前先抽取关节液，送结晶镜检、革兰染色与培养") },
       { do: "dial", label: n("water pressure", "灌注压力"), unit: "mmHg", min: 20, max: 120, step: 5, start: 90, ok: [40, 60] },
       { do: "cut", slit: "ant", say: n("Working portal in front, skin only", "前方工作入路：仅切开皮肤") }, { do: "place", prop: "cann", tool: "holder", tol: 4 },
       { do: "look", in: "inside", spots: ["headAt", "socket", "sub", "root", "heapAt"], s: 0.6, say: n("Go round the joint: red, swollen lining everywhere, white chalk lying on it and on the gristle", "全面探查：滑膜广泛充血，滑膜与软骨表面散在石灰粉样沉积") },
@@ -102,7 +103,7 @@ op({
     ],
     "clear-deposit": [
       { do: "clear", region: "gush", tool: "limb-fineshaver", share: 0.8 }, { do: "wash", at: "pool", ml: 2000 }, { do: "clear", region: "flecks", tool: "shaver", share: 0.62 }, { do: "wash", at: "rent", ml: 2000 },
-      { do: "press", label: n("Hand off the specimen: white matter and lining, labelled, for pathology", "交接标本：石灰粉样物与滑膜组织，标注后送病理"), cue: "click" },
+      { do: "press", label: n("Hand off the specimen: white matter dry or in pure alcohol for crystals, the rest for histology and culture", "交接标本：石灰粉样物干燥或置于无水乙醇送查结晶，其余送病理与培养"), cue: "click" },
     ],
     "rf-tighten": [
       { do: "hold", at: "rent", tool: "limb-rfpoint", s: 2.4, cue: "zap", of: n("the edges of the rent: short touches, the wand always moving in flowing water", "裂口边缘：短促点触，持续灌注下移动射频刀头"), reads: { label: n("Rent", "裂口"), from: 3, to: 0, unit: "mm", digits: 1 }, then: (t) => { t.field.show("roof", false); t.field.show("roof2"); bled(t, 1, "bleed"); } },
@@ -124,6 +125,6 @@ op({
     ],
   },
   hazards: { "anchor-repair-on-mri": {}, "pump-pressure-up": { notes: ["setting"] } },
-  synthetic: ["both portals and where they lie: the report does not record them", "water pressure and wash volumes", "size and place of the scattered white flecks", "how much white matter comes out of the rent, and its shape", "how far the labrum gives on the probe", "a stitch in each portal", "the joint is drawn slightly opened by water and by the weight of the arm", "the subacromial space seen through the same back portal"],
+  synthetic: ["drawing off the joint fluid before the water, and how the specimen is divided", "both portals and where they lie: the report does not record them", "water pressure and wash volumes", "size and place of the scattered white flecks", "how much white matter comes out of the rent, and its shape", "how far the labrum gives on the probe", "a stitch in each portal", "the joint is drawn slightly opened by water and by the weight of the arm", "the subacromial space seen through the same back portal"],
 });
 void cut; void both; void coracoid; void clavicle; type _G = Goal; void (0 as unknown as _G);

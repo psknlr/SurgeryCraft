@@ -39,9 +39,9 @@ op({
     ],
     aspiration: [{ do: "eat", region: "cortex", tool: "aspirator", share: 0.6, say: n("Aspirate the soft cortex: draw it toward the centre, not outward", "吸除皮质：向中央剥离，不向外牵拉") }],
     iol: [{ do: "press", label: n("Read back the lens: right eye, model and power", "核对人工晶状体：右眼、型号与度数") }, { do: "place", prop: "iol", tool: "holder", say: n("Slide the folded lens through the cut and let it open in the bag", "将折叠的人工晶状体经主切口送入，在囊袋内展开") }],
-    "ovd-removal": [{ do: "wash", at: "centre", ml: 20, of: n("the gel, from in front of and behind the lens", "人工晶状体前后的黏弹剂") }, { do: "inject", spots: ["chamber"], ml: 0.1, of: n("cefuroxime 1 mg in 0.1 mL", "头孢呋辛 1 mg（0.1 mL）") }],
+    "ovd-removal": [{ do: "wash", at: "centre", ml: 20, of: n("the gel, from in front of and behind the lens", "人工晶状体前后的黏弹剂") }, { do: "press", label: n("Check his allergies again: no cefuroxime if he is allergic to cephalosporins", "再次核对过敏史：头孢类过敏者不用头孢呋辛") }, { do: "inject", spots: ["chamber"], ml: 0.1, of: n("cefuroxime 1 mg in 0.1 mL", "头孢呋辛 1 mg（0.1 mL）") }],
     closure: [{ do: "inject", spots: ["main", "side"], ml: 0.2, of: n("the walls of each cut, until they swell shut", "切口两侧基质，使其水密闭合"), then: (t) => { t.field.slit("main").want = 0; t.field.slit("side").want = 0; } }, { do: "hold", at: "centre", tool: "probe", s: 1.6, of: n("the eye: is it firm, and the lens in the centre", "眼球：眼压适中，人工晶状体居中"), reads: { label: n("Eye pressure", "眼压"), from: 6, to: 16, unit: "mmHg", digits: 0 } }],
   },
   hazards: { "high-energy": { notes: ["setting"] } },
-  synthetic: ["whole technique: the report does not describe the steps", "cuts placed at the edge of the cornea", "width of the cuts (2.6 and 1.1 mm)", "size of the round window (5.2 mm)", "ultrasound power limit of 40%", "final eye pressure of 16 mmHg"],
+  synthetic: ["whole technique: the report does not describe the steps", "cuts placed at the edge of the cornea", "width of the cuts (2.6 and 1.1 mm)", "size of the round window (5.2 mm)", "ultrasound power limit of 40%", "final eye pressure of 16 mmHg", "the antibiotic put into the eye at the end, and the allergy check before it"],
 });

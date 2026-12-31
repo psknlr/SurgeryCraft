@@ -63,6 +63,7 @@ op({
     ablation: [
       { do: "cut", slit: "veins", tool: "rf-wand", say: n("Draw the ablation line round the openings of the pulmonary veins, keeping full contact", "沿肺静脉开口外侧做消融线，保持贴靠") },
       { do: "cut", slit: "ear-line", tool: "rf-wand", say: n("Carry the line on to the mouth of the appendage", "消融线延伸至左心耳口") },
+      { do: "hold", at: "appendage", tool: "needle", s: 2.4, of: n("the mouth of the appendage: sew it shut from inside, in two layers", "左心耳口：自心内双层缝闭") },
     ],
     mvr: [
       { do: "sep", margin: "leaflets", tool: "scissors", share: 0.85, say: n("Cut the calcified leaflets out along the ring, leaving a small rim", "沿瓣环剪除钙化瓣叶，保留少许瓣缘") },
@@ -103,7 +104,7 @@ op({
     "cardioplegia into the aortic root and its volume",
     "atrial fibrillation as the rhythm at the start",
     "the thrombus lifted out in one piece, and its size",
-    "radiofrequency as the energy, with one line round the vein openings and one to the appendage; the appendage itself is left open because the record says nothing about closing it",
+    "radiofrequency as the energy, with one line round the vein openings and one to the appendage; the appendage sewn shut from inside, which guidance advises and the record does not mention",
     "how much leaflet and rim is cut away",
     "sizers, and twelve stitches for each new valve",
     "a ring for the tricuspid repair, with nine stitches",

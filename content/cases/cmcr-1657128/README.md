@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 45 minutes |
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 066 (`dataset/066_1657128_意向性牙再植术治疗上颌侧切牙畸形舌侧沟及牙槽内移植术治疗上颌中切牙病理性牙移位1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -63,9 +63,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, head on the headrest | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -102,8 +102,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `dry-root` Leave an extracted tooth dry on the tray or handle it by the root — Periodontal ligament cells die within minutes when dried or crushed, and the replanted tooth is then lost to replacement resorption (ankylosis). Hold the crown only, keep the root wrapped in saline-moist gauze and finish outside the mouth within 10 min (as done here).
-- `forced-extraction` Lever the tooth out forcefully with an elevator — Replantation depends on an intact root and living ligament; forceful levering crushes the ligament, and 22, weakened by its deep groove, may fracture. Extract atraumatically: gentle luxation, then slow delivery with forceps on the crown.
+- `dry-root` Leave an extracted tooth dry on the tray or handle it by the root — [Report] The teeth stayed in saline-moist gauze throughout and were back within 10 min. [Guideline] ESE (2021): in intentional replantation the work outside the mouth never exceeds 15 min and the root is kept wet. IADT (2020): after 30 minutes dry, most ligament cells no longer survive. [Interpretation] Drying or crushing the root damages the ligament, and replacement resorption (ankylosis) may follow. Hold the crown only, keep the root in moist gauze and watch the clock.
+- `forced-extraction` Lever the tooth out forcefully with an elevator — [Report] Both teeth were extracted atraumatically; the groove of 22 reached the apical third. [Interpretation] Replantation depends on an intact root and living ligament; forceful levering crushes the ligament, and 22, weakened by its deep groove, may fracture. Loosen gently, then deliver slowly with forceps on the crown.
 
 ## Decisions and their keys
 
@@ -111,7 +111,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Which treatment do you plan? **Key:** 11: intra-alveolar repositioning, then a crown; 22: intentional replantation
 - **`risk`** — Beyond the routine, what does this replantation need prepared? (Select all that apply) **Key:** 11 and 22 accessed, dressed with calcium hydroxide and sealed beforehand / Saline-moist gauze ready; each tooth out for under 10 minutes
 - **`groove-plan`** — After debridement the groove of 22 runs about 9 mm into the apical third. What do you do? **Key:** Resect 3 mm, prepare the root end, seal groove and root end with iRoot
-- **`postop`** — Which belong in his aftercare and follow-up? (Select all that apply) **Key:** Review at about a month: mobility, percussion and a film / Complete the canal fillings of 11 and 22, then a crown on 11
+- **`postop`** — Which belong in his aftercare and follow-up? (Select all that apply) **Key:** Review at about a month: mobility, percussion and a film / Complete the canal fillings of 11 and 22, then a crown on 11 / Supportive periodontal care every 3 to 12 months
 - **`evidence`** — What does this one case show? **Key:** Firm, no resorption, 22 healed at 2 years — but one case only
 
 ## The reported course (opened in the review phase)
@@ -127,24 +127,26 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 066 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report treats him at a dental clinic; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). Mepivacaine infiltration is recorded and is the first operative step; the chlorhexidine rinse and facial antisepsis are the recorded preparation. Full-mouth scaling and the access and dressing of 11 and 22 appear as a preparation record. Both teeth are treated in one operation; site marking follows the Universal Protocol's practice for teeth: marked on the dental chart and the films and checked by FDI number. Position, draping, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 066 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report treats him at a dental clinic; in this game dental procedures run in the operating theatre (OR 7), so a local-anaesthetic dental operation gets the full WHO checklist, standard monitoring and counts (teaching design). Mepivacaine infiltration is recorded and is the first operative step; the chlorhexidine rinse and facial antisepsis are the recorded preparation. Full-mouth scaling and the access and dressing of 11 and 22 appear as a preparation record. Both teeth are treated in one operation; site marking follows the Universal Protocol's practice for teeth: marked on the dental chart and the films and checked by FDI number. Position, draping, VTE assessment and post-operative instructions are teaching design; no antibiotic is recorded and none is given as routine. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The numbers (seen 16 May 2021, age 34, rotation about 60°, 8 mm probing at 11, 7 mm pocket at 22, groove about 9 mm, about 3 mm resected, splint 13–23, under 10 min out of the socket, follow-up at 1 month and 2 years) come from the text-layer PDF, with no OCR.
 - To verify: '腐质' on the root surface is rendered as softened dentine; the source does not explain it further.
 - Source inconsistency: The Figure 4 legend runs a, b, c, f (no d) — the last should be d; the text calls the 1-month image an X-ray film while the Fig 4b legend calls it a coronal CBCT after the canal filling.
-- Source inconsistency: The plan includes a crown on 11, but the follow-up says it was not done for lack of time; the splint was removed at 1 month because he was going abroad.
+- Source inconsistency: The plan includes a crown on 11, but the follow-up says it was not done for lack of time; the splint was removed at 1 month, and the text gives his going abroad as the reason without saying how long it was meant to stay.
 - DOI: `10.15956/j.cnki.chin.j.conserv.dent.2024.06.006` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
 
 1. 谭勇, 王伟峰. 意向性牙再植术治疗上颌侧切牙畸形舌侧沟及牙槽内移植术治疗上颌中切牙病理性牙移位1例. 牙体牙髓牙周病学杂志. 2024;29(6):341-343. doi:10.15956/j.cnki.chin.j.conserv.dent.2024.06.006
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Plotino G, Abella Sans F, Duggal MS, Grande NM, Krastl G, Nagendrababu V, et al. European Society of Endodontology position statement: Surgical extrusion, intentional replantation and tooth autotransplantation. Int Endod J. 2021;54(5):655-659.
+3. Sanz M, Herrera D, Kebschull M, Chapple I, Jepsen S, Berglundh T, et al. Treatment of stage I-III periodontitis: The EFP S3 level clinical practice guideline. J Clin Periodontol. 2020;47 Suppl 22:4-60.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESE position statement: surgical extrusion, intentional replantation and tooth autotransplantation (2021); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); IADT guidelines for the management of traumatic dental injuries: avulsion of permanent teeth (2020); EFP S3 level clinical practice guideline for the treatment of stage I–III periodontitis (2020).
 
 ## Run it
 

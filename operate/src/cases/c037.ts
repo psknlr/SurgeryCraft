@@ -29,7 +29,7 @@ function skin(): FieldSpec {
       { id: "can", name: n("the pacemaker", "起搏器"), model: "pacemaker", at: [2, -9, -13.5], dir: [0, 0, 1], up: [0, 1, 0], size: 40 },
       { id: "bench", name: n("the pacemaker, beside the wound", "切口旁的起搏器"), model: "pacemaker", at: [2, -31, 3], dir: [0, 0, 1], up: [0, 1, 0], size: 40 },
     ],
-    spots: { in1: [-24, 0, 0], in2: [0, 0, 0], in3: [24, 0, 0], deep: [2, -14, -8], header: [2, -16, 8], bleed: [2, -14, -14] },
+    spots: { in1: [-24, 0, 0], in2: [0, 0, 0], in3: [24, 0, 0], deep: [2, -14, -8], header: [2, -16, 8], sleeves: [9, 11, -10], bleed: [2, -14, -14] },
     lo: [-65, -50, -46], hi: [65, 50, 14], drape: { shape: "slot", w: 104, h: 80, z: 0 }, breathes: [0, 0, 0.8],
   };
 }
@@ -57,7 +57,7 @@ op({
       { do: "hold", at: "raTip", tool: "probe", s: 1.6, of: n("the atrial lead: threshold", "心房导线：起搏阈值"), reads: { label: n("Threshold", "起搏阈值"), from: 2.4, to: 0.8, unit: "V", digits: 1 } },
       { do: "hold", at: "entry", tool: "hand", s: 1.6, of: n("the sheath: split it and peel it back, both leads held still", "鞘管：固定两根导线，撕开并撤出"), then: (t) => t.field.show("sheath", false) },
     ],
-    connect: [{ do: "place", prop: "leads", in: "main" }, { do: "place", prop: "bench", say: n("Bring the pacemaker to the leads and slide both pins home in its header", "将起搏器移至导线旁，把两根导线插头推入接口") },
+    connect: [{ do: "place", prop: "leads", in: "main" }, { do: "hold", at: "sleeves", tool: "tie-needle", s: 1.6, of: n("the sleeve of each lead: tie it down to the fascia, so that the lead cannot slip", "两根导线的固定袖套：缝扎于胸大肌筋膜，防止导线移位") }, { do: "place", prop: "bench", say: n("Bring the pacemaker to the leads and slide both pins home in its header", "将起搏器移至导线旁，把两根导线插头推入接口") },
       { do: "hold", at: "header", tool: "driver", s: 1.6, of: n("the set screws of the header", "接口紧固螺丝") },
       { do: "press", label: n("Set dual-chamber mode: each P wave is sensed, and each is followed by a paced beat", "程控为双腔模式：心房感知良好，心室起搏跟随"), cue: "click", then: (t) => { t.body.pacedRate = 70; } }],
     closure: [
@@ -66,5 +66,5 @@ op({
     ],
   },
   hazards: { "no-pacing-backup": { notes: ["forced"] } },
-  synthetic: ["whole technique: the report records that a pacemaker was implanted, not how", "volume of local anaesthetic", "lead test values", "pacing rates 60 and 70/min", "route through the axillary vein", "one peel-away sheath drawn for both leads"],
+  synthetic: ["whole technique: the report records that a pacemaker was implanted, not how", "volume of local anaesthetic", "lead test values", "pacing rates 60 and 70/min", "route through the axillary vein", "one peel-away sheath drawn for both leads", "one stitch stands for tying down both sleeves"],
 });

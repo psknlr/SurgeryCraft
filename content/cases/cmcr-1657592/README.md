@@ -8,7 +8,7 @@
 | Difficulty / duration | 5/5 / about 50 minutes |
 | Specialty / languages | neurosurgery / zh-CN + en |
 | SOP module | `cranial` — Cranial neurosurgery (颅脑手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 048 (`dataset/048_1657592_复合手术治疗急性进展性硬膜外血肿1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -60,9 +60,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned to the left on a head ring | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -99,14 +99,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `heparin-bolus` Give the routine systemic heparin bolus after placing the femoral sheath — She has active intracranial bleeding; systemic heparin would speed the expansion and bring on herniation. Haemostatic embolisation is done without systemic heparin, using only heparinised flush if any.
-- `blind-onyx` Inject Onyx without a superselective run to confirm the catheter position — The middle meningeal artery has dangerous anastomoses with the ophthalmic artery and the petrous branch that supplies the facial nerve; gluing without a superselective run can cause blindness or facial palsy. Confirm with the microcatheter that it is in the bleeding branch, clear of dangerous anastomoses, before injecting.
+- `heparin-bolus` Give the routine systemic heparin bolus after placing the femoral sheath — [Interpretation] She has active intracranial bleeding; systemic heparin would speed the expansion and could bring on herniation. A haemostatic embolisation like this is done without systemic heparin; whether the catheter flush holds any is for the team to weigh, and then as little as possible. [Report] It does not say whether heparin was used.
+- `blind-onyx` Inject Onyx without a superselective run to confirm the catheter position — [Interpretation] The middle meningeal artery can have dangerous anastomoses with the ophthalmic artery and, through its petrous branch, with the supply of the facial nerve; gluing without a superselective run may cause blindness or facial palsy. Confirm with the microcatheter that it is in the bleeding branch, with no dangerous anastomosis seen, before injecting, and guard against reflux. [Report] The team injected Onyx only after a superselective run through an Echelon-10 microcatheter had confirmed the position.
 
 ## Decisions and their keys
 
 - **`diagnosis`** — What is the most likely cause of her impaired consciousness? **Key:** An acute right extradural haematoma
-- **`plan`** — The haematoma is about 28 ml, GCS 10, pupils equal. What next? **Key:** Urgent angiography to stop the bleeding artery
-- **`risk`** — For a haemostatic embolisation in the angiography suite, what most needs arranging beforehand? **Key:** No systemic heparin; decompression ready
+- **`plan`** — The haematoma is about 28 ml, GCS 10, pupils equal. What next? **Key:** Embolise now, with a craniotomy set open alongside
+- **`risk`** — For a haemostatic embolisation in the hybrid suite, what most needs arranging beforehand? **Key:** No systemic heparin; decompression ready
 - **`herniation`** — Just after femoral access her right pupil dilates to 5 mm and stops reacting, and Dyna-CT shows the haematoma growing fast. What now? **Key:** Hard-channel aspiration at once
 - **`postop`** — What matters in the early post-operative period? (Select all that apply) **Key:** Timed GCS and pupil checks in intensive care / CT on day 1, or at once if she worsens / Protect the craniectomy side from pressure
 - **`evidence`** — What does this one case show? **Key:** A hybrid suite bought time for one herniating patient
@@ -124,8 +124,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 048 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the cranial neurosurgery module). The general anaesthetic, the position, withholding systemic heparin, antibiotic prophylaxis, transfer to neurosurgical intensive care and VTE prophylaxis are teaching design on the guidance; the history is given by a relative (the relationship is not recorded); the sequence and figures of the aspiration, embolisation and craniotomy and the follow-up are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
-- To verify: The BTF 2006 indications for extradural haematoma are general guidance added by the editor (the source does not cite them); no journal citation or pages are given, for the maintainer to check before adding a formal reference.
+- Adapted from SurgeryCraft dataset item 048 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the cranial neurosurgery module). The general anaesthetic, the position, withholding systemic heparin, antibiotic prophylaxis, transfer to neurosurgical intensive care and VTE prophylaxis are teaching design on the guidance; the history is given by a relative (the relationship is not recorded); the sequence and figures of the aspiration, embolisation and craniotomy and the follow-up are as reported. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- To verify: The BTF 2006 indications for extradural haematoma are general guidance added by the editor (the source does not cite them); checked against the PubMed abstract and now cited, the full text not read.
 - Source inconsistency: The English abstract places the haematoma over the 'right frontal and parietal lobes' and calls the 80 ml removed at craniotomy 'subdural'; the Chinese text gives a right temporoparietal extradural haematoma of about 80 ml, which the simulation follows.
 - Source inconsistency: The Figure 2c caption calls the first aspiration 'burr-hole drainage', while the text calls it a hard-channel puncture; the simulation follows the text.
 - DOI: `10.13798/j.issn.1009-153X.2024.05.017` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
@@ -133,14 +133,16 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 刘成云, 杨华, 徐源, 彭瀚, 周兴旺, 向欣. 复合手术治疗急性进展性硬膜外血肿1例. 中国临床神经外科杂志. 2024;29(5):318-320. doi:10.13798/j.issn.1009-153X.2024.05.017
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Bullock MR, Chesnut R, Ghajar J, Gordon D, Hartl R, Newell DW, et al. Surgical management of acute epidural hematomas. Neurosurgery. 2006;58(3 Suppl):S7-S15.
+3. Carney N, Totten AM, O'Reilly C, Ullman JS, Hawryluk GWJ, Bell MJ, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition. Neurosurgery. 2017;80(1):6-15.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); Brain Trauma Foundation Guidelines for the Surgical Management of Traumatic Brain Injury: surgical management of acute epidural hematomas (2006).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); Brain Trauma Foundation Guidelines for the Surgical Management of Traumatic Brain Injury: surgical management of acute epidural hematomas (2006); NICE NG232: Head injury: assessment and early management (2023); Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury (4th edition, 2016).
 
 ## Run it
 

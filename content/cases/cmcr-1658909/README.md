@@ -8,7 +8,7 @@
 | Difficulty / duration | 3/5 / about 40 minutes |
 | Specialty / languages | dentistry / zh-CN + en |
 | SOP module | `dental` — Oral microsurgery and periodontal surgery (口腔显微外科与牙周手术); anaesthesia: local |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 027 (`dataset/027_1658909_口腔手术机器人辅助难治性慢性根尖周炎根尖切除术一例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified fasting time as unknown and record the precautions | asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | procedure |
 | 9 | Theatre: checks and anaesthesia | Supine, head on the headrest and kept still | Prepare for local anaesthesia: IV line, monitoring, LAST rescue ready | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `override-stop` Keep drilling deeper by hand after the robot alarms and stops — The planned depth was set to spare the sinus and the nose and keep the crown-to-root ratio: the apex of 25 is near the sinus and the lesion at 24 near the nasal floor, so drilling past the stop can perforate the sinus or enlarge an opening into the nose, and over-resection loosens a tooth carrying a post crown. Stop at the planned depth and curette the rest by hand.
-- `remove-guide` Take the positioning guide off mid-operation because it is in the way — The markers on the guide are the robot's only reference to the patient: taking it off or knocking it voids the registration, and the robot would drill in the wrong place — the wrong root, or into the sinus. The guide stays on until both teeth are done, and if it is disturbed she is registered again.
+- `override-stop` Keep drilling deeper by hand after the robot alarms and stops — [Report] The lesion at 25 is near the sinus and that at 24 near the nasal floor; the 2 mm resection and the drilling depth were planned to spare them and keep the crown-to-root ratio. [Interpretation] Drilling past the stop can perforate the sinus or the nasal floor, and over-resection loosens a tooth carrying a post crown. Stop at the planned depth and curette the rest by hand.
+- `remove-guide` Take the positioning guide off mid-operation because it is in the way — [Report] The robot is registered on the markers of the positioning guide, and any change after registration means registering again. [Interpretation] Taking the guide off or knocking it voids the registration, and the robot would drill in the wrong place: the wrong root, or into the sinus. The guide stays on until both teeth are done, and if it is disturbed she is registered again.
 
 ## Decisions and their keys
 
@@ -110,7 +110,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`risk`** — Beyond the routine, which anatomical risk most needs its own plan in this operation? **Key:** Perforating the sinus at 25 or the nasal floor at 24
 - **`robot-cut`** — The flap is up and the robot registered. How do the window and resection at 25 go ahead? **Key:** Surgeon on the pedal and watching the screen, to plan
 - **`moved`** — 25 is done. While the bur was being changed she turned her head. What before starting on 24? **Key:** Check the accuracy, and register again if it is off
-- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** An immediate CBCT to check the MTA and the graft / Review and remove the sutures at about 7 days / Clinical and CBCT review at 3 months, 6 months and a year
+- **`postop`** — Which belong in her aftercare and follow-up? (Select all that apply) **Key:** An immediate image to check the MTA and the graft / Review and remove the sutures at about 7 days / Clinical and radiographic review at 3 months, 6 months and a year
 - **`evidence`** — What does this one case show? **Key:** It worked in one case, stable at a year, with no comparison
 
 ## The reported course (opened in the review phase)
@@ -126,7 +126,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 027 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the oral microsurgery and periodontal surgery module). The report records surgery under local anaesthesia; the local anaesthetic and dose, the details of position and monitoring, the reasoning for giving no prophylaxis and the aftercare advice are teaching design. Robot registration comes after draping, antisepsis and anaesthesia and before the incision in the report, and is the second operative step here. Her turning her head is a teaching scenario built on the authors' statement that any shift after registration needs re-registration; no movement during the operation is recorded. Root-end preparation is not described, and the MTA step follows the report's 'root-end sealing'. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 027 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the oral microsurgery and periodontal surgery module). The report records surgery under local anaesthesia; the local anaesthetic and dose, the details of position and monitoring, the reasoning for giving no prophylaxis and the aftercare advice are teaching design. Robot registration comes after draping, antisepsis and anaesthesia and before the incision in the report, and is the second operative step here. Her turning her head is a teaching scenario built on the authors' statement that any shift after registration needs re-registration; no movement during the operation is recorded. Root-end preparation is not described, and the MTA step follows the report's 'root-end sealing'. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Text-layer PDF; the numbers were checked against the page images (64 years, over 3 years, grade I mobility, percussion ++, 2 mm, seven sutures, 30 min, 7 days, 3 and 6 months, one year; 13 % and 2 % in the discussion).
 - To verify: The MTA product name is printed 'prooroot MTA'; it should be ProRoot MTA.
 - Source inconsistency: The report's 'to protect the maxillary sinus and the nasal sinus (鼻窦)' — with the imaging description (24 near the nasal floor) — means the nasal cavity; the simulation says nasal floor.
@@ -136,14 +136,15 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 1. 郭亚霖, 牛群文, 齐泽秋, 盛晨, 周梦雨, 李华, 等. 口腔手术机器人辅助难治性慢性根尖周炎根尖切除术一例. 中华老年口腔医学杂志. 2024;22(1):47-50. doi:10.19749/j.cn.cjgd.1672-2973.2024.01.009
 2. Duncan HF, Kirkevang LL, Peters OA, El-Karim I, Krastl G, Del Fabbro M, et al. Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline. Int Endod J. 2023;56 Suppl 3:238-295.
-3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
-8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+3. Sousa Melo SL, Fayad MI, Gohel A, Johnson BR, Kalathingal S, Mahdian M, et al. AAE and AAOMR Joint Position Statement: Use of Cone-Beam Computed Tomography in Endodontics 2025 Update. J Endod. 2026;52(1):4-13.
+4. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+5. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+6. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+7. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+8. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
+9. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ESE S3-level clinical practice guideline for the treatment of pulpal and apical disease (2023); AAE Guide to Clinical Endodontics (6th edition); AAE and AAOMR Joint Position Statement: Use of Cone-Beam Computed Tomography in Endodontics (2025 Update; citation and general principles confirmed, full text not read).
 
 ## Run it
 

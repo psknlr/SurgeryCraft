@@ -116,7 +116,7 @@ op({
   also: { left: () => iliac(-1, { swollen: true }), right: () => iliac(1), skin, shut },
   steps: {
     ports: [
-      { do: "cut", in: "skin", slit: "port0", say: n("Cut 1 cm of skin, 3 cm above the navel", "于脐上3 cm切开皮肤1 cm") },
+      { do: "cut", in: "skin", slit: "port0", say: n("Keep the table level until the first trocar is in. Cut 1 cm of skin, 3 cm above the navel", "第一个穿刺器置入前床面保持水平。于脐上3 cm切开皮肤1 cm") },
       { do: "hold", at: "fascia0", tool: "cannula", s: 1.8, of: n("the Veress needle, with the edges lifted by towel clips: two clicks, then a low opening pressure", "布巾钳提起切口后穿刺气腹针：两次突破感，初始压力低"), reads: { label: n("Pressure at the needle", "气腹针压力"), from: 9, to: 4, unit: "mmHg" } },
       { do: "dial", label: n("gas pressure in the belly", "气腹压力"), unit: "mmHg", min: 0, max: 24, step: 1, start: 4, ok: [12, 14], on: (t, v) => t.body.gas(v) },
       { do: "place", prop: "trocar0", tool: "trocar", tol: 5 }, ...[1, 2, 3, 4].flatMap((i) => cutIn(i)),
@@ -166,5 +166,5 @@ op({
     closure: [closeUp([])[0], { do: "hold", in: "shut", at: "mini", tool: "needle", s: 2, of: n("the linea alba under the midline cut: close it with a strong running suture", "正中切口深面白线：强力线连续缝合") }, { do: "stitch", slit: "mini", n: 6 }, ...closeUp(PORTS).slice(3, -1).map(last)],
   },
   hazards: { "unbagged-extraction": { hurts: ["bladder"] }, "blind-obturator": { hurts: ["nerve"] } },
-  synthetic: ["the three-way catheter is already in, its balloon in the bladder", "gas pressure 12 to 14 mmHg", "how the iliac vessels, obturator nerve, umbilical ligaments and epigastric vessels lie, and where the large nodes are", "the opening in the bladder is drawn about 2 to 3 cm clear of the tumour, as the picture has room for", "where the two frozen-section pieces are taken from", "nine bites in the first layer, six single stitches in the second", "150 mL leak test after the repair", "drain out through the left lower port", "linea alba closed first, then skin; fascia of the 10 mm ports closed"],
+  synthetic: ["the three-way catheter is already in, its balloon in the bladder", "gas pressure 12 to 14 mmHg", "table level for the needle and the first trocar, tilted head down afterwards", "how the iliac vessels, obturator nerve, umbilical ligaments and epigastric vessels lie, and where the large nodes are", "the opening in the bladder is drawn about 2 to 3 cm clear of the tumour, as the picture has room for", "where the two frozen-section pieces are taken from", "nine bites in the first layer, six single stitches in the second", "150 mL leak test after the repair", "drain out through the left lower port", "linea alba closed first, then skin; fascia of the 10 mm ports closed"],
 });

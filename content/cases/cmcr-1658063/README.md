@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | colorectal-surgery, general-surgery, oncology / zh-CN + en |
 | SOP module | `colorectal` — Colorectal and pelvic floor surgery (结直肠与盆底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 041 (`dataset/041_1658063_折刀位切除直肠残端复发性间质瘤1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -61,9 +61,9 @@ These are authoring objectives, not validated competency measures.
 |---|---|---|---|---|
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 3 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 4 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 5 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 6 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 7 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 8 | Theatre: checks and anaesthesia | Prone jack-knife position | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -101,8 +101,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `rectal-exam` Do a digital rectal examination to feel the lower edge of the tumour — The stump is packed with friable tumour that keeps necrosing and bleeding; a finger in the rectum is bound to make it break open and bleed, and can rupture and spill it. Examine vaginally instead to judge its size and mobility.
-- `pull-tumour` Grasp and pull the prolapsed tumour through the anus to help the exposure — The tumour is friable and bleeds; pulling on it tears the pseudocapsule, causing heavy bleeding and spillage (rupture of a GIST greatly raises the risk of recurrence). Close the anus with a purse-string first, dissect from outside it and remove it en bloc with the pseudocapsule intact.
+- `rectal-exam` Do a digital rectal examination to feel the lower edge of the tumour — [Report] The authors hold that with the stump packed with tumour a rectal examination is bound to make it break open and bleed, so they examined her vaginally to judge its size and mobility. [Interpretation] The tumour is friable and keeps necrosing; a finger pressing on it can easily set off heavy bleeding, and may rupture and spill it.
+- `pull-tumour` Grasp and pull the prolapsed tumour through the anus to help the exposure — [Interpretation] The tumour is friable and bleeds; pulling on it tears the pseudocapsule, causing heavy bleeding and spillage. Close the anus with a purse-string first, dissect from outside it and remove it en bloc with the pseudocapsule intact. [Guideline] ESMO-EURACAN-GENTURIS GIST guideline (2022): once a GIST ruptures, micrometastatic disease can be assumed and the risk of relapse is very high.
 
 ## Decisions and their keys
 
@@ -127,9 +127,10 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 041 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the colorectal and pelvic floor surgery module). The positioning details (stoma protection, catheter), prophylaxis, the correction of anaemia and low albumin, the presacral drain and perineal closure and the VTE assessment are teaching design on the guidance; the operative steps follow the text in order. The danger of a rectal examination and the vaginal findings come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 041 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the colorectal and pelvic floor surgery module). The positioning details (stoma protection, catheter), prophylaxis, the correction of anaemia and low albumin, the presacral drain and perineal closure and the VTE assessment are teaching design on the guidance; the operative steps follow the text in order. The danger of a rectal examination and the vaginal findings come from the discussion. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: The source is a scan, checked against the page images: the fourth author is Zhang Wei (garbled by the OCR); the middle of the tumour is 'like a thickened septum' (the OCR read 'meninges'); the ultrasound 12.6 × 11.2 × 6.4 cm, MRI 7.4 × 7.2 cm, incision about 12.0 cm, 500 mL bladder fill and the 10.5 × 6.5 × 6.0 cm tumour match the page.
 - To verify: Imatinib timing: the case says it began in 2014 and the discussion says '8 years' of imatinib (2014–2022), which agree; the discussion's 'no drug treatment in the first 10 years' also fits a 2004 diagnosis.
+- Source inconsistency: The MRI reports involvement of the vagina and both levators, while the discussion says the tumour did not invade the side walls of the rectum or the surrounding tissue and lay wholly inside the stump; the posterior vaginal wall was removed, but whether it was invaded is not stated.
 - DOI: `10.3969/j.issn.1009-9905.2024.05.022` (registered at doi.org, checked by tools/case-gen/sop/verify_dois.py).
 
 ## References
@@ -137,14 +138,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 1. 尚丹丹, 尚培中, 宋创业, 张蔚. 折刀位切除直肠残端复发性间质瘤1例. 中国现代普通外科进展. 2024;27(5):417-418. doi:10.3969/j.issn.1009-9905.2024.05.022
 2. Casali PG, Blay JY, Abecassis N, Bajpai J, Bauer S, Biagini R, et al. Gastrointestinal stromal tumours: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol. 2022;33(1):20-33.
 3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-4. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
 5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (updated 2019).
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. National Institute for Health and Care Excellence. Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (NG89). London: NICE; 2018 (last updated September 2025).
 8. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
-9. Gustafsson UO, Scott MJ, Hubner M, Nygren J, Demartines N, Francis N, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations: 2018. World J Surg. 2019;43(3):659-695.
+9. Gustafsson UO, Rockall TA, Wexner S, How KY, Emile S, Marchuk A, et al. Guidelines for perioperative care in elective colorectal surgery: Enhanced Recovery After Surgery (ERAS) Society recommendations 2025. Surgery. 2025;184:109397.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, updated 2019); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2018); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on gastrointestinal stromal tumours (2022).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); NICE NG89 Venous thromboembolism in over 16s (2018, last updated September 2025); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); ERAS Society guidelines for perioperative care in elective colorectal surgery (2025); ESMO-EURACAN-GENTURIS Clinical Practice Guidelines on gastrointestinal stromal tumours (2022).
 
 ## Run it
 

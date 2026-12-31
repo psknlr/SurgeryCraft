@@ -8,7 +8,7 @@
 | Difficulty / duration | 4/5 / about 50 minutes |
 | Specialty / languages | otolaryngology, pediatrics / zh-CN + en |
 | SOP module | `otology` — Otological and lateral skull base surgery (耳科与侧颅底手术); anaesthesia: general |
-| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-10. **Not clinician-reviewed.** |
+| Review | SurgeryCraft editorial review (AI-assisted), 2026-12-31. **Not clinician-reviewed.** |
 | Source | Dataset item 044 (`dataset/044_1657962_Noonan综合征人工耳蜗植入患者1例.zip`); citation below |
 
 The case runs the IMPF perioperative SOP (docs/SOP.md): every step has entry criteria, and a step attempted
@@ -62,9 +62,9 @@ These are authoring objectives, not validated competency measures.
 | 1 | Planning and preparation | Informed consent: operation, site, risks, alternatives and anaesthesia | decision `plan` answered | checklist consult |
 | 2 | Planning and preparation | Mark the operative site (by the operating surgeon, with the patient awake and involved) | Informed consent: operation, site, risks, alternatives and anaesthesia (valid) | checklist procedure |
 | 3 | Planning and preparation | Assess VTE and bleeding risk and set the prophylaxis plan | in phase `preop` | other |
-| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) | in phase `theatre` | monitoring |
+| 4 | Theatre: checks and anaesthesia | Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) | in phase `theatre` | monitoring |
 | 5 | Theatre: checks and anaesthesia | Manage the unverified allergy status and fasting time as unknown and record the precautions | asked `allergies` and asked `fasting` | other |
-| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA) and asked `allergies` and asked `fasting` | checklist consult |
+| 6 | Theatre: checks and anaesthesia | WHO Sign In before anaesthesia | decision `risk` answered and Informed consent: operation, site, risks, alternatives and anaesthesia (valid) and Mark the operative site (by the operating surgeon, with the patient awake and involved) (valid) and Attach standard monitoring: pulse oximetry, ECG, non-invasive BP (capnography with GA and with sedation) and asked `allergies` and asked `fasting` | checklist consult |
 | 7 | Theatre: checks and anaesthesia | Insert a peripheral IV cannula | in phase `theatre` | procedure |
 | 8 | Theatre: checks and anaesthesia | Induce general anaesthesia and secure the airway | WHO Sign In before anaesthesia (valid) and Insert a peripheral IV cannula | airway |
 | 9 | Theatre: checks and anaesthesia | Supine, head turned to the right (left ear up) | Induce general anaesthesia and secure the airway | checklist positioning |
@@ -100,8 +100,8 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ### Hazards (tempting unsafe acts; each is a safety-critical gate)
 
-- `monopolar-implant` Use monopolar diathermy on the oozing once the implant is in — With the implant in place, monopolar current can pass along the electrode into the cochlea, damaging the device's electronics or the cochlea itself. Treat oozing with bone wax, pressure, topical haemostatics or bipolar.
-- `blind-recess` Keep drilling the facial recess through the blood without identifying the facial nerve — The facial recess lies against the vertical segment of the facial nerve: drilling on through persistent bleeding without a clear view risks a facial palsy. Control the bleeding, identify the facial nerve and chorda tympani clearly, then open the recess under monitoring.
+- `monopolar-implant` Use monopolar diathermy on the oozing once the implant is in — [Interpretation] With the implant in place, monopolar current may pass along the electrode into the cochlea and damage the device's electronics or the cochlea itself; treat oozing with bone wax, pressure, topical haemostatics or bipolar instead. [Report] It does not say which diathermy was used.
+- `blind-recess` Keep drilling the facial recess through the blood without identifying the facial nerve — [Interpretation] The facial recess lies against the vertical segment of the facial nerve: drilling on through persistent bleeding without a clear view risks a facial palsy. Control the bleeding, identify the facial nerve and chorda tympani clearly, then open the recess under monitoring. [Report] It records only that diffuse, persistent mastoid oozing made the operation harder; the facial recess step is not described.
 
 ## Decisions and their keys
 
@@ -109,7 +109,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 - **`plan`** — Her hearing aids no longer help enough. What do you offer? **Key:** Left implant, with a hearing aid kept on the right
 - **`risk`** — Beyond a child's routine preparation, what does this girl with Noonan syndrome most need? **Key:** Cardiac review, clotting screen, blood on hand
 - **`ooze`** — The mastoid is oozing diffusely and persistently, the view keeps disappearing, and the facial recess is still ahead. What now? **Key:** Pause, control it locally, tell the anaesthetist
-- **`postop`** — Early after the operation and in rehabilitation, what matters? (Select all that apply) **Key:** Watch facial movement, vertigo, the wound for haematoma, the dressing / Bimodal rehab after switch-on, plus 1–2 hours a day with the implant alone / A tailored rehab plan with ongoing support for mood and attention
+- **`postop`** — Early after the operation and in rehabilitation, what matters? (Select all that apply) **Key:** Watch the face, vertigo, wound haematoma, meningitis signs / Bimodal rehab after switch-on, plus 1–2 hours a day with the implant alone / A tailored rehab plan with ongoing support for mood and attention
 - **`evidence`** — What does this one case show? **Key:** Implanting her was feasible; bimodal thresholds improved
 
 ## The reported course (opened in the review phase)
@@ -125,7 +125,7 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 
 ## Adaptation notes
 
-- Adapted from SurgeryCraft dataset item 044 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, the Universal Protocol and the otological and lateral skull base surgery module). The report does not describe the anaesthetic or the operative steps, recording only the diffuse persistent mastoid ooze, full insertion and the impedance and NRI results; general anaesthesia, facial nerve monitoring, difficult-airway preparation, the position, prophylaxis (cefazolin 30 mg/kg, per ASHP/IDSA/SIS/SHEA 2013 for clean surgery leaving an implant), the usual steps of a child's cochlear implant and the haemostatic methods are teaching design. The cardiac review, clotting screen and blood availability come from the report's discussion; her actual results are not recorded. Her parent gives the history and her parents consent. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
+- Adapted from SurgeryCraft dataset item 044 into a theatre case run by the IMPF perioperative SOP (WHO Surgical Safety Checklist, site verification and marking, and the otological and lateral skull base surgery module). The report does not describe the anaesthetic or the operative steps, recording only the diffuse persistent mastoid ooze, full insertion and the impedance and NRI results; general anaesthesia, facial nerve monitoring, difficult-airway preparation, the position, prophylaxis (cefazolin 30 mg/kg, per ASHP/IDSA/SIS/SHEA 2013 for clean surgery leaving an implant), the usual steps of a child's cochlear implant and the haemostatic methods are teaching design. The cardiac review, clotting screen and blood availability come from the report's discussion; her actual results are not recorded. Her parent gives the history and her parents consent. Pseudonym, hospital, SOP steps, decisions, scoring and intra-operative monitor values are teaching design; no source fact is changed.
 - To verify: Text-layer PDF; the numbers were checked against the page images (7 years, over 6 years, 6 months, age 3, age 6, October 2018, 36+2 weeks, 2.9 kg, Apgar 10/10, Table 1 impedances and tNRI, 14 months). The audiogram values appear only in Fig 2 and were not transcribed.
 - To verify: The gene is printed 'PTPN1' in the case section and PTPN11 in the discussion; the simulation uses PTPN11.
 - To verify: The questionnaire names and abbreviations ('AP' for auditory grading, 'CAP' for speech intelligibility) seem mismatched with common usage (CAP usually denotes Categories of Auditory Performance); the simulation reproduces them as printed.
@@ -136,13 +136,14 @@ valid Sign Out; the patient moves to the PACU) → review (after the post-operat
 ## References
 
 1. 许木清, 蔡洁青, 张宏征. Noonan综合征人工耳蜗植入患者1例. 中国听力语言康复科学杂志. 2024;22(6):654-658.
-2. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
-3. The Joint Commission. Universal Protocol for Preventing Wrong Site, Wrong Procedure, and Wrong Person Surgery. Oakbrook Terrace (IL): The Joint Commission.
-4. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
-5. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
-6. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
+2. Kawai M, Tachibana M, Ishida H, Aoki Y, Muroya K, Yamagishi H, et al. Clinical consensus guidelines for the management of Noonan syndrome in Japan. Clin Pediatr Endocrinol. 2026;35(4):319-336.
+3. World Health Organization. WHO guidelines for safe surgery 2009: safe surgery saves lives. Geneva: World Health Organization; 2009.
+4. The Joint Commission. National Performance Goals: hospital program. Effective January 2026. Oakbrook Terrace (IL): The Joint Commission; 2025.
+5. Bratzler DW, Dellinger EP, Olsen KM, Perl TM, Auwaerter PG, Bolon MK, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery. Am J Health Syst Pharm. 2013;70(3):195-283.
+6. Joshi GP, Abdelmalak BB, Weigel WA, Harbell MW, Kuo CI, Soriano SG, et al. 2023 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting: carbohydrate-containing clear liquids with or without protein, chewing gum, and pediatric fasting duration: a modular update of the 2017 American Society of Anesthesiologists Practice Guidelines for Preoperative Fasting. Anesthesiology. 2023;138(2):132-151.
+7. World Health Organization. Global guidelines for the prevention of surgical site infection. 2nd ed. Geneva: World Health Organization; 2018.
 
-Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission Universal Protocol for preventing wrong site, wrong procedure and wrong person surgery; ASA Standards for Basic Anesthetic Monitoring (2020 amendment); ASA Practice Guidelines for Preoperative Fasting (2023); ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items; ASA Practice Guidelines for Postanesthetic Care (2013).
+Guidance the content was checked against (editorially): WHO Guidelines for Safe Surgery 2009 (WHO Surgical Safety Checklist); The Joint Commission National Performance Goals, hospital programme (effective January 2026), Goal 1: preprocedure verification, site marking and time-out (previously taught as the Universal Protocol); ASA Standards for Basic Anesthetic Monitoring (last amended October 15, 2025); ASA Practice Guidelines for Preoperative Fasting (2017) and 2023 modular update; ASHP/IDSA/SIS/SHEA Clinical practice guidelines for antimicrobial prophylaxis in surgery (2013); WHO Global guidelines for the prevention of surgical site infection (2nd edition, 2018); ASA Physical Status Classification System (2020); AORN Guideline for prevention of unintentionally retained surgical items (in Guidelines for Perioperative Practice; revised for the 2027 edition); ASA Practice Guidelines for Postanesthetic Care (2013); Clinical consensus guidelines for the management of Noonan syndrome in Japan (2026); US CDC: pneumococcal vaccine recommendations for people with cochlear implants (page reviewed February 2026).
 
 ## Run it
 

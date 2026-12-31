@@ -36,6 +36,11 @@ or melanoma, ERAS breast reconstruction) goes in the brief's `debrief.guidelines
 - **Teaching design is labelled.** SOP steps the report does not describe (antibiotic prophylaxis, tourniquet timing,
   the anaesthetic technique when unrecorded) are allowed, and their response says so: "(原报告未记录…；教学设定)" /
   "(not recorded in the report; teaching design)".
+- **Origin is visible.** In `vte`, in every hazard's `harm`, and in the feedback of the correct options of `risk`, `postop`
+  and the in-operation decision, say what each statement is with these labels in front of it: 【原报告】/[Report] what the
+  report says, 【指南要点】/[Guideline] what named guidance says (year given, and only guidance that was read), 【临床解读】/
+  [Interpretation] clinical reasoning, 【模拟设定】/[Simulation] what the simulation assumes. What the report's team did
+  against current guidance stays in the record, is called what it is, and is never the scored path.
 - **OCR.** About 40 sources are OCR of scanned pages (`ocr.txt`, noisy: 髌→通, 胫→肥, 髋→通/角, 骨→肯). Check every
   number, side, size, drug and dose against the page images (`page-N.png`) before you write it. Where the source itself
   is blank or inconsistent, say so in `notes.contradictions` and do not guess.
@@ -59,7 +64,8 @@ or melanoma, ERAS breast reconstruction) goes in the brief's `debrief.guidelines
 
 ## The fields
 
-`num`, `articleId` (from the archive name `NNN_<articleId>_….zip`), `module` (one of the ids in `sop_library.py`).
+`num`, `articleId` (from the archive name `NNN_<articleId>_….zip`), `module` (one of the ids in `sop_library.py`), optional
+`omitGuidance` (parts of the titles of the module's guidelines and references that do not fit this patient).
 
 **source** — `titleZh`, `titleEn` (the article's English title if printed, else a faithful translation), `authors`
 (as printed, Chinese names in Chinese), `journal`, `journalEn`, `year`, `volume`, `issue`, `pages`, `doi`.

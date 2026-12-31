@@ -68,7 +68,7 @@ op({
       { do: "press", label: n("Count aloud with the nurse: forty bodies in the pot", "与护士核对：共取出40枚游离体"), cue: "click" },
     ],
     synovectomy: [
-      { do: "clear", region: "front", tool: "shaver", share: 0.62, say: n("Shave the thick, rough lining off the front of the joint", "用刨削刀清除关节前方肥厚粗糙的滑膜") },
+      { do: "hold", at: "front", tool: "limb-pituitary", s: 1.4, of: n("a piece of the thick lining: for the laboratory, before the shaver goes in", "增厚滑膜：刨削前先钳取一块送病理") }, { do: "clear", region: "front", tool: "shaver", share: 0.62, say: n("Shave the thick, rough lining off the front of the joint. Keep the mouth of the shaver away from the front wall: the artery and nerve lie just beyond it", "用刨削刀清除关节前方肥厚粗糙的滑膜。刨刀开口勿朝向前方关节囊，其前即为血管神经") },
       { do: "clear", region: "sides", tool: "rf-wand", share: 0.62, say: n("Then both gutters with the plasma wand", "再用等离子射频处理内外侧沟滑膜"), then: (t) => bled(t, 5, "bleed") },
     ],
     osteophytes: [{ do: "eat", region: "spurs", tool: "limb-smallburr", share: 0.7 }],
@@ -83,5 +83,5 @@ op({
     ],
   },
   hazards: { "stab-portal": { notes: ["too-deep", "stray"] }, "discard-bodies": {} },
-  synthetic: ["nerve line drawn before the cuts, blunt spreading, filling volume and water pressure", "place and size of each of the forty bodies between the recorded 4 and 8 mm; eight are taken singly and the rest in eight grasps of four", "shape of the spurs", "how far the ligament gives on the probe", "wash volume", "no tourniquet is recorded, so none is used"],
+  synthetic: ["a piece of the lining taken for the laboratory before the shaver: the report does not say what was sent", "nerve line drawn before the cuts, blunt spreading, filling volume and water pressure", "place and size of each of the forty bodies between the recorded 4 and 8 mm; eight are taken singly and the rest in eight grasps of four", "shape of the spurs", "how far the ligament gives on the probe", "wash volume", "no tourniquet is recorded, so none is used"],
 });
