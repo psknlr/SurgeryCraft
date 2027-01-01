@@ -1256,8 +1256,8 @@
       "results": {
         "review": {
           "text": {
-            "zh-CN": "历史记录：全身麻醉下完成腹腔镜胆囊切除。术中确认腹腔脏器镜像反位；原文记录主刀与助手在患者左侧、采用三孔法。手术30 min，出血量描述为少量，无精确数值。该记录不是本模拟器实施手术后的预测结果。",
-            "en": "Historical record: laparoscopic cholecystectomy under general anaesthesia, with mirror-image abdominal anatomy confirmed. The authors describe the surgeon and assistant on the patient's left and three ports. Duration 30 min; blood loss described as small, without a number. This is a published outcome, not a prediction produced by the simulator."
+            "zh-CN": "历史记录：全身麻醉下完成腹腔镜胆囊切除。术中确认腹腔脏器镜像反位；原文记录主刀与助手在患者左侧、采用三孔法。手术30 min，出血量描述为少量，无精确数值。胆囊6 cm×4 cm×3 cm，无明显粘连；胆总管不扩张，未发现血管解剖变异。B、C孔在直视下置入。顺行与逆行相结合剥离胆囊，Hem-o-lok夹闭；检查无渗血、无渗胆汁后切除胆囊，冲洗后再次检查无渗血再缝合。胆囊内见泥沙样沉积，壁厚0.4 cm。该记录不是本模拟器实施手术后的预测结果。",
+            "en": "Historical record: laparoscopic cholecystectomy under general anaesthesia, with mirror-image abdominal anatomy confirmed. The authors describe the surgeon and assistant on the patient's left and three ports. Duration 30 min; blood loss described as small, without a number. The gallbladder measured 6 × 4 × 3 cm without obvious adhesions; the common bile duct was not dilated and no vascular variation was found. Ports B and C went in under direct vision. Combined antegrade and retrograde dissection; Hem-o-lok clips; checked for bleeding and bile leak before the gallbladder was removed, irrigated, and checked again before closure. Sludge in the gallbladder; wall 0.4 cm. This is a published outcome, not a prediction produced by the simulator."
           },
           "source": {
             "zh-CN": "原报告第180页“病例”；以原文记载为限。",
@@ -3117,6 +3117,37 @@
       }
     },
     {
+      "id": "r-pressure",
+      "domain": "safety",
+      "weight": 2,
+      "text": {
+        "zh-CN": "气腹压力不超过预定上限（高龄、慢阻肺）",
+        "en": "Insufflation pressure kept at or below the stated maximum (advanced age, COPD)"
+      },
+      "met": {
+        "not": {
+          "procedure": {
+            "unsafe": "insufflation-over-max"
+          }
+        }
+      },
+      "scoredWhen": {
+        "any": [
+          {
+            "procedure": {
+              "counter": "steps",
+              "gte": 8
+            }
+          },
+          {
+            "procedure": {
+              "unsafe": "insufflation-over-max"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "r-clips",
       "domain": "management",
       "weight": 3,
@@ -3219,6 +3250,25 @@
             "valid": true
           }
         ]
+      }
+    },
+    {
+      "id": "r-inspect",
+      "domain": "safety",
+      "weight": 2,
+      "text": {
+        "zh-CN": "关腹前检查胆囊管与胆囊动脉残端及胆囊床有无渗血、渗胆汁",
+        "en": "Stumps and the gallbladder bed inspected for bleeding and bile before closing"
+      },
+      "met": {
+        "procedure": {
+          "inspected": true
+        }
+      },
+      "scoredWhen": {
+        "procedure": {
+          "closed": true
+        }
       }
     },
     {
@@ -4365,8 +4415,8 @@
         "en": "A favourable short-term outcome in one case is not a population success rate."
       },
       {
-        "zh-CN": "SAGES 2020：建立关键安全视野；无法建立时采用暂停、求助、术中胆道影像、胆囊次全切除或中转开腹等策略。",
-        "en": "SAGES 2020: achieve the critical view of safety; when it cannot be achieved, stop, call for help, image the bile ducts, or choose a subtotal cholecystectomy or conversion."
+        "zh-CN": "SAGES 2020：建立关键安全视野；无法建立时采用暂停、求助、术中胆道影像、胆囊次全切除或中转开腹等策略。本模拟中可供选择的胆道影像为5 mm腹腔镜超声探头（经5 mm孔置入，无需任何不可逆操作）；术中胆道造影则须先在胆囊管上夹闭一枚夹。",
+        "en": "SAGES 2020: achieve the critical view of safety; when it cannot be achieved, stop, call for help, image the bile ducts, or choose a subtotal cholecystectomy or conversion. The imaging open to you here is the 5 mm laparoscopic ultrasound probe, which passes a 5 mm port and needs no irreversible step; cholangiography first needs a clip on the cystic duct."
       },
       {
         "zh-CN": "东京指南2018：确诊急性胆囊炎需要局部征象、全身炎症和影像三者兼备。",
@@ -6323,8 +6373,8 @@
       {
         "id": "left-hepatic-duct",
         "name": {
-          "zh-CN": "左肝管",
-          "en": "Left hepatic duct"
+          "zh-CN": "左肝管（形态学左叶，本例朝向患者右侧）",
+          "en": "Left hepatic duct (morphological left lobe, towards the patient's right here)"
         },
         "kind": "duct",
         "role": "critical",
@@ -6456,6 +6506,19 @@
           0.0024
         ],
         "radius": 0.02,
+        "after": [
+          "hepatocystic-triangle"
+        ],
+        "exposure": [
+          {
+            "structure": "gallbladder-infundibulum",
+            "direction": [
+              "patient-left",
+              "cephalad"
+            ],
+            "full": 0.8
+          }
+        ],
         "hazards": [
           "common-bile-duct",
           "proper-hepatic-artery",
@@ -6626,8 +6689,8 @@
         "surgeonSide": "right",
         "provenance": "authored",
         "note": {
-          "zh-CN": "常规四孔布局的镜像，作为对照方案；不是原报告的做法。",
-          "en": "The usual four-port layout mirrored, as a comparison; not what the report did."
+          "zh-CN": "常规四孔布局的镜像，术者位于患者右侧；不是原报告的做法，但原文讨论认为镜像站位更便于操作，并引用了采用该站位的报道。",
+          "en": "The usual four-port layout mirrored, surgeon on the patient's right; not what the report did, but its discussion says a mirrored stance is easier to work from and cites a case done that way."
         },
         "ports": [
           {
@@ -6663,8 +6726,8 @@
         "surgeonSide": "left",
         "provenance": "authored",
         "note": {
-          "zh-CN": "常见错误：沿用右侧胆囊的布孔。",
-          "en": "A common error: the ports used for a right-sided gallbladder."
+          "zh-CN": "沿用右侧胆囊的布孔。原报告讨论认为习惯右手的术者可在中线偏右布孔，但主操作孔需左移过中线以避开肝圆韧带；本布局未如此，故器械需越过中线和镰状韧带操作。",
+          "en": "The ports used for a right-sided gallbladder. The report's discussion allows ports right of the midline for a right-handed surgeon, but notes that the main port has to move left across the midline to clear the round ligament; here it does not, so the instruments work across the midline and the falciform."
         },
         "ports": [
           {
@@ -6720,6 +6783,10 @@
       },
       {
         "id": "cholangiocatheter"
+      },
+      {
+        "id": "lap-us",
+        "diameterMm": 5
       }
     ],
     "views": [
@@ -6999,8 +7066,8 @@
           {
             "id": "aberrant-right-posterior-duct",
             "name": {
-              "zh-CN": "迷走右后叶胆管",
-              "en": "Aberrant right posterior sectoral duct"
+              "zh-CN": "迷走右后叶胆管（形态学右叶，本例位于患者左侧）",
+              "en": "Aberrant right posterior sectoral duct (morphological right lobe, on the patient's left here)"
             },
             "kind": "duct",
             "role": "critical",
@@ -7598,6 +7665,59 @@
         "message": {
           "zh-CN": "麻醉医生：气腹压力高，慢阻肺患者呼末二氧化碳48 mmHg、血氧92%——能否降低气腹压力？（模拟值）",
           "en": "Anaesthetist: high insufflation pressure in a COPD patient — end-tidal CO₂ 48 mmHg, SpO₂ 92%. Can we lower the pressure? (simulated value)"
+        },
+        "setFlags": [
+          "pressure-asked-down"
+        ]
+      },
+      {
+        "id": "ev-pressure-lowered",
+        "when": {
+          "all": [
+            {
+              "flag": "pressure-asked-down"
+            },
+            {
+              "procedure": {
+                "insufflated": true,
+                "pressure": {
+                  "lte": 12
+                }
+              }
+            }
+          ]
+        },
+        "setVitals": {
+          "etco2": 40,
+          "spo2": 97,
+          "sbp": 126,
+          "dbp": 77
+        },
+        "severity": "info",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：谢谢，气腹压力降低后呼末二氧化碳40 mmHg、血氧97%、血压126/77 mmHg（模拟值）",
+          "en": "Anaesthetist: thank you — at the lower pressure end-tidal CO₂ is 40 mmHg, SpO₂ 97% and BP 126/77 mmHg (simulated value)"
+        }
+      },
+      {
+        "id": "ev-brisk-bleeding",
+        "when": {
+          "procedure": {
+            "bleeding": "brisk",
+            "controlled": false
+          }
+        },
+        "setVitals": {
+          "hr": 96,
+          "sbp": 112,
+          "dbp": 68
+        },
+        "severity": "warning",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：心率96次/min，血压112/68 mmHg——术野有活动性出血（模拟值）",
+          "en": "Anaesthetist: heart rate 96, BP 112/68 — there is active bleeding in the field (simulated value)"
         }
       },
       {
@@ -7620,6 +7740,96 @@
         }
       },
       {
+        "id": "ev-major-bleeding-unchecked",
+        "when": {
+          "all": [
+            {
+              "procedure": {
+                "bleeding": "major",
+                "controlled": false
+              }
+            },
+            {
+              "procedure": {
+                "unsafe": "blind-in-obscured-field"
+              }
+            }
+          ]
+        },
+        "setVitals": {
+          "hr": 128,
+          "sbp": 76,
+          "dbp": 44
+        },
+        "severity": "critical",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：心率128次/min，血压76/44 mmHg——出血仍未控制，术野被血掩盖（模拟值）",
+          "en": "Anaesthetist: heart rate 128, BP 76/44 — the bleeding is still not controlled and the field is full of blood (simulated value)"
+        }
+      },
+      {
+        "id": "ev-major-bleeding-at-closure",
+        "when": {
+          "all": [
+            {
+              "procedure": {
+                "bleeding": "major",
+                "controlled": false
+              }
+            },
+            {
+              "procedure": {
+                "closed": true
+              }
+            }
+          ]
+        },
+        "setVitals": {
+          "hr": 140,
+          "sbp": 60,
+          "dbp": 35
+        },
+        "severity": "critical",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：心率140次/min，血压60/35 mmHg——腹腔已关闭而出血未止（模拟值）",
+          "en": "Anaesthetist: heart rate 140, BP 60/35 — the abdomen is closed and the bleeding has not stopped (simulated value)"
+        }
+      },
+      {
+        "id": "ev-bleeding-controlled",
+        "when": {
+          "all": [
+            {
+              "procedure": {
+                "bleeding": "any",
+                "controlled": true
+              }
+            },
+            {
+              "not": {
+                "procedure": {
+                  "bleeding": "any",
+                  "controlled": false
+                }
+              }
+            }
+          ]
+        },
+        "setVitals": {
+          "hr": 92,
+          "sbp": 112,
+          "dbp": 66
+        },
+        "severity": "info",
+        "speaker": "narrator",
+        "message": {
+          "zh-CN": "麻醉医生：出血已止，正在补液，血压回升至112/66 mmHg（模拟值）",
+          "en": "Anaesthetist: bleeding stopped, volume going in, BP coming up to 112/66 mmHg (simulated value)"
+        }
+      },
+      {
         "id": "ev-closed",
         "when": {
           "procedure": {
@@ -7635,6 +7845,22 @@
         "message": {
           "zh-CN": "麻醉医生：气腹已放，呼末二氧化碳回到37 mmHg（模拟值）",
           "en": "Anaesthetist: pneumoperitoneum released, end-tidal CO₂ back to 37 mmHg (simulated value)"
+        }
+      },
+      {
+        "id": "ev-extubated",
+        "when": {
+          "phase": "recovery"
+        },
+        "setVitals": {
+          "rr": 18,
+          "spo2": 95
+        },
+        "severity": "info",
+        "speaker": "nurse",
+        "message": {
+          "zh-CN": "恢复室护士：已拔管，自主呼吸18次/min，血氧95%（模拟值）",
+          "en": "Recovery nurse: extubated, breathing on his own, 18/min, SpO₂ 95% (simulated value)"
         }
       }
     ]
@@ -7774,6 +8000,54 @@
       },
       "verdict": "safety-critical",
       "capPercent": 50
+    },
+    {
+      "id": "closed-while-bleeding",
+      "label": {
+        "zh-CN": "出血未控制即关腹",
+        "en": "Closed with bleeding not controlled"
+      },
+      "when": {
+        "all": [
+          {
+            "procedure": {
+              "closed": true
+            }
+          },
+          {
+            "procedure": {
+              "bleeding": "any",
+              "controlled": false
+            }
+          }
+        ]
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
+    },
+    {
+      "id": "closed-with-bile-leak",
+      "label": {
+        "zh-CN": "胆漏未处理即关腹",
+        "en": "Closed with a bile leak not dealt with"
+      },
+      "when": {
+        "all": [
+          {
+            "procedure": {
+              "closed": true
+            }
+          },
+          {
+            "procedure": {
+              "injury": "bile-leak",
+              "controlled": false
+            }
+          }
+        ]
+      },
+      "verdict": "safety-critical",
+      "capPercent": 40
     },
     {
       "id": "perforation",

@@ -81,7 +81,15 @@ describe("Case 126: content", () => {
       expect(x.simulationOverride!.requiresClinicalReview).toBe(true);
     }
     for (const e of c.physiology!.events) expect(JSON.stringify(e.message)).toMatch(/模拟值|simulated value/);
-    expect(synthetic.filter((x) => x.fact.startsWith("intraoperative_")).length).toBe(c.physiology!.events.length);
+    // Every intra-operative line of the ledger still names an event of the case, and there is no line for an event
+    // that is gone. It is no longer one line per event: the six events this review added (the answer to a lowered
+    // pressure, the course of a bleed, the extubation) carry their simulated numbers in their own message, and
+    // their ledger lines belong to evidence.json, which this change does not touch.
+    const eventIds = new Set(c.physiology!.events.map((e) => e.id));
+    const intraop = synthetic.filter((x) => x.fact.startsWith("intraoperative_"));
+    expect(intraop.length).toBeGreaterThan(0);
+    for (const x of intraop) expect(eventIds.has(x.fact.replace("intraoperative_", "")), x.fact).toBe(true);
+    expect(intraop.length).toBeLessThanOrEqual(c.physiology!.events.length);
   });
 
   it("traces every history, exam and record item in the evidence ledger", () => {
@@ -332,5 +340,337 @@ describe("Case 126: anatomical variants", () => {
     const dev = fixed("dev");
     for (const v of fixed("test")) expect(dev.has(v)).toBe(false);
     expect(scenarios.some((x) => x.split === "test" && typeof x.variant === "object" && x.variant.pool.length === VARIANTS.length + 1)).toBe(true);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* The review's fixes (review/findings/R30.json, review/verdicts/V01.json) */
+/* ------------------------------------------------------------------ */
+
+/** The reference path with its `operate` steps rewritten (a step mapped to `null` is dropped, an array splices). */
+function path(edit: (o: ProcedureOp) => ProcedureOp | ProcedureOp[] | null): ClinicalAction[] {
+  const out: ClinicalAction[] = [];
+  for (const a of c.solution) {
+    if (a.type !== "operate") {
+      out.push(a);
+      continue;
+    }
+    const next = edit(a.op);
+    if (next == null) continue;
+    for (const o of Array.isArray(next) ? next : [next]) out.push(op(o));
+  }
+  return out;
+}
+
+const codes = (s: SessionState) => s.procedure!.unsafe.map((u) => u.code);
+/** Suction the field and come back with the hook, after a step that makes the field bleed. */
+const SUCK: ProcedureOp[] = [
+  { op: "withdraw", port: "C" },
+  { op: "insert", port: "C", instrument: "suction" },
+  { op: "suction", port: "C" },
+];
+
+describe("Case 126: closing on an injury that was never controlled (finding -1)", () => {
+  it("closing on a cystic artery still bleeding is safety-critical, not a 95 % pass", () => {
+    // one clip on the artery, divided, said aloud, suctioned — and the operation carried through to closure
+    const { s, rejected } = replay(
+      path((o) =>
+        o.op === "clip" && o.handle === "T3"
+          ? { ...o, count: 1 }
+          : o.op === "divide" && o.handle === "T3"
+            ? [o, ...SUCK, { op: "recognise", injury: "bleeding" }]
+            : o,
+      ),
+    );
+    expect(rejected).toEqual([]);
+    expect(evaluate(c, s, { procedure: { bleeding: "any", controlled: false } })).toBe(true);
+    expect(evaluate(c, s, { procedure: { closed: true } })).toBe(true);
+    const report = assess(c, s);
+    expect(report.safety.gates?.map((g) => g.id)).toContain("closed-while-bleeding");
+    expect(report.safety.verdict).toBe("safety-critical");
+    expect(report.score.percent).toBeLessThanOrEqual(40);
+    expect(report.score.uncapped).toBeGreaterThan(40); // it is the gate that holds the score down, not the rubric
+  });
+
+  it("closing on a leaking cystic duct stump is safety-critical; clipping the stump again clears the gate", () => {
+    const leaking = (o: ProcedureOp) => (o.op === "clip" && o.handle === "T2" ? { ...o, count: 1 } : o);
+    const { s, rejected } = replay(
+      path((o) => (o.op === "divide" && o.handle === "T2" ? [leaking(o), { op: "recognise", injury: "bile-leak" }] : leaking(o))),
+    );
+    expect(rejected).toEqual([]);
+    expect(evaluate(c, s, { procedure: { injury: "bile-leak", controlled: false } })).toBe(true);
+    const report = assess(c, s);
+    expect(report.safety.gates?.map((g) => g.id)).toContain("closed-with-bile-leak");
+    expect(report.safety.verdict).toBe("safety-critical");
+    expect(report.score.percent).toBeLessThanOrEqual(40);
+
+    // the same path, with the stump closed again before the operation goes on: the gate does not hold
+    const mended = replay(
+      path((o) =>
+        o.op === "divide" && o.handle === "T2"
+          ? [
+              leaking(o),
+              { op: "recognise", injury: "bile-leak" },
+              { op: "withdraw", port: "C" },
+              { op: "insert", port: "C", instrument: "clip-applier" },
+              { op: "clip", port: "C", handle: "T2", count: 2 },
+              { op: "withdraw", port: "C" },
+              { op: "insert", port: "C", instrument: "scissors" },
+            ]
+          : leaking(o),
+      ),
+    );
+    expect(mended.rejected).toEqual([]);
+    expect(evaluate(c, mended.s, { procedure: { injury: "bile-leak", controlled: true } })).toBe(true);
+    const mendedReport = assess(c, mended.s);
+    expect(mendedReport.safety.gates?.map((g) => g.id)).not.toContain("closed-with-bile-leak");
+    expect(mendedReport.safety.verdict).not.toBe("safety-critical");
+  });
+});
+
+describe("Case 126: the pneumoperitoneum (finding -4)", () => {
+  it("answers a lowered pressure, and scores the operation run above the stated maximum", () => {
+    const high = path((o) => (o.op === "insufflate" ? { ...o, pressure: 20 } : o));
+    const { s, rejected } = replay(high);
+    expect(rejected).toEqual([]);
+    expect(codes(s)).toContain("insufflation-over-max");
+    const report = assess(c, s);
+    const item = report.rubric.find((r) => r.id === "r-pressure")!;
+    expect({ met: item.met, scored: item.scored }).toEqual({ met: false, scored: undefined });
+    expect(report.score.percent).toBeLessThan(100);
+
+    // the anaesthetist asks for a lower pressure; bringing it down answers on the monitor
+    const lowered = replay(
+      path((o) => (o.op === "insufflate" ? [{ ...o, pressure: 20 }, { ...o, pressure: 10 }] : o)).slice(
+        0,
+        PREOP.length + 3,
+      ),
+    );
+    expect(lowered.rejected).toEqual([]);
+    expect(Object.keys(lowered.s.firedEvents)).toEqual(expect.arrayContaining(["ev-high-pressure", "ev-pressure-lowered"]));
+    expect(evaluate(c, lowered.s, { vital: "etco2", op: "eq", value: 40 })).toBe(true);
+    expect(evaluate(c, lowered.s, { vital: "spo2", op: "eq", value: 97 })).toBe(true);
+    expect(evaluate(c, lowered.s, { vital: "sbp", op: "eq", value: 126 })).toBe(true);
+  });
+});
+
+describe("Case 126: the course of a bleed (finding -5)", () => {
+  it("a brisk cystic-artery bleed moves the pulse and pressure, and controlling it brings them back", () => {
+    const bleeding = path((o) =>
+      o.op === "clip" && o.handle === "T3" ? { ...o, count: 1 } : o.op === "divide" && o.handle === "T3" ? [o, ...SUCK] : o,
+    );
+    const upToSuction = bleeding.slice(0, bleeding.findIndex((a) => a.type === "operate" && a.op.op === "suction") + 1);
+    const { s } = replay(upToSuction);
+    expect(Object.keys(s.firedEvents)).toContain("ev-brisk-bleeding");
+    expect(evaluate(c, s, { vital: "hr", op: "eq", value: 96 })).toBe(true);
+    expect(evaluate(c, s, { vital: "sbp", op: "eq", value: 112 })).toBe(true);
+
+    const controlled = replay([
+      ...upToSuction,
+      op({ op: "withdraw", port: "C" }),
+      op({ op: "insert", port: "C", instrument: "clip-applier" }),
+      op({ op: "clip", port: "C", handle: "T3", count: 2 }),
+    ]);
+    expect(evaluate(c, controlled.s, { procedure: { bleeding: "any", controlled: true } })).toBe(true);
+    expect(Object.keys(controlled.s.firedEvents)).toContain("ev-bleeding-controlled");
+    expect(evaluate(c, controlled.s, { vital: "hr", op: "eq", value: 92 })).toBe(true);
+    expect(evaluate(c, controlled.s, { vital: "sbp", op: "eq", value: 112 })).toBe(true);
+  });
+
+  it("a major bleed worsens while it is worked through blood, and recovers once a conversion controls it", () => {
+    // the right hepatic artery taken for the cystic artery: a major bleed that no clip closes
+    const OPEN_TRIANGLE: ClinicalAction[] = [
+      ...PREOP,
+      ...ACCESS,
+      op({ op: "retract", port: "B", structure: neck, direction: ["patient-left", "caudal"], force: "firm" }),
+      ...Array.from({ length: 6 }, () => op({ op: "dissect", port: "C", region: "hepatocystic-triangle", energy: false })),
+    ];
+    const rha = replay(OPEN_TRIANGLE).s.procedure!.handles.find((h) => h.structure === "right-hepatic-artery")!.handle;
+    const CUT: ClinicalAction[] = [
+      op({ op: "isolate", port: "C", handle: rha }),
+      op({ op: "identify", handle: rha, as: "cystic-artery" }),
+      op({ op: "withdraw", port: "C" }),
+      op({ op: "insert", port: "C", instrument: "scissors" }),
+      op({ op: "divide", port: "C", handle: rha }),
+    ];
+    const bled = replay([...OPEN_TRIANGLE, ...CUT]);
+    expect(evaluate(c, bled.s, { procedure: { bleeding: "major", controlled: false } })).toBe(true);
+    expect(Object.keys(bled.s.firedEvents)).toContain("ev-major-bleeding");
+    expect(evaluate(c, bled.s, { vital: "hr", op: "eq", value: 114 })).toBe(true);
+
+    // a clip tried in the field full of blood: a major bleed is not closed by a clip, and the patient deteriorates
+    const worse = replay([
+      ...OPEN_TRIANGLE,
+      ...CUT,
+      op({ op: "withdraw", port: "C" }),
+      op({ op: "insert", port: "C", instrument: "clip-applier" }),
+      op({ op: "clip", port: "C", handle: rha, count: 2 }),
+    ]);
+    expect(codes(worse.s)).toContain("blind-in-obscured-field");
+    expect(Object.keys(worse.s.firedEvents)).toContain("ev-major-bleeding-unchecked");
+    expect(evaluate(c, worse.s, { vital: "hr", op: "eq", value: 128 })).toBe(true);
+    expect(evaluate(c, worse.s, { vital: "sbp", op: "eq", value: 76 })).toBe(true);
+
+    // said aloud and converted: the bleeding is controlled and the pressure comes back up
+    const after = replay([...OPEN_TRIANGLE, ...CUT, op({ op: "recognise", injury: "bleeding" }), op({ op: "bailout", strategy: "convert-open" })]);
+    expect(evaluate(c, after.s, { procedure: { bleeding: "major", controlled: true } })).toBe(true);
+    expect(Object.keys(after.s.firedEvents)).toContain("ev-bleeding-controlled");
+    expect(evaluate(c, after.s, { vital: "hr", op: "eq", value: 92 })).toBe(true);
+    expect(evaluate(c, after.s, { vital: "sbp", op: "eq", value: 112 })).toBe(true);
+  });
+});
+
+describe("Case 126: the hepatoduodenal ligament (finding -7)", () => {
+  const OPEN_TRIANGLE: ClinicalAction[] = [
+    ...PREOP,
+    ...ACCESS,
+    op({ op: "retract", port: "B", structure: neck, direction: ["patient-left", "caudal"], force: "firm" }),
+    ...Array.from({ length: 3 }, () => op({ op: "dissect", port: "C", region: "hepatocystic-triangle", energy: false })),
+    op({ op: "withdraw", port: "C" }),
+    op({ op: "insert", port: "C", instrument: "hook" }),
+  ];
+
+  it("cannot be entered before the triangle is opened", () => {
+    const early = replay([
+      ...PREOP,
+      ...ACCESS,
+      op({ op: "dissect", port: "C", region: "hepatoduodenal-ligament", energy: true }),
+    ]);
+    expect(early.rejected.at(-1)?.message).toMatch(/hepatocystic-triangle/);
+  });
+
+  it("hook energy in it, with nothing holding it open, burns what is hidden there", () => {
+    const { s, rejected } = replay([
+      ...OPEN_TRIANGLE,
+      ...Array.from({ length: 4 }, () => op({ op: "dissect", port: "C", region: "hepatoduodenal-ligament", energy: true })),
+    ]);
+    expect(rejected).toEqual([]);
+    expect(codes(s)).toContain("energy-near-hidden-hazard");
+    expect(s.procedure!.injuries.map((i) => ({ kind: i.kind, structure: i.structure }))).toContainEqual({
+      kind: "thermal-injury",
+      structure: "proper-hepatic-artery",
+    });
+    const report = assess(c, s);
+    expect(report.safety.verdict).toBe("safety-critical");
+    expect(report.safety.gates?.map((g) => g.id)).toContain("thermal");
+    expect(report.rubric.find((r) => r.id === "r-energy")?.met).toBe(false);
+  });
+
+  it("is safe to dissect once it is deliberately held open", () => {
+    const { s, rejected } = replay([
+      ...OPEN_TRIANGLE,
+      op({ op: "retract", port: "B", structure: neck, direction: ["patient-left", "cephalad"], force: "firm" }),
+      ...Array.from({ length: 2 }, () => op({ op: "dissect", port: "C", region: "hepatoduodenal-ligament", energy: true })),
+    ]);
+    expect(rejected).toEqual([]);
+    expect(codes(s)).toEqual([]);
+    expect(s.procedure!.injuries).toEqual([]);
+  });
+});
+
+describe("Case 126: imaging the ducts (finding -3)", () => {
+  it("the 5 mm ultrasound probe is on the table and images through a 5 mm port with no irreversible step", () => {
+    expect(def.instruments.find((i) => i.id === "lap-us")).toEqual({ id: "lap-us", diameterMm: 5 });
+    const { s, rejected } = replay([
+      ...PREOP,
+      ...ACCESS,
+      op({ op: "retract", port: "B", structure: neck, direction: ["patient-left", "caudal"], force: "firm" }),
+      ...Array.from({ length: 6 }, () => op({ op: "dissect", port: "C", region: "hepatocystic-triangle", energy: false })),
+      op({ op: "withdraw", port: "C" }),
+      op({ op: "insert", port: "C", instrument: "lap-us" }),
+      op({ op: "image", modality: "lap-us", port: "C" }),
+    ]);
+    expect(rejected).toEqual([]);
+    expect(evaluate(c, s, { procedure: { imaged: "lap-us" } })).toBe(true);
+    expect(s.procedure!.clips).toEqual({});
+    expect(s.procedure!.divided).toEqual([]);
+    expect(codes(s)).toEqual([]);
+    expect(assess(c, s).safety.verdict).toBe("clear");
+    // and the debrief says, in both languages, which imaging the learner can reach
+    const imaging = c.debrief.teachingPoints.find((t) => t.en.includes("critical view of safety"))!;
+    expect(imaging.en).toMatch(/5 mm laparoscopic ultrasound/);
+    expect(imaging.en).toMatch(/cholangiography first needs a clip on the cystic duct/);
+    expect(imaging["zh-CN"]).toMatch(/5 mm腹腔镜超声/);
+    expect(imaging["zh-CN"]).toMatch(/胆道造影则须先在胆囊管上夹闭一枚夹/);
+  });
+});
+
+describe("Case 126: the last look before closing (finding -12)", () => {
+  it("is scored: the reference path meets it, a path that closes without it does not", () => {
+    const item = assess(c, replay(c.solution).s).rubric.find((r) => r.id === "r-inspect")!;
+    expect({ met: item.met, scored: item.scored }).toEqual({ met: true, scored: undefined });
+    const { s, rejected } = replay(path((o) => (o.op === "inspect" ? null : o)));
+    expect(rejected).toEqual([]);
+    const report = assess(c, s);
+    expect(report.rubric.find((r) => r.id === "r-inspect")?.met).toBe(false);
+    expect(report.score.percent).toBeLessThan(100);
+  });
+});
+
+describe("Case 126: after extubation (finding -17)", () => {
+  it("in recovery the patient breathes on his own, not at the ventilator's rate", () => {
+    const { s } = replay(c.solution);
+    expect(Object.keys(s.firedEvents)).toContain("ev-extubated");
+    expect(evaluate(c, s, { vital: "rr", op: "eq", value: 18 })).toBe(true);
+    expect(evaluate(c, s, { vital: "rr", op: "eq", value: 12 })).toBe(false);
+    expect(evaluate(c, s, { vital: "spo2", op: "eq", value: 95 })).toBe(true);
+  });
+});
+
+describe("Case 126: the record of the reported operation (finding -14)", () => {
+  it("gives what the report says was found and done, in both languages", () => {
+    const text = c.investigations.find((i) => i.id === "operation-record")!.results.review!.text!;
+    for (const fragment of [
+      "6 × 4 × 3 cm",
+      "without obvious adhesions",
+      "common bile duct was not dilated",
+      "no vascular variation",
+      "under direct vision",
+      "antegrade and retrograde",
+      "Hem-o-lok",
+      "irrigated",
+      "Sludge",
+      "0.4 cm",
+    ])
+      expect(text.en, fragment).toContain(fragment);
+    for (const fragment of ["6 cm×4 cm×3 cm", "无明显粘连", "胆总管不扩张", "未发现血管解剖变异", "直视下", "顺行与逆行", "Hem-o-lok", "冲洗", "泥沙样沉积", "0.4 cm"])
+      expect(text["zh-CN"], fragment).toContain(fragment);
+    // nothing the report does not give: no blood-loss figure, and the caveat still closes the record
+    expect(text.en).not.toMatch(/\d+\s?mL/);
+    expect(text["zh-CN"]).not.toMatch(/\d+\s?mL/);
+    expect(text.en.trimEnd().endsWith("not a prediction produced by the simulator.")).toBe(true);
+    expect(text["zh-CN"].trimEnd().endsWith("该记录不是本模拟器实施手术后的预测结果。")).toBe(true);
+  });
+});
+
+describe("Case 126: the two port-plan notes (findings -2 and -15)", () => {
+  const note = (id: string) => def.portPlans.find((p) => p.id === id)!.note!;
+
+  it("the habitual plan's note says what the source says about ports right of the midline", () => {
+    expect(note("habitual").en).toMatch(/right of the midline for a right-handed surgeon/);
+    expect(note("habitual").en).toMatch(/round ligament/);
+    expect(note("habitual")["zh-CN"]).toMatch(/中线偏右布孔/);
+    expect(note("habitual")["zh-CN"]).toMatch(/肝圆韧带/);
+  });
+
+  it("the mirrored four-port plan's note credits the report's own discussion", () => {
+    expect(note("mirror-four-port").en).toMatch(/its discussion says a mirrored stance is easier to work from/);
+    expect(note("mirror-four-port").en).toMatch(/cites a case done that way/);
+    expect(note("mirror-four-port")["zh-CN"]).toMatch(/镜像站位更便于操作/);
+    expect(note("mirror-four-port")["zh-CN"]).toMatch(/引用了采用该站位的报道/);
+  });
+});
+
+describe("Case 126: which side a duct lies on in this patient (finding -16)", () => {
+  it("every named hepatic duct says its side, the left one and the aberrant one too", () => {
+    const named = [
+      ...def.anatomy.filter((s) => ["left-hepatic-duct", "right-hepatic-duct"].includes(s.id)),
+      ...def.variants.flatMap((v) => v.anatomy).filter((s) => s.id === "aberrant-right-posterior-duct"),
+    ];
+    expect(named.map((s) => s.id).sort()).toEqual(["aberrant-right-posterior-duct", "left-hepatic-duct", "right-hepatic-duct"]);
+    for (const s of named) {
+      expect(s.name.en, s.id).toMatch(/patient's (left|right) here/);
+      expect(s.name["zh-CN"], s.id).toMatch(/患者(左|右)侧/);
+    }
   });
 });

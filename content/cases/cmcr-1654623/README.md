@@ -104,7 +104,7 @@ The safety pause records the operator's claims against what the field shows.
 |---|---|---|
 | The report's three ports | surgeon on the left | the hands cross, as the report describes |
 | Mirrored four ports | surgeon on the right | |
-| Habitual right-sided ports | | the shafts fence |
+| Habitual right-sided ports | | manipulation angle 45.3°, hands uncrossed, no warnings; what the plan costs is `r-ports` |
 
 ## Decisions and assessment
 
