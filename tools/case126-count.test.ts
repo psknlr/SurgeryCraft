@@ -92,6 +92,12 @@ async function done(t: TestSession, actorId: string, operation: string, targetId
 }
 const patientId = (t: TestSession) => t.session.world()!.find(PRIMARY_ACTOR, { kind: "patient" })[0]!.id;
 const state = (t: TestSession, id: string) => t.session.world()!.inspect(PRIMARY_ACTOR, id)?.state;
+/**
+ * What the wand really reads. `inspect` answers what the learner believes, and of a movable thing out of their sight
+ * that is what they last saw of it (ClinicalCraft docs/EMBODIED.md §4, audit 2026-11-12 W1) — the wand was in the
+ * circulating nurse's hand ("held") when the learner last saw it, so its reading is taken from the world itself.
+ */
+const trueState = (t: TestSession, id: string) => t.session.world()!.stateOf(id);
 const status = (t: TestSession) => countStatus(t.session.state.count);
 const teamOf = (events: readonly AgentEvent[]) => msgsOf(events, "team_event").map((m) => m.event);
 const said = (events: TeamEvent[]) => events.flatMap((e) => (e.kind === "message" ? [e.message] : []));
@@ -147,7 +153,7 @@ describe("Case 126 in OR 7 · one count record: the field, the board, the wand, 
     expect(ledger(t)).toMatchObject({ outcome: "correct", holds: 0 });
     expect(status(t)).toBe("correct");
     await scan(t);
-    expect(state(t, WAND)).toBe("clear");
+    expect(trueState(t, WAND)).toBe("clear");
     expect((await done(t, CIRCULATOR, "final_count", COUNT)).status).toBe("completed");
     expect(state(t, COUNT)).toBe("reconciled");
     const at = t.session.caseDef.solution.findIndex(isClose);
@@ -170,7 +176,7 @@ describe("Case 126 in OR 7 · one count record: the field, the board, the wand, 
     expect(state(t, COUNT)).toBe("discrepancy");
     // the RF wand detects it inside the patient (the wand shows it; the record keeps who scanned)
     await scan(t);
-    expect(state(t, WAND)).toBe("detected");
+    expect(trueState(t, WAND)).toBe("detected");
     expect(t.session.state.count!.entries.findLast((e) => e.op === "scan")).toMatchObject({ staff: "or-7.circulating-nurse", detected: [SWAB5] });
     // the surgeon searches the wound: recovered, with who took it out
     expect((await act(t, PRIMARY_ACTOR, "search", patientId(t))).status).toBe("completed");
@@ -222,7 +228,7 @@ describe("Case 126 in OR 7 · one count record: the field, the board, the wand, 
     await runTeam(t);
     expect(status(t)).toBe("unresolved");
     await scan(t);
-    expect(state(t, WAND)).toBe("clear");
+    expect(trueState(t, WAND)).toBe("clear");
     expect(status(t)).toBe("excluded");
     expect(state(t, COUNT)).toBe("excluded");
     const at = t.session.caseDef.solution.findIndex(isClose);

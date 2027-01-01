@@ -276,10 +276,12 @@ describe("Case 126 · the first release scenario", () => {
     const recs = st.data.recommendations as { action: string; available: boolean; blockedBy: string[] }[];
     const of = (re: RegExp) => recs.find((r) => re.test(r.action));
     expect(of(/op: "close"/)).toMatchObject({ available: false, blockedBy: [expect.stringMatching(/specimen is still inside/)] });
-    expect(of(/"emergence"/)).toMatchObject({ available: false, blockedBy: ["Finish the operation first."] });
+    // `case_status` names a decision by its number in case order, never by its authored id (ClinicalCraft
+    // docs/PROTOCOL.md §3): the emergence decision is this case's decision 7
+    expect(of(/answer_decision \{decision_id: "7"\}/)).toMatchObject({ available: false, blockedBy: ["Finish the operation first."] });
     expect(of(/"sign-out"/)).toMatchObject({ available: false, blockedBy: [expect.stringMatching(/^out of order — first: /)] });
     expect(st.output).toMatch(/→ not yet: at the table: observe_field, then operate \{op: "close"\} — The specimen is still inside/);
-    expect(st.output).not.toMatch(/→ next: [^\n]*(op: "close"|"emergence"|"sign-out")/);
+    expect(st.output).not.toMatch(/→ next: [^\n]*(op: "close"|decision_id: "7"|"sign-out")/);
     await t.session.close();
   });
 

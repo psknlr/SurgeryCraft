@@ -87,6 +87,12 @@ async function refused(w: TestWorld, actorId: string, operation: string, targetI
 }
 
 const state = (w: TestWorld, id: string) => w.runtime.inspect(A, id)?.state;
+/**
+ * The state a thing is really in, whoever has seen it. `inspect` answers what the actor believes: of a movable thing
+ * it has not seen it knows nothing, not even its state (ClinicalCraft docs/EMBODIED.md §4, audit 2026-11-12 W1) — so
+ * a cart the anaesthetist or the circulating nurse worked at is read from the world, not from the learner's belief.
+ */
+const trueState = (w: TestWorld, id: string) => w.runtime.stateOf(id);
 const lifecycle = (w: TestWorld, id: string) => w.runtime.snapshot().entities[id]?.state;
 
 async function take(w: TestWorld, id: string, actor = A): Promise<void> {
@@ -120,10 +126,10 @@ async function lungDown(w: TestWorld): Promise<void> {
 describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)", () => {
   it("the theatre is set up for it: the tower white-balanced, the instruments laid out, the drain and the carts in place", () => {
     const w = world();
-    expect(state(w, or5("vats-tower"))).toBe("balanced");
-    expect(state(w, or5("lung-isolation"))).toBe("two-lung");
-    expect(state(w, or5("positioning"))).toBe("stowed");
-    expect(state(w, or5("chest-drain"))).toBe("sealed");
+    expect(trueState(w, or5("vats-tower"))).toBe("balanced");
+    expect(trueState(w, or5("lung-isolation"))).toBe("two-lung");
+    expect(trueState(w, or5("positioning"))).toBe("stowed");
+    expect(trueState(w, or5("chest-drain"))).toBe("sealed");
     const laid = F.placements.filter((p) => p.room === "or-5" && p.id.startsWith("or-5.vats-")).map((p) => p.type).sort();
     expect(laid).toEqual(["sc-chest-tube", "sc-clip-applier", "sc-endo-dissector", "sc-endo-stapler", "sc-lung-forceps", "sc-specimen-bag", "sc-sterile-setup-table",
       "sc-thoracoport", "sc-thoracoscope", "sc-thoracoscopy-tower", "sc-ultrasonic-shears"]);
@@ -155,8 +161,8 @@ describe("IMPF Surgery Hospital · thoracoscopy in the thoracic theatre (OR 5)",
     await refused(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
     await done(w, CIRCULATOR, "check_position", or5("positioning"));
     await done(w, ANAESTHETIST, "isolate", or5("lung-isolation"));
-    expect(state(w, or5("lung-isolation"))).toBe("one-lung");
-    expect(state(w, or5("positioning"))).toBe("checked");
+    expect(trueState(w, or5("lung-isolation"))).toBe("one-lung");
+    expect(trueState(w, or5("positioning"))).toBe("checked");
   });
 
   it("no port before the time-out and the lung down; no picture before the white balance", async () => {
